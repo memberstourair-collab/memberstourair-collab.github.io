@@ -539,10 +539,17 @@
     var b2c = Math.max(0, parseNum($('#msB2C').value));
     var was = Math.max(0, parseNum($('#msWas').value));
     var b2b = Math.max(0, parseNum($('#msB2B').value));
-    var ov = null;
-    if (b2c > 0) {
-      ov = { b2c: b2c, was: was > b2c ? was : base.was, b2b: b2b > 0 ? b2b : base.b2b };
-      if (ov.b2c === base.b2c && ov.was === base.was && ov.b2b === base.b2b) ov = null;
+    var editing = state.msEditId;
+    var cur = editing ? findCat(editing) : null;
+    var prev = state.msAuto || {};
+    var priceTouched = (b2c !== prev.b2c) || (was !== prev.was) || (b2b !== prev.b2b);
+    /* Prices typed by hand are kept as they are; untouched prices keep following
+       weight / purity / labour, as they did before the edit. */
+    var ov;
+    if (!editing || priceTouched) {
+      ov = (b2c > 0) ? { b2c: b2c, was: was > b2c ? was : base.was, b2b: b2b > 0 ? b2b : base.b2b } : null;
+    } else {
+      ov = cur ? (cur.ov || null) : null;
     }
     var rec = {
       name: name, cat: cat, purity: purity, weight: weight,
@@ -551,7 +558,6 @@
       taxfree: $('#msTaxFree').checked, ov: ov,
       updatedAt: new Date().toISOString()
     };
-    var editing = state.msEditId;
     if (editing && isCustomId(editing)) {
       var idx = -1;
       MASTER_STATE.custom.forEach(function (c, i) { if (c.id === editing) idx = i; });
@@ -607,6 +613,10 @@
       var pr = priceOf(p);
       var chips = '';
       if (p._custom) chips += '<span class="chip gold">' + t('ms.custom') + '</span>';
+      var patch = p._base ? MASTER_STATE.patches[p.id] : null;
+      if (patch && Object.keys(patch).some(function (k) { return k !== 'hidden' && k !== 'soldout'; })) {
+        chips += '<span class="chip line">' + t('ms.modified') + '</span>';
+      }
       if (p.hidden) chips += '<span class="chip line">' + t('ms.fHidden') + '</span>';
       if (p.soldout) chips += '<span class="chip rose">' + t('ms.soldoutChip') + '</span>';
       return '<div class="mrow' + (p.hidden ? ' is-hidden' : '') + '" data-id="' + p.id + '">' +
