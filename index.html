@@ -21671,14 +21671,25 @@ var GENIE_AI_CONFIG = {
     for (var i = 0; i < list.length; i++) if (list[i].code === code) return list[i].city;
     return '';
   }
-  /* every language's spelling of both cities, so "Hanoi" finds 하노이 and 河内 */
-  function fsCityHaystack(code) {
+  /* every language's spelling of the city, one word each, so "하노이"·"Hanoi"·"Hà Nội"
+     all reach a Hanoi row. A query word only matches the *start* of a word, so the
+     code "HAN" never drags in Shanghai. */
+  function fsCityWords(code) {
     var key = fsAirportCityKey(code);
-    var out = [code];
+    var out = [];
     if (key && I18N[key]) {
-      for (var lang in I18N[key]) if (I18N[key][lang]) out.push(I18N[key][lang]);
+      for (var lang in I18N[key]) {
+        var v = I18N[key][lang];
+        if (!v) continue;
+        v = String(v).toLowerCase();
+        if (out.indexOf(v) < 0) out.push(v);
+        var parts = v.split(/[\s\-()]+/);
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i] && out.indexOf(parts[i]) < 0) out.push(parts[i]);
+        }
+      }
     }
-    return out.join(' ');
+    return out;
   }
   function fsAlName(code) { return t('fs.al.' + code); }
   /* 김포·부산 국제선은 "I", 국내선은 "D" 로 표기된다 — T1/T2 는 그대로 둔다 */
@@ -21696,17 +21707,28 @@ var GENIE_AI_CONFIG = {
     }
     return f.dir || 'dep';
   }
+  function fsStarts(words, token) {
+    for (var i = 0; i < words.length; i++) if (words[i].indexOf(token) === 0) return true;
+    return false;
+  }
   function fsMatch(f) {
     if (FS.ap !== 'all' && f.from !== FS.ap && f.to !== FS.ap) return false;
     if (FS.dir !== 'all' && fsDirOf(f) !== FS.dir) return false;
     if (FS.st !== 'all' && f.status !== FS.st) return false;
     if (FS.favOnly && !fsIsFav(f.no)) return false;
     if (!FS.q) return true;
-    var hay = (f.no + ' ' + f.al + ' ' + fsAlName(f.al) + ' ' + f.from + ' ' + f.to + ' ' +
-      fsCityHaystack(f.from) + ' ' + fsCityHaystack(f.to) + ' ' + f.gate).toLowerCase();
-    var parts = FS.q.toLowerCase().replace(/[^0-9a-z가-힣\u3040-\u30ff\u4e00-\u9fff]/g, ' ').split(' ');
-    for (var i = 0; i < parts.length; i++) {
-      if (parts[i] && hay.indexOf(parts[i]) < 0) return false;
+    var words = (FS.q.toLowerCase().replace(/[^0-9a-z가-힣\u3040-\u30ff\u4e00-\u9fff]/g, ' ') + ' ').split(' ');
+    var no = String(f.no).toLowerCase(), al = String(f.al).toLowerCase();
+    var cities = fsCityWords(f.from).concat(fsCityWords(f.to));
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (!w) continue;
+      if (no.indexOf(w) >= 0) continue;                     /* 편명 VN416 · VN · 7C21 */
+      if (f.from.toLowerCase() === w || f.to.toLowerCase() === w) continue;  /* 공항코드 */
+      if (al === w || fsAlName(f.al).toLowerCase().indexOf(w) === 0) continue; /* 항공사 */
+      if (fsStarts(cities, w)) continue;                    /* 도시 이름 (7개 국어) */
+      if (String(f.gate).toLowerCase() === w) continue;      /* 게이트 번호 */
+      return false;
     }
     return true;
   }
