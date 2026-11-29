@@ -4675,7 +4675,17 @@ input.st-range::-moz-range-thumb{width:13px;height:13px;border-radius:50%;backgr
   background:#FCEBEA;color:#B4382F;border:1px solid #F2CBC6;font-size:11.5px;font-weight:900;letter-spacing:.02em}
 .sos-btn:active{transform:scale(.97)}
 .sos-btn .sos-em{font-size:13px;line-height:1}
-@media (max-width:430px){.sos-btn{padding:0 8px}.sos-btn .sos-t{display:none}}
+@media (max-width:430px){
+  .sos-btn{padding:0 8px}
+  .sos-btn .sos-t{display:none}
+  /* keep the brand readable on a 390 px phone: the SOS chip, the currency and
+     the language chips lose a few pixels each instead of the name */
+  .header-tools{gap:6px}
+  .sos-btn{width:30px;justify-content:center;padding:0;height:34px}
+  .sos-btn .sos-em{font-size:12px}
+  .header-tools .icon-btn{padding:0 8px}
+  .brand-text strong{font-size:14px}
+}
 
 /* ------------------------------------------------ shared bits */
 .t3-head{margin:2px 0 14px}
