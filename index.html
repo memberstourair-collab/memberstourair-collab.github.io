@@ -5444,7 +5444,9 @@ var GENIE_AI_CONFIG = {
       '<div><b>3</b><span>' + t('ob.hero.stat2') + '</span></div>' +
       '<div><b>7</b><span>' + t('ob.hero.stat3') + '</span></div>' +
       '</div></div></div></div>' +
-      rgBand() +
+      /* the band keeps its B2B call to action; its continent chips would be a
+         second country filter under the ones this channel already has */
+      rgBand(true) +
       '<div class="container" id="obList">' +
       '<div class="scope-tabs">' +
       '<button type="button" data-act="tab" data-tab="tours">' + ic.compass + t('scope.inbound') + '</button>' +
@@ -11067,7 +11069,7 @@ var GENIE_AI_CONFIG = {
   }
 
   /* ---- quick entry band: sits at the top of tours · overseas · group quote */
-  function rgBand() {
+  function rgBand(noChips) {
     var tot = rgTotals();
     var chips = (RG.continents || []).map(function (c) {
       return '<button type="button" class="rg-band-chip" data-act="rg-go" data-h="#regions/' +
@@ -11087,7 +11089,7 @@ var GENIE_AI_CONFIG = {
       '<span class="rg-band-stat">' + t('rg.n.countries', { n: tot.co }) + ' · ' +
       t('rg.n.regions', { n: tot.reg }) + ' · ' + t('rg.n.prods', { n: tot.prod }) + '</span>' +
       '</div>' +
-      '<div class="rg-band-chips">' + chips + '</div>' +
+      (noChips ? '' : '<div class="rg-band-chips">' + chips + '</div>') +
       '</div></div>';
   }
 
