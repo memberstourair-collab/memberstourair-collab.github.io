@@ -2128,6 +2128,9 @@ body{font-size:15px;line-height:1.55;letter-spacing:-.004em;word-break:keep-all;
 .sch-t--cta small{color:rgba(255,255,255,.78)}
 .sch-t-go{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:10.5px;font-weight:800;color:#9FE3D7}
 .sch-t-go svg{width:11px;height:11px}
+.sch-trust-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.sch-trust-foot .btn{height:38px;font-size:12px}
+.sch-trust-foot span{font-size:10.5px;line-height:1.45;color:#7C8DA0;flex:1 1 220px}
 /* safety & insurance box inside the sheet */
 .sch-safe{margin-top:10px;padding:12px;border-radius:12px;border:1px solid rgba(42,140,130,.20);background:#F7FCFB}
 .sch-safe h5{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--navy)}
@@ -6940,7 +6943,11 @@ var GENIE_AI_CONFIG = {
       '<p>' + t('sch.trust.sub') + '</p></div><div class="sch-trust-grid">' + points +
       '<button type="button" class="sch-t sch-t--cta" data-act="tab" data-tab="quote">' +
       '<i>' + ic.mail + '</i><b>' + t('sch.group.title') + '</b><small>' + t('sch.group.note') + '</small>' +
-      '<span class="sch-t-go">' + t('sch.group.cta') + ic.arrow + '</span></button></div></div>';
+      '<span class="sch-t-go">' + t('sch.group.cta') + ic.arrow + '</span></button></div>' +
+      /* the school's official letter and proposal are one tap away, beside the quote */
+      '<div class="sch-trust-foot">' +
+      '<button type="button" class="btn btn-light" data-act="tab" data-tab="docs">' +
+      ic.file + t('sch.doc.cta') + '</button></div></div>';
   }
   function viewSchool() {
     var list = schList();
