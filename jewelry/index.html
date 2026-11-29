@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOLD &amp; CO. — 금 도소매 24K·18K·14K | MEMBERS GOLD DEMO</title>
+<meta name="description" content="24K 순금·18K·14K 주얼리·랩다이아 도소매 자사몰 데모. 실시간 금시세, 도매 입금가/소매 판매가, 외국인 Tax-Free, 종로 쇼룸 예약.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <p class="notice" data-i18n-html="top.notice">본 화면은 금 도소매(B2B·B2C) 자사몰 <b>데모</b>이며, 표시된 금시세·상품가·결제는 예시입니다.</p>
+    <div class="locale">
+      <div class="lang-tabs" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" data-lang="zh" aria-pressed="false">ZH</button>
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+      <select id="curSelect" aria-label="Currency">
+        <option value="KRW">₩ KRW</option>
+        <option value="USD">$ USD</option>
+        <option value="JPY">¥ JPY</option>
+        <option value="CNY">CNY</option>
+        <option value="EUR">€ EUR</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="GOLD & CO.">
+      <span class="mark" aria-hidden="true">G&amp;C</span>
+      <span>
+        <span class="name">GOLD &amp; CO.</span>
+        <span class="sub" data-i18n="brand.tagline">MEMBERS GOLD ATELIER</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#price" data-i18n="nav.price">금시세</a>
+      <a href="#shop" data-i18n="nav.shop">상품</a>
+      <a href="#b2b" data-i18n="nav.b2b">도매(B2B)</a>
+      <a href="#taxfree" data-i18n="nav.taxfree">Tax-Free</a>
+      <a href="#showroom" data-i18n="nav.showroom">쇼룸·픽업</a>
+    </nav>
+    <div class="header-actions">
+      <span class="b2b-pill"><i class="led"></i><span data-i18n="hdr.b2bmode">도매 모드</span></span>
+      <button class="btn-b2b" id="b2bHeaderBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></svg>
+        <span class="label" data-i18n="hdr.b2b">도매 인증</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" id="price">
+  <div class="wrap" style="padding:0">
+    <div class="track" id="tickerTrack" aria-label="Live demo gold price"></div>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <img src="assets/hero.jpg" alt="Gold jewellery editorial" width="1400" height="933" fetchpriority="high">
+    <div class="hero-copy">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="hero.eyebrow">SEOUL · JONGNO ATELIER</span>
+        <h1 data-i18n-html="hero.h1">금의 가치를,<br>가장 정직하게.</h1>
+        <p data-i18n="hero.p">24K 순금부터 18K·14K 주얼리, 랩다이아까지. 도매 입금가와 소매 판매가를 한 화면에서 확인하고, 종로 쇼룸에서 직접 만나보세요.</p>
+        <div class="hero-badges">
+          <span class="chip" data-i18n="hero.b1">당일 출고</span>
+          <span class="chip" data-i18n="hero.b2">외국인 Tax-Free</span>
+          <span class="chip" data-i18n="hero.b3">감정서 동봉</span>
+          <span class="chip" data-i18n="hero.b4">도매 회원가</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#price" data-i18n="hero.cta1">오늘의 금시세</a>
+          <a class="btn btn-ghost" href="#shop" style="background:rgba(255,255,255,.9)" data-i18n="hero.cta2">상품 둘러보기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<div class="trust">
+  <div class="wrap">
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+      <div><b data-i18n="trust.1t">당일 출고</b><span data-i18n="trust.1s">평일 오후 2시 이전 결제</span></div>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><b data-i18n="trust.2t">Tax-Free 환급</b><span data-i18n="trust.2s">외국인 여권 기준 약 7%</span></div>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h10v18l-5-3-5 3V3Z"/><path d="M9.5 8h5"/><path d="M9.5 11.5h5"/></svg>
+      <div><b data-i18n="trust.3t">정품 감정서</b><span data-i18n="trust.3s">순금·다이아 전 상품 동봉</span></div>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.5l1.1-6L3.4 9.3l6-.8L12 3Z"/></svg>
+      <div><b data-i18n="trust.4t">도매 입금가</b><span data-i18n="trust.4s">사업자 인증 회원 전용</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PRICE BOARD + CALCULATOR ================= -->
+<section class="section priceboard" id="priceboard">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-i18n="pb.eyebrow">GOLD &amp; SILVER PRICE</span>
+        <h2 data-i18n="pb.title">오늘의 금·은 시세</h2>
+        <p data-i18n="pb.sub">1돈(3.75g)과 1g 기준 데모 시세입니다. 실제 거래 시세와 다를 수 있습니다.</p>
+        <p style="font-size:10.5px;margin-top:6px" class="muted"><span data-i18n="pb.updated">업데이트</span> <span id="pbUpdated">2026-11-29 17:32</span> · <span data-i18n="pb.intl">국제 금</span> <b id="pbIntl" style="color:#8C6A33">$4,052.40/oz (+0.41%)</b></p>
+      </div>
+      <div class="unit-tabs" role="group" aria-label="Unit">
+        <button type="button" data-unit="don" aria-pressed="true" data-i18n="pb.don">1돈</button>
+        <button type="button" data-unit="g" aria-pressed="false" data-i18n="pb.g">1g</button>
+      </div>
+    </div>
+    <div class="pb-grid">
+      <div>
+        <div class="pb-cards" id="pbCards"></div>
+      </div>
+      <div class="calc" id="calcCard">
+        <h3 data-i18n="calc.title">간편 금값 계산기</h3>
+        <p class="hint" data-i18n="calc.hint">중량·함량·공임만 넣으면 도매 입금가와 소매 판매가가 바로 나옵니다.</p>
+        <div class="calc-row">
+          <div class="field">
+            <label for="calcWeight" data-i18n="calc.weight">중량</label>
+            <input class="input" id="calcWeight" type="number" inputmode="decimal" value="1" min="0.1" step="0.01">
+          </div>
+          <div class="field">
+            <label for="calcUnit" data-i18n="calc.unit">단위</label>
+            <select class="input" id="calcUnit">
+              <option value="don" data-i18n="calc.don">돈</option>
+              <option value="g" data-i18n="calc.g">g</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcPurity" data-i18n="calc.purity">함량</label>
+            <select class="input" id="calcPurity">
+              <option value="24">24K</option>
+              <option value="18">18K</option>
+              <option value="14">14K</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcLabor" data-i18n="calc.labor">공임비 (원)</label>
+            <input class="input" id="calcLabor" type="number" inputmode="numeric" value="80000" min="0" step="1000">
+          </div>
+        </div>
+        <button class="btn btn-dark sm block" id="calcRun" type="button" style="margin-top:4px" data-i18n="calc.run">계산하기</button>
+        <div class="calc-out">
+          <div class="calc-line"><span data-i18n="calc.gold">금값 (부가세 별도)</span><b id="calcGold">—</b></div>
+          <div class="calc-line b2bline"><span data-i18n="calc.b2b">도매 입금가</span><b id="calcB2B">—</b></div>
+          <div class="calc-line"><span data-i18n="calc.b2c">소매 판매가 (VAT 포함)</span><b id="calcB2C">—</b></div>
+          <div class="calc-line margin"><span data-i18n="calc.margin">예상 마진</span><b id="calcMargin">—</b></div>
+          <p class="calc-note" data-i18n="calc.note">도매가는 기본 공임 기준, 소매가는 VAT 10% 포함 예시 값입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<div class="catbar" id="shop">
+  <div class="scroll" role="tablist" aria-label="Categories">
+    <button class="cat" type="button" data-cat="all" aria-pressed="true" data-i18n="cat.all">전체</button>
+    <button class="cat" type="button" data-cat="gold24" aria-pressed="false" data-i18n="cat.gold24">24K 순금·골드바</button>
+    <button class="cat" type="button" data-cat="k18" aria-pressed="false" data-i18n="cat.k18">18K 주얼리</button>
+    <button class="cat" type="button" data-cat="k14" aria-pressed="false" data-i18n="cat.k14">14K 데일리</button>
+    <button class="cat" type="button" data-cat="couple" aria-pressed="false" data-i18n="cat.couple">커플링·예물</button>
+    <button class="cat" type="button" data-cat="lab" aria-pressed="false" data-i18n="cat.lab">랩다이아</button>
+  </div>
+</div>
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:12px">
+      <div>
+        <span class="eyebrow" data-i18n="shop.eyebrow">THE COLLECTION</span>
+        <h2 data-i18n="shop.title">GOLD EDIT</h2>
+        <p data-i18n="shop.sub">순금부터 랩다이아까지, 오늘 바로 받아보는 16가지 셀렉션.</p>
+      </div>
+    </div>
+    <div class="shop-tools">
+      <span class="count" id="shopCount" data-i18n-html="shop.count"><b>16</b>개 상품</span>
+      <select class="sortsel" id="sortSel" aria-label="Sort">
+        <option value="rec" data-i18n="sort.rec">추천순</option>
+        <option value="low" data-i18n="sort.low">낮은 가격순</option>
+        <option value="high" data-i18n="sort.high">높은 가격순</option>
+        <option value="new" data-i18n="sort.new">신상품순</option>
+      </select>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ================= B2B ================= -->
+<section class="section b2b" id="b2b">
+  <div class="wrap">
+    <div class="b2b-grid">
+      <div>
+        <span class="eyebrow" data-i18n="b2b.eyebrow">FOR BUSINESS</span>
+        <h2 data-i18n="b2b.title">사장님을 위한 도매</h2>
+        <p class="lead" data-i18n="b2b.lead">사업자 인증 한 번이면 도매 입금가, 기본 공임, 예상 소매 마진까지 한 번에 확인하고 낱개·벌크로 발주할 수 있습니다.</p>
+        <ul class="b2b-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="b2b.l1">24K·18K·14K 전 라인 도매 입금가 공개</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="b2b.l2">낱개 1개부터 벌크 100개까지, 수량별 공임 할인</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="b2b.l3">발주서·거래명세서 자동 생성 (인쇄·카톡 전송)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="b2b.l4">종로 쇼룸에서 실물 확인 후 발주 가능</span></li>
+        </ul>
+        <div class="b2b-mini">
+          <div><b>3,200+</b><span data-i18n="b2b.m1">거래처</span></div>
+          <div><b>D+0</b><span data-i18n="b2b.m2">당일 출고</span></div>
+          <div><b>30%</b><span data-i18n="b2b.m3">최대 마진</span></div>
+        </div>
+      </div>
+      <div class="b2b-card">
+        <h3 data-i18n="b2b.cardTitle">도매 회원 인증</h3>
+        <p data-i18n="b2b.cardSub">데모 인증 코드를 입력하면 도매가가 열립니다.</p>
+        <div class="code-status">
+          <span><span data-i18n-html="b2b.mock">데모 코드 <b>GOLD2027</b></span></span>
+          <span class="lock" id="b2bStatus">● <span data-i18n="b2b.locked">잠김</span></span>
+        </div>
+        <div style="display:flex;gap:7px">
+          <input class="input" id="b2bCode" type="text" inputmode="text" autocomplete="off" placeholder="GOLD2027" data-i18n-ph="b2b.codePh" style="background:rgba(255,255,255,.08);border-color:rgba(217,190,139,.3);color:#F6EBD4;flex:1">
+          <button class="btn btn-gold sm" id="b2bUnlockBtn" type="button" style="height:42px;padding:0 16px" data-i18n="b2b.unlock">도매가 열기</button>
+        </div>
+        <button class="btn btn-ghost sm block" id="b2bLockBtn" type="button" style="margin-top:8px;display:none;height:38px;background:transparent;color:#D8C9AE;border-color:rgba(217,190,139,.35)" data-i18n="b2b.lock">도매 모드 해제</button>
+
+        <div class="bulk" id="bulk">
+          <h3 style="font-size:14px;margin-bottom:8px" data-i18n="bulk.title">B2B 대량 발주서</h3>
+          <div class="row">
+            <label style="grid-column:1/-1"><span data-i18n="bulk.product">상품</span>
+              <select class="input" id="bulkProduct" aria-label="Product"></select>
+            </label>
+          </div>
+          <div class="row">
+            <label><span data-i18n="bulk.qty">수량</span>
+              <input class="input" id="bulkQty" type="number" min="1" value="10" inputmode="numeric">
+            </label>
+            <label><span data-i18n="bulk.biz">상호</span>
+              <input class="input" id="bulkBiz" type="text" placeholder="종로금방">
+            </label>
+          </div>
+          <div class="row">
+            <label><span data-i18n="bulk.bizno">사업자번호</span>
+              <input class="input" id="bulkBizno" type="text" placeholder="000-00-00000" inputmode="numeric">
+            </label>
+            <label><span data-i18n="bulk.phone">연락처</span>
+              <input class="input" id="bulkPhone" type="tel" placeholder="010-0000-0000">
+            </label>
+          </div>
+          <div class="row">
+            <label style="grid-column:1/-1"><span data-i18n="bulk.memo">요청사항</span>
+              <textarea class="input" id="bulkMemo" placeholder="각인 요청 / 오후 배송"></textarea>
+            </label>
+          </div>
+          <div class="btns">
+            <button class="btn btn-gold sm" id="bulkPreview" type="button" data-i18n="bulk.preview">발주서 미리보기·인쇄</button>
+            <button class="btn btn-ghost sm" id="bulkCopy" type="button" style="background:rgba(255,255,255,.08);color:#EADDC4;border-color:rgba(217,190,139,.35)" data-i18n="bulk.copy">카톡용 텍스트 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAX FREE ================= -->
+<section class="section taxfree" id="taxfree">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-i18n="tf.eyebrow">TAX REFUND</span>
+        <h2 data-i18n="tf.title">외국인 관광객 Tax-Free</h2>
+        <p data-i18n="tf.sub">여권만 있으면 매장에서 바로 안내해 드립니다. 공항에서 환급받는 사후면세 제도입니다.</p>
+      </div>
+    </div>
+    <div class="tf-grid">
+      <div class="tf-card">
+        <h3 data-i18n="tf.calcTitle">예상 환급액 계산</h3>
+        <p class="hint" data-i18n="tf.calcHint">구매 금액을 넣으면 예상 환급액을 계산합니다.</p>
+        <div class="tf-calc">
+          <input class="input" id="tfAmount" type="number" inputmode="numeric" value="750000" min="0" step="1000" aria-label="Purchase amount">
+          <button class="btn btn-dark sm" id="tfCalcBtn" type="button" data-i18n="tf.calcBtn">계산</button>
+        </div>
+        <div class="tf-out">
+          <div class="tf-line"><span data-i18n="tf.refund">예상 환급액 (약 7%)</span><b id="tfRefund">—</b></div>
+          <div class="tf-line big"><span data-i18n="tf.net">면세 실구매가</span><b id="tfNet">—</b></div>
+        </div>
+        <p class="tf-note" data-i18n="tf.note">1회 3만원 이상 구매 시 적용되는 데모 계산입니다. 실제 환급률은 결제 수단·환급 창구에 따라 다릅니다.</p>
+        <div class="tf-airports">
+          <span class="chip gold">✈ <span data-i18n="tf.a1">인천 T1</span></span>
+          <span class="chip gold">✈ <span data-i18n="tf.a2">인천 T2</span></span>
+          <span class="chip gold">✈ <span data-i18n="tf.a3">김포</span></span>
+        </div>
+      </div>
+      <div class="tf-card">
+        <h3 data-i18n="tf.how">이용 방법</h3>
+        <p class="hint" data-i18n="tf.stepHint">매장 → 출국장 순서로 세 단계면 끝납니다.</p>
+        <ol class="tf-steps">
+          <li data-i18n-html="tf.s1">매장에서 <b>여권</b>을 제시하고 Tax-Free 서류를 받으세요.</li>
+          <li data-i18n-html="tf.s2">출국 시 <b>인천·김포공항</b> 환급 창구 또는 키오스크에서 여권과 영수증을 제시합니다.</li>
+          <li data-i18n-html="tf.s3">현금 또는 카드로 환급. 탑승 수속 전에 여유 있게 방문하세요.</li>
+        </ol>
+      </div>
+      <div class="tf-card" style="background:linear-gradient(160deg,#FFFDF8,#F6EEDD)">
+        <h3>Tax-Free <span style="font-family:var(--sans);font-size:11px;color:#8C6A33;letter-spacing:.08em">FOR VISITORS</span></h3>
+        <p class="hint">Show your passport in store, claim the refund at the airport.</p>
+        <div style="display:grid;gap:8px;margin-top:10px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#4A443C"><span class="chip green">✓</span><span data-i18n="trust.2s">외국인 여권 기준 약 7%</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#4A443C"><span class="chip green">✓</span><span data-i18n="inb.visualP">서울 종로 · 예약제 프라이빗 상담 · 통역 가능 (EN·JA·ZH·VI)</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#4A443C"><span class="chip green">✓</span><span data-i18n="detail.stock">재고 있음 · 오늘 출고</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INBOUND VISIT ================= -->
+<section class="section inbound" id="showroom">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-i18n="inb.eyebrow">VISIT &amp; PICKUP</span>
+        <h2 data-i18n="inb.title">한국에서 금 사러 오셨나요?</h2>
+        <p data-i18n="inb.sub">종로 쇼룸 방문부터 호텔·공항 인도까지. 여권 영문명으로 간단히 예약하시면 담당자가 안내드립니다.</p>
+      </div>
+    </div>
+    <div class="inb-grid">
+      <div class="inb-visual">
+        <img src="assets/p05-gold-bangle.jpg" alt="Jongno showroom gold" loading="lazy">
+        <div class="overlay">
+          <span class="chip gold" style="align-self:flex-start;margin-bottom:8px">JONGNO · SEOUL</span>
+          <h3 data-i18n="inb.visualTitle">Jongno Showroom</h3>
+          <p data-i18n="inb.visualP">서울 종로 · 예약제 프라이빗 상담 · 통역 가능 (EN·JA·ZH·VI)</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+            <span class="chip" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">🚕 <span data-i18n="inb.p3">공항 픽업</span></span>
+            <span class="chip" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">🏨 <span data-i18n="inb.p2">호텔 인도</span></span>
+            <span class="chip" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff">🗺 <span data-i18n="inb.p4">투어 연계</span></span>
+          </div>
+        </div>
+      </div>
+      <form class="inb-form" id="bookingForm" novalidate>
+        <h3 data-i18n="inb.formTitle">쇼룸 방문 · 픽업 예약</h3>
+        <p class="hint" data-i18n="inb.formHint">영업일 기준 24시간 내 연락드립니다. (데모 접수)</p>
+        <div class="row">
+          <label class="field"><span style="font-size:10.5px;color:var(--muted);font-weight:700" data-i18n="inb.passport">여권 영문명</span>
+            <input class="input" id="bkName" type="text" autocomplete="name" placeholder="LEE SEUNGWOO" required data-i18n-ph="inb.passportPh">
+          </label>
+          <label class="field"><span style="font-size:10.5px;color:var(--muted);font-weight:700" data-i18n="inb.nation">국적</span>
+            <select class="input" id="bkNation" required aria-label="Nationality"></select>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field"><span style="font-size:10.5px;color:var(--muted);font-weight:700" data-i18n="inb.date">방문일</span>
+            <input class="input" id="bkDate" type="date" required>
+          </label>
+          <label class="field"><span style="font-size:10.5px;color:var(--muted);font-weight:700" data-i18n="inb.time">시간</span>
+            <input class="input" id="bkTime" type="time" value="14:00" required>
+          </label>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);font-weight:700;margin:6px 0 5px" data-i18n="inb.interest">관심 품목</div>
+        <div class="checkline">
+          <label><input type="checkbox" name="interest" value="bar" checked><span data-i18n="inb.i1">골드바</span></label>
+          <label><input type="checkbox" name="interest" value="gold24"><span data-i18n="inb.i2">순금 주얼리</span></label>
+          <label><input type="checkbox" name="interest" value="k18"><span data-i18n="inb.i3">18K·14K</span></label>
+          <label><input type="checkbox" name="interest" value="couple"><span data-i18n="inb.i4">커플링·예물</span></label>
+          <label><input type="checkbox" name="interest" value="lab"><span data-i18n="inb.i5">랩다이아</span></label>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);font-weight:700;margin:6px 0 5px" data-i18n="inb.pickup">이용 방식</div>
+        <div class="checkline">
+          <label><input type="radio" name="pickup" value="showroom" checked><span data-i18n="inb.p1">쇼룸 방문</span></label>
+          <label><input type="radio" name="pickup" value="hotel"><span data-i18n="inb.p2">호텔 인도</span></label>
+          <label><input type="radio" name="pickup" value="airport"><span data-i18n="inb.p3">공항 픽업</span></label>
+          <label><input type="radio" name="pickup" value="tour"><span data-i18n="inb.p4">투어 연계</span></label>
+        </div>
+        <div class="row one">
+          <label class="field"><span style="font-size:10.5px;color:var(--muted);font-weight:700" data-i18n="inb.contact">연락처 (이메일·메신저)</span>
+            <input class="input" id="bkContact" type="text" placeholder="you@example.com / Kakao ID" required data-i18n-ph="inb.contactPh">
+          </label>
+        </div>
+        <div class="row one">
+          <label class="field"><span style="font-size:10.5px;color:var(--muted);font-weight:700" data-i18n="inb.notes">요청사항</span>
+            <textarea class="input" id="bkNotes" rows="2" placeholder="통역이 필요해요 / 11시쯤 도착합니다" data-i18n-ph="inb.notesPh" style="height:64px;padding:9px 11px;resize:vertical"></textarea>
+          </label>
+        </div>
+        <button class="btn btn-gold block" id="bkSubmit" type="submit" style="margin-top:4px" data-i18n="inb.submit">예약 요청하기</button>
+        <div class="inb-done" id="bkDone" role="status">
+          <div style="font-weight:700;color:#7A5C2B;margin-bottom:4px" data-i18n="inb.doneTitle">예약 요청이 접수되었습니다 (데모)</div>
+          <div class="no" id="bkDoneNo">GC-000000</div>
+          <div class="muted" style="font-size:11px;margin-top:2px" data-i18n="inb.doneNote">담당자가 영업일 24시간 내 연락드립니다. 실제 예약 확정은 아닙니다.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BRAND STRIP ================= -->
+<section class="section tight brandstrip">
+  <div class="wrap">
+    <div class="bs-grid">
+      <div class="bs-item">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l8-6 8 6v10H4V10Z"/><path d="M9 20v-6h6v6"/></svg></div>
+        <div><b data-i18n="brand.1t">종로 쇼룸</b><span data-i18n="brand.1s">예약제 프라이빗 상담. 실물을 직접 보고 고르세요.</span></div>
+      </div>
+      <div class="bs-item">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10v18l-5-3-5 3V3Z"/><path d="M9.5 8h5"/></svg></div>
+        <div><b data-i18n="brand.2t">정품 감정서</b><span data-i18n="brand.2s">순금·다이아 전 상품에 공인 감정서를 동봉합니다.</span></div>
+      </div>
+      <div class="bs-item">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></div>
+        <div><b data-i18n="brand.3t">안전 결제</b><span data-i18n="brand.3s">카드·애플페이·카카오페이·알리페이·페이팔 (데모).</span></div>
+      </div>
+      <div class="bs-item">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.4 3 14.6 0 18"/></svg></div>
+        <div><b data-i18n="brand.4t">글로벌 배송</b><span data-i18n="brand.4s">KRW·USD·JPY·CNY·EUR 결제, 해외 배송 상담.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brandline">
+          <span class="mark" aria-hidden="true">G&amp;C</span>
+          <span class="name">GOLD &amp; CO.</span>
+        </div>
+        <div style="font-size:11px;color:#9C907C;line-height:1.7">
+          24K · 18K · 14K · LAB DIAMOND<br>
+          B2B WHOLESALE &amp; B2C RETAIL<br>
+          Seoul, Jongno
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="foot.hours">상담 시간</h4>
+        <div data-i18n-html="foot.hoursV">평일 10:00 – 19:00 (KST)<br>토요일 11:00 – 17:00</div>
+      </div>
+      <div>
+        <h4 data-i18n="foot.contact">쇼룸</h4>
+        <div data-i18n-html="foot.contactV">서울 종로구 종로 00길 00<br>예약제 운영</div>
+      </div>
+      <div>
+        <h4 data-i18n="foot.links">바로가기</h4>
+        <div class="flinks">
+          <a href="#price" data-i18n="nav.price">금시세</a>
+          <a href="#shop" data-i18n="nav.shop">상품</a>
+          <a href="#b2b" data-i18n="nav.b2b">도매(B2B)</a>
+          <a href="#taxfree" data-i18n="nav.taxfree">Tax-Free</a>
+          <a href="#showroom" data-i18n="nav.showroom">쇼룸·픽업</a>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note" data-i18n-html="foot.demoNote"><b>데모 고지</b> — 본 화면은 금 도소매(B2B+B2C) 자사몰 데모 시뮬레이션이며, 표시된 금시세·상품가·결제·환급액은 모두 예시입니다. 실제 판매·결제·예약이 이루어지지 않습니다.</p>
+  </div>
+</footer>
+
+<!-- ================= MOBILE BOTTOM NAV ================= -->
+<nav class="bnav" aria-label="Quick">
+  <button type="button" data-nav="top" aria-current="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 10l8-6 8 6v10H4V10Z"/><path d="M9 20v-6h6v6"/></svg>
+    <span>HOME</span>
+  </button>
+  <button type="button" data-nav="priceboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 18l5-6 4 3 7-9"/><path d="M4 4v16h16"/></svg>
+    <span data-i18n="nav.price">금시세</span>
+  </button>
+  <button type="button" data-nav="shop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span data-i18n="nav.shop">상품</span>
+  </button>
+  <button type="button" data-nav="taxfree">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+    <span>Tax-Free</span>
+  </button>
+  <button type="button" data-nav="cart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span data-i18n="hdr.cart">장바구니</span>
+  </button>
+</nav>
+
+<!-- ================= MODALS ================= -->
+<div class="scrim" id="scrim"></div>
+
+<!-- B2B code modal -->
+<div class="modal" id="b2bModal" role="dialog" aria-modal="true" aria-labelledby="b2bModalTitle">
+  <div class="grabber"></div>
+  <div class="mhead">
+    <h3 id="b2bModalTitle" data-i18n="b2b.cardTitle">도매 회원 인증</h3>
+    <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div style="padding:18px">
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.6" data-i18n="b2b.cardSub">데모 인증 코드를 입력하면 도매가가 열립니다.</p>
+    <div class="code-status" style="background:var(--gold-soft);border-color:var(--gold-3);color:#7A5C2B">
+      <span data-i18n-html="b2b.mock">데모 코드 <b>GOLD2027</b></span>
+      <span class="lock" style="color:#8C6A33">GOLD2027</span>
+    </div>
+    <input class="input" id="b2bCodeModal" type="text" autocomplete="off" placeholder="GOLD2027" data-i18n-ph="b2b.codePh" style="margin-bottom:9px">
+    <button class="btn btn-gold block" id="b2bUnlockModalBtn" type="button" data-i18n="b2b.unlock">도매가 열기</button>
+    <ul class="b2b-list" style="margin-top:16px">
+      <li style="color:#57514A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="b2b.l1">24K·18K·14K 전 라인 도매 입금가 공개</span></li>
+      <li style="color:#57514A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="b2b.l2">낱개 1개부터 벌크 100개까지, 수량별 공임 할인</span></li>
+      <li style="color:#57514A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold)"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="b2b.l4">종로 쇼룸에서 실물 확인 후 발주 가능</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Product detail -->
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="grabber"></div>
+  <div class="mhead">
+    <h3 id="detailTitle">Product</h3>
+    <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="detail" id="detailBody"></div>
+</div>
+
+<!-- Cart -->
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="mhead">
+    <h3 id="cartTitle" data-i18n="cart.title">장바구니</h3>
+    <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfoot" id="cartFoot"></div>
+</aside>
+
+<!-- Checkout -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="grabber"></div>
+  <div class="mhead">
+    <h3 id="checkoutTitle" data-i18n="co.title">주문서</h3>
+    <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="checkout" id="checkoutBody"></div>
+</div>
+
+<!-- Order complete -->
+<div class="modal" id="doneModal" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="grabber"></div>
+  <div class="mhead">
+    <h3 id="doneTitle" data-i18n="done.title">주문이 접수되었습니다</h3>
+    <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="doneBody"></div>
+</div>
+
+<!-- Bulk print sheet -->
+<div id="printLayer" aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
