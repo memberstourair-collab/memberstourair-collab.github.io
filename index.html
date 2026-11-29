@@ -19297,7 +19297,14 @@ var GENIE_AI_CONFIG = {
   }
   /* the message that goes to the customer: global cases read in the link's language */
   function payMsg(c, url) {
-    if (!c.cur) return payKakao(c, url);
+    /* a Korean wallet link names its wallet too; a plain card link keeps the classic text */
+    if (!c.cur && (!c.method || c.method === 'card')) return payKakao(c, url);
+    if (!c.cur) {
+      return payT('pay.g.msg', state.lang, {
+        name: c.name || '', item: c.item || '', amount: payKrw(c.amount), cur: 'KRW',
+        method: payMethodLabel(c.method), url: url
+      });
+    }
     var lang = c.lang || 'en';
     return payT('pay.g.msg', lang, {
       name: c.name || '', item: c.item || '', amount: payMoney(c.amount, c.cur),
