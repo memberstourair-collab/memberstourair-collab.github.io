@@ -6948,7 +6948,7 @@ var GENIE_AI_CONFIG = {
     var cats = (DATA.schCats || ['all']).map(function (key) {
       return '<button type="button" class="sch-c' + (c === key ? ' on' : '') + '" data-act="sch-cat" data-c="' + key +
         '" aria-pressed="' + (c === key ? 'true' : 'false') + '"><b>' + esc(t('sch.f.' + key)) + '</b><small>' +
-        esc(t('sch.f.' + key + '.sub')) + '</small><em>' + esc(t('sch.count', { n: schCatCount(key) })) + '</em></button>';
+        esc(t('sch.f.' + key + '.sub')) + '</small><em>' + schCatCount(key) + '</em></button>';
     }).join('');
     return '<div class="hero hero--school"><div class="hero-inner"><div class="hero-copy">' +
       '<span class="kicker"><i class="dot"></i>' + t('sch.hero.kicker') + '</span>' +
