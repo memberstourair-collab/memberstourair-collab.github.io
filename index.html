@@ -22500,13 +22500,23 @@ var GENIE_AI_CONFIG = {
     while (i < deb.length && j < cre.length && guard < 400) {
       guard += 1;
       var pay = Math.min(-deb[i].v, cre[j].v);
-      var r = Math.round(pay / 10) * 10;
-      if (r <= 0) r = Math.round(pay);
+      var r = Math.round(pay);
+      if (r <= 0) r = 1;
       out.lines.push({ f: deb[i].name, t: cre[j].name, v: r });
       deb[i].v += r;
       cre[j].v -= r;
       if (deb[i].v > -1) i += 1;
       if (cre[j].v < 1) j += 1;
+    }
+    /* a won or two can be left over after rounding: put it on the last line so
+       the transfers add up to what was actually spent */
+    var left = 0;
+    deb.forEach(function (d) { left += d.v; });
+    cre.forEach(function (c) { left += c.v; });
+    if (Math.abs(left) >= 1 && out.lines.length) {
+      var last = out.lines[out.lines.length - 1];
+      var add = Math.round(left);
+      if (last.v + add > 0) last.v += add;
     }
     return out;
   }
@@ -22536,9 +22546,12 @@ var GENIE_AI_CONFIG = {
         esc(w.name) + '<i>' + ic.close + '</i></button>';
     }).join('');
     var rows = T3.trip.exp.map(function (e) {
+      var money = e.cur === 'KRW'
+        ? t3Krw(Number(e.amt))
+        : t3Money(e.cur, Number(e.amt)) + ' ≈ ' + t3Krw(t3ExpKrw(e));
       return '<div class="t3-exp">' +
         '<div class="t3-exp-t"><b>' + esc(e.memo) + '</b><span>' + esc(t3ExpName(e)) +
-        ' · ' + t3Money(e.cur, Number(e.amt)) + ' ≈ ' + t3Krw(t3ExpKrw(e)) + '</span></div>' +
+        ' · ' + money + '</span></div>' +
         '<button type="button" class="t3-exp-x" data-act="t3-exp-del" data-id="' + esc(e.id) + '" aria-label="' + esc(t('t3.fx.del')) + '">' + ic.trash + '</button>' +
         '</div>';
     }).join('');
