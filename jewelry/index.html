@@ -53,6 +53,9 @@
     </nav>
     <div class="header-actions">
       <span class="b2b-pill"><i class="led"></i><span data-i18n="hdr.b2bmode">도매 모드</span></span>
+      <button class="icon-btn master-hdr" id="masterHeaderBtn" type="button" aria-label="상품 마스터" title="상품 마스터">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.1M12 18.9V21M3 12h2.1M18.9 12H21M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5"/></svg>
+      </button>
       <button class="btn-b2b" id="b2bHeaderBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></svg>
         <span class="label" data-i18n="hdr.b2b">도매 인증</span>
@@ -243,6 +246,7 @@
           <button class="btn btn-gold sm" id="b2bUnlockBtn" type="button" style="height:42px;padding:0 16px" data-i18n="b2b.unlock">도매가 열기</button>
         </div>
         <button class="btn btn-ghost sm block" id="b2bLockBtn" type="button" style="margin-top:8px;display:none;height:38px;background:transparent;color:#D8C9AE;border-color:rgba(217,190,139,.35)" data-i18n="b2b.lock">도매 모드 해제</button>
+        <button class="btn btn-gold sm block master-card-btn" id="masterCardBtn" type="button" style="margin-top:8px;height:40px">⚙ <span data-i18n="ms.open">상품 마스터</span></button>
 
         <div class="bulk" id="bulk">
           <h3 style="font-size:14px;margin-bottom:8px" data-i18n="bulk.title">B2B 대량 발주서</h3>
@@ -501,6 +505,8 @@
 <!-- ================= MODALS ================= -->
 <div class="scrim" id="scrim"></div>
 
+<button class="master-fab" id="masterFab" type="button">⚙ <span data-i18n="ms.open">상품 마스터</span></button>
+
 <!-- B2B code modal -->
 <div class="modal" id="b2bModal" role="dialog" aria-modal="true" aria-labelledby="b2bModalTitle">
   <div class="grabber"></div>
@@ -535,6 +541,153 @@
 </div>
 
 <!-- Cart -->
+<aside class="drawer master" id="masterDrawer" role="dialog" aria-modal="true" aria-labelledby="masterTitle">
+  <div class="mhead">
+    <h3 id="masterTitle">⚙ <span data-i18n="ms.title">상품 마스터</span></h3>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="btn btn-line sm master-lock" id="masterLockBtn" type="button" data-i18n="b2b.lock">도매 모드 해제</button>
+      <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mnotice" data-i18n-html="ms.notice">이 화면에서 올리거나 수정한 상품은 현재 기기(브라우저)에 저장되는 데모입니다. 모든 손님 화면에 실시간 반영되려면 12월 2일 공유 DB(Supabase) 연결이 필요합니다.</div>
+  <div class="mtabs" role="tablist">
+    <button type="button" data-mstab="new" aria-pressed="true" data-i18n="ms.tabNew">새 상품 등록</button>
+    <button type="button" data-mstab="list" aria-pressed="false" data-i18n="ms.tabList">상품 관리</button>
+  </div>
+  <div class="dbody mbody">
+    <section class="mpanel" id="msPanelNew">
+      <form id="msForm" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="msNameKo" data-i18n="ms.nameKo">상품명 (한국어) *</label>
+          <input class="input" id="msNameKo" type="text" data-i18n-ph="ms.nameKoPh" placeholder="예: 24K 순금 볼 체인 3돈" maxlength="80">
+        </div>
+        <div class="field">
+          <label data-i18n="ms.names">다국어 상품명 (선택 — 비우면 한국어명 사용)</label>
+          <div class="mgrid2">
+            <input class="input" id="msNameEn" type="text" data-i18n-ph="ms.nameEn" placeholder="English" maxlength="90">
+            <input class="input" id="msNameJa" type="text" data-i18n-ph="ms.nameJa" placeholder="日本語" maxlength="90">
+            <input class="input" id="msNameZh" type="text" data-i18n-ph="ms.nameZh" placeholder="中文" maxlength="90">
+            <input class="input" id="msNameVi" type="text" data-i18n-ph="ms.nameVi" placeholder="Tiếng Việt" maxlength="90">
+          </div>
+        </div>
+        <div class="mgrid2">
+          <div class="field">
+            <label for="msCat" data-i18n="ms.cat">카테고리</label>
+            <select class="input" id="msCat">
+              <option value="gold24" data-i18n="cat.gold24">24K 순금·골드바</option>
+              <option value="k18" data-i18n="cat.k18">18K 주얼리</option>
+              <option value="k14" data-i18n="cat.k14">14K 데일리</option>
+              <option value="couple" data-i18n="cat.couple">커플링·예물</option>
+              <option value="lab" data-i18n="cat.lab">랩다이아</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msPurity" data-i18n="ms.purity">함량</label>
+            <select class="input" id="msPurity">
+              <option value="24">24K</option>
+              <option value="18">18K</option>
+              <option value="14">14K</option>
+              <option value="PT950">PT950</option>
+            </select>
+          </div>
+        </div>
+        <div class="mgrid3">
+          <div class="field">
+            <label for="msWeight" data-i18n="ms.weight">중량</label>
+            <input class="input" id="msWeight" type="number" inputmode="decimal" step="0.01" min="0.01" value="3.75">
+          </div>
+          <div class="field">
+            <label for="msWeightUnit" data-i18n="ms.unit">단위</label>
+            <select class="input" id="msWeightUnit">
+              <option value="g" data-i18n="calc.g">g</option>
+              <option value="don" data-i18n="calc.don">돈</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msLabor" data-i18n="ms.labor">기본 공임 (원)</label>
+            <input class="input" id="msLabor" type="number" inputmode="numeric" step="1000" min="0" value="80000">
+          </div>
+        </div>
+        <p class="mhint" id="msWeightHint"></p>
+        <button class="btn btn-dark sm block" id="msAuto" type="button">⟲ <span data-i18n="ms.auto">오늘 금시세로 추천가 계산</span></button>
+        <p class="mhint" id="msAutoHint"></p>
+        <div class="mgrid3">
+          <div class="field">
+            <label for="msB2C" data-i18n="ms.b2c">소매 판매가 (B2C)</label>
+            <input class="input" id="msB2C" type="number" inputmode="numeric" step="1000" min="0">
+          </div>
+          <div class="field">
+            <label for="msWas" data-i18n="ms.was">정가 (할인 전)</label>
+            <input class="input" id="msWas" type="number" inputmode="numeric" step="1000" min="0">
+          </div>
+          <div class="field">
+            <label for="msB2B" data-i18n="ms.b2b">도매 입금가 (B2B)</label>
+            <input class="input" id="msB2B" type="number" inputmode="numeric" step="1000" min="0">
+          </div>
+        </div>
+        <p class="mhint" data-i18n="ms.priceNote">추천가를 그대로 써도 되고, 직접 고쳐도 됩니다. 금액은 원(KRW) 기준입니다.</p>
+        <div class="field">
+          <label data-i18n="ms.badges">배지</label>
+          <div class="mchips" id="msBadges">
+            <label class="mchk"><input type="checkbox" name="msBadge" value="today"><span data-i18n="badge.today">당일출고</span></label>
+            <label class="mchk"><input type="checkbox" name="msBadge" value="best"><span data-i18n="badge.best">베스트</span></label>
+            <label class="mchk"><input type="checkbox" name="msBadge" value="new"><span data-i18n="badge.new">신상</span></label>
+            <label class="mchk"><input type="checkbox" name="msBadge" value="limited"><span data-i18n="badge.limited">한정</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="ms.colors">컬러 옵션</label>
+          <div class="mchips" id="msColors">
+            <label class="mchk"><input type="checkbox" name="msColor" value="y"><span class="sw y"></span><span data-i18n="color.y">옐로우골드</span></label>
+            <label class="mchk"><input type="checkbox" name="msColor" value="r"><span class="sw r"></span><span data-i18n="color.r">로즈골드</span></label>
+            <label class="mchk"><input type="checkbox" name="msColor" value="w"><span class="sw w"></span><span data-i18n="color.w">화이트골드</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="msSizes" data-i18n="ms.sizes">사이즈 (선택, 쉼표 구분)</label>
+          <input class="input" id="msSizes" type="text" data-i18n-ph="ms.sizesPh" placeholder="11,13,15,17 (비우면 카테고리 기본값)">
+        </div>
+        <label class="mtoggle"><input type="checkbox" id="msTaxFree" checked><span data-i18n="ms.taxfree">Tax-Free 대상</span></label>
+        <div class="field" style="margin-top:10px">
+          <label data-i18n="ms.photo">상품 사진</label>
+          <div class="mphoto">
+            <div class="mprev" id="msPhotoPrev"><span data-i18n="ms.photoNone">사진 없음</span></div>
+            <div class="mphoto-acts">
+              <label class="btn btn-ghost sm" for="msPhotoFile"><span data-i18n="ms.photoUpload">기기에서 사진 올리기</span></label>
+              <input class="sr-only" id="msPhotoFile" type="file" accept="image/*">
+              <button class="btn btn-ghost sm" id="msPhotoClear" type="button" data-i18n="ms.photoClear">사진 지우기</button>
+            </div>
+          </div>
+          <p class="mhint" data-i18n="ms.photoHint">선택한 사진은 600px 내외로 자동 압축해 이 기기(브라우저)에 저장합니다.</p>
+          <p class="msub" data-i18n="ms.photoStudio">스튜디오 이미지 16종에서 선택</p>
+          <div class="mshots" id="msPhotoGrid"></div>
+        </div>
+        <div class="msubmit">
+          <button class="btn btn-gold block" id="msSubmit" type="submit" data-i18n="ms.submit">상품 등록</button>
+          <button class="btn btn-ghost block" id="msCancelEdit" type="button" hidden data-i18n="ms.cancel">수정 취소</button>
+        </div>
+      </form>
+    </section>
+    <section class="mpanel" id="msPanelList" hidden>
+      <div class="mtools">
+        <input class="input" id="msSearch" type="search" data-i18n-ph="ms.search" placeholder="상품명 검색">
+        <select class="input" id="msFilter">
+          <option value="all" data-i18n="ms.fAll">전체</option>
+          <option value="custom" data-i18n="ms.fCustom">직접 등록</option>
+          <option value="hidden" data-i18n="ms.fHidden">비노출</option>
+          <option value="sold" data-i18n="ms.fSold">품절</option>
+        </select>
+      </div>
+      <p class="mhint" id="msCount"></p>
+      <div class="mlist" id="msList"></div>
+      <div class="mreset">
+        <button class="btn btn-ghost block" id="msReset" type="button" data-i18n="ms.reset">기본 데모 상품으로 초기화</button>
+        <p class="mhint" data-i18n="ms.resetHint">직접 등록·수정한 내용을 모두 지우고 기본 16종으로 되돌립니다.</p>
+      </div>
+    </section>
+  </div>
+</aside>
+
 <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="mhead">
     <h3 id="cartTitle" data-i18n="cart.title">장바구니</h3>
