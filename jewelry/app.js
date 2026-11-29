@@ -217,6 +217,17 @@
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function krw(v) { return '₩' + Math.round(v || 0).toLocaleString('en-US'); }
+  function parseNum(v) { return parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, '')) || 0; }
+  function setMoney(el, v) {
+    if (!el) return;
+    var n = Math.round(v || 0);
+    el.value = n ? n.toLocaleString('en-US') : '0';
+  }
+  function moneyInput(e) {
+    var el = e.target;
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    el.value = digits ? Number(digits).toLocaleString('en-US') : '';
+  }
 
   function loadCatalog() {
     BASE_PRODUCTS = clone(PRODUCTS);
@@ -370,7 +381,7 @@
     $('#msPurity').value = '24';
     $('#msWeight').value = '3.75';
     $('#msWeightUnit').value = 'g';
-    $('#msLabor').value = '80000';
+    setMoney($('#msLabor'), 80000);
     $('#msSizes').value = '';
     $$('#msBadges input').forEach(function (c) { c.checked = c.value === 'today'; syncMchk(c); });
     $$('#msColors input').forEach(function (c) { c.checked = c.value === 'y'; syncMchk(c); });
@@ -398,11 +409,11 @@
     $('#msPurity').value = String(p.purity || '24');
     $('#msWeight').value = p.weight;
     $('#msWeightUnit').value = 'g';
-    $('#msLabor').value = p.labor || 0;
+    setMoney($('#msLabor'), p.labor);
     var pr = priceOf(p);
-    $('#msB2C').value = pr.b2c;
-    $('#msWas').value = pr.was;
-    $('#msB2B').value = pr.b2b;
+    setMoney($('#msB2C'), pr.b2c);
+    setMoney($('#msWas'), pr.was);
+    setMoney($('#msB2B'), pr.b2b);
     state.msAuto = { b2c: pr.b2c, was: pr.was, b2b: pr.b2b };
     $$('#msBadges input').forEach(function (c) { c.checked = (p.badge || []).indexOf(c.value) > -1; syncMchk(c); });
     $$('#msColors input').forEach(function (c) { c.checked = (p.colors || []).indexOf(c.value) > -1; syncMchk(c); });
@@ -453,7 +464,7 @@
   function updateAutoHint() {
     var g = readWeight() || 3.75;
     var purity = $('#msPurity').value;
-    var labor = Math.max(0, parseFloat($('#msLabor').value) || 0);
+    var labor = Math.max(0, parseNum($('#msLabor').value));
     var el = $('#msAutoHint');
     if (!el) return;
     el.textContent = t('ms.autoNote', {
@@ -465,11 +476,11 @@
   function autoPrice(silent) {
     var g = readWeight() || 3.75;
     var purity = $('#msPurity').value;
-    var labor = Math.max(0, parseFloat($('#msLabor').value) || 0);
+    var labor = Math.max(0, parseNum($('#msLabor').value));
     var base = priceFor(g, purity, state.msStone || 0, labor);
-    $('#msB2C').value = base.b2c;
-    $('#msWas').value = base.was;
-    $('#msB2B').value = base.b2b;
+    setMoney($('#msB2C'), base.b2c);
+    setMoney($('#msWas'), base.was);
+    setMoney($('#msB2B'), base.b2b);
     state.msAuto = { b2c: base.b2c, was: base.was, b2b: base.b2b };
     updateAutoHint();
     if (!silent) toast(t('toast.calc'));
@@ -513,7 +524,7 @@
     if (!(weight > 0)) { toast(t('toast.form')); $('#msWeight').focus(); return; }
     var cat = $('#msCat').value;
     var purity = $('#msPurity').value;
-    var labor = Math.max(0, parseFloat($('#msLabor').value) || 0);
+    var labor = Math.max(0, parseNum($('#msLabor').value));
     var name = { ko: nameKo };
     [['en', '#msNameEn'], ['ja', '#msNameJa'], ['zh', '#msNameZh'], ['vi', '#msNameVi']].forEach(function (pair) {
       var v = $(pair[1]).value.trim();
@@ -525,9 +536,9 @@
     var sizesRaw = $('#msSizes').value.trim();
     var sizes = sizesRaw ? sizesRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : defaultSizes(cat);
     var base = priceFor(weight, purity, state.msStone || 0, labor);
-    var b2c = Math.max(0, parseFloat($('#msB2C').value) || 0);
-    var was = Math.max(0, parseFloat($('#msWas').value) || 0);
-    var b2b = Math.max(0, parseFloat($('#msB2B').value) || 0);
+    var b2c = Math.max(0, parseNum($('#msB2C').value));
+    var was = Math.max(0, parseNum($('#msWas').value));
+    var b2b = Math.max(0, parseNum($('#msB2B').value));
     var ov = null;
     if (b2c > 0) {
       ov = { b2c: b2c, was: was > b2c ? was : base.was, b2b: b2b > 0 ? b2b : base.b2b };
@@ -1280,6 +1291,10 @@
       $('#' + id).addEventListener('input', updateWeightHint);
       $('#' + id).addEventListener('change', updateWeightHint);
     });
+    ['msB2C', 'msWas', 'msB2B', 'msLabor'].forEach(function (id) {
+      $('#' + id).addEventListener('input', moneyInput);
+    });
+    $('#msLabor').addEventListener('input', updateAutoHint);
     $('#msWeightUnit').addEventListener('change', updateWeightHint);
     $('#msPhotoFile').addEventListener('change', function () { handlePhoto(this.files && this.files[0]); this.value = ''; });
     $('#msSearch').addEventListener('input', renderMsList);
