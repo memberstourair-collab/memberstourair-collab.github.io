@@ -3142,6 +3142,9 @@ body.mpu-lock{overflow:hidden}
 .mpu-dayhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
 .mpu-dayhd b{font-size:12px;font-weight:900;color:#0E5B52}
 .mpu-dayhd em{font-style:normal;font-size:10.5px;font-weight:800;color:#8AA2AE}
+.mpu-daytools{display:inline-flex;align-items:center;gap:6px}
+.mpu-add{min-height:26px;padding:0 8px;border:1px solid #CFE7E2;border-radius:999px;background:#F3FBF9;
+  color:#0E5B52;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
 .mpu-stop{display:flex;align-items:center;gap:5px;padding:2px 0}
 .mpu-stop i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#2A8C82;color:#fff;font-size:10px;font-weight:800;font-style:normal;display:grid;place-items:center}
 .mpu-stop--miss i{background:#D08A6E}
@@ -17730,6 +17733,7 @@ var GENIE_AI_CONFIG = {
     'mpu.name': { ko: '일정표 이름', en: 'Itinerary name', zh: '行程单名称', ja: '旅程表の名前', ru: 'Название программы', es: 'Nombre del itinerario', vi: 'Tên lịch trình' },
     'mpu.day': { ko: '{n}일차', en: 'Day {n}', zh: '第{n}天', ja: '{n}日目', ru: 'День {n}', es: 'Día {n}', vi: 'Ngày {n}' },
     'mpu.time': { ko: '시간', en: 'Time', zh: '时间', ja: '時刻', ru: 'Время', es: 'Hora', vi: 'Giờ' },
+    'mpu.add': { ko: '지점 추가', en: 'Add stop', zh: '添加地点', ja: '地点を追加', ru: 'Добавить', es: 'Añadir parada', vi: 'Thêm điểm' },
     'mpu.del': { ko: '빼기', en: 'Remove', zh: '删除', ja: '削除', ru: 'Убрать', es: 'Quitar', vi: 'Bỏ' },
     'mpu.retry': { ko: '다시 올리기', en: 'Start over', zh: '重新上传', ja: 'やり直す', ru: 'Заново', es: 'Empezar de nuevo', vi: 'Làm lại' },
     'mpu.apply': { ko: '지도에 올리기', en: 'Put it on the map', zh: '放到地图上', ja: '地図に載せる', ru: 'Показать на карте', es: 'Poner en el mapa', vi: 'Đưa lên bản đồ' },
@@ -17832,11 +17836,11 @@ var GENIE_AI_CONFIG = {
   ["괌공항","Antonio B. Won Pat International Airport","airport","gu",13.48649,144.80206,"guam airport"],
   ["사이판공항","Saipan International Airport","airport","mp",15.12049,145.72963,""],
   ["와이탄","The Bund","attraction","cn",31.23534,121.48763,""],
-  ["동방명주","Oriental Pearl Tower","attraction","cn",31.24195,121.49526,""],
-  ["난징루","Nanjing Road","attraction","cn",31.23047,121.45795,""],
+  ["동방명주","Oriental Pearl Tower","attraction","cn",31.24195,121.49526,"oriental pearl|오리엔탈펄"],
+  ["난징루","Nanjing Road","attraction","cn",31.23047,121.45795,"난징동루|남경동로|nanjing road|nanjing east road"],
   ["예원","Yu Garden","attraction","cn",31.22893,121.48798,""],
   ["신천지","Xintiandi","attraction","cn",31.22193,121.47044,""],
-  ["인민광장","People's Square","attraction","cn",31.23389,121.47099,""],
+  ["인민광장","People's Square","attraction","cn",31.23389,121.47099,"people's square"],
   ["톈즈팡","Tianzifang","attraction","cn",31.21034,121.4641,""],
   ["징안사","Jing'an Temple","attraction","cn",31.22521,121.44079,""],
   ["루자쭈이","Lujiazui","attraction","cn",31.23692,121.49792,""],
@@ -18610,7 +18614,9 @@ var GENIE_AI_CONFIG = {
         '<p class="mpu-prog" id="mpuProg"></p>';
       MPU.list.forEach(function (day, di) {
         html += '<div class="mpu-day"><div class="mpu-dayhd"><b>' + t('mpu.day', { n: day.d }) + '</b>' +
-          '<em>' + esc(day.date || '') + '</em></div>';
+          '<span class="mpu-daytools"><em>' + esc(day.date || '') + '</em>' +
+          '<button type="button" class="mpu-add" data-act="mup-add" data-di="' + di + '">+ ' +
+          esc(t('mpu.add')) + '</button></span></div>';
         day.stops.forEach(function (s, si) { html += mpuStopRow(day, di, si); });
         html += '</div>';
       });
@@ -18729,6 +18735,17 @@ var GENIE_AI_CONFIG = {
     if (act === 'mup-sample') { mpuSample(el.getAttribute('data-v')); return; }
     if (act === 'mup-back') { MPU.step = 'pick'; MPU.list = []; MPU.err = ''; mpuPaint(); return; }
     if (act === 'mup-apply') { mpuApply(); return; }
+    if (act === 'mup-add') {
+      var adi = +el.getAttribute('data-di');
+      var aday = MPU.list[adi];
+      if (aday) {
+        aday.stops.push({ name: '', t: '', place: null, hit: null, miss: false, q: '' });
+        mpuPaint();
+        var ins = document.querySelectorAll('.mpu-nm');
+        if (ins.length) ins[ins.length - 1].focus();
+      }
+      return;
+    }
     if (act === 'mup-rm') {
       var di = +el.getAttribute('data-di'), si = +el.getAttribute('data-si');
       var day = MPU.list[di];
