@@ -17734,6 +17734,10 @@ var GENIE_AI_CONFIG = {
     'mpu.day': { ko: '{n}일차', en: 'Day {n}', zh: '第{n}天', ja: '{n}日目', ru: 'День {n}', es: 'Día {n}', vi: 'Ngày {n}' },
     'mpu.time': { ko: '시간', en: 'Time', zh: '时间', ja: '時刻', ru: 'Время', es: 'Hora', vi: 'Giờ' },
     'mpu.add': { ko: '지점 추가', en: 'Add stop', zh: '添加地点', ja: '地点を追加', ru: 'Добавить', es: 'Añadir parada', vi: 'Thêm điểm' },
+    'mpu.wait.geo': { ko: '장소를 찾는 중입니다. 찾는 대로 지도에 올립니다.', en: 'Still locating places — the map opens as soon as they are found.',
+      zh: '正在定位地点，请稍后再试。', ja: '場所を検索中です。少し後にもう一度押してください。',
+      ru: 'Ещё ищем места — попробуйте через мгновение.', es: 'Aún ubicando lugares; inténtalo en un momento.',
+      vi: 'Đang tìm địa điểm — vui lòng thử lại sau giây lát.' },
     'mpu.del': { ko: '빼기', en: 'Remove', zh: '删除', ja: '削除', ru: 'Убрать', es: 'Quitar', vi: 'Bỏ' },
     'mpu.retry': { ko: '다시 올리기', en: 'Start over', zh: '重新上传', ja: 'やり直す', ru: 'Заново', es: 'Empezar de nuevo', vi: 'Làm lại' },
     'mpu.apply': { ko: '지도에 올리기', en: 'Put it on the map', zh: '放到地图上', ja: '地図に載せる', ru: 'Показать на карте', es: 'Poner en el mapa', vi: 'Đưa lên bản đồ' },
@@ -18009,7 +18013,8 @@ var GENIE_AI_CONFIG = {
 
   var MPU = {
     step: 'pick', tab: 'file', txt: '', fname: '', hint: '', busy: '', err: '', note: '',
-    list: [], title: '', src: '', cache: {}, got: 0, want: 0, last: 0, withDay: true, hintPos: null
+    list: [], title: '', src: '', cache: {}, got: 0, want: 0, last: 0, withDay: true, hintPos: null,
+    applyAfter: false
   };
   var MPU_KEY = null;        /* normalized name → place */
   var MPU_LIBS_OK = {};
@@ -18290,6 +18295,7 @@ var GENIE_AI_CONFIG = {
         MPU.busy = '';
         mpuStore(true);
         mpuPaint();
+        mpuIdle();
         return;
       }
       var s = pend[i++];
@@ -18468,6 +18474,28 @@ var GENIE_AI_CONFIG = {
     });
     return { d: d, n: n };
   }
+  function mpuCommitAll() {
+    var ins = document.querySelectorAll('.mpu-stop .mpu-nm');
+    Array.prototype.forEach.call(ins, function (el) {
+      var di = +el.getAttribute('data-di'), si = +el.getAttribute('data-si');
+      var day = MPU.list[di];
+      if (!day || !day.stops[si]) return;
+      var st = day.stops[si];
+      var nm = String(el.value || '').trim();
+      var tmEl = el.parentNode ? el.parentNode.querySelector('.mpu-tm') : null;
+      if (tmEl) st.t = String(tmEl.value || '').trim();
+      if (nm === st.name) return;
+      st.name = nm;
+      st.place = mpuDict(nm);
+      st.hit = null;
+      st.miss = false;
+      st.q = st.place ? '' : mpuQueryOf(nm);
+      if (!st.place && st.q.length < 2) st.miss = true;
+    });
+  }
+  function mpuIdle() {
+    if (MPU.applyAfter) { MPU.applyAfter = false; setTimeout(mpuApply, 30); }
+  }
   function mpuBuildItin() {
     var id = 'up' + Date.now().toString(36).slice(-6);
     var itin = { id: id, title: MPU.title || t('mpu.untitled'), up: 1, src: MPU.src,
@@ -18498,6 +18526,13 @@ var GENIE_AI_CONFIG = {
     return itin;
   }
   function mpuApply() {
+    mpuCommitAll();
+    var pend = 0;
+    MPU.list.forEach(function (d) {
+      d.stops.forEach(function (st) { if (!st.place && !st.hit && !st.miss && st.q) pend += 1; });
+    });
+    if (pend) { MPU.applyAfter = true; toast(t('mpu.wait.geo')); mpuResolveAll(); return; }
+    if (MPU.busy === 'geo') { MPU.applyAfter = true; toast(t('mpu.wait.geo')); return; }
     var itin = mpuBuildItin();
     if (!itin.days.length) { MPU.err = t('mpu.err.stop'); mpuPaint(); return; }
     Object.keys(itin.places).forEach(function (pid) { MP_PLACES[pid] = itin.places[pid]; });
@@ -18611,7 +18646,8 @@ var GENIE_AI_CONFIG = {
       var html = '<label class="mpu-lbl">' + esc(t('mpu.name')) + '</label>' +
         '<input class="mpu-name" id="mpuName" type="text" value="' + esc(MPU.title) + '">' +
         '<p class="mpu-cap">' + esc(t('mpu.done', { n: c.n, d: c.d })) + '</p>' +
-        '<p class="mpu-prog" id="mpuProg"></p>';
+        '<p class="mpu-prog" id="mpuProg"></p>' +
+        (MPU.err ? '<p class="mpu-err">' + esc(MPU.err) + '</p>' : '');
       MPU.list.forEach(function (day, di) {
         html += '<div class="mpu-day"><div class="mpu-dayhd"><b>' + t('mpu.day', { n: day.d }) + '</b>' +
           '<span class="mpu-daytools"><em>' + esc(day.date || '') + '</em>' +
@@ -18656,6 +18692,14 @@ var GENIE_AI_CONFIG = {
         : '') + '</div>';
     mpuProg();
   }
+  /* a repaint from inside a blur/change would swallow the very click that
+     caused it, so edits paint one frame later */
+  function mpuPaintSoon() {
+    setTimeout(function () {
+      var ov = document.getElementById('mpuOv');
+      if (ov && ov.classList.contains('open')) mpuPaint();
+    }, 260);
+  }
   function mpuMount() {
     if (document.getElementById('mpuOv')) return;
     var ov = document.createElement('div');
@@ -18669,7 +18713,24 @@ var GENIE_AI_CONFIG = {
       if (!el) return;
       if (el.id === 'mpuFile') { mpuReadFile(el.files && el.files[0]); return; }
       var act = el.getAttribute && el.getAttribute('data-act');
-      if (act === 'mup-nm' || act === 'mup-tm') mpuEditStop(el, act);
+      if (act === 'mup-nm' || act === 'mup-tm') mpuEditStop(el, act, true);
+    });
+    ov.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!el || !el.getAttribute) return;
+      if (el.getAttribute('data-act') === 'mup-nm' && e.key === 'Enter') {
+        e.preventDefault();
+        mpuEditStop(el, 'mup-nm');
+        el.blur();
+      }
+    });
+    ov.addEventListener('focusout', function (e) {
+      var el = e.target;
+      if (!el || !el.getAttribute || el.getAttribute('data-act') !== 'mup-nm') return;
+      var di = +el.getAttribute('data-di'), si = +el.getAttribute('data-si');
+      var day = MPU.list[di];
+      if (!day || !day.stops[si]) return;
+      if (String(el.value || '').trim() !== day.stops[si].name) mpuEditStop(el, 'mup-nm', true);
     });
     ov.addEventListener('input', function (e) {
       var el = e.target;
@@ -18693,7 +18754,7 @@ var GENIE_AI_CONFIG = {
     document.body.classList.remove('mpu-lock');
     MPU.busy = '';
   }
-  function mpuEditStop(el, act) {
+  function mpuEditStop(el, act, quiet) {
     var di = +el.getAttribute('data-di'), si = +el.getAttribute('data-si');
     var day = MPU.list[di];
     if (!day || !day.stops[si]) return;
@@ -18703,18 +18764,20 @@ var GENIE_AI_CONFIG = {
     if (name === s.name) return;
     s.name = name;
     s.place = null; s.hit = null; s.miss = false; s.q = '';
-    if (!name) { mpuPaint(); return; }
+    var repaint = quiet ? mpuPaintSoon : mpuPaint;
+    if (!name) { repaint(); return; }
     var p = mpuDict(name);
-    if (p) { s.place = p; s.hit = null; mpuPaint(); return; }
+    if (p) { s.place = p; s.hit = null; repaint(); return; }
     s.q = mpuQueryOf(name);
-    if (s.q.length < 2) { s.miss = true; mpuPaint(); return; }
+    if (s.q.length < 2) { s.miss = true; repaint(); return; }
     MPU.busy = 'geo'; MPU.got = 0; MPU.want = 1;
     mpuProg();
     mpuGeocode(s.q).then(function (hit) {
       if (hit) s.hit = hit; else s.miss = true;
       MPU.busy = '';
-      mpuPaint();
-    }, function () { s.miss = true; MPU.busy = ''; mpuPaint(); });
+      repaint();
+      mpuIdle();
+    }, function () { s.miss = true; MPU.busy = ''; repaint(); mpuIdle(); });
   }
   function mpuSample(k) {
     var txt = k === 'hkm' ? MPU_SAMPLE_HKM : MPU_SAMPLE_SHA;
@@ -18741,8 +18804,11 @@ var GENIE_AI_CONFIG = {
       if (aday) {
         aday.stops.push({ name: '', t: '', place: null, hit: null, miss: false, q: '' });
         mpuPaint();
-        var ins = document.querySelectorAll('.mpu-nm');
-        if (ins.length) ins[ins.length - 1].focus();
+        var ni = document.querySelector('.mpu-nm[data-di="' + adi + '"][data-si="' + (aday.stops.length - 1) + '"]');
+        if (ni) {
+          try { ni.scrollIntoView({ block: 'center' }); } catch (eAdd) { /* older Safari */ }
+          ni.focus();
+        }
       }
       return;
     }
