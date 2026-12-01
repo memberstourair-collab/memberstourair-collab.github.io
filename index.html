@@ -3087,6 +3087,77 @@ input.st-range::-moz-range-thumb{width:13px;height:13px;border-radius:50%;backgr
 </style>
 
 <!-- =====================================================================
+     📄 ITINERARY UPLOAD → ROUTE (#map) — 일정표 파일 한 장이면 동선이 된다
+     Mobile first: 버튼 한 줄 + 아래에서 올라오는 시트 하나. 390px 기준.
+     ===================================================================== -->
+<style>
+.mp-panel--up{padding:0;border:0;background:transparent}
+.mpu-open{display:flex;flex-direction:column;gap:1px;width:100%;min-height:52px;padding:10px 12px;
+  border:1.5px dashed #A9D7CF;border-radius:14px;background:linear-gradient(180deg,#F6FDFB,#EEF9F6);
+  text-align:left;cursor:pointer;font:inherit;transition:.18s var(--ease)}
+.mpu-open:active{transform:scale(.995)}
+.mpu-open b{font-size:13px;font-weight:900;color:#0E5B52;letter-spacing:-.01em}
+.mpu-open span{font-size:11px;font-weight:700;color:#6A8794}
+.mpu-saved{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.mpu-saverow{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:2px}
+.mpu-saverow.on{border-color:#A9D7CF;background:#F3FBF9}
+.mpu-savepick{flex:1 1 auto;min-width:0;border:0;background:transparent;text-align:left;font:inherit;padding:6px 7px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+.mpu-savepick b{font-size:12px;font-weight:900;color:#16323F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpu-savepick span{font-size:10.5px;font-weight:800;color:#7B96A2}
+.mpu-savedel{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:9px;background:#FDF1EE;color:#C2542B;font-size:16px;font-weight:900;line-height:1;cursor:pointer}
+.mpu-ov{position:fixed;inset:0;z-index:96;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(8,22,36,.52);backdrop-filter:blur(2px)}
+.mpu-ov.open{display:flex}
+body.mpu-lock{overflow:hidden}
+.mpu-sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;
+  border-radius:22px 22px 0 0;box-shadow:0 -18px 40px -22px rgba(9,30,44,.6);animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
+.mpu-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 8px;border-bottom:1px solid #EEF5F3}
+.mpu-bar b{font-size:14px;font-weight:900;color:var(--navy)}
+.mpu-close{width:34px;height:34px;border:0;border-radius:10px;background:#F2F7F6;color:#41606F;font-size:19px;font-weight:800;line-height:1;cursor:pointer}
+.mpu-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 8px;display:flex;flex-direction:column;gap:9px}
+.mpu-foot{display:flex;gap:7px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #EEF5F3}
+.mpu-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F2F7F6;border-radius:12px;padding:3px}
+.mpu-tab{min-height:38px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:12px;font-weight:800;color:#4A6B79;cursor:pointer}
+.mpu-tab.on{background:#fff;color:#0E5B52;box-shadow:0 4px 10px -8px rgba(10,40,50,.8)}
+.mpu-drop{border:1.5px dashed #BFE0DA;border-radius:14px;background:#F7FCFB;padding:16px 12px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+.mpu-drop b{font-size:13px;font-weight:900;color:#16323F}
+.mpu-drop span{font-size:11px;font-weight:700;color:#7B96A2}
+.mpu-filebtn{display:inline-flex;align-items:center;justify-content:center;margin-top:9px;min-height:42px;padding:0 18px;border-radius:12px;
+  background:linear-gradient(135deg,var(--teal),#1E7C74);color:#fff;font-size:12.5px;font-weight:900;cursor:pointer}
+.mpu-filebtn input{display:none}
+.mpu-ta{width:100%;min-height:132px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:12.5px;
+  font-weight:600;color:#16323F;background:#FBFEFD;resize:vertical;line-height:1.5}
+.mpu-body .mpu-go{width:100%;flex:0 0 auto;min-height:46px;padding:12px}
+.mpu-chip{min-height:34px;padding:0 11px;border:1px solid #CFE7E2;border-radius:999px;background:#F3FBF9;color:#0E5B52;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.mpu-samples{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.mpu-samples>span{font-size:11px;font-weight:800;color:#7B96A2}
+.mpu-note{margin:0;font-size:10.5px;font-weight:700;color:#8AA2AE;line-height:1.45}
+.mpu-err{margin:0;font-size:11.5px;font-weight:800;color:#C2542B;background:#FDF1EE;border-radius:10px;padding:8px 10px}
+.mpu-wait{margin:8px 0;font-size:12px;font-weight:800;color:#41606F}
+.mpu-lbl{font-size:11px;font-weight:800;color:#5C7A88}
+.mpu-name{width:100%;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font:inherit;font-size:12.5px;font-weight:800;color:#16323F;background:#FBFEFD}
+.mpu-cap{margin:0;font-size:11.5px;font-weight:800;color:#3C6072}
+.mpu-prog{margin:0;font-size:11px;font-weight:800;color:#2A8C82;min-height:14px}
+.mpu-day{margin-top:6px;padding-top:7px;border-top:1px solid #EEF5F3}
+.mpu-dayhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
+.mpu-dayhd b{font-size:12px;font-weight:900;color:#0E5B52}
+.mpu-dayhd em{font-style:normal;font-size:10.5px;font-weight:800;color:#8AA2AE}
+.mpu-stop{display:flex;align-items:center;gap:5px;padding:2px 0}
+.mpu-stop i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#2A8C82;color:#fff;font-size:10px;font-weight:800;font-style:normal;display:grid;place-items:center}
+.mpu-stop--miss i{background:#D08A6E}
+.mpu-stop input.mpu-nm{flex:1 1 auto;min-width:0;min-height:34px;border:1px solid #E3EDEA;border-radius:9px;padding:5px 8px;font:inherit;font-size:12px;font-weight:700;color:#16323F;background:#FBFEFD}
+.mpu-stop input.mpu-tm{flex:0 0 54px;width:54px;min-height:34px;border:1px solid #E3EDEA;border-radius:9px;padding:5px 4px;font:inherit;font-size:11.5px;font-weight:800;color:#41606F;background:#FBFEFD;text-align:center}
+.mpu-stop input:focus{outline:2px solid #A9D7CF;outline-offset:0;border-color:#A9D7CF}
+.mpu-x{flex:0 0 28px;width:28px;height:28px;border:0;border-radius:9px;background:#FDF1EE;color:#C2542B;font-size:15px;font-weight:900;line-height:1;cursor:pointer}
+.mpu-back{min-height:46px;flex:0 0 96px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#41606F;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.mpu-foot .mpu-apply{flex:1 1 auto;min-height:46px}
+@media (min-width:700px){
+  .mpu-ov{align-items:center;padding:24px}
+  .mpu-sheet{border-radius:20px}
+}
+</style>
+
+<!-- =====================================================================
      🗺️ MAP & ROUTE (#map) — three taps at most: 상품 동선 · 구간 거리 · 집결·맛집
      Mobile first: map ~250px, one 44px-tall control per row, no badge soup.
      Desktop turns into two columns: map on the left, the chosen tab on the right.
@@ -13066,6 +13137,7 @@ var GENIE_AI_CONFIG = {
     if (act.indexOf('docs-') === 0) { docsAct(act, el); return; }
     if (act.indexOf('st-') === 0) { studioAct(act, el); return; }
     if (act.indexOf('mp-') === 0 || act === 'map-go') { mapAct(act, el); return; }
+    if (act.indexOf('mup-') === 0) { mpuAct(act, el); return; }
     if (act.indexOf('x6-') === 0) { sixAct(act, el); return; }
     if (act.indexOf('bq-') === 0 || act.indexOf('pp-') === 0) { b2bqAct(act, el); return; }
     if (act.indexOf('callp-') === 0) { callpAct(act, el); return; }
@@ -16848,7 +16920,7 @@ var GENIE_AI_CONFIG = {
   function mpItinOptions() {
     return MP_ITINS.map(function (it) {
       return '<option value="' + it.id + '"' + (it.id === MP.itin ? ' selected' : '') + '>' +
-        esc(t('mp.it.' + it.id)) + '</option>';
+        esc(mpItinName(it)) + '</option>';
     }).join('');
   }
   function mpDayChips(itin) {
@@ -16862,10 +16934,11 @@ var GENIE_AI_CONFIG = {
   }
   function mpItinHTML() {
     var itin = mpItinOf(MP.itin);
-    return '<div class="mp-panel mp-panel--pick">' +
+    return '<div class="mp-panel mp-panel--up">' + mpuCardHTML() + '</div>' +
+      '<div class="mp-panel mp-panel--pick">' +
       '<select id="mpItin" class="mp-select" data-act="mp-itin" aria-label="' + t('mp.pick') + '">' +
       mpItinOptions() + '</select>' +
-      '<p class="mp-sub1">' + esc(t('mp.is.' + itin.id)) + '</p>' +
+      '<p class="mp-sub1">' + esc(mpItinSub(itin)) + '</p>' +
       mpDayChips(itin) + '</div>' +
       '<div class="mp-sums" id="mpSums">' + mpSumsHTML() + '</div>' +
       '<p class="mp-caption" id="mpCap">' + mpCapText() + '</p>' +
@@ -17616,6 +17689,1134 @@ var GENIE_AI_CONFIG = {
     if (!h) return '';
     return '<span class="mp-cardbtn" data-act="map-go" data-h="' + h + '">' + ic.map + t('mp.btn.view') + '</span>';
   }
+
+  /* ---- i18n (upload panel) ---- */
+  Object.assign(I18N, {
+    'mpu.btn': { ko: '일정표 파일 올려서 동선 보기', en: 'Upload an itinerary to map the route',
+      zh: '上传行程单，自动生成路线', ja: '旅程表をアップして動線を見る',
+      ru: 'Загрузите программу тура — построим маршрут', es: 'Sube el itinerario y traza la ruta',
+      vi: 'Tải lên lịch trình để vẽ tuyến đường' },
+    'mpu.btn.sub': { ko: '엑셀 · 워드 · PDF · 카톡 붙여넣기 → 자동 동선', en: 'Excel · Word · PDF · pasted chat — auto route',
+      zh: 'Excel · Word · PDF · 聊天记录粘贴 — 自动路线', ja: 'Excel・Word・PDF・チャット貼り付け — 自動動線',
+      ru: 'Excel · Word · PDF · текст из чата — маршрут сам', es: 'Excel · Word · PDF · chat pegado — ruta automática',
+      vi: 'Excel · Word · PDF · dán đoạn chat — tự vẽ tuyến' },
+    'mpu.title': { ko: '일정표 → 동선', en: 'Itinerary → route', zh: '行程单 → 路线', ja: '旅程表 → 動線',
+      ru: 'Программа → маршрут', es: 'Itinerario → ruta', vi: 'Lịch trình → tuyến đường' },
+    'mpu.tab.file': { ko: '파일 올리기', en: 'Upload file', zh: '上传文件', ja: 'ファイルを選ぶ',
+      ru: 'Файл', es: 'Archivo', vi: 'Tệp' },
+    'mpu.tab.text': { ko: '붙여넣기', en: 'Paste text', zh: '粘贴文字', ja: '貼り付け', ru: 'Текст', es: 'Pegar texto', vi: 'Dán văn bản' },
+    'mpu.drop': { ko: '일정표 파일을 고르세요', en: 'Choose your itinerary file', zh: '选择行程单文件', ja: '旅程表ファイルを選択',
+      ru: 'Выберите файл программы', es: 'Elige el archivo del itinerario', vi: 'Chọn tệp lịch trình' },
+    'mpu.drop.sub': { ko: '엑셀(xlsx·xls) · 워드(docx) · PDF · CSV · TXT', en: 'Excel (xlsx · xls) · Word (docx) · PDF · CSV · TXT',
+      zh: 'Excel（xlsx·xls）· Word（docx）· PDF · CSV · TXT', ja: 'Excel（xlsx・xls）・Word（docx）・PDF・CSV・TXT',
+      ru: 'Excel (xlsx · xls) · Word (docx) · PDF · CSV · TXT', es: 'Excel (xlsx · xls) · Word (docx) · PDF · CSV · TXT',
+      vi: 'Excel (xlsx · xls) · Word (docx) · PDF · CSV · TXT' },
+    'mpu.choose': { ko: '파일 선택', en: 'Choose a file', zh: '选择文件', ja: 'ファイルを選択', ru: 'Выбрать файл', es: 'Seleccionar archivo', vi: 'Chọn tệp' },
+    'mpu.paste.ph': { ko: '1일차\n09:00 인천공항 출발\n11:00 후쿠오카공항 도착 …', en: 'Day 1\n09:00 ICN departure\n11:00 FUK arrival …',
+      zh: '第1天\n09:00 仁川机场出发\n11:00 福冈机场抵达 …', ja: '1日目\n09:00 仁川空港 出発\n11:00 福岡空港 到着 …',
+      ru: 'День 1\n09:00 вылет из ICN\n11:00 прилёт в FUK …', es: 'Día 1\n09:00 salida ICN\n11:00 llegada FUK …',
+      vi: 'Ngày 1\n09:00 khởi hành ICN\n11:00 đến FUK …' },
+    'mpu.go': { ko: '동선 만들기', en: 'Build the route', zh: '生成路线', ja: '動線をつくる', ru: 'Построить маршрут', es: 'Crear la ruta', vi: 'Tạo tuyến đường' },
+    'mpu.sample': { ko: '샘플로 먼저 보기', en: 'Try a sample', zh: '先用示例试试', ja: 'サンプルで試す', ru: 'Попробовать пример', es: 'Probar un ejemplo', vi: 'Thử bản mẫu' },
+    'mpu.sample.sha': { ko: '상해 2박3일', en: 'Shanghai 2N3D', zh: '上海 3天2晚', ja: '上海 2泊3日', ru: 'Шанхай 2 ночи', es: 'Shanghái 2 noches', vi: 'Thượng Hải 2 đêm' },
+    'mpu.sample.hkm': { ko: '홍콩·마카오 3박4일', en: 'Hong Kong · Macau 3N4D', zh: '香港·澳门 4天3晚', ja: '香港・マカオ 3泊4日',
+      ru: 'Гонконг и Макао 3 ночи', es: 'Hong Kong y Macao 3 noches', vi: 'Hồng Kông · Ma Cao 3 đêm' },
+    'mpu.reading': { ko: '일정표를 읽는 중…', en: 'Reading the itinerary…', zh: '正在读取行程单…', ja: '旅程表を読み込み中…',
+      ru: 'Читаем программу…', es: 'Leyendo el itinerario…', vi: 'Đang đọc lịch trình…' },
+    'mpu.locate': { ko: '장소 찾는 중… {i}/{n}', en: 'Locating places… {i}/{n}', zh: '正在定位地点… {i}/{n}', ja: '場所を探しています… {i}/{n}',
+      ru: 'Ищем места… {i}/{n}', es: 'Ubicando lugares… {i}/{n}', vi: 'Đang tìm địa điểm… {i}/{n}' },
+    'mpu.done': { ko: '지점 {n}곳 · {d}일', en: '{n} stops · {d} days', zh: '{n} 个地点 · {d} 天', ja: '{n}か所 · {d}日',
+      ru: 'Точек: {n} · дней: {d}', es: '{n} paradas · {d} días', vi: '{n} điểm · {d} ngày' },
+    'mpu.name': { ko: '일정표 이름', en: 'Itinerary name', zh: '行程单名称', ja: '旅程表の名前', ru: 'Название программы', es: 'Nombre del itinerario', vi: 'Tên lịch trình' },
+    'mpu.day': { ko: '{n}일차', en: 'Day {n}', zh: '第{n}天', ja: '{n}日目', ru: 'День {n}', es: 'Día {n}', vi: 'Ngày {n}' },
+    'mpu.time': { ko: '시간', en: 'Time', zh: '时间', ja: '時刻', ru: 'Время', es: 'Hora', vi: 'Giờ' },
+    'mpu.del': { ko: '빼기', en: 'Remove', zh: '删除', ja: '削除', ru: 'Убрать', es: 'Quitar', vi: 'Bỏ' },
+    'mpu.retry': { ko: '다시 올리기', en: 'Start over', zh: '重新上传', ja: 'やり直す', ru: 'Заново', es: 'Empezar de nuevo', vi: 'Làm lại' },
+    'mpu.apply': { ko: '지도에 올리기', en: 'Put it on the map', zh: '放到地图上', ja: '地図に載せる', ru: 'Показать на карте', es: 'Poner en el mapa', vi: 'Đưa lên bản đồ' },
+    'mpu.saved.del': { ko: '지우기', en: 'Delete', zh: '删除', ja: '削除', ru: 'Удалить', es: 'Borrar', vi: 'Xóa' },
+    'mpu.saved.del.ok': { ko: '일정표를 지웠습니다', en: 'Itinerary deleted', zh: '已删除行程单', ja: '旅程表を削除しました',
+      ru: 'Программа удалена', es: 'Itinerario borrado', vi: 'Đã xóa lịch trình' },
+    'mpu.saved.ok': { ko: '지점 {n}곳 · {d}일 동선을 지도에 올렸습니다', en: 'Mapped {n} stops over {d} days',
+      zh: '已在地图上生成 {n} 个地点 · {d} 天路线', ja: '{n}か所・{d}日分の動線を地図に載せました',
+      ru: 'На карте {n} точек за {d} дней', es: '{n} paradas en {d} días en el mapa', vi: 'Đã đưa {n} điểm · {d} ngày lên bản đồ' },
+    'mpu.hint': { ko: '지점 이름 (고치면 다시 찾습니다)', en: 'Stop name (edit to look it up again)',
+      zh: '地点名称（修改后重新定位）', ja: '地点名（変更すると再検索）', ru: 'Название точки (правка — новый поиск)',
+      es: 'Nombre de la parada (editar para buscarla)', vi: 'Tên điểm (sửa để tìm lại)' },
+    'mpu.note': { ko: '지점 이름을 고치면 그 자리에서 다시 찾습니다. 잘못 잡힌 줄은 ×로 빼면 됩니다.',
+      en: 'Edit a name to look it up again; tap × to drop a wrong stop.',
+      zh: '修改名称会重新定位，按 × 可删除错误的地点。', ja: '名前を直すと再検索します。不要な行は × で削除。',
+      ru: 'Измените название — найдём заново; × убирает лишнюю точку.',
+      es: 'Edita un nombre para buscarlo de nuevo; × quita una parada errónea.',
+      vi: 'Sửa tên để tìm lại; nhấn × để bỏ điểm sai.' },
+    'mpu.err.file': { ko: '이 파일은 읽지 못했습니다. 텍스트로 붙여넣어 주세요.', en: 'Could not read this file. Try pasting the text instead.',
+      zh: '无法读取此文件，请改为粘贴文字。', ja: 'このファイルは読めませんでした。テキストで貼り付けてください。',
+      ru: 'Не удалось прочитать файл. Вставьте текст вручную.', es: 'No se pudo leer el archivo. Pega el texto.',
+      vi: 'Không đọc được tệp này. Hãy dán văn bản.' },
+    'mpu.err.none': { ko: '일자를 찾지 못했습니다. "1일차"나 "DAY 1"이 들어간 일정표로 다시 시도해 주세요.',
+      en: 'No day headings found. Try a file with "Day 1" or "1일차".', zh: '未找到日程标题，请用含“第1天”的行程单再试。',
+      ja: '日付の見出しが見つかりません。「1日目」「DAY 1」が入った旅程表でお試しください。',
+      ru: 'Не найдены заголовки дней. Нужен файл с «Day 1» или «1일차».',
+      es: 'No se encontraron días. Prueba con un archivo con "Día 1".', vi: 'Không tìm thấy ngày. Hãy dùng tệp có "Ngày 1".' },
+    'mpu.err.stop': { ko: '좌표를 찾은 지점이 없습니다. 지점 이름을 확인해 주세요.', en: 'No stop could be located. Check the stop names.',
+      zh: '没有找到任何地点坐标，请检查名称。', ja: '座標が見つかった地点がありません。地点名を確認してください。',
+      ru: 'Ни одна точка не найдена. Проверьте названия.', es: 'No se ubicó ninguna parada. Revisa los nombres.',
+      vi: 'Không tìm được điểm nào. Kiểm tra lại tên.' },
+    'mpu.untitled': { ko: '내 일정표', en: 'My itinerary', zh: '我的行程单', ja: 'マイ旅程表', ru: 'Моя программа', es: 'Mi itinerario', vi: 'Lịch trình của tôi' },
+    'mpu.dayunit': { ko: '일', en: 'd', zh: '天', ja: '日', ru: 'дн.', es: 'd', vi: 'ngày' },
+    'mpu.pts': { ko: '곳', en: ' stops', zh: '处', ja: 'か所', ru: ' точек', es: ' paradas', vi: ' điểm' },
+    'mpu.privacy': { ko: '올린 파일은 브라우저 안에서만 읽고 서버로 보내지 않습니다. 좌표는 OpenStreetMap에서 찾습니다.',
+      en: 'Your file is read inside the browser only — nothing is uploaded. Coordinates come from OpenStreetMap.',
+      zh: '文件只在浏览器内读取，不会上传到服务器。坐标来自 OpenStreetMap。',
+      ja: 'ファイルはブラウザ内だけで読み込み、サーバーには送りません。座標は OpenStreetMap から取得します。',
+      ru: 'Файл читается только в браузере и никуда не отправляется. Координаты — из OpenStreetMap.',
+      es: 'El archivo se lee solo en el navegador; no se sube. Las coordenadas vienen de OpenStreetMap.',
+      vi: 'Tệp chỉ được đọc trong trình duyệt, không gửi lên máy chủ. Tọa độ lấy từ OpenStreetMap.' }
+  });
+
+/* =====================================================================
+   📄 ITINERARY FILE → ROUTE (#map)
+   ---------------------------------------------------------------------
+   · 여행사 일정표(엑셀 · 워드 · PDF · CSV · 카톡 텍스트)를 브라우저 안에서만
+     읽어 일차·시간·장소를 뽑아내고, 좌표를 붙여 기존 #map 동선 화면에 올린다.
+   · 좌표는 ① 내장 사전(DATA.mapPlaces + 도시·공항·명소) ② OpenStreetMap
+     Nominatim(1초 1회 · 결과 캐시) 순으로 찾는다.
+   · 올린 파일은 어디로도 보내지 않는다. 저장은 브라우저 localStorage.
+   ===================================================================== */
+  var MPU_SK = 'mta.mp.up.v1';
+  var MPU_NOMI = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=ko,en&q=';
+  var MPU_PHOTON = 'https://photon.komoot.io/api/?limit=1&q=';
+  var MPU_LIB = {
+    xlsx: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',
+    pdf: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'
+  };
+  var MPU_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+
+  /* 도시·공항·명소 내장 사전 — [한국어, English, 종류, 국가, lat, lon, 별칭] */
+  var MPU_EXTRA = [
+  ["인천공항","Incheon International Airport","airport","kr",37.44957,126.45212,"인천국제공항|인천 공항|incheon airport|icn"],
+  ["김포공항","Gimpo International Airport","airport","kr",37.5583,126.7947,"김포국제공항|gimpo airport|gmp"],
+  ["김해공항","Gimhae International Airport","airport","kr",35.1791,128.9382,"김해국제공항|부산공항|busan airport|gimhae|pus"],
+  ["제주공항","Jeju International Airport","airport","kr",33.5104,126.4913,"제주국제공항|jeju airport|cju"],
+  ["청주공항","Cheongju International Airport","airport","kr",36.7166,127.499,"청주국제공항|cheongju airport|cjj"],
+  ["대구공항","Daegu International Airport","airport","kr",35.8941,128.6589,"대구국제공항|daegu airport|tae"],
+  ["제주","Jeju City","city","kr",33.4996,126.5312,"jeju island|제주도|제주시"],
+  ["블루라인파크","Haeundae Blueline Park","attraction","kr",35.1591,129.1729,"해운대 블루라인파크|blueline park|블루라인"],
+  ["푸동공항","Shanghai Pudong International Airport","airport","cn",31.14274,121.80411,"푸둥공항|pudong airport"],
+  ["홍차오공항","Shanghai Hongqiao International Airport","airport","cn",31.19768,121.33448,"훙차오공항|hongqiao airport"],
+  ["홍콩공항","Hong Kong International Airport","airport","hk",22.3126,113.9173,"홍콩 국제공항|chek lap kok"],
+  ["마카오공항","Macau International Airport","airport","mo",22.14993,113.58936,"macau airport"],
+  ["타오위안공항","Taiwan Taoyuan International Airport","airport","tw",25.07932,121.2346,"타오위안 국제공항|taoyuan airport"],
+  ["가오슝공항","Kaohsiung International Airport","airport","tw",22.57502,120.35187,""],
+  ["베이징 수도공항","Beijing Capital International Airport","airport","cn",40.08023,116.59389,""],
+  ["다낭공항","Da Nang International Airport","airport","vn",16.04258,108.19716,""],
+  ["노이바이공항","Noi Bai International Airport","airport","vn",21.21889,105.80446,"noi bai airport"],
+  ["탄손누트공항","Tan Son Nhat International Airport","airport","vn",10.81798,106.65626,""],
+  ["깜란공항","Cam Ranh International Airport","airport","vn",11.99825,109.21738,""],
+  ["푸꾸옥공항","Phu Quoc International Airport","airport","vn",10.17271,103.99215,""],
+  ["치앙마이공항","Chiang Mai International Airport","airport","th",18.76684,98.96488,""],
+  ["쿠알라룸푸르공항","Kuala Lumpur International Airport","airport","my",2.7448,101.70745,""],
+  ["응우라라이공항","I Gusti Ngurah Rai International Airport","airport","id",-8.74652,115.16737,""],
+  ["마닐라공항","Ninoy Aquino International Airport","airport","ph",14.51225,121.02192,""],
+  ["나하공항","Naha Airport","airport","jp",26.1967,127.64895,"오키나와공항|naha airport"],
+  ["신치토세공항","New Chitose Airport","airport","jp",42.78679,141.68296,"chitose airport|삿포로공항"],
+  ["센트레어공항","Chubu Centrair International Airport","airport","jp",34.85872,136.81136,""],
+  ["하네다공항","Haneda Airport","airport","jp",35.54569,139.7761,"haneda airport"],
+  ["나리타공항","Narita International Airport","airport","jp",35.77585,140.39332,"narita airport"],
+  ["간사이공항","Kansai International Airport","airport","jp",34.4342,135.22252,"kansai airport"],
+  ["후쿠오카공항","Fukuoka Airport","airport","jp",33.5868,130.44739,""],
+  ["샤를드골공항","Charles de Gaulle Airport","airport","fr",49.00689,2.57108,""],
+  ["히드로공항","Heathrow Airport","airport","gb",51.46774,-0.45878,""],
+  ["로스앤젤레스공항","Los Angeles International Airport","airport","us",33.94217,-118.42136,""],
+  ["호놀룰루공항","Daniel K. Inouye International Airport","airport","us",21.32114,-157.91844,""],
+  ["괌공항","Antonio B. Won Pat International Airport","airport","gu",13.48649,144.80206,"guam airport"],
+  ["사이판공항","Saipan International Airport","airport","mp",15.12049,145.72963,""],
+  ["와이탄","The Bund","attraction","cn",31.23534,121.48763,""],
+  ["동방명주","Oriental Pearl Tower","attraction","cn",31.24195,121.49526,""],
+  ["난징루","Nanjing Road","attraction","cn",31.23047,121.45795,""],
+  ["예원","Yu Garden","attraction","cn",31.22893,121.48798,""],
+  ["신천지","Xintiandi","attraction","cn",31.22193,121.47044,""],
+  ["인민광장","People's Square","attraction","cn",31.23389,121.47099,""],
+  ["톈즈팡","Tianzifang","attraction","cn",31.21034,121.4641,""],
+  ["징안사","Jing'an Temple","attraction","cn",31.22521,121.44079,""],
+  ["루자쭈이","Lujiazui","attraction","cn",31.23692,121.49792,""],
+  ["상해 디즈니랜드","Shanghai Disneyland","attraction","cn",31.14625,121.65628,"상하이 디즈니랜드|shanghai disneyland"],
+  ["주가각","Zhujiajiao","attraction","cn",31.10248,121.04516,""],
+  ["상하이박물관","Shanghai Museum","attraction","cn",31.23016,121.471,""],
+  ["상해 임시정부청사","Former Site of the Provisional Government of the Republic of Korea","attraction","cn",31.21922,121.47016,""],
+  ["신톈디","Xintiandi","attraction","cn",31.22193,121.47044,""],
+  ["침사추이","Tsim Sha Tsui","attraction","hk",22.29887,114.17412,"짐사저이"],
+  ["빅토리아피크","Victoria Peak","attraction","hk",22.27604,114.14546,"victoria peak|빅토리아 피크"],
+  ["스타의거리","Avenue of Stars","attraction","hk",22.29415,114.17579,""],
+  ["몽콕","Mong Kok","attraction","hk",22.31931,114.16981,""],
+  ["란콰이펑","Lan Kwai Fong","attraction","hk",22.28084,114.15538,""],
+  ["센트럴","Central","attraction","hk",22.28194,114.15808,""],
+  ["완차이","Wan Chai","attraction","hk",22.27901,114.17248,""],
+  ["코즈웨이베이","Causeway Bay","attraction","hk",22.28208,114.18916,""],
+  ["오션파크","Ocean Park","attraction","hk",22.23477,114.17082,""],
+  ["홍콩 디즈니랜드","Hong Kong Disneyland","attraction","hk",22.31307,114.04098,""],
+  ["응옹핑","Ngong Ping","attraction","hk",22.2558,113.90416,"ngong ping 360"],
+  ["천단대불","Tian Tan Buddha","attraction","hk",22.25396,113.90501,"tian tan buddha|빅부다"],
+  ["헐리우드로드","Hollywood Road","attraction","hk",22.285,114.14911,""],
+  ["빅토리아하버","Victoria Harbour","attraction","hk",22.32355,114.11457,""],
+  ["템플스트리트","Temple Street","market","hk",22.30423,114.16969,""],
+  ["서구룡역","Hong Kong West Kowloon Station","station","hk",22.30368,114.16493,""],
+  ["홍콩역","Hong Kong Station","station","hk",22.2841,114.15892,""],
+  ["미드레벨","Mid-Levels Escalator","attraction","hk",22.28207,114.15369,""],
+  ["세나도광장","Senado Square","attraction","mo",22.19383,113.53999,"세나두광장|senado square"],
+  ["성바울성당","Ruins of St. Paul's","attraction","mo",22.19752,113.54126,"대삼파|ruins of st paul"],
+  ["마카오타워","Macau Tower","attraction","mo",22.1798,113.5368,""],
+  ["베네시안 마카오","The Venetian Macao","hotel","mo",22.1482,113.56047,"베네시안|venetian macao|베니션"],
+  ["파리지앵","The Parisian Macao","hotel","mo",22.14363,113.56168,""],
+  ["그랜드리스보아","Grand Lisboa","hotel","mo",22.19093,113.54338,""],
+  ["갤럭시 마카오","Galaxy Macau","hotel","mo",22.14745,113.55457,""],
+  ["타이파빌리지","Taipa Village","attraction","mo",22.1536,113.559,""],
+  ["피셔맨스와프","Macau Fisherman's Wharf","attraction","mo",22.19275,113.55603,""],
+  ["도톤보리","Dotonbori","attraction","jp",34.66903,135.50157,""],
+  ["오사카성","Osaka Castle","attraction","jp",34.68718,135.5254,""],
+  ["우메다 공중정원","Umeda Sky Building","attraction","jp",34.70529,135.49053,""],
+  ["구로몬시장","Kuromon Ichiba Market","market","jp",34.66644,135.50704,""],
+  ["후시미이나리","Fushimi Inari Taisha","attraction","jp",34.96752,135.77971,""],
+  ["기요미즈데라","Kiyomizu-dera","attraction","jp",34.9943,135.78444,""],
+  ["아라시야마","Arashiyama Bamboo Grove","attraction","jp",35.01674,135.67115,"arashiyama"],
+  ["나라공원","Nara Park","park","jp",34.6829,135.8546,""],
+  ["신사이바시","Shinsaibashi","attraction","jp",34.67535,135.4992,""],
+  ["유니버설 스튜디오 재팬","Universal Studios Japan","attraction","jp",34.66564,135.43245,""],
+  ["아사쿠사","Asakusa","attraction","jp",35.7176,139.79756,""],
+  ["센소지","Senso-ji","attraction","jp",35.7134,139.79553,""],
+  ["시부야","Shibuya Crossing","attraction","jp",35.65948,139.70057,""],
+  ["신주쿠","Shinjuku","attraction","jp",35.69376,139.70363,""],
+  ["도쿄타워","Tokyo Tower","attraction","jp",35.65845,139.74554,""],
+  ["도쿄 디즈니랜드","Tokyo Disneyland","attraction","jp",35.63266,139.88142,""],
+  ["후지산","Mount Fuji","mountain","jp",35.36284,138.73077,"mount fuji"],
+  ["하카타역","Hakata Station","station","jp",33.59004,130.4199,""],
+  ["텐진","Tenjin","attraction","jp",33.59032,130.39984,""],
+  ["추라우미","Okinawa Churaumi Aquarium","attraction","jp",26.69437,127.87804,""],
+  ["시라카와고","Shirakawa-go","attraction","jp",36.26202,136.90687,""],
+  ["이즈하라","Izuhara","attraction","jp",34.2033,129.2906,""],
+  ["히라도","Hirado","attraction","jp",33.3683,129.5536,""],
+  ["사세보","Sasebo","city","jp",33.18,129.71529,""],
+  ["나가사키","Nagasaki","city","jp",32.7555,129.8776,""],
+  ["벳푸","Beppu","spa","jp",33.28458,131.49131,""],
+  ["하롱베이","Ha Long Bay","attraction","vn",20.90844,107.06828,"halong bay"],
+  ["호안끼엠","Hoan Kiem Lake","attraction","vn",21.02883,105.85254,"hoan kiem lake"],
+  ["사파","Sa Pa","attraction","vn",22.31539,103.83998,""],
+  ["판시판","Fansipan","mountain","vn",22.30308,103.77544,"fansipan"],
+  ["호이안","Hoi An","attraction","vn",15.88804,108.33679,""],
+  ["바나힐","Ba Na Hills","attraction","vn",15.9977,107.9964,"ba na hills|바나힐스"],
+  ["미케비치","My Khe Beach","beach","vn",16.07563,108.24688,"my khe beach"],
+  ["나트랑","Nha Trang","city","vn",12.24848,109.18429,""],
+  ["무이네","Mui Ne","beach","vn",10.93561,108.28638,""],
+  ["달랏","Da Lat","city","vn",11.94024,108.43758,""],
+  ["도쿄","Tokyo","city","jp",35.67686,139.76389,""],
+  ["오사카","Osaka","city","jp",34.69376,135.50145,""],
+  ["교토","Kyoto","city","jp",35.01158,135.76814,""],
+  ["삿포로","Sapporo","city","jp",43.06194,141.35429,""],
+  ["베이징","Beijing","city","cn",39.90112,116.42101,""],
+  ["상하이","Shanghai","city","cn",31.23127,121.47002,""],
+  ["홍콩","Hong Kong","city","hk",22.34924,114.18578,""],
+  ["마카오","Macau","city","mo",22.17576,113.55141,""],
+  ["타이베이","Taipei","city","tw",25.03752,121.56368,""],
+  ["방콕","Bangkok","city","th",13.73931,100.51665,""],
+  ["싱가포르","Singapore","city","sg",1.35711,103.8195,""],
+  ["발리","Bali","city","id",-8.22713,115.19192,""],
+  ["세부","Cebu","city","ph",10.3157,123.8854,""],
+  ["파리","Paris","city","fr",48.8535,2.34839,""],
+  ["런던","London","city","gb",51.50745,-0.12777,""],
+  ["로마","Rome","city","it",41.89332,12.48293,""],
+  ["바르셀로나","Barcelona","city","es",41.38258,2.17707,""],
+  ["이스탄불","Istanbul","city","tr",41.00638,28.97587,""],
+  ["두바이","Dubai","city","ae",25.07428,55.18856,""],
+  ["뉴욕","New York","city","us",40.71273,-74.00602,""],
+  ["호놀룰루","Honolulu","city","us",21.30455,-157.85568,""],
+  ["괌","Guam","city","gu",13.44999,144.76517,""],
+  ["시드니","Sydney","city","au",-33.86984,151.20828,""],
+  ["블라디보스토크","Vladivostok","city","ru",43.11507,131.88558,""],
+  ["알마티","Almaty","city","kz",43.23639,76.94573,""],
+  ["타슈켄트","Tashkent","city","uz",41.31234,69.27871,""],
+  ["울란바토르","Ulaanbaatar","city","mn",47.91847,106.9177,""],
+  ["서울","Seoul","city","kr",37.56668,126.97829,"seoul"],
+  ["부산","Busan","city","kr",35.17995,129.07524,"busan"],
+  ["경주","Gyeongju","city","kr",35.85567,129.22488,"gyeongju"],
+  ["전주","Jeonju","city","kr",35.82376,127.14728,""],
+  ["강릉","Gangneung","city","kr",37.75253,128.87595,""],
+  ["속초","Sokcho","city","kr",38.20696,128.59134,""],
+  ["대구","Daegu","city","kr",35.8713,128.6018,""],
+  ["인천","Incheon","city","kr",37.456,126.7052,""],
+  ["수원","Suwon","city","kr",37.26333,127.02875,""],
+  ["청주","Cheongju","city","kr",36.64212,127.48917,""],
+  ["목포","Mokpo","city","kr",34.79033,126.38475,""],
+  ["순천","Suncheon","city","kr",34.95055,127.4873,""],
+  ["포항","Pohang","city","kr",36.01893,129.34294,""],
+  ["안동","Andong","city","kr",36.5627,128.73292,""],
+  ["평창","Pyeongchang","city","kr",37.3705,128.3903,""],
+  ["춘천","Chuncheon","city","kr",37.88106,127.72976,""],
+  ["가평","Gapyeong","city","kr",37.8314,127.5098,""],
+  ["양양","Yangyang","city","kr",38.0751,128.6191,""],
+  ["거제","Geoje","city","kr",34.88047,128.62121,""],
+  ["통영","Tongyeong","city","kr",34.85425,128.4332,""],
+  ["군산","Gunsan","city","kr",35.968,126.7369,""],
+  ["대전","Daejeon","city","kr",36.3497,127.3849,""],
+  ["울산","Ulsan","city","kr",35.53917,129.31191,""],
+  ["광주","Gwangju","city","kr",35.15581,126.83064,""],
+  ["광장시장","Gwangjang Market","market","kr",37.56978,127.00065,"gwangjang market"],
+  ["익선동","Ikseon-dong","attraction","kr",37.57436,126.98978,""],
+  ["여의도 한강공원","Yeouido Hangang Park","park","kr",37.52567,126.93606,"여의도|한강공원"],
+  ["롯데월드타워","Lotte World Tower","attraction","kr",37.51255,127.10268,"롯데타워|lotte world tower"],
+  ["덕수궁","Deoksugung","attraction","kr",37.56617,126.97517,""],
+  ["창덕궁","Changdeokgung","attraction","kr",37.58239,126.9917,""],
+  ["광화문","Gwanghwamun","attraction","kr",37.57162,126.9769,""],
+  ["동대문디자인플라자","Dongdaemun Design Plaza","attraction","kr",37.56707,127.0099,""],
+  ["홍대","Hongdae","attraction","kr",37.5573,126.9236,"홍대입구|hongdae"],
+  ["성수동","Seongsu-dong","attraction","kr",37.5445,127.0557,""],
+  ["이태원","Itaewon","attraction","kr",37.5345,126.99437,""],
+  ["청계천","Cheonggyecheon","attraction","kr",37.5696,126.9784,"cheonggyecheon"],
+  ["남대문시장","Namdaemun Market","market","kr",37.55928,126.97735,""],
+  ["동대문시장","Dongdaemun Market","market","kr",37.56834,127.00876,""],
+  ["한남동","Hannam-dong","attraction","kr",37.53822,127.0074,""],
+  ["잠실","Jamsil","attraction","kr",37.51322,127.10014,""],
+  ["노량진","Noryangjin","attraction","kr",37.51424,126.94204,""],
+  ["인사동","Insa-dong","attraction","kr",37.57165,126.98642,"insadong"],
+  ["북촌한옥마을","Bukchon Hanok Village","attraction","kr",37.58239,126.98586,"북촌"],
+  ["경복궁","Gyeongbokgung","attraction","kr",37.57975,126.97668,"gyeongbokgung"],
+  ["명동","Myeongdong","attraction","kr",37.5609,126.98638,"myeongdong"],
+  ["남산서울타워","N Seoul Tower","attraction","kr",37.53495,126.98709,"남산타워|n seoul tower"],
+  ["광안리 해수욕장","Gwangalli Beach","beach","kr",35.15089,129.11678,"광안리|gwangalli"],
+  ["광안대교","Gwangan Bridge","attraction","kr",35.14569,129.12839,"gwangan bridge"],
+  ["흰여울문화마을","Huinnyeoul Culture Village","attraction","kr",35.07776,129.04526,"흰여울마을|huinnyeoul"],
+  ["자갈치시장","Jagalchi Market","market","kr",35.09574,129.02512,"자갈치|jagalchi"],
+  ["태종대","Taejongdae","attraction","kr",35.05851,129.08769,"taejongdae"],
+  ["송정해수욕장","Songjeong Beach","beach","kr",35.18215,129.20448,"송정해변"],
+  ["송도해수욕장","Songdo Beach","beach","kr",35.07624,129.016,""],
+  ["감천문화마을","Gamcheon Culture Village","attraction","kr",35.09634,129.00879,"감천"],
+  ["해운대","Haeundae Beach","beach","kr",35.15778,129.15813,"해운대해수욕장|haeundae"],
+  ["부산역","Busan Station","station","kr",35.11555,129.04259,"busan station"],
+  ["서면","Seomyeon","attraction","kr",35.15777,129.05926,""],
+  ["협재해변","Hyeopjae Beach","beach","kr",33.39419,126.24082,"협재"],
+  ["성산일출봉","Seongsan Ilchulbong","attraction","kr",33.45844,126.94144,"일출봉"],
+  ["중문관광단지","Jungmun Tourist Complex","attraction","kr",33.24436,126.42201,"중문"],
+  ["한라산","Hallasan","mountain","kr",33.36143,126.52942,"hallasan"],
+  ["불국사","Bulguksa","attraction","kr",35.78899,129.33089,"bulguksa"],
+  ["석굴암","Seokguram","attraction","kr",35.7948,129.3492,""],
+  ["첨성대","Cheomseongdae","attraction","kr",35.8347,129.21898,""],
+  ["대릉원","Daereungwon","attraction","kr",35.8374,129.21253,""],
+  ["황리단길","Hwangridangil","attraction","kr",35.8389,129.2098,""],
+  ];
+
+  var MPU = {
+    step: 'pick', tab: 'file', txt: '', fname: '', hint: '', busy: '', err: '', note: '',
+    list: [], title: '', src: '', cache: {}, got: 0, want: 0, last: 0, withDay: true, hintPos: null
+  };
+  var MPU_KEY = null;        /* normalized name → place */
+  var MPU_LIBS_OK = {};
+  var MPU_LANG = ['ko', 'en', 'zh', 'ja', 'ru', 'es', 'vi'];
+  var MPU_NOISE = ['출발', '도착', '이동', '관광', '체험', '방문', '입장', '체크인', '체크아웃',
+    '픽업', '미팅', '집결', '식사', '조식', '중식', '석식', '야식', '간식', '티타임', '티 브레이크',
+    '자유시간', '자유일정', '산책', '쇼핑', '전용버스', '버스', '가이드', '출국', '귀국', '탑승',
+    '수속', '환전', '휴식', '숙박', '복귀', '예정', '전망', '시내', '근교', '오전', '오후', '저녁',
+    '아침', '점심', '일정', '후', '까지', '부터', '으로', '에서', '호텔로', '공항으로', '전용 차량',
+    '차량', '기사', '송영', '탑승수속', '입국수속', '출입국', '면세점', '야경', '야간', '퍼레이드', '공연', '쇼', '해변', 'KTX', 'SRT', '기차', '열차', '시내버스'];
+  var MPU_SECT = /^(포함사항|포함\s*내역|불포함사항|불포함\s*내역|비고|참고|참고사항|유의사항|유의\s*사항|준비물|여행\s*조건|취소\s*규정|환불|결제\s*안내|예약\s*안내|included|not\s+included|notes?|remarks?)/i;
+  var MPU_ACC = /^(호텔|숙소|리조트|숙박|객실|투숙|hotel|resort|accommodation)(\s|$)/i;
+  var MPU_INC = ['항공', '호텔', '조식', '중식', '석식', '가이드', '차량', '입장', '보험', '경비', '팁', '숙박', '식사', '왕복'];
+
+  /* ------------------------------------------------------- dictionary */
+  function mpuK(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3\u4e00-\u9fff]/g, '');
+  }
+  function mpuDictInit() {
+    if (MPU_KEY) return;
+    MPU_KEY = { _list: [] };
+    function put(key, p) {
+      var k = mpuK(key);
+      if (k.length < 2 || MPU_KEY[k]) return;
+      MPU_KEY[k] = p;
+      MPU_KEY._list.push(k);
+    }
+    Object.keys(MP_PLACES).forEach(function (id) {
+      var p = MP_PLACES[id];
+      MPU_LANG.forEach(function (lg) { if (p.n && p.n[lg]) put(p.n[lg], p); });
+    });
+    MPU_EXTRA.forEach(function (r) {
+      var p = { id: '', c: r[3], k: r[2], lat: r[4], lon: r[5],
+                n: { ko: r[0], en: r[1], zh: r[1], ja: r[0], ru: r[1], es: r[1], vi: r[1] } };
+      put(r[0], p); put(r[1], p);
+      if (r[6]) String(r[6]).split('|').forEach(function (a) { put(a, p); });
+    });
+    MPU_KEY._list.sort(function (a, b) { return b.length - a.length; });
+  }
+  function mpuDict(text) {
+    mpuDictInit();
+    var n = mpuK(text);
+    if (n.length < 2) return null;
+    if (MPU_KEY[n]) return MPU_KEY[n];
+    var list = MPU_KEY._list;
+    for (var i = 0; i < list.length; i++) {
+      if (n.indexOf(list[i]) >= 0) return MPU_KEY[list[i]];
+    }
+    return null;
+  }
+  /* the city the whole document is about — appended to lonely place names */
+  function mpuHintOf(lines) {
+    var head = lines.slice(0, 12).join(' ');
+    var hn = mpuK(head);
+    var best = null, bi = 1e9, bl = 0;
+    MPU_EXTRA.forEach(function (r) {
+      if (r[2] !== 'city') return;
+      var k = mpuK(r[0]);
+      if (k.length < 2) return;
+      var i = hn.indexOf(k);
+      if (i < 0) return;
+      if (i < bi || (i === bi && k.length > bl)) { bi = i; bl = k.length; best = r; }
+    });
+    MPU.hintPos = best ? { lat: best[4], lon: best[5] } : null;
+    return best ? best[1] : '';
+  }
+
+  /* ------------------------------------------------------------ parsing */
+  function mpuPad(n) { return (n < 10 ? '0' : '') + n; }
+  function mpuLines(text) {
+    var s = String(text == null ? '' : text).replace(/\r\n?/g, '\n');
+    s = s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); });
+    s = s.replace(/[\u00a0\u3000\t]/g, ' ').replace(/：/g, ':').replace(/[～〜]/g, '~');
+    return s.split('\n').map(function (l) {
+      return l.replace(/[ \u00a0]+/g, ' ').trim();
+    }).filter(function (l) { return l.length; });
+  }
+  function mpuStripBullet(s) {
+    return s.replace(/^[\s\-–—•·▪◦*※>■□◆◇○●◎△▲★☆▶▷|]+/, '').trim();
+  }
+  function mpuDayMarker(line) {
+    var s = mpuStripBullet(line), m;
+    if ((m = s.match(/^(?:day|DAY)\s*0?(\d{1,2})\b/i))) return { d: +m[1], rest: s.slice(m[0].length) };
+    if ((m = s.match(/^제\s*0?(\d{1,2})\s*일\s*차?/))) return { d: +m[1], rest: s.slice(m[0].length) };
+    if ((m = s.match(/^0?(\d{1,2})\s*일\s*차/))) return { d: +m[1], rest: s.slice(m[0].length) };
+    if ((m = s.match(/^0?(\d{1,2})\s*일\s*째/))) return { d: +m[1], rest: s.slice(m[0].length) };
+    if ((m = s.match(/^0?(\d{1,2})\s*일\s*(?=[(（:：])/))) return { d: +m[1], rest: s.slice(m[0].length) };
+    if ((m = s.match(/^0?(\d{1,2})\s*일\s*$/))) return { d: +m[1], rest: '' };
+    if ((m = s.match(/^d\s*0?(\d{1,2})\b/i)) && /^d\s*\d/i.test(s)) return { d: +m[1], rest: s.slice(m[0].length) };
+    /* date-first headings: "2.22 (월)", "01/28", "2027-02-22 (월)" */
+    if ((m = s.match(/^(?:20\d{2}[.\-\/])?(\d{1,2})[.\/](\d{1,2})\s*[（(]?\s*[월화수목금토일]?[)）]?/)) &&
+        (s.length < 26 || /[월화수목금토일]/.test(s.slice(0, m[0].length + 2)))) {
+      return { d: 0, date: mpuPad(+m[1]) + '/' + mpuPad(+m[2]), rest: s.slice(m[0].length) };
+    }
+    return null;
+  }
+  function mpuTimeOf(s) {
+    var m = s.match(/(\d{1,2})\s*:\s*(\d{2})/);
+    if (m) {
+      var h = +m[1], mi = +m[2];
+      if (h < 24 && mi < 60) return mpuPad(h) + ':' + mpuPad(mi);
+    }
+    m = s.match(/(\d{1,2})\s*시\s*(?:(\d{1,2})\s*분)?/);
+    if (m && +m[1] < 24) return mpuPad(+m[1]) + ':' + mpuPad(+(m[2] || 0));
+    return '';
+  }
+  function mpuCleanName(s) {
+    return s.replace(/[（(][^)）]*[)）]/g, ' ').replace(/[【\[][^】\]]*[】\]]/g, ' ')
+      .replace(/[→←⇒⇨>]+/g, ' ').replace(/\d{1,2}\s*[:]\s*\d{2}(\s*~\s*\d{1,2}\s*[:]\s*\d{2})?/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function mpuQueryOf(name) {
+    var q = ' ' + name + ' ';
+    MPU_NOISE.forEach(function (w) { q = q.split(w).join(' '); });
+    q = q.replace(/[~,·\/|]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return q;
+  }
+  function mpuSame(a, b) {
+    if (a.place && b.place) {
+      if (a.place.id && b.place.id) return a.place.id === b.place.id;
+      return a.place.lat === b.place.lat && a.place.lon === b.place.lon;
+    }
+    if (a.q && b.q) return a.q === b.q;
+    return false;
+  }
+  function mpuPartsOf(line) {
+    if (!/[→⇒]|->/.test(line)) return [line];
+    var parts = line.split(/\s*(?:→|⇒|->)\s*/).filter(function (x) { return x.trim(); });
+    return parts.length ? parts : [line];
+  }
+  function mpuParse(text) {
+    var lines = mpuLines(text);
+    MPU.hint = mpuHintOf(lines);
+    var days = [], cur = null, seq = 0, withDay = false, pause = false, isHead = false;
+    lines.forEach(function (line0) {
+      var line = line0;
+      var dm = mpuDayMarker(line);
+      if (dm) {
+        seq += 1;
+        pause = false;
+        cur = { d: dm.d || seq, date: dm.date || '', name: '', stops: [] };
+        days.push(cur);
+        withDay = true;
+        line = mpuStripBullet(dm.rest || '');
+        isHead = !!line;
+        if (!line) return;
+      }
+      if (!cur) return;                       /* product header, prices, notes */
+      if (MPU_SECT.test(mpuStripBullet(line))) { pause = true; return; }
+      if (pause) return;
+      var head = isHead;
+      isHead = false;
+      mpuPartsOf(line).forEach(function (part) {
+        var st = mpuStopOf(part);
+        if (!st) return;
+        if (head && !st.t) st.head = true;      /* 일차 제목 줄은 설명이지 지점이 아니다 */
+        var prev = cur.stops[cur.stops.length - 1];
+        if (prev && mpuSame(prev, st)) {
+          if (!prev.t && st.t) { prev.t = st.t; prev.head = false; }
+          return;
+        }
+        cur.stops.push(st);
+      });
+    });
+    /* no day header at all: treat the whole text as one day */
+    if (!days.length) {
+      cur = { d: 1, date: '', name: '', stops: [] };
+      lines.forEach(function (l) { var st = mpuStopOf(l); if (st) cur.stops.push(st); });
+      if (cur.stops.length) days.push(cur);
+      withDay = false;
+    }
+    days.forEach(function (d) {
+      if (d.stops.length > 1 && d.stops[0].head) d.stops.shift();
+      var s0 = d.stops[0];
+      if (s0 && !s0.t) {
+        for (var i = 1; i < d.stops.length; i++) {
+          if (mpuSame(s0, d.stops[i])) { d.stops.shift(); break; }
+        }
+      }
+    });
+    days = days.filter(function (d) { return d.stops.length > 0; });
+    days.forEach(function (d, i) { if (!d.d) d.d = i + 1; });
+    MPU.list = days;
+    MPU.withDay = withDay;
+  }
+  function mpuStopOf(line) {
+    var s = mpuStripBullet(line);
+    if (!s) return null;
+    if (/^(상품명|상품가|공급가|판매가|요금|기간|항공편?|일자|시간|일정표|비고|합계|총\s*\d|문의|itinerary|price|total)\s*[:：]/i.test(s)) return null;
+    var t = mpuTimeOf(s);
+    if (s.length > 90) s = s.slice(0, 90);
+    var raw = mpuCleanName(s);
+    if (!raw) return null;
+    var p = mpuDict(raw);
+    if (p) {
+      return { name: mpNm(p) || raw, t: t, place: p, q: '', hit: null, miss: false };
+    }
+    if (MPU_ACC.test(raw)) return null;                 /* "호텔 조식" 같은 줄 */
+    if (!t) {
+      var hits = 0;
+      MPU_INC.forEach(function (k) { if (raw.indexOf(k) >= 0) hits += 1; });
+      if (hits >= 2) return null;                       /* 포함사항 목록 */
+    }
+    var q = mpuQueryOf(raw);
+    if (q.length < 2) return null;
+    if (MPU_ACC.test(q)) return null;
+    if (!/[가-힣a-zA-Z\u4e00-\u9fff]/.test(q)) return null;
+    return { name: raw, t: t, place: null, q: q, hit: null, miss: false };
+  }
+
+  /* -------------------------------------------------------- geocoding */
+  function mpuCacheGet(q) {
+    var k = mpuK(q);
+    return MPU.cache[k] || null;
+  }
+  function mpuCachePut(q, hit) {
+    MPU.cache[mpuK(q)] = hit;
+    mpuStore(true);
+  }
+  function mpuFetchJson(url) {
+    return fetch(url, { method: 'GET', mode: 'cors', headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; });
+  }
+  function mpuNomi(qs) {
+    return new Promise(function (res) { setTimeout(res, Math.max(0, 1050 - (Date.now() - MPU.last))); })
+      .then(function () {
+        MPU.last = Date.now();
+        return mpuFetchJson(MPU_NOMI + encodeURIComponent(qs));
+      }).then(function (j) {
+        if (!j || !j.length) return null;
+        var nm = j[0].name || '';
+        return { lat: +j[0].lat, lon: +j[0].lon, name: nm, en: nm, cc: '', k: 'attraction' };
+      });
+  }
+  function mpuGeocode(q) {
+    var c = mpuCacheGet(q);
+    if (c) return Promise.resolve(c);
+    var hint = MPU.hint;
+    var tries = [];
+    if (hint) tries.push(q + ', ' + hint);
+    tries.push(q);
+    var short = String(q).split(' ').slice(0, -1).join(' ');
+    if (short && short !== q) tries.push(hint ? short + ', ' + hint : short);
+    var chain = Promise.resolve(null);
+    tries.forEach(function (tq) {
+      chain = chain.then(function (hit) { return hit || mpuNomi(tq); });
+    });
+    return chain.then(function (hit) {
+      if (hit) return hit;
+      return mpuFetchJson(MPU_PHOTON + encodeURIComponent(q)).then(function (pj) {
+        var f = pj && pj.features && pj.features[0];
+        if (!f) return null;
+        var pr = f.properties || {};
+        return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0],
+                 name: pr.name || q, cc: (pr.countrycode || '').toLowerCase(), k: 'attraction',
+                 en: pr.name || q };
+      });
+    }).then(function (hit) {
+      if (hit && mpuFarOff(hit)) return null;      /* 엉뚱한 나라가 잡히면 버린다 */
+      if (hit) mpuCachePut(q, hit);
+      return hit;
+    });
+  }
+  /* resolve every stop that still needs a coordinate, one place per second */
+  function mpuResolveAll() {
+    var pend = [];
+    MPU.list.forEach(function (d) {
+      d.stops.forEach(function (s) { if (!s.place && !s.hit && !s.miss && s.q) pend.push(s); });
+    });
+    pend = pend.slice(0, 30);
+    MPU.got = 0; MPU.want = pend.length;
+    if (!pend.length) { MPU.busy = ''; mpuPaint(); return; }
+    MPU.busy = 'geo';
+    mpuProg();
+    var i = 0;
+    function next() {
+      if (i >= pend.length) {
+        MPU.busy = '';
+        mpuStore(true);
+        mpuPaint();
+        return;
+      }
+      var s = pend[i++];
+      mpuGeocode(s.q).then(function (hit) {
+        if (hit) { s.hit = hit; s.name = s.name || hit.name; } else { s.miss = true; }
+      }, function () { s.miss = true; }).then(function () {
+        MPU.got += 1;
+        mpuProg();
+        setTimeout(next, 120);
+      });
+    }
+    setTimeout(next, 60);
+  }
+
+  /* ------------------------------------------------------ file readers */
+  function mpuLib(name) {
+    if (MPU_LIBS_OK[name]) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var el = document.createElement('script');
+      el.src = MPU_LIB[name];
+      el.async = true;
+      el.onload = function () {
+        MPU_LIBS_OK[name] = 1;
+        try {
+          if (name === 'pdf' && window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = MPU_WORKER;
+        } catch (e) { /* older builds run without a worker */ }
+        res();
+      };
+      el.onerror = function () { rej(new Error('lib')); };
+      document.head.appendChild(el);
+    });
+  }
+  function mpuReadText(file) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(String(r.result || '')); };
+      r.onerror = function () { rej(new Error('read')); };
+      r.readAsText(file, 'utf-8');
+    });
+  }
+  function mpuReadBuf(file) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(r.result); };
+      r.onerror = function () { rej(new Error('read')); };
+      r.readAsArrayBuffer(file);
+    });
+  }
+  function mpuSheetText(buf) {
+    var wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellDates: false });
+    var out = [];
+    wb.SheetNames.forEach(function (nm) {
+      var ws = wb.Sheets[nm];
+      if (!ws) return;
+      var rows = XLSX.utils.sheet_to_json(ws, { header: 1, blankrows: false, raw: false, defval: '' });
+      rows.forEach(function (r) {
+        var cells = (r || []).map(function (c) { return String(c == null ? '' : c).trim(); })
+          .filter(function (c) { return c; });
+        if (cells.length) out.push(cells.join(' · '));
+      });
+    });
+    return out.join('\n');
+  }
+  function mpuDocxText(buf) {
+    return mpuLib('mammoth').then(function () {
+      return mammoth.convertToHtml({ arrayBuffer: buf });
+    }).then(function (r) {
+      var html = String(r.value || '');
+      /* a table cell holds paragraphs of its own — flatten each cell to one phrase */
+      html = html.replace(/<(td|th)\b[^>]*>([\s\S]*?)<\/\1>/gi, function (m0, tag, inner) {
+        return '<td> ' + inner.replace(/<\/(p|div|li|h[1-6])>/gi, ' ')
+          .replace(/<br\s*\/?>/gi, ' ') + ' </td>';
+      });
+      html = html.replace(/<\/(td|th)>/gi, ' · ')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(tr|p|div|h[1-6]|li)>/gi, '\n');
+      var box = document.createElement('div');
+      box.innerHTML = html;
+      return String(box.textContent || '').replace(/ · \n/g, '\n')
+        .replace(/[ \t]{2,}/g, ' ').replace(/\n{2,}/g, '\n');
+    });
+  }
+  function mpuPdfText(buf) {
+    return mpuLib('pdf').then(function () {
+      return pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+    }).then(function (pdf) {
+      var out = [];
+      var p = 1;
+      function step() {
+        if (p > pdf.numPages || p > 12) return Promise.resolve(out.join('\n'));
+        return pdf.getPage(p).then(function (pg) {
+          return pg.getTextContent().then(function (tc) {
+            var rows = {};
+            (tc.items || []).forEach(function (it) {
+              if (!it.str || !String(it.str).trim()) return;
+              var y = Math.round((it.transform[5] || 0) / 4) * 4;
+              (rows[y] = rows[y] || []).push(it);
+            });
+            var lines = Object.keys(rows).map(Number).sort(function (a, b) { return b - a; })
+              .map(function (y) {
+                return rows[y].sort(function (a, b) { return a.transform[4] - b.transform[4]; })
+                  .map(function (i) { return i.str; }).join(' ').replace(/\s+/g, ' ').trim();
+              });
+            out.push(lines.join('\n'));
+            p += 1;
+            return step();
+          });
+        });
+      }
+      return step();
+    });
+  }
+  function mpuReadFile(file) {
+    if (!file) return;
+    var ext = (String(file.name).split('.').pop() || '').toLowerCase();
+    MPU.fname = String(file.name);
+    MPU.err = '';
+    MPU.busy = 'read';
+    mpuPaint();
+    var job;
+    if (ext === 'txt' || ext === 'csv' || ext === 'md' || ext === 'tsv') {
+      job = mpuReadText(file);
+    } else if (ext === 'xlsx' || ext === 'xls') {
+      job = mpuReadBuf(file).then(function (b) { return mpuLib('xlsx').then(function () { return mpuSheetText(b); }); });
+    } else if (ext === 'docx') {
+      job = mpuReadBuf(file).then(mpuDocxText);
+    } else if (ext === 'pdf') {
+      job = mpuReadBuf(file).then(mpuPdfText);
+    } else {
+      job = mpuReadText(file);
+    }
+    job.then(function (txt) {
+      MPU.busy = '';
+      if (!txt || !String(txt).trim()) { MPU.err = t('mpu.err.file'); mpuPaint(); return; }
+      mpuStart(txt, ext);
+    }).catch(function () {
+      MPU.busy = '';
+      MPU.err = t('mpu.err.file');
+      mpuPaint();
+    });
+  }
+
+  /* -------------------------------------------------------- start / go */
+  function mpuStart(txt, src) {
+    MPU.src = src || 'text';
+    MPU.txt = String(txt || '');
+    mpuParse(MPU.txt);
+    if (!MPU.list.length) {
+      MPU.err = t('mpu.err.none');
+      MPU.step = 'pick';
+      mpuPaint();
+      return;
+    }
+    MPU.title = mpuTitleOf(MPU.txt) || (MPU.fname ? MPU.fname.replace(/\.[a-z0-9]+$/i, '') : t('mpu.untitled'));
+    MPU.step = 'edit';
+    MPU.err = '';
+    mpuPaint();
+    mpuResolveAll();
+  }
+  function mpuTitleOf(txt) {
+    var lines = mpuLines(txt).slice(0, 6);
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i].replace(/^(상품명|상품|제목|title|product)\s*[:：]\s*/i, '');
+      if (!/[:：]/.test(lines[i]) && l.length >= 4 && l.length <= 46) return l;
+    }
+    return '';
+  }
+
+  /* ------------------------------------------------------------ apply */
+  function mpuCounts() {
+    var d = 0, n = 0;
+    MPU.list.forEach(function (day) {
+      var c = 0;
+      day.stops.forEach(function (s) { if (s.place || s.hit) c += 1; });
+      if (c) { d += 1; n += c; }
+    });
+    return { d: d, n: n };
+  }
+  function mpuBuildItin() {
+    var id = 'up' + Date.now().toString(36).slice(-6);
+    var itin = { id: id, title: MPU.title || t('mpu.untitled'), up: 1, src: MPU.src,
+                 dates: [], days: [], at: new Date().toISOString() };
+    var places = {};
+    var dn = 0;
+    MPU.list.forEach(function (day) {
+      var stops = [];
+      day.stops.forEach(function (s, si) {
+        var hit = s.hit || (s.place ? { lat: s.place.lat, lon: s.place.lon, k: s.place.k,
+                                        c: s.place.c, name: mpNm(s.place), en: s.place.n.en } : null);
+        if (!hit) return;
+        var pid = id + '_' + (dn + 1) + '_' + (stops.length + 1);
+        var nm = s.name || hit.name || '';
+        var obj = { id: pid, c: hit.c || '', k: hit.k || 'attraction', lat: hit.lat, lon: hit.lon, n: {} };
+        MPU_LANG.forEach(function (lg) { obj.n[lg] = nm; });
+        obj.n.en = hit.en || nm;
+        places[pid] = obj;
+        stops.push({ p: pid, t: s.t || '' });
+      });
+      if (stops.length) {
+        dn += 1;
+        itin.days.push({ d: dn, date: day.date || '', stops: stops });
+        itin.dates.push(day.date || '');
+      }
+    });
+    itin.places = places;
+    return itin;
+  }
+  function mpuApply() {
+    var itin = mpuBuildItin();
+    if (!itin.days.length) { MPU.err = t('mpu.err.stop'); mpuPaint(); return; }
+    Object.keys(itin.places).forEach(function (pid) { MP_PLACES[pid] = itin.places[pid]; });
+    MP_ITINS.push(itin);
+    MPU.list = [];
+    MPU.step = 'pick';
+    MPU.txt = '';
+    mpuClose();
+    MP.itin = itin.id;
+    MP.day = 0;
+    MP_VIEW = null;
+    mpuStore();
+    mpRepaintAll();
+    toast(t('mpu.saved.ok', { n: mpuDaysCount(itin), d: itin.days.length }));
+  }
+  function mpuDaysCount(itin) {
+    var n = 0;
+    itin.days.forEach(function (d) { n += d.stops.length; });
+    return n;
+  }
+  function mpuRestore() {
+    var raw = null;
+    try { raw = localStorage.getItem(MPU_SK); } catch (e) { return; }
+    if (!raw) return;
+    var db;
+    try { db = JSON.parse(raw); } catch (e) { return; }
+    if (!db || typeof db !== 'object') return;
+    MPU.cache = db.cache || {};
+    (db.list || []).forEach(function (it) {
+      if (!it || !it.id || !it.days) return;
+      Object.keys(it.places || {}).forEach(function (pid) { MP_PLACES[pid] = it.places[pid]; });
+      var exists = false;
+      MP_ITINS.forEach(function (x) { if (x.id === it.id) exists = true; });
+      if (!exists) MP_ITINS.push(it);
+    });
+    if (db.last) {
+      MP_ITINS.forEach(function (it) { if (it.id === db.last) MP.itin = it.id; });
+    }
+  }
+  function mpuStore(quiet) {
+    var list = MP_ITINS.filter(function (it) { return it.up; });
+    var cache = MPU.cache;
+    var keys = Object.keys(cache);
+    if (keys.length > 600) {
+      var cut = {};
+      keys.slice(-600).forEach(function (k) { cut[k] = cache[k]; });
+      cache = cut;
+      MPU.cache = cut;
+    }
+    try {
+      localStorage.setItem(MPU_SK, JSON.stringify({ v: 1, list: list, cache: cache, last: MP.itin || '' }));
+    } catch (e) { /* private mode / full */ }
+    if (!quiet && state.tab === 'map') mpRepaintAll();
+  }
+  function mpuDrop(id) {
+    var keep = [];
+    MP_ITINS.forEach(function (it) {
+      if (it.id !== id) { keep.push(it); return; }
+      Object.keys(it.places || {}).forEach(function (pid) { delete MP_PLACES[pid]; });
+    });
+    MP_ITINS.length = 0;
+    keep.forEach(function (it) { MP_ITINS.push(it); });
+    if (MP.itin === id) { MP.itin = (MP_ITINS[0] || {}).id || ''; MP_VIEW = null; }
+    mpuStore();
+    toast(t('mpu.saved.del.ok'));
+  }
+
+  /* --------------------------------------------------------------- UI */
+  function mpuSavedList() {
+    var items = MP_ITINS.filter(function (it) { return it.up; });
+    if (!items.length) return '';
+    return '<div class="mpu-saved">' + items.map(function (it) {
+      return '<div class="mpu-saverow' + (MP.itin === it.id ? ' on' : '') + '">' +
+        '<button type="button" class="mpu-savepick" data-act="mup-use" data-id="' + it.id + '">' +
+        '<b>' + esc(it.title || t('mpu.untitled')) + '</b>' +
+        '<span>' + it.days.length + t('mpu.dayunit') + ' · ' + mpuDaysCount(it) + t('mpu.pts') + '</span></button>' +
+        '<button type="button" class="mpu-savedel" data-act="mup-del" data-id="' + it.id + '" aria-label="' +
+        esc(t('mpu.saved.del')) + '">×</button></div>';
+    }).join('') + '</div>';
+  }
+  function mpuCardHTML() {
+    return '<button type="button" class="mpu-open" data-act="mup-open">' +
+      '<b>📄 ' + t('mpu.btn') + '</b><span>' + t('mpu.btn.sub') + '</span></button>' +
+      mpuSavedList();
+  }
+  function mpuProg() {
+    var el = document.getElementById('mpuProg');
+    if (!el) return;
+    if (MPU.busy === 'read') el.textContent = t('mpu.reading');
+    else if (MPU.busy === 'geo') el.textContent = t('mpu.locate', { i: MPU.got, n: MPU.want });
+    else el.textContent = '';
+  }
+  function mpuStopRow(day, di, si) {
+    var s = day.stops[si];
+    var ok = !!(s.place || s.hit);
+    return '<div class="mpu-stop' + (ok ? '' : ' mpu-stop--miss') + '">' +
+      '<i>' + (si + 1) + '</i>' +
+      '<input class="mpu-nm" type="text" value="' + esc(s.name) + '" data-act="mup-nm" data-di="' + di +
+        '" data-si="' + si + '" aria-label="' + esc(t('mpu.hint')) + '">' +
+      '<input class="mpu-tm" type="text" value="' + esc(s.t || '') + '" data-act="mup-tm" data-di="' + di +
+        '" data-si="' + si + '" inputmode="numeric" aria-label="' + esc(t('mpu.time')) + '">' +
+      '<button type="button" class="mpu-x" data-act="mup-rm" data-di="' + di + '" data-si="' + si +
+        '" aria-label="' + esc(t('mpu.del')) + '">×</button></div>';
+  }
+  function mpuBodyHTML() {
+    if (MPU.busy === 'read') {
+      return '<p class="mpu-wait">' + esc(t('mpu.reading')) + '</p>';
+    }
+    if (MPU.step === 'edit') {
+      var c = mpuCounts();
+      var html = '<label class="mpu-lbl">' + esc(t('mpu.name')) + '</label>' +
+        '<input class="mpu-name" id="mpuName" type="text" value="' + esc(MPU.title) + '">' +
+        '<p class="mpu-cap">' + esc(t('mpu.done', { n: c.n, d: c.d })) + '</p>' +
+        '<p class="mpu-prog" id="mpuProg"></p>';
+      MPU.list.forEach(function (day, di) {
+        html += '<div class="mpu-day"><div class="mpu-dayhd"><b>' + t('mpu.day', { n: day.d }) + '</b>' +
+          '<em>' + esc(day.date || '') + '</em></div>';
+        day.stops.forEach(function (s, si) { html += mpuStopRow(day, di, si); });
+        html += '</div>';
+      });
+      html += '<p class="mpu-note">' + esc(t('mpu.hint')) + '</p>';
+      return html;
+    }
+    var tabs = '<div class="mpu-tabs">' +
+      '<button type="button" class="mpu-tab' + (MPU.tab === 'file' ? ' on' : '') + '" data-act="mup-tab" data-v="file">' +
+      t('mpu.tab.file') + '</button>' +
+      '<button type="button" class="mpu-tab' + (MPU.tab === 'text' ? ' on' : '') + '" data-act="mup-tab" data-v="text">' +
+      t('mpu.tab.text') + '</button></div>';
+    var pane = MPU.tab === 'file'
+      ? '<div class="mpu-drop"><b>' + esc(t('mpu.drop')) + '</b>' +
+        '<span>' + esc(t('mpu.drop.sub')) + '</span>' +
+        '<label class="mpu-filebtn">' + esc(t('mpu.choose')) +
+        '<input type="file" id="mpuFile" accept=".xlsx,.xls,.csv,.docx,.pdf,.txt,.md,.tsv"></label></div>'
+      : '<textarea class="mpu-ta" id="mpuTa" placeholder="' + esc(t('mpu.paste.ph')) + '">' + esc(MPU.txt) + '</textarea>' +
+        '<button type="button" class="mp-btn mpu-go" data-act="mup-go">' + esc(t('mpu.go')) + '</button>';
+    var samples = '<div class="mpu-samples"><span>' + esc(t('mpu.sample')) + '</span>' +
+      '<button type="button" class="mpu-chip" data-act="mup-sample" data-v="sha">' + esc(t('mpu.sample.sha')) + '</button>' +
+      '<button type="button" class="mpu-chip" data-act="mup-sample" data-v="hkm">' + esc(t('mpu.sample.hkm')) + '</button></div>';
+    return tabs + pane + (MPU.err ? '<p class="mpu-err">' + esc(MPU.err) + '</p>' : '') + samples +
+      '<p class="mpu-note">' + esc(t('mpu.privacy')) + '</p>';
+  }
+  function mpuPaint() {
+    var ov = document.getElementById('mpuOv');
+    if (!ov) return;
+    ov.innerHTML = '<div class="mpu-sheet" role="dialog" aria-modal="true" aria-label="' + esc(t('mpu.title')) + '">' +
+      '<div class="mpu-bar"><b>' + t('mpu.title') + '</b>' +
+      '<button type="button" class="mpu-close" data-act="mup-close" aria-label="' + esc(t('common.close')) + '">×</button></div>' +
+      '<div class="mpu-body">' + mpuBodyHTML() + '</div>' +
+      (MPU.step === 'edit'
+        ? '<div class="mpu-foot">' +
+          '<button type="button" class="mpu-back" data-act="mup-back">' + esc(t('mpu.retry')) + '</button>' +
+          '<button type="button" class="mp-btn mpu-apply" data-act="mup-apply">' + esc(t('mpu.apply')) + '</button>' +
+          '</div>'
+        : '') + '</div>';
+    mpuProg();
+  }
+  function mpuMount() {
+    if (document.getElementById('mpuOv')) return;
+    var ov = document.createElement('div');
+    ov.id = 'mpuOv';
+    ov.className = 'mpu-ov';
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) mpuClose();
+    });
+    ov.addEventListener('change', function (e) {
+      var el = e.target;
+      if (!el) return;
+      if (el.id === 'mpuFile') { mpuReadFile(el.files && el.files[0]); return; }
+      var act = el.getAttribute && el.getAttribute('data-act');
+      if (act === 'mup-nm' || act === 'mup-tm') mpuEditStop(el, act);
+    });
+    ov.addEventListener('input', function (e) {
+      var el = e.target;
+      if (el && el.id === 'mpuName') MPU.title = el.value;
+      if (el && el.id === 'mpuTa') MPU.txt = el.value;
+    });
+    document.body.appendChild(ov);
+  }
+  function mpuOpen() {
+    mpuMount();
+    MPU.step = 'pick';
+    MPU.err = '';
+    var ov = document.getElementById('mpuOv');
+    ov.classList.add('open');
+    document.body.classList.add('mpu-lock');
+    mpuPaint();
+  }
+  function mpuClose() {
+    var ov = document.getElementById('mpuOv');
+    if (ov) { ov.classList.remove('open'); ov.innerHTML = ''; }
+    document.body.classList.remove('mpu-lock');
+    MPU.busy = '';
+  }
+  function mpuEditStop(el, act) {
+    var di = +el.getAttribute('data-di'), si = +el.getAttribute('data-si');
+    var day = MPU.list[di];
+    if (!day || !day.stops[si]) return;
+    var s = day.stops[si];
+    if (act === 'mup-tm') { s.t = String(el.value || '').trim(); return; }
+    var name = String(el.value || '').trim();
+    if (name === s.name) return;
+    s.name = name;
+    s.place = null; s.hit = null; s.miss = false; s.q = '';
+    if (!name) { mpuPaint(); return; }
+    var p = mpuDict(name);
+    if (p) { s.place = p; s.hit = null; mpuPaint(); return; }
+    s.q = mpuQueryOf(name);
+    if (s.q.length < 2) { s.miss = true; mpuPaint(); return; }
+    MPU.busy = 'geo'; MPU.got = 0; MPU.want = 1;
+    mpuProg();
+    mpuGeocode(s.q).then(function (hit) {
+      if (hit) s.hit = hit; else s.miss = true;
+      MPU.busy = '';
+      mpuPaint();
+    }, function () { s.miss = true; MPU.busy = ''; mpuPaint(); });
+  }
+  function mpuSample(k) {
+    var txt = k === 'hkm' ? MPU_SAMPLE_HKM : MPU_SAMPLE_SHA;
+    MPU.src = k;
+    mpuStart(txt, k);
+  }
+  function mpuAct(act, el) {
+    if (act === 'mup-open') { mpuOpen(); return; }
+    if (act === 'mup-close') { mpuClose(); return; }
+    if (act === 'mup-tab') { MPU.tab = el.getAttribute('data-v'); MPU.err = ''; mpuPaint(); return; }
+    if (act === 'mup-go') {
+      var ta = document.getElementById('mpuTa');
+      var txt = ta ? ta.value : MPU.txt;
+      if (!String(txt || '').trim()) { MPU.err = t('mpu.err.file'); mpuPaint(); return; }
+      mpuStart(txt, 'text');
+      return;
+    }
+    if (act === 'mup-sample') { mpuSample(el.getAttribute('data-v')); return; }
+    if (act === 'mup-back') { MPU.step = 'pick'; MPU.list = []; MPU.err = ''; mpuPaint(); return; }
+    if (act === 'mup-apply') { mpuApply(); return; }
+    if (act === 'mup-rm') {
+      var di = +el.getAttribute('data-di'), si = +el.getAttribute('data-si');
+      var day = MPU.list[di];
+      if (day && day.stops[si]) { day.stops.splice(si, 1); mpuPaint(); }
+      return;
+    }
+    if (act === 'mup-use') {
+      MP.itin = el.getAttribute('data-id');
+      MP.day = 0;
+      MP_VIEW = null;
+      mpRepaintAll();
+      return;
+    }
+    if (act === 'mup-del') { mpuDrop(el.getAttribute('data-id')); return; }
+  }
+  /* the two demo itineraries behind the sample buttons */
+  var MPU_SAMPLE_SHA = '상해 2박3일 · 와이탄 야경 · 상하이 디즈니랜드\n' +
+    '상품명: 상하이(상해) 2박3일 미식·테마파크 패키지\n' +
+    '기간: 2027.01.28(목) ~ 01.30(토) · 2박 3일\n' +
+    '항공: KE 895 ICN 09:05 → PVG 10:20 / KE 896 PVG 18:40 → ICN 21:50\n\n' +
+    '1일차 (1.28 목) 도착 · 와이탄 야경\n' +
+    '09:05 인천공항 T1 출발\n' +
+    '10:20 푸동공항 도착 · 입국수속\n' +
+    '11:30 인민광장 이동\n' +
+    '12:30 중식 (상하이 게 요리)\n' +
+    '14:00 예원 · 난징루 관광\n' +
+    '17:00 동방명주 전망대\n' +
+    '18:30 와이탄 야경 산책\n' +
+    '20:00 석식 (딤섬)\n' +
+    '21:00 호텔 체크인 (시내 5성급)\n\n' +
+    '2일차 (1.29 금) 상해 디즈니랜드\n' +
+    '08:00 호텔 조식\n' +
+    '09:00 상해 디즈니랜드 (종일 자유이용)\n' +
+    '19:30 상해 디즈니랜드 야간 퍼레이드\n' +
+    '21:00 호텔 복귀\n\n' +
+    '3일차 (1.30 토) 신천지 · 귀국\n' +
+    '08:30 호텔 조식 · 체크아웃\n' +
+    '09:30 신천지 · 톈즈팡 산책\n' +
+    '12:00 중식\n' +
+    '13:30 푸동공항 이동\n' +
+    '18:40 푸동공항 출발 → 인천공항 도착\n\n' +
+    '포함사항\n왕복 항공 · 5성급 호텔 2박 · 조식 2회 · 전용차량 · 한국어 가이드 · 디즈니랜드 입장권\n' +
+    '불포함사항\n중식·석식 일부 · 개인경비 · 여행자보험';
+
+  var MPU_SAMPLE_HKM = '홍콩·마카오 3박4일 · 피크 야경 · 베네시안\n' +
+    '상품명: 홍콩·마카오 3박4일 골든위크 패키지\n' +
+    '기간: 2027.02.22(월) ~ 02.25(목) · 3박 4일\n' +
+    '항공: KE 601 ICN 09:20 → HKG 12:10 / KE 602 HKG 13:30 → ICN 18:05\n\n' +
+    'DAY 1 (2.22 월) 홍콩 도착 · 침사추이\n' +
+    '09:20 인천공항 출발\n' +
+    '12:10 홍콩공항 도착 · 입국수속\n' +
+    '13:30 침사추이 호텔 체크인\n' +
+    '15:00 스타의거리 · 빅토리아하버 산책\n' +
+    '18:00 빅토리아피크 (피크트램 · 야경)\n' +
+    '20:00 석식 (딤섬)\n\n' +
+    'DAY 2 (2.23 화) 홍콩 디즈니랜드\n' +
+    '08:00 호텔 조식\n' +
+    '09:30 홍콩 디즈니랜드 (종일)\n' +
+    '20:30 몽콕 야시장\n\n' +
+    'DAY 3 (2.24 수) 마카오\n' +
+    '08:00 호텔 조식\n' +
+    '09:30 마카오 이동 · 세나도광장\n' +
+    '11:00 성바울성당 · 마카오타워\n' +
+    '13:00 중식 (포르투갈 요리)\n' +
+    '15:00 베네시안 마카오 · 그랜드리스보아\n' +
+    '19:00 석식 · 호텔 복귀\n\n' +
+    'DAY 4 (2.25 목) 홍콩 귀국\n' +
+    '08:30 조식 · 체크아웃\n' +
+    '09:30 란콰이펑 · 센트럴 산책\n' +
+    '11:30 홍콩공항 이동\n' +
+    '13:30 홍콩공항 출발 → 인천공항 도착\n\n' +
+    '포함사항\n왕복 항공 · 5성급 호텔 3박 · 조식 3회 · 전용차량 · 한국어 가이드 · 디즈니랜드·베네시안 입장\n' +
+    '불포함사항\n중식·석식 일부 · 개인경비 · 여행자보험';
+
+  function mpItinName(it) {
+    if (!it) return '';
+    if (it.up) return '📄 ' + (it.title || t('mpu.untitled'));
+    return t('mp.it.' + it.id);
+  }
+  function mpItinSub(it) {
+    if (!it) return '';
+    if (!it.up) return t('mp.is.' + it.id);
+    var n = 0;
+    (it.days || []).forEach(function (d) { n += (d.stops || []).length; });
+    return (it.days || []).length + t('mpu.dayunit') + ' · ' + n + t('mpu.pts');
+  }
+
+  try { mpuRestore(); } catch (eRestore) { /* storage off */ }
 
 /* =====================================================================
    🧩 SIX FEATURES — 트립닷컴·하나투어식 여섯 가지를 기존 화면 안에 접어 넣는다
