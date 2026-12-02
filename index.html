@@ -7170,8 +7170,7 @@ var GENIE_AI_CONFIG = {
   function tfKlookUrl() {
     var ko = state.lang === 'ko';
     var q = ko ? '인천공항 픽업' : 'Incheon airport transfer';
-    return (ko ? 'https://www.klook.com/ko/search/result/?query=' : 'https://www.klook.com/en/search/result/?query=') +
-      encodeURIComponent(q);
+    return klookSearchUrl(q);
   }
   function carTripUrl() {
     return (PARTNER.carrental && PARTNER.carrental.url) || 'https://www.trip.com/carhire/';
@@ -7179,8 +7178,7 @@ var GENIE_AI_CONFIG = {
   function carKlookUrl() {
     var ko = state.lang === 'ko';
     var q = ko ? '렌터카' : 'rental car';
-    return (ko ? 'https://www.klook.com/ko/search/result/?query=' : 'https://www.klook.com/en/search/result/?query=') +
-      encodeURIComponent(q);
+    return klookSearchUrl(q);
   }
   /* → #quote with the pickup already described, so the group desk answers with
      a fixed vehicle price instead of the customer retyping everything. */
@@ -9870,6 +9868,7 @@ var GENIE_AI_CONFIG = {
     catalogApply();
     renderView('outbound'); renderView('partner'); renderView('tours');
     toast(t(on ? 'ph.m.hid' : 'ph.m.shown'));
+    catalogPush(id, true);
   }
   function catalogReset(id) {
     var st = catalogStore();
@@ -9878,6 +9877,177 @@ var GENIE_AI_CONFIG = {
     catalogApply();
     renderView('outbound'); renderView('partner'); renderView('quote');
     toast(t('ph.m.resetOk'));
+    catalogPush(id, true);
+  }
+
+  /* ======================================== 상품 마스터 · Supabase 동기화
+     products 테이블의 한 행이 상품 하나입니다. 여기서 고친 두 요금
+     — B2B 요금(입금가, price_b2b) · B2C 요금(판매가, price_b2c) — 과 노출 여부를
+     그대로 저장하고, 다른 기기에서 고친 값은 Realtime(안 되면 30초 확인)으로
+     이 화면에도 들어옵니다. 테이블이 아직 없으면 아무 일도 하지 않고 지금처럼
+     localStorage 로만 동작합니다(사이트는 그대로 보입니다). */
+  var CATALOG_DB = {
+    url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co',
+    key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT',   /* publishable key 만 사용 */
+    table: 'products',
+    pin: 'MTA2027'                                             /* 파트너 코드 = 쓰기 열쇠 */
+  };
+  var CATALOG_SYNC = { state: 'idle', at: null, rows: 0 };
+
+  Object.assign(I18N, {
+    'ph.sync.on': { ko: 'Supabase 동기화됨', en: 'Synced with Supabase', ja: 'Supabase 同期済み', zh: 'Supabase 已同步', ru: 'Синхронизировано с Supabase', es: 'Sincronizado con Supabase', vi: 'Đã đồng bộ Supabase' },
+    'ph.sync.off': { ko: '이 기기에만 저장 중 (Supabase 연결 전)', en: 'Saved on this device only (Supabase not connected)', ja: 'この端末にのみ保存', zh: '仅保存在本设备', ru: 'Только на этом устройстве', es: 'Solo en este dispositivo', vi: 'Chỉ lưu trên thiết bị này' },
+    'ph.sync.err': { ko: '오프라인 · 이 기기에 저장됨', en: 'Offline · saved on this device', ja: 'オフライン保存', zh: '离线保存', ru: 'Офлайн-сохранение', es: 'Sin conexión · guardado local', vi: 'Ngoại tuyến · đã lưu máy' },
+    'ph.sync.push': { ko: 'Supabase에 저장했습니다 — 다른 기기에도 곧 반영됩니다.', en: 'Saved to Supabase — it will appear on your other devices.', ja: 'Supabase に保存しました', zh: '已保存到 Supabase', ru: 'Сохранено в Supabase', es: 'Guardado en Supabase', vi: 'Đã lưu vào Supabase' },
+    'sp.tk.klook': { ko: 'Klook 입장권·액티비티', en: 'Klook tickets & activities', ja: 'Klook 入場券・アクティビティ', zh: 'Klook 门票与活动', ru: 'Klook: билеты и активности', es: 'Klook entradas y actividades', vi: 'Klook vé & hoạt động' }
+  });
+
+  function catSbOn() { return !!(CATALOG_DB.url && CATALOG_DB.key); }
+  function catSbFetch(q, opt) {
+    opt = opt || {};
+    var headers = Object.assign({
+      'apikey': CATALOG_DB.key,
+      'Authorization': 'Bearer ' + CATALOG_DB.key,
+      'Content-Type': 'application/json',
+      'x-partner-pin': CATALOG_DB.pin
+    }, opt.headers || {});
+    return fetch(String(CATALOG_DB.url).replace(/\/+$/, '') + '/rest/v1/' + CATALOG_DB.table + (q || ''), {
+      method: opt.method || 'GET', headers: headers,
+      body: opt.body ? JSON.stringify(opt.body) : undefined
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (x) { throw new Error('supabase ' + r.status + ' ' + String(x).slice(0, 120)); });
+      return r.text().then(function (x) { return x ? JSON.parse(x) : null; });
+    });
+  }
+  function catSyncLabel() {
+    if (CATALOG_SYNC.state === 'on' && CATALOG_SYNC.at) {
+      var d = CATALOG_SYNC.at;
+      var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+      return t('ph.sync.on') + ' · ' + hh + ':' + mm + ' · ' + CATALOG_SYNC.rows;
+    }
+    if (CATALOG_SYNC.state === 'err') return t('ph.sync.err');
+    return t('ph.sync.off');
+  }
+  function pmSyncPaint() {
+    var el = document.getElementById('pmSync');
+    if (!el) return;
+    el.textContent = catSyncLabel();
+    el.style.color = CATALOG_SYNC.state === 'on' ? '#0A7F7D' : (CATALOG_SYNC.state === 'err' ? '#B4573A' : '');
+  }
+  /* Supabase → 화면 : 다른 기기에서 고친 요금·노출을 받아옵니다 */
+  function catalogPull(quiet) {
+    if (!catSbOn()) { CATALOG_SYNC.state = 'off'; pmSyncPaint(); return; }
+    if (state.pm) return;                       /* 편집 중에는 초안을 건드리지 않습니다 */
+    catSbFetch('?select=code,days,nights,price_b2b,price_b2c,is_hidden&order=sort.asc')
+      .then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) { CATALOG_SYNC.state = 'off'; pmSyncPaint(); return; }
+        var st = catalogStore(), byCode = {}, changed = false;
+        catalogAll().forEach(function (x) { if (x.code) byCode[x.code] = x; });
+        rows.forEach(function (r) {
+          var x = byCode[r.code];
+          if (!x) return;
+          var prev = st.ov[x.id] || null;
+          var next = Object.assign({}, prev || {});
+          if (r.price_b2c != null) next.price = Number(r.price_b2c);
+          if (r.price_b2b != null) next.priceB2B = Number(r.price_b2b);
+          if (r.days != null) next.days = r.days;
+          if (r.nights != null) next.nights = r.nights;
+          if (JSON.stringify(prev) !== JSON.stringify(next)) { st.ov[x.id] = next; changed = true; }
+          var at = st.hidden.indexOf(x.id);
+          if (r.is_hidden && at < 0) { st.hidden.push(x.id); changed = true; }
+          if (!r.is_hidden && at >= 0) { st.hidden.splice(at, 1); changed = true; }
+        });
+        CATALOG_SYNC.state = 'on'; CATALOG_SYNC.at = new Date(); CATALOG_SYNC.rows = rows.length;
+        if (changed) {
+          catalogWrite(st); catalogApply();
+          renderView('outbound'); renderView('partner'); renderView('tours'); renderView('quote');
+        }
+        pmSyncPaint();
+        if (!quiet && changed) toast(t('ph.sync.on'));
+      })
+      .catch(function (e) { CATALOG_SYNC.state = 'err'; pmSyncPaint(); console.warn('[catalog] pull', e.message); });
+  }
+  /* 화면 → Supabase : 저장한 상품 한 줄을 올립니다(없으면 새로 만듦) */
+  function catalogPush(id, quiet) {
+    if (!catSbOn()) return;
+    var x = findCatalog(id);
+    if (!x || !x.code) return;
+    var o = catalogOv(id) || {};
+    var body = {
+      code: x.code,
+      title_ko: String(o.title || x.titleOv || tourTitle(x) || x.code).slice(0, 200),
+      days: o.days != null ? o.days : (x.days || null),
+      nights: o.nights != null ? o.nights : (x.nights != null ? x.nights : null),
+      price_b2c: Math.round(o.price != null ? o.price : (x.price || 0)),
+      price_b2b: (o.priceB2B != null ? Math.round(o.priceB2B) : (x.priceB2B ? Math.round(x.priceB2B) : null)),
+      is_hidden: catalogIsHidden(id)
+    };
+    catSbFetch('?code=eq.' + encodeURIComponent(x.code), { method: 'PATCH', body: body, headers: { 'Prefer': 'return=representation' } })
+      .then(function (rows) {
+        if (Array.isArray(rows) && rows.length) return rows;
+        var ins = Object.assign({ site: 'members', is_active: true, sort: 500, region: x.region || null, currency: 'KRW' }, body);
+        return catSbFetch('', { method: 'POST', body: ins, headers: { 'Prefer': 'return=representation' } });
+      })
+      .then(function () {
+        CATALOG_SYNC.state = 'on'; CATALOG_SYNC.at = new Date(); pmSyncPaint();
+        if (!quiet) toast(t('ph.sync.push'));
+      })
+      .catch(function (e) {
+        CATALOG_SYNC.state = 'err'; pmSyncPaint();
+        console.warn('[catalog] push', e.message);
+      });
+  }
+  /* 시작: 한 번 받아오고, Realtime(안 되면 30초 확인)으로 계속 맞춥니다 */
+  var catPoll = null;
+  function catalogSbBoot() {
+    if (!catSbOn()) { pmSyncPaint(); return; }
+    catalogPull(true);
+    try {
+      var ref = String(CATALOG_DB.url).replace(/^https?:\/\//, '').split('.')[0];
+      var ws = new WebSocket('wss://' + ref + '.supabase.co/realtime/v1/websocket?apikey=' + encodeURIComponent(CATALOG_DB.key) + '&vsn=1.0.0');
+      var n = 0, hb = null, tmr = null;
+      ws.onopen = function () {
+        ws.send(JSON.stringify({ topic: 'realtime:public:products', event: 'phx_join', ref: String(++n),
+          payload: { config: { postgres_changes: [{ event: '*', schema: 'public', table: 'products' }] } } }));
+      };
+      ws.onmessage = function (ev) {
+        var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+        if (m.event === 'phx_reply' && m.payload && m.payload.status === 'ok' && !hb) {
+          hb = setInterval(function () { try { ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++n) })); } catch (e) {} }, 25000);
+        }
+        if (m.event === 'postgres_changes') {
+          clearTimeout(tmr);
+          tmr = setTimeout(function () { catalogPull(true); }, 900);
+        }
+      };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    } catch (e) { /* WebSocket 이 없으면 30초 확인만 */ }
+    catPoll = setInterval(function () { if (!document.hidden && !state.pm) catalogPull(true); }, 30000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !state.pm) catalogPull(true); });
+  }
+
+  /* ------------------------------------------------ Klook 제휴 (입장권·액티비티)
+     Travelpayouts 마커 605860. 대시보드에서 Klook 프로그램 id(p=)를 받아
+     KLOOK.program 에 넣는 순간 이 사이트의 모든 Klook 버튼이 제휴 링크가 됩니다.
+     그 전에는 klook.com 으로 곧바로 열리고, 클릭 집계는 사이트에 실린
+     Travelpayouts Drive 스크립트가 맡습니다. */
+  var KLOOK = {
+    brand: 'Klook',
+    program: '',                        /* ← Travelpayouts Klook 프로그램 id (p=...) */
+    search: { ko: 'https://www.klook.com/ko/search/result/?query=', en: 'https://www.klook.com/en/search/result/?query=' },
+    home: 'https://www.klook.com/'
+  };
+  function klookAff(url) {
+    if (!KLOOK.program) return url;
+    return 'https://tp.media/r?marker=' + encodeURIComponent((PARTNER && PARTNER.marker) || '') +
+      '&p=' + encodeURIComponent(KLOOK.program) + '&u=' + encodeURIComponent(url);
+  }
+  function klookSearchUrl(q) {
+    var ko = (typeof state !== 'undefined' && state.lang === 'ko');
+    var query = String(q || '').trim() ||
+      ((typeof state !== 'undefined' && state.sp && state.sp.tk && state.sp.tk.q) || '').trim() ||
+      (ko ? '서울 투어' : 'Seoul tours');
+    return klookAff((ko ? KLOOK.search.ko : KLOOK.search.en) + encodeURIComponent(query));
   }
 
   /* ---- the master list inside #partner ---- */
@@ -9912,6 +10082,7 @@ var GENIE_AI_CONFIG = {
     return '<div class="pcard pcard-master" id="pMasterCard"><div class="pcard-h"><span class="pnum">' + ic.ticket + '</span>' +
       '<div class="pt"><b>' + t('ph.m.title') + '</b><small>' + t('ph.m.sub') + '</small></div></div>' +
       '<div class="pm-list">' + (rows || '<div class="pempty">' + t('ph.m.empty') + '</div>') + '</div>' +
+      '<p class="form-note" id="pmSync" style="margin:2px 0 8px">' + catSyncLabel() + '</p>' +
       '<p class="form-note">' + t('ph.m.demoNote') + '</p></div>';
   }
 
@@ -10037,6 +10208,7 @@ var GENIE_AI_CONFIG = {
     hideModal();
     renderView('outbound'); renderView('partner'); renderView('tours'); renderView('quote');
     toast(t('ph.m.saved'));
+    catalogPush(d.id);
   }
 
   function pNum(v) {
@@ -11503,6 +11675,8 @@ var GENIE_AI_CONFIG = {
       klFilterRow() +
       '<a class="sp-go" data-sp-go="tickets" href="' + esc(spTargets().tickets) + '" target="_blank" rel="noopener sponsored" data-act="sp-run" data-tab="tickets">' +
       ic.ticket + '<span>' + t('sp.tk.open') + '</span></a>' +
+      '<div class="sp-links"><a class="sp-link" href="' + esc(klookSearchUrl(tk.q)) + '" target="_blank" rel="noopener sponsored">' +
+      ic.ticket + '<span>' + t('sp.tk.klook') + '</span></a></div>' +
       extBar() +
       '<p class="sp-note">' + (klActive().length ? t('mrt.kl.count', { n: list.length }) : t('sp.tk.results', { n: list.length })) + '</p>' +
       (list.length ? '<div class="grid">' + cards + '</div>' +
@@ -11903,11 +12077,6 @@ var GENIE_AI_CONFIG = {
     if (!act.length) return true;
     var tags = tourKl(x);
     return act.every(function (k) { return tags.indexOf(k) >= 0; });
-  }
-  function klookSearchUrl() {
-    var q = (state.sp.tk.q || '').trim() || (state.lang === 'ko' ? '서울 투어' : 'Seoul tours');
-    return (state.lang === 'ko' ? 'https://www.klook.com/ko/search/result/?query='
-      : 'https://www.klook.com/en/search/result/?query=') + encodeURIComponent(q);
   }
   function mrtSearchUrl() {
     var q = (state.sp.tk.q || '').trim() || '서울 투어';
@@ -24180,6 +24349,7 @@ var GENIE_AI_CONFIG = {
     });
     window.addEventListener('offline', function () { toast(t('pwa.offline')); });
     lvPull();   // Supabase sync when SUPABASE_CONFIG is filled in; no-op on localStorage
+    catalogSbBoot();   // 상품 마스터(요금 두 칸) ↔ Supabase 동기화
     if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
       try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () { /* offline copy */ }); } catch (e2) { /* no SW */ }
     }
