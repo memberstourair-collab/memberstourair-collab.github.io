@@ -7184,6 +7184,7 @@ var GENIE_AI_CONFIG = {
     var legs = multi ? spLegs() : [];
     var badLeg = multi ? spLegBad(legs) : -1;
     var list = (multi || state.f.from === state.f.to) ? [] : flights();
+    var allCount = list.length;
     if (state.f.nonstop) list = list.filter(function (f) { return !Number(f.stops); });
     var liveQ = !multi && LIVE_F.q === flightKeyQ();
     var loading = liveQ && LIVE_F.loading;
@@ -7234,7 +7235,7 @@ var GENIE_AI_CONFIG = {
       liveCard('flights') +
       '<div class="results-head"><div><h3>' + (multi
         ? esc(t('sp.fl.multi')) + ' · ' + legs.length + ' / ' + SP_LEGS_MAX
-        : t('flights.resultsTitle', { count: list.length })) + '</h3>' +
+        : t('flights.resultsTitle', { count: allCount })) + '</h3>' +
       '<div class="sub">' + (multi
         ? esc(spLegChain(legs)) + ' · ' + t('sp.fl.multiTotal') + ' ' + money(spMultiFare(legs))
         : state.f.from + ' → ' + state.f.to + ' · ' + fmtDate(state.f.depart) +
