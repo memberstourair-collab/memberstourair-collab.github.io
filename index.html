@@ -9975,17 +9975,19 @@ var GENIE_AI_CONFIG = {
     var o = catalogOv(id) || {};
     var body = {
       code: x.code,
-      title_ko: String(o.title || x.titleOv || tourTitle(x) || x.code).slice(0, 200),
       days: o.days != null ? o.days : (x.days || null),
       nights: o.nights != null ? o.nights : (x.nights != null ? x.nights : null),
       price_b2c: Math.round(o.price != null ? o.price : (x.price || 0)),
       price_b2b: (o.priceB2B != null ? Math.round(o.priceB2B) : (x.priceB2B ? Math.round(x.priceB2B) : null)),
       is_hidden: catalogIsHidden(id)
     };
+    /* 제목은 대표님이 직접 고쳤을 때만 보냅니다(다른 언어 제목을 덮어쓰지 않도록) */
+    if (o.title) body.title_ko = String(o.title).slice(0, 200);
     catSbFetch('?code=eq.' + encodeURIComponent(x.code), { method: 'PATCH', body: body, headers: { 'Prefer': 'return=representation' } })
       .then(function (rows) {
         if (Array.isArray(rows) && rows.length) return rows;
         var ins = Object.assign({ site: 'members', is_active: true, sort: 500, region: x.region || null, currency: 'KRW' }, body);
+        ins.title_ko = body.title_ko || String(x.titleKo || x.title || tourTitle(x) || x.code).slice(0, 200);
         return catSbFetch('', { method: 'POST', body: ins, headers: { 'Prefer': 'return=representation' } });
       })
       .then(function () {
