@@ -19026,13 +19026,15 @@ var GENIE_AI_CONFIG = {
        ② #quote → live strip on the builder: 실시간 견적 · 단체 문의 현황
           masked recent enquiries; a submitted quote drops in at the top.
        ③ #docs → collapsible card: 여권 명단 자동 정리(OCR)
-          paste the two MRZ lines (or type a traveller in) and the group
-          list, CSV and Excel-ready copy build themselves.
+          photograph the passport page — genie-worker Vision reads the MRZ and
+          fills the traveller in — or paste the two MRZ lines / type one in;
+          the group list, CSV and Excel-ready copy build themselves.
 
      Everything stays in this browser: listings, enquiries and the passport
-     list live in localStorage under mta_b2bq_v1. Real-time sharing to every
-     member agency and passport-photo reading (genie-worker Vision) are dated
-     to 2 December and every screen says so.
+     list live in localStorage under mta_b2bq_v1. Passport photos are read by
+     genie-worker Vision (OpenAI) and are sent encrypted only while reading —
+     nothing is stored. Real-time sharing to every member agency is still to
+     come and those screens say so.
      ================================================================== */
   var BQ_KEY = 'mta_b2bq_v1';
   var BQ = null;
