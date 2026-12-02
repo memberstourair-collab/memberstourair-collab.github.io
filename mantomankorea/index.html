@@ -701,8 +701,10 @@ function finishBooking(b) {
     '<div class="sum"><span>예상 금액(1인 ' + money((b.amount || 0) / (b.pax || 1)) + '원)</span><b>' + money(b.amount) + '원</b></div>' +
     '<button class="btn btn-primary btn-full" data-act="mybookings">내 예약에서 확인</button>' +
     '<div style="height:8px"></div>' +
-    '<a class="btn btn-line btn-full" href="https://open.kakao.com/o/sEjQ0z8f" target="_blank" rel="noopener">카카오톡으로 바로 문의</a>' +
-    '<p class="note">카카오톡 채널이 열리지 않으면 070-7547-5947 로 전화 주세요.</p></div>';
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+    '<a class="btn btn-line btn-full" href="tel:+827075475947">전화 상담</a>' +
+    '<a class="btn btn-line btn-full" href="mailto:memberstour@kakao.com?subject=' + encodeURIComponent('[맨투맨] 예약 문의 ' + b.code) + '">메일 보내기</a></div>' +
+    '<p class="note">070-7547-5947 · memberstour@kakao.com · 영업시간 외에는 다음 날 오전에 연락드립니다.</p></div>';
   showSheet(html);
 }
 
@@ -968,7 +970,7 @@ function boot() {
   renderChips();
   renderGrid();
   var sel = $('#fRegion');
-  sel.innerHTML = REGIONS.filter(function (r) { return r[0] !== 'all'; }).map(function (r) { return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('');
+  sel.innerHTML = '<option value="all">전체 지역</option>' + REGIONS.filter(function (r) { return r[0] !== 'all'; }).map(function (r) { return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('');
   sel.addEventListener('change', function () { state.region = sel.value; renderAll(); });
   $('#quickChips').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
