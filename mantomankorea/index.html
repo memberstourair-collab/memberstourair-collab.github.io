@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>맨투맨코리아 | 여행은 여기 다 있다</title>
+<meta name="description" content="사람과 사람을 이어주는 매칭 여행, 맨투맨코리아. 해외여행·골프·단체 맞춤까지 한 곳에서. 항공·호텔·입장권 실시간 예약.">
+<meta name="theme-color" content="#0FA3A0">
+<meta property="og:title" content="맨투맨코리아 — 여행은 여기 다 있다">
+<meta property="og:description" content="사람과 사람을 이어주는 매칭 여행 · 새로운 만남, 설레는 만남">
+<meta property="og:image" content="https://mantomankorea.com/images/og-cover.jpg">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="preconnect" href="https://bbrdnbmhdpkxvzoqtbjs.supabase.co" crossorigin>
+<style>
+:root{
+  --ivory:#FFFCF5; --paper:#FFFFFF; --sand:#F7F1E4;
+  --ink:#123230; --ink2:#3D5A57; --muted:#7C918E;
+  --teal:#0FA3A0; --teal-deep:#0A7F7D; --teal-soft:#E6F7F4; --teal-line:#CFEBE7;
+  --sun:#F4A32B; --line:#E9EFEA;
+  --shadow:0 10px 30px rgba(18,50,48,.08); --shadow-lg:0 22px 60px rgba(18,50,48,.16);
+  --r:20px; --r-sm:14px; --max:1120px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--ivory); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(76px + var(--safe-b));
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+.sec{padding:34px 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-h h2{margin:0;font-size:21px;letter-spacing:-.03em}
+.sec-h p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.sec-h .more{font-size:13px;color:var(--teal-deep);font-weight:700;white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,252,245,.92);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:34px;height:34px;object-fit:contain}
+.brand b{font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+.brand span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-top:-2px}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.lang{display:flex;border:1px solid var(--teal-line);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{padding:6px 10px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.lang button.on{background:var(--teal);color:#fff}
+.ghost{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--teal-line);background:#fff;color:var(--teal-deep);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:30px 0 10px}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto -20%;height:520px;
+  background:radial-gradient(60% 60% at 20% 30%,rgba(15,163,160,.16),transparent 70%),
+             radial-gradient(50% 50% at 85% 10%,rgba(244,163,43,.14),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;gap:24px}
+.kicker{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--teal-line);
+  border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;color:var(--teal-deep);letter-spacing:.02em}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--teal);display:block}
+.hero h1{margin:14px 0 0;font-size:clamp(30px,7.6vw,52px);line-height:1.14;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;position:relative;white-space:nowrap}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:10px;z-index:-1;border-radius:3px;background:rgba(15,163,160,.18)}
+.hero .lead{margin:14px 0 0;font-size:14.5px;color:var(--ink2);max-width:44ch}
+.hero .lead b{color:var(--teal-deep)}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:96px 96px;gap:8px}
+.hero-art img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:var(--shadow)}
+.hero-art img:first-child{grid-row:span 2;height:100%}
+.search{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px}
+.search-row{display:flex;gap:8px;align-items:center}
+.search select,.search input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:14px;background:#fff;color:var(--ink);min-width:0}
+.search select{flex:1.1}.search input{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:800;border-radius:999px;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(180deg,#12AFAB,#0B8F8C);color:#fff;box-shadow:0 10px 22px rgba(11,143,140,.28);padding:0 20px;height:48px;font-size:15px}
+.btn-primary:disabled{opacity:.55;box-shadow:none}
+.btn-light{background:var(--teal-soft);color:var(--teal-deep);height:44px;padding:0 16px;font-size:13.5px}
+.btn-line{background:#fff;border:1px solid var(--teal-line);color:var(--teal-deep);height:44px;padding:0 16px;font-size:13.5px}
+.btn-full{width:100%}
+.mini-search{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mini-search button{font-size:12px;font-weight:700;color:var(--ink2);background:var(--sand);border-radius:999px;padding:7px 12px}
+.mini-search button.on{background:var(--teal);color:#fff}
+
+/* ---------- trust ---------- */
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.trust div{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--ink2);font-weight:600}
+.trust b{color:var(--teal-deep)}
+
+/* ---------- channels ---------- */
+.channels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ch{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px;box-shadow:0 6px 18px rgba(18,50,48,.05);display:flex;flex-direction:column;gap:8px;min-height:132px}
+.ch:active{transform:scale(.99)}
+.ch .ico{width:38px;height:38px;border-radius:12px;background:var(--teal-soft);display:grid;place-items:center;font-size:19px}
+.ch b{font-size:15px;letter-spacing:-.02em}
+.ch small{font-size:11.8px;color:var(--muted);line-height:1.45;display:block}
+.ch .go{margin-top:auto;font-size:11.5px;font-weight:800;color:var(--teal-deep)}
+.ch .tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;color:#8A6A16;background:#FFF3D6;border-radius:999px;padding:3px 8px}
+
+/* ---------- products ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font-size:12.5px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px rgba(18,50,48,.05);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .ph .badge{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;color:var(--teal-deep)}
+.card .bd{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .rg{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.card h3{margin:0;font-size:14px;line-height:1.32;letter-spacing:-.03em;word-break:keep-all}
+.card .meta{font-size:11.5px;color:var(--muted)}
+.card .pr{margin-top:auto;display:flex;align-items:baseline;gap:5px;padding-top:4px}
+.card .pr b{font-size:17px;letter-spacing:-.04em}
+.card .pr small{font-size:10.5px;color:var(--muted)}
+.card .cta{margin-top:8px;height:38px;border-radius:11px;background:var(--teal-soft);color:var(--teal-deep);font-size:12.5px;font-weight:800;display:grid;place-items:center}
+
+/* ---------- talk ---------- */
+.talk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.talk-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.talk-top b{font-size:14px}
+.talk-top .live{font-size:10px;font-weight:800;color:#0A7F7D;background:var(--teal-soft);border-radius:999px;padding:3px 8px}
+.msgs{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.msg{display:flex;gap:8px}
+.msg .av{width:28px;height:28px;flex:none;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);font-size:11px;font-weight:800;display:grid;place-items:center}
+.msg .t{font-size:12.8px;line-height:1.45;background:var(--ivory);border-radius:12px;padding:7px 11px;max-width:82%}
+.msg .t b{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:1px}
+.talk-form{display:flex;gap:6px;margin-top:10px}
+.talk-form input{flex:1;height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:13.5px;min-width:0}
+.talk-form button{width:44px;height:42px;border-radius:12px;background:var(--teal);color:#fff;font-size:17px}
+
+/* ---------- partner / promise ---------- */
+.partner{background:linear-gradient(160deg,#0B3B3A,#0A2A29);color:#fff;border-radius:26px;padding:26px 22px;position:relative;overflow:hidden}
+.partner:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(15,163,160,.55),transparent 65%)}
+.partner h2{margin:0;font-size:22px;letter-spacing:-.04em}
+.partner p{margin:8px 0 0;font-size:13.5px;color:#B9D6D2;max-width:52ch}
+.steps{display:grid;gap:8px;margin:16px 0 18px}
+.step{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 13px}
+.step i{width:22px;height:22px;flex:none;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;font-style:normal}
+.step b{font-size:13px;display:block}
+.step small{font-size:11.5px;color:#A8C8C4}
+.partner .btn-primary{background:#fff;color:#0A2A29;box-shadow:none}
+
+/* ---------- footer ---------- */
+footer{background:#fff;border-top:1px solid var(--line);margin-top:10px;padding:26px 0 30px;font-size:12px;color:var(--muted)}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-brand img{width:40px;height:40px;object-fit:contain;opacity:.95}
+.foot-brand b{display:block;font-size:13.5px;color:var(--ink)}
+.foot-brand span{font-size:11px;color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.foot-links a{font-size:12px;color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+.foot-note{font-size:11px;line-height:1.7;color:#98A8A5;margin-top:10px}
+.disclosure{background:var(--ivory);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:11px;color:var(--ink2);margin-top:12px}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 0 calc(6px + var(--safe-b))}
+.tabbar .wrap{display:flex;justify-content:space-between;max-width:520px}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:10.5px;font-weight:700;color:var(--muted)}
+.tab.on{color:var(--teal-deep)}
+.tab span{font-size:19px;line-height:1}
+
+/* ---------- sheet / modal ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(10,30,28,.42);backdrop-filter:blur(2px)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--paper);
+  border-radius:24px 24px 0 0;box-shadow:var(--shadow-lg);animation:up .26s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(18px + var(--safe-b))}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .close{position:absolute;right:14px;top:12px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:16px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.sheet .hero-img{width:100%;height:190px;object-fit:cover;background:var(--sand)}
+.sheet .body{padding:16px 18px 4px}
+.sheet h3{margin:0 0 6px;font-size:20px;letter-spacing:-.035em;line-height:1.3}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.pill{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--sand);border-radius:999px;padding:5px 10px}
+.price-box{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:6px 0 14px}
+.price-box b{font-size:25px;letter-spacing:-.05em}
+.price-box small{font-size:11.5px;color:var(--muted);display:block;font-weight:600}
+h4.s{font-size:13px;margin:16px 0 6px;letter-spacing:-.02em}
+ul.list{margin:0;padding-left:0;list-style:none;font-size:13px;color:var(--ink2)}
+ul.list li{position:relative;padding-left:16px;margin:5px 0;line-height:1.5}
+ul.list li:before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+.form{display:grid;gap:9px;margin-top:6px}
+.form label{font-size:11.5px;font-weight:800;color:var(--ink2);display:block;margin-bottom:3px}
+.form input,.form select,.form textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:14px;background:#fff;color:var(--ink)}
+.form textarea{height:74px;padding:10px 12px;resize:vertical}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.ok-box{background:var(--teal-soft);border:1px solid var(--teal-line);border-radius:14px;padding:14px;margin:12px 0}
+.ok-box b{font-size:15px;color:var(--teal-deep)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:800;letter-spacing:.06em;background:#fff;border-radius:10px;padding:8px 12px;display:inline-block;margin-top:6px;border:1px solid var(--teal-line)}
+.tabs{display:flex;gap:6px;padding:14px 18px 0}
+.tabs button{flex:1;height:38px;border-radius:11px;background:var(--sand);font-size:12.5px;font-weight:800;color:var(--ink2)}
+.tabs button.on{background:var(--ink);color:#fff}
+.exp{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.exp small{color:var(--muted);font-size:11px}
+.sum{display:flex;justify-content:space-between;align-items:center;background:var(--ivory);border-radius:12px;padding:11px 13px;margin:12px 0;font-size:13px}
+.sum b{font-size:16px;color:var(--teal-deep)}
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translate(-50%,16px);background:#123230;color:#fff;font-size:13px;font-weight:700;
+  padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- desktop ---------- */
+@media(min-width:760px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+  .hero-art{grid-template-rows:130px 130px}
+  .channels{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .trust{grid-template-columns:repeat(4,1fr)}
+  .search-row{gap:10px}
+  .sheet{display:none}
+  .sheet.open{display:flex;align-items:center;justify-content:center}
+  .sheet .panel{position:relative;inset:auto;width:min(720px,94vw);max-height:88vh;border-radius:24px}
+  .sheet .hero-img{height:240px}
+  .tabbar{display:none}
+  body{padding-bottom:0}
+}
+@media(min-width:1040px){ .grid{grid-template-columns:repeat(4,1fr)} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="맨투맨코리아 홈">
+      <img src="images/logo-mark.png" alt="맨투맨코리아 로고">
+      <div><b>맨투맨코리아</b><span>MAN TO MAN · TRAVEL</span></div>
+    </a>
+    <div class="top-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="ko" class="on">한국어</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="ghost" data-act="mybookings">내 예약</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i> 사람과 사람을 이어주는 매칭 여행</span>
+        <h1>여행은<br><em>여기 다 있다!</em></h1>
+        <p class="lead">새로운 만남, 설레는 만남. <b>맨투맨</b>이 항공·호텔·입장권부터 단체 맞춤 일정까지 한 번에 준비합니다.</p>
+
+        <div class="search">
+          <div class="search-row">
+            <select id="fRegion" aria-label="여행 지역"></select>
+            <input id="fMonth" type="month" aria-label="출발 월">
+            <button class="btn btn-primary" data-act="search" aria-label="상품 검색">검색</button>
+          </div>
+          <div class="mini-search" id="quickChips">
+            <button data-q="all" class="on">전체</button>
+            <button data-q="japan">일본</button>
+            <button data-q="vietnam">베트남</button>
+            <button data-q="china">중국</button>
+            <button data-q="thailand">태국</button>
+            <button data-q="europe">유럽</button>
+            <button data-q="golf">골프</button>
+          </div>
+        </div>
+
+        <div class="trust">
+          <div><b>7개 국어</b> 응대</div>
+          <div><b>24시간</b> 카톡 상담</div>
+          <div><b>실시간</b> 항공·호텔</div>
+          <div><b>안전</b> 예약·환불 규정</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="images/hero-seoul.webp" alt="">
+        <img src="images/outbound-kyushu.webp" alt="">
+        <img src="images/outbound-danang.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="channels">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><h2 data-i18n="ch.title">한 번에 예약</h2><p data-i18n="ch.sub">항공·호텔·입장권을 파트너 최저가로</p></div>
+      </div>
+      <div class="channels" id="channelsGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><h2 data-i18n="pr.title">지금 인기 있는 여행</h2><p data-i18n="pr.sub">1인 기준 판매가 · 출발일과 인원에 따라 달라질 수 있어요</p></div>
+        <a class="more" href="#products" data-act="all">전체 보기 →</a>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note" id="gridNote"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="talk">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><h2 data-i18n="tk.title">맨투맨 여행 톡</h2><p data-i18n="tk.sub">여행자와 현지 담당자가 7개 국어로 이야기해요</p></div>
+        <span class="more" id="talkState">연결 중…</span>
+      </div>
+      <div class="talk">
+        <div class="talk-top"><b># 여행 라운지</b><span class="live">LIVE</span></div>
+        <div class="msgs" id="msgs"></div>
+        <form class="talk-form" id="talkForm">
+          <input id="talkName" placeholder="이름" aria-label="이름" maxlength="20" autocomplete="nickname">
+          <input id="talkBody" placeholder="궁금한 것을 남겨 주세요" aria-label="메시지" maxlength="300" autocomplete="off">
+          <button type="submit" aria-label="보내기">↑</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="partner">
+    <div class="wrap">
+      <div class="partner">
+        <h2>나도 여행사다</h2>
+        <p>1인 창업부터 소규모 여행사까지. 맨투맨과 손잡으면 내 이름·내 로고로 여행을 팔 수 있습니다. 상품·문서·정산까지 함께 갑니다.</p>
+        <div class="steps">
+          <div class="step"><i>1</i><div><b>내 여행사 만들기</b><small>로고·상품명만 정하면 홈페이지가 생깁니다</small></div></div>
+          <div class="step"><i>2</i><div><b>멤버스투어 상품 연동</b><small>검증된 상품과 요금을 그대로 받아 씁니다</small></div></div>
+          <div class="step"><i>3</i><div><b>예약·정산 자동</b><small>예약서·일정표·정산서까지 한 번에</small></div></div>
+        </div>
+        <button class="btn btn-primary btn-full" data-act="partner-inquiry">여행사 분양 문의하기</button>
+        <p class="note" style="color:#8FB3AF">세상에 하나만 있는 상생 어플 · 문의 memberstour@kakao.com</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <img src="images/mantoman-logo.png" alt="MAN TO MAN">
+      <div><b>맨투맨코리아 · MAN TO MAN</b><span>여행은 여기 다 있다 · 사람과 사람을 잇는 여행</span></div>
+    </div>
+    <div class="foot-links">
+      <a href="#" data-act="inquiry">문의하기</a>
+      <a href="#" data-act="mybookings">내 예약</a>
+      <a href="#partner">여행사 분양</a>
+      <a href="https://memberstourkorea.com" target="_blank" rel="noopener">멤버스투어 B2B</a>
+    </div>
+    <div>운영: 멤버스투어 · 사업자등록번호 209-06-64087 · 대표 이승우</div>
+    <div>서울특별시 중구 세종대로21길 49, 오양수산빌딩 별관 317호 · Tel 070-7547-5947 · memberstour@kakao.com</div>
+    <div class="disclosure">이 사이트의 항공·호텔·입장권 예약 버튼은 제휴 링크입니다. 예약 시 맨투맨코리아에 소정의 수수료가 지급되며, 손님이 내는 금액은 같습니다.</div>
+    <p class="foot-note">© 2026 MAN TO MAN Korea. 상품 요금·일정은 예시이며, 실제 확정 요금은 예약 상담에서 안내합니다.</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="주요 메뉴">
+  <a class="tab on" href="#"><span>🏠</span>홈</a>
+  <a class="tab" href="#products"><span>🧳</span>상품</a>
+  <a class="tab" href="#channels"><span>✈️</span>항공·호텔</a>
+  <a class="tab" href="#" data-act="mybookings"><span>🎫</span>내 예약</a>
+  <a class="tab" href="#" data-act="inquiry"><span>💬</span>문의</a>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="dim" data-act="close-sheet"></div><div class="panel" id="panel"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ============================================================================
+   맨투맨코리아 B2C — 2026-12-02
+   · 가격은 오직 B2C 판매가(price_b2c)만 씁니다. B2B 입금가는 이 사이트에 없습니다.
+   · Supabase(products·bookings·inquiries·multitalk_messages·group_expenses)와
+     연결되고, 테이블이 아직 없으면 내장 기본 상품으로 조용히 동작합니다.
+   ========================================================================== */
+window.__MM_ERR = [];
+window.addEventListener('error', function (e) { window.__MM_ERR.push(String(e.message || e.type)); });
+
+var DB = {
+  url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co',   /* publishable key 만 사용 (공개 가능) */
+  key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT'
+};
+
+/* ---- 제휴(어필리에이트) ------------------------------------------------
+   Travelpayouts marker 605860 · Trip.com 프로그램 8626.
+   Booking.com · Klook 은 같은 마커의 Drive 스크립트가 자동으로 붙입니다. */
+var AFF = {
+  marker: '605860',
+  trip: '8626',
+  hotels: 'https://www.trip.com/hotels/list',
+  flights: 'https://www.trip.com/flights/',
+  activities: 'https://www.trip.com/things-to-do/',
+  booking: 'https://www.booking.com/searchresults.ko.html',
+  klook: 'https://www.klook.com/ko/search/result/'
+};
+function tp(program, target) {
+  return 'https://tp.media/r?marker=' + encodeURIComponent(AFF.marker) +
+    '&p=' + encodeURIComponent(program) + '&u=' + encodeURIComponent(target);
+}
+
+/* ---- 내장 상품 (Supabase 가 비어 있을 때 쓰는 기본값) ------------------ */
+var SEED = [
+  {code:'MTA-OB-SAP3',ko:'하노이·사파·판시판 4박5일',en:'Hanoi · Sapa · Fansipan 5D4N',region:'vietnam',days:5,nights:3,price:790000,photo:'images/outbound-danang.webp',badge:'인기',
+   it:['1일차 인천 → 하노이, 호안끼엠 야경','2일차 사파 이동, 카트카트 마을','3일차 판시판 3,143m 케이블카','4일차 사파 계곡 트레킹 후 하노이','5일차 하노이 시내 → 인천'],
+   inc:['왕복 항공','4성급 호텔 3박','판시판 케이블카','한국어 가이드','전 일정 식사'],exc:['개인 경비','가이드·기사 팁','여행자 보험']},
+  {code:'MTA-OB-KIX',ko:'오사카·교토·나라 3박4일',en:'Osaka · Kyoto · Nara 4D3N',region:'japan',days:4,nights:3,price:1290000,photo:'images/outbound-osaka.webp',badge:'',
+   it:['1일차 인천 → 간사이, 도톤보리','2일차 교토 후시미·기온','3일차 나라 사슴공원·오사카성','4일차 쇼핑 후 귀국'],
+   inc:['왕복 항공','3성급 호텔 3박','조식 3회','공항 리무진','한국어 가이드'],exc:['개인 경비','입장료 일부','여행자 보험']},
+  {code:'MTA-OB-KYU4',ko:'규슈 3박4일',en:'Kyushu 4D3N',region:'japan',days:4,nights:3,price:1290000,photo:'images/outbound-kyushu.webp',badge:'',
+   it:['1일차 후쿠오카 야타이','2일차 유후인 온천','3일차 벳부 지옥온천','4일차 텐진 쇼핑 후 귀국'],
+   inc:['왕복 항공','온천 호텔 1박 포함 3박','조식 3회','전용 버스','한국어 가이드'],exc:['개인 경비','온천세','여행자 보험']},
+  {code:'MTA-OB-CTS4',ko:'홋카이도 3박4일',en:'Hokkaido 4D3N',region:'japan',days:4,nights:3,price:1690000,photo:'images/outbound-hokkaido.webp',badge:'',
+   it:['1일차 삿포로 시내','2일차 오타루 운하','3일차 비에이·후라노','4일차 신치토세 귀국'],
+   inc:['왕복 항공','4성급 호텔 3박','조식 3회','전용 버스','한국어 가이드'],exc:['개인 경비','삿포로 맥주박물관 입장료']},
+  {code:'MTA-OB-DAD',ko:'다낭·호이안 3박5일',en:'Da Nang · Hoi An 5D3N',region:'vietnam',days:5,nights:3,price:1090000,photo:'images/outbound-danang.webp',badge:'가성비',
+   it:['1일차 인천 → 다낭, 미케비치','2일차 바나힐 골든브리지','3일차 호이안 야경','4일차 자유 일정','5일차 귀국'],
+   inc:['왕복 항공','리조트 3박','조식 3회','바나힐 입장권','픽업·샌딩'],exc:['개인 경비','마사지·옵션 투어','여행자 보험']},
+  {code:'MTA-OB-DAD5',ko:'다낭 자유여행 3박5일',en:'Da Nang Free & Easy 5D3N',region:'vietnam',days:5,nights:3,price:1190000,photo:'images/outbound-danang.webp',badge:'',
+   it:['항공+호텔만 묶은 자유여행','원하는 일정으로 자유롭게','공항 픽업 포함'],
+   inc:['왕복 항공','4성급 호텔 3박','조식 3회','공항 픽업'],exc:['개인 경비','투어·식사']},
+  {code:'MTA-OB-BKK5',ko:'방콕·파타야 3박5일',en:'Bangkok · Pattaya 5D3N',region:'thailand',days:5,nights:3,price:1090000,photo:'images/outbound-bangkok.webp',badge:'',
+   it:['1일차 방콕 도착','2일차 왕궁·왓포','3일차 파타야','4일차 수상시장·카오산','5일차 귀국'],
+   inc:['왕복 항공','4성급 호텔 3박','조식 3회','전용 버스','한국어 가이드'],exc:['개인 경비','마사지','여행자 보험']},
+  {code:'MTA-OB-TPE4',ko:'타이베이·지우펀 3박4일',en:'Taipei · Jiufen 4D3N',region:'taiwan',days:4,nights:3,price:990000,photo:'images/outbound-taipei.webp',badge:'',
+   it:['1일차 타이베이 야시장','2일차 지우펀·스펀 천등','3일차 101·시먼딩','4일차 귀국'],
+   inc:['왕복 항공','3성급 호텔 3박','조식 3회','지우펀·스펀 투어'],exc:['개인 경비','입장료 일부']},
+  {code:'MTA-OB-HKG4',ko:'홍콩·마카오 3박4일',en:'Hong Kong · Macau 4D3N',region:'china',days:4,nights:3,price:1150000,photo:'images/outbound-hongkong.webp',badge:'',
+   it:['1일차 홍콩 도착, 침사추이','2일차 마카오 당일치기','3일차 빅토리아피크 야경','4일차 귀국'],
+   inc:['왕복 항공','4성급 호텔 3박','마카오 페리 왕복','조식 3회'],exc:['개인 경비','옥토퍼스 카드']},
+  {code:'MTA-OB-HAK3',ko:'하이커우 3박4일',en:'Haikou 4D3N',region:'china',days:4,nights:3,price:742000,photo:'images/outbound-haikou.webp',badge:'직항',
+   it:['1일차 인천 → 하이커우','2일차 해변·온천','3일차 자유 일정','4일차 귀국'],
+   inc:['왕복 항공(HU)','4성급 호텔 3박','조식 3회','공항 픽업'],exc:['개인 경비','골프·옵션']},
+  {code:'MTA-OB-HAK4',ko:'하이커우 4박5일',en:'Haikou 5D4N',region:'china',days:5,nights:4,price:799000,photo:'images/outbound-haikou.webp',badge:'',
+   it:['여유 있게 머무는 하이커우','해변·온천·시내 자유 일정'],
+   inc:['왕복 항공(HU)','4성급 호텔 4박','조식 4회','공항 픽업'],exc:['개인 경비','골프·옵션']},
+  {code:'MTA-OB-EUR10',ko:'동유럽 4개국 8박10일',en:'Eastern Europe 10D8N',region:'europe',days:10,nights:8,price:4290000,photo:'images/outbound-europe.webp',badge:'',
+   it:['프라하 · 부다페스트 · 비엔나 · 잘츠부르크','전 일정 전용 차량과 한국어 가이드'],
+   inc:['왕복 항공','4성급 호텔 8박','조식 8회','전 일정 차량','한국어 가이드'],exc:['개인 경비','팁','여행자 보험']},
+  {code:'MTA-OB-ESP9',ko:'스페인·포르투갈 7박9일',en:'Spain · Portugal 9D7N',region:'europe',days:9,nights:7,price:3890000,photo:'images/outbound-spain.webp',badge:'',
+   it:['바르셀로나 가우디 투어','마드리드 · 톨레도','리스본 · 신트라'],
+   inc:['왕복 항공','4성급 호텔 7박','조식 7회','전 일정 차량','한국어 가이드'],exc:['개인 경비','입장료 일부']},
+  {code:'MTA-OB-SYD6',ko:'시드니 4박6일',en:'Sydney 6D4N',region:'oceania',days:6,nights:4,price:2690000,photo:'images/outbound-sydney.webp',badge:'',
+   it:['오페라하우스 · 하버브리지','블루마운틴','본다이 비치'],
+   inc:['왕복 항공','4성급 호텔 4박','조식 4회','시티 투어'],exc:['개인 경비','선셋 요트']},
+  {code:'MTA-OB-GUM4',ko:'괌 3박4일',en:'Guam 4D3N',region:'oceania',days:4,nights:3,price:1590000,photo:'images/outbound-guam.webp',badge:'가족',
+   it:['리조트 수영장과 해변','쇼핑 아울렛','자유 일정'],
+   inc:['왕복 항공','리조트 3박','조식 3회','공항 픽업'],exc:['개인 경비','액티비티']},
+  {code:'MTA-OB-HNL6',ko:'하와이 4박6일',en:'Hawaii 6D4N',region:'america',days:6,nights:4,price:3290000,photo:'images/outbound-hawaii.webp',badge:'',
+   it:['와이키키 비치','노스쇼어','쇼핑·자유 일정'],
+   inc:['왕복 항공','4성급 호텔 4박','공항 픽업','렌터카 1일'],exc:['개인 경비','리조트 피']},
+  {code:'MTA-GF09',ko:'제주 골프 2박3일',en:'Jeju Golf 3D2N',region:'jeju',days:3,nights:2,price:849000,photo:'images/golf-jeju-3.webp',badge:'골프',
+   it:['36홀 라운드','리조트 2박','카트·캐디 포함'],
+   inc:['36홀 그린피','리조트 2박','카트·캐디','왕복 항공'],exc:['클럽 하우스 식사','개인 경비']},
+  {code:'MTA-GF16',ko:'가고시마 골프 3박4일',en:'Kagoshima Golf 4D3N',region:'japan',days:4,nights:3,price:1390000,photo:'images/golf-kagoshima.webp',badge:'골프',
+   it:['사쿠라지마 뷰 36홀','4성급 호텔 3박','전용 차량'],
+   inc:['36홀 그린피','4성급 호텔 3박','전용 차량','왕복 항공'],exc:['식사','개인 경비']}
+];
+
+var PRODUCTS = SEED.slice();
+var REGIONS = [
+  ['all','전체'],['japan','일본'],['vietnam','베트남'],['china','중국'],['thailand','태국'],
+  ['taiwan','대만'],['europe','유럽'],['oceania','남태평양'],['america','미주'],['jeju','제주']
+];
+var L = {
+  ko:{'ch.title':'한 번에 예약','ch.sub':'항공·호텔·입장권을 파트너 최저가로','pr.title':'지금 인기 있는 여행','pr.sub':'1인 기준 판매가 · 출발일과 인원에 따라 달라질 수 있어요',
+      'tk.title':'맨투맨 여행 톡','tk.sub':'여행자와 현지 담당자가 7개 국어로 이야기해요',
+      'book':'예약 문의','from':'1인 기준','days':'{d}일','noRes':'해당 지역 상품이 곧 올라옵니다. 문의 주시면 맞춰 드려요.','all':'전체 상품 {n}개'},
+  en:{'ch.title':'Book it all at once','ch.sub':'Flights · hotels · tickets at partner rates','pr.title':'Popular right now','pr.sub':'Per-person selling price. Final price depends on date and party size',
+      'tk.title':'MAN TO MAN Travel Talk','tk.sub':'Travellers and local staff, seven languages',
+      'book':'Request','from':'per person','days':'{d} days','noRes':'No product in this region yet — ask us and we will tailor one.','all':'{n} products'}
+};
+var lang = localStorage.getItem('mm_lang') || 'ko';
+function t(k, v) { var s = (L[lang] && L[lang][k]) || (L.ko[k] || k); return String(s).replace(/\{(\w+)\}/g, function (_, kk) { return v && v[kk] != null ? v[kk] : ''; }); }
+
+/* ---- helpers ------------------------------------------------------------ */
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+function money(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+function won(n) { return money(n) + '원'; }
+function regionName(r) { for (var i = 0; i < REGIONS.length; i++) if (REGIONS[i][0] === r) return REGIONS[i][1]; return r || ''; }
+function todayISO() { var d = new Date(); return d.toISOString().slice(0, 10); }
+function toast(msg) { var el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+function save(k, v) { try { localStorage.setItem('mm_' + k, JSON.stringify(v)); } catch (e) {} }
+function load(k, d) { try { var v = localStorage.getItem('mm_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function bookingCode() {
+  var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+  var s = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '';
+  for (var i = 0; i < 4; i++) r += s[Math.floor(Math.random() * s.length)];
+  return 'MM-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + r;
+}
+
+/* ---- Supabase REST ------------------------------------------------------ */
+var sbState = 'off';
+function sbOn() { return !!(DB.url && DB.key); }
+function sbFetch(path, opt) {
+  opt = opt || {};
+  var headers = Object.assign({
+    'apikey': DB.key,
+    'Authorization': 'Bearer ' + DB.key,
+    'Content-Type': 'application/json'
+  }, opt.headers || {});
+  return fetch(DB.url.replace(/\/$/, '') + '/rest/v1/' + path, {
+    method: opt.method || 'GET',
+    headers: headers,
+    body: opt.body ? JSON.stringify(opt.body) : undefined
+  }).then(function (r) {
+    if (!r.ok) { return r.text().then(function (x) { throw new Error('supabase ' + r.status + ' ' + x.slice(0, 120)); }); }
+    if (opt.method === 'POST' || opt.method === 'PATCH') { return r.text().then(function (x) { return x ? JSON.parse(x) : null; }); }
+    return r.json();
+  });
+}
+
+/* 상품 — 테이블이 있으면 Supabase 행이 내장 상품을 덮어씁니다 */
+function loadProducts() {
+  if (!sbOn()) return Promise.resolve();
+  return sbFetch('products?select=code,title_ko,title_en,summary_ko,region,days,nights,price_b2c,photo,itinerary,includes,excludes,badge,sort&is_active=eq.true&is_hidden=eq.false&site=in.(both,mantoman)&order=sort.asc', { headers: { 'Accept': 'application/json' } })
+    .then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) { sbState = 'empty'; return; }
+      var byCode = {};
+      SEED.forEach(function (p) { byCode[p.code] = p; });
+      var out = [], seen = {};
+      rows.forEach(function (r) {
+        var base = byCode[r.code] || { code: r.code, it: [], inc: [], exc: [] };
+        seen[r.code] = 1;
+        var it = Array.isArray(r.itinerary) ? r.itinerary : (typeof r.itinerary === 'string' ? tryJSON(r.itinerary, []) : []);
+        var inc = Array.isArray(r.includes) ? r.includes : (typeof r.includes === 'string' ? tryJSON(r.includes, []) : []);
+        var exc = Array.isArray(r.excludes) ? r.excludes : (typeof r.excludes === 'string' ? tryJSON(r.excludes, []) : []);
+        out.push(Object.assign({}, base, {
+          code: r.code, ko: r.title_ko || base.ko, en: r.title_en || base.en || r.title_ko,
+          region: r.region || base.region, days: r.days || base.days, nights: r.nights != null ? r.nights : base.nights,
+          price: Number(r.price_b2c || base.price || 0), photo: r.photo || base.photo,
+          badge: r.badge || base.badge, it: it.length ? it : base.it, inc: inc.length ? inc : base.inc, exc: exc.length ? exc : base.exc,
+          _db: true
+        }));
+      });
+      /* Supabase 에 없는 내장 상품은 뒤에 붙입니다 */
+      SEED.forEach(function (p) { if (!seen[p.code]) out.push(p); });
+      PRODUCTS = out;
+      sbState = 'on';
+    })
+    .catch(function (e) { sbState = 'fallback'; console.warn('[mm] products fallback:', e.message); });
+}
+function tryJSON(s, d) { try { var v = JSON.parse(s); return Array.isArray(v) ? v : d; } catch (e) { return d; } }
+function dedupe(list) {
+  var seen = {}, out = [];
+  list.forEach(function (p) { if (!seen[p.code]) { seen[p.code] = 1; out.push(p); } });
+  return out;
+}
+
+/* ---- render ------------------------------------------------------------- */
+var state = { region: 'all' };
+
+function renderChannels() {
+  var ch = [
+    { ico: '✈️', title: '항공권', sub: 'Trip.com 실시간 최저가', tag: '최저가', href: tp(AFF.trip, AFF.flights) },
+    { ico: '🏨', title: '호텔', sub: 'Trip.com · Booking.com', tag: '', href: tp(AFF.trip, AFF.hotels) },
+    { ico: '🎟️', title: '입장권·액티비티', sub: 'Klook 투어·티켓', tag: 'Klook', href: AFF.klook },
+    { ico: '🧭', title: '단체·맞춤', sub: '기업·골프·성지순례', tag: '상담', act: 'inquiry' }
+  ];
+  $('#channelsGrid').innerHTML = ch.map(function (c) {
+    var inner = '<div class="ico">' + c.ico + '</div>' + (c.tag ? '<span class="tag">' + c.tag + '</span>' : '') +
+      '<b>' + c.title + '</b><small>' + c.sub + '</small><span class="go">바로가기 →</span>';
+    return c.act
+      ? '<button class="ch" data-act="' + c.act + '" style="text-align:left">' + inner + '</button>'
+      : '<a class="ch" href="' + c.href + '" target="_blank" rel="noopener sponsored">' + inner + '</a>';
+  }).join('');
+}
+
+function renderChips() {
+  $('#chips').innerHTML = REGIONS.map(function (r) {
+    return '<button data-r="' + r[0] + '"' + (state.region === r[0] ? ' class="on"' : '') + '>' + r[1] + '</button>';
+  }).join('');
+  /* 골프 칩은 지역이 아니라 상품 성격이라 뒤에 따로 */
+  if (!$('#chips [data-r="golf"]')) {
+    var b = document.createElement('button');
+    b.dataset.r = 'golf'; b.textContent = '골프';
+    if (state.region === 'golf') b.className = 'on';
+    $('#chips').appendChild(b);
+  }
+}
+
+function filtered() {
+  return PRODUCTS.filter(function (p) {
+    if (state.region === 'all') return true;
+    if (state.region === 'golf') return /^MTA-GF/.test(p.code || '');
+    return p.region === state.region;
+  });
+}
+
+function renderGrid() {
+  var list = filtered();
+  var note = $('#gridNote');
+  if (!list.length) {
+    $('#grid').innerHTML = '<div style="grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:13px">' + t('noRes') + '</div>';
+    note.textContent = '';
+    return;
+  }
+  $('#grid').innerHTML = list.map(function (p) {
+    var name = lang === 'en' && p.en ? p.en : p.ko;
+    return '<article class="card" data-code="' + esc(p.code) + '">' +
+      '<div class="ph"><img loading="lazy" src="' + esc(p.photo || 'images/outbound-danang.webp') + '" alt="' + esc(name) + '">' +
+      (p.badge ? '<span class="badge">' + esc(p.badge) + '</span>' : '') + '</div>' +
+      '<div class="bd"><span class="rg">' + esc(regionName(p.region)) + ' · ' + esc(p.code || '') + '</span>' +
+      '<h3>' + esc(name) + '</h3>' +
+      '<div class="meta">' + t('days', { d: p.days || (p.nights ? p.nights + 2 : 3) }) + (p.nights ? ' · ' + p.nights + '박' : '') + '</div>' +
+      '<div class="pr"><small>' + t('from') + '</small><b>' + money(p.price) + '</b><small>원~</small></div>' +
+      '<div class="cta" data-act="book" data-code="' + esc(p.code) + '">' + t('book') + '</div>' +
+      '</div></article>';
+  }).join('');
+  note.textContent = t('all', { n: list.length }) + ' · 실제 확정 요금은 상담에서 안내합니다.';
+}
+
+function renderAll() { renderChips(); renderGrid(); }
+
+/* ---- product sheet ------------------------------------------------------ */
+function findProduct(code) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].code === code) return PRODUCTS[i]; return null; }
+
+function openProduct(code) {
+  var p = findProduct(code);
+  if (!p) return;
+  var name = lang === 'en' && p.en ? p.en : p.ko;
+  var html = '<button class="close" data-act="close-sheet" aria-label="닫기">✕</button>' +
+    '<img class="hero-img" src="' + esc(p.photo || 'images/outbound-danang.webp') + '" alt="' + esc(name) + '">' +
+    '<div class="body"><span class="rg" style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em">' + esc(regionName(p.region)) + ' · ' + esc(p.code) + '</span>' +
+    '<h3>' + esc(name) + '</h3>' +
+    '<div class="pill-row"><span class="pill">' + (p.days ? p.days + '일' : '') + (p.nights ? ' · ' + p.nights + '박' : '') + '</span>' +
+    '<span class="pill">최소 4명 출발</span><span class="pill">한국어 가이드</span>' + (p.badge ? '<span class="pill">' + esc(p.badge) + '</span>' : '') + '</div>' +
+    '<div class="price-box"><div><b>' + money(p.price) + '</b> <small style="display:inline">원</small><small>' + t('from') + '</small></div>' +
+    '<button class="btn btn-primary" data-act="book" data-code="' + esc(p.code) + '">' + t('book') + '</button></div>' +
+    (p.it && p.it.length ? '<h4 class="s">일정</h4><ul class="list">' + p.it.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    (p.inc && p.inc.length ? '<h4 class="s">포함 사항</h4><ul class="list">' + p.inc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    (p.exc && p.exc.length ? '<h4 class="s">불포함</h4><ul class="list">' + p.exc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+    '<p class="note">요금은 1인 기준 예시이며, 출발일·인원·항공 좌석에 따라 달라집니다. 예약 문의를 남겨 주시면 확정 요금으로 안내해 드립니다.</p>' +
+    '<div style="padding:6px 0 10px"><a class="btn btn-line btn-full" href="' + AFF.klook + '?query=' + encodeURIComponent(regionName(p.region) + ' ' + (p.en || p.ko || '')) + '" target="_blank" rel="noopener sponsored">현지 입장권·액티비티 보기 (Klook)</a></div>' +
+    '</div>';
+  showSheet(html);
+}
+
+function bookingForm(code) {
+  var p = findProduct(code) || {};
+  var name = lang === 'en' && p.en ? p.en : p.ko;
+  var html = '<button class="close" data-act="close-sheet" aria-label="닫기">✕</button>' +
+    '<div class="body" style="padding-top:20px"><h3>예약 문의</h3>' +
+    '<p class="note" style="margin-top:2px">' + esc(name || '') + ' · 담당자가 확인 후 연락드립니다.</p>' +
+    '<form class="form" id="bookForm" data-code="' + esc(code) + '">' +
+    '<div class="two"><div><label>출발일</label><input name="tour_date" type="date" min="' + todayISO() + '" value="' + todayISO() + '" required></div>' +
+    '<div><label>인원</label><input name="pax" type="number" min="1" max="60" value="2" required></div></div>' +
+    '<div><label>예약자 이름</label><input name="customer_name" placeholder="홍길동" required maxlength="40"></div>' +
+    '<div class="two"><div><label>연락처</label><input name="phone" placeholder="010-0000-0000" required maxlength="30" inputmode="tel"></div>' +
+    '<div><label>이메일</label><input name="email" type="email" placeholder="you@example.com" maxlength="80"></div></div>' +
+    '<div><label>요청 사항</label><textarea name="note" placeholder="예: 채식 식사, 6세 아동 1명, 항공 좌석 희망" maxlength="500"></textarea></div>' +
+    '<button class="btn btn-primary btn-full" type="submit">예약 문의 보내기</button>' +
+    '<p class="note">보내 주시면 담당자가 영업시간 30분 안에 연락드립니다. 결제는 확정 후 안내합니다.</p>' +
+    '</form></div>';
+  showSheet(html);
+}
+
+function submitBooking(form) {
+  var code = form.dataset.code;
+  var p = findProduct(code) || {};
+  var d = new FormData(form);
+  var payload = {
+    code: bookingCode(),
+    product_code: code,
+    product_title: p.ko || code,
+    customer_name: String(d.get('customer_name') || '').trim(),
+    phone: String(d.get('phone') || '').trim(),
+    email: String(d.get('email') || '').trim(),
+    tour_date: d.get('tour_date') || null,
+    pax: parseInt(d.get('pax'), 10) || 1,
+    note: String(d.get('note') || '').trim(),
+    lang: lang,
+    amount: (Number(p.price) || 0) * (parseInt(d.get('pax'), 10) || 1),
+    status: 'pending',
+    site: 'mantoman'
+  };
+  if (!payload.customer_name || !payload.phone) { toast('이름과 연락처를 적어 주세요.'); return; }
+
+  var local = load('bookings', []);
+  local.unshift(payload); save('bookings', local.slice(0, 30));
+  finishBooking(payload);
+  form.querySelector('button[type=submit]').disabled = true;
+
+  if (sbOn()) {
+    sbFetch('bookings', { method: 'POST', body: payload, headers: { 'Prefer': 'return=minimal' } })
+      .then(function () { sbState = 'on'; })
+      .catch(function (e) { console.warn('[mm] booking not synced:', e.message); });
+  }
+}
+
+function finishBooking(b) {
+  var html = '<button class="close" data-act="close-sheet" aria-label="닫기">✕</button><div class="body" style="padding-top:22px">' +
+    '<div class="ok-box"><b>예약 문의가 접수되었습니다</b>' +
+    '<p class="note" style="color:var(--ink2);margin-top:6px">담당자가 확인 후 연락드립니다. 아래 예약번호로 진행 상황을 볼 수 있습니다.</p>' +
+    '<div class="code">' + esc(b.code) + '</div></div>' +
+    '<div class="sum"><span>상품</span><b style="font-size:13px">' + esc(b.product_title) + '</b></div>' +
+    '<div class="sum"><span>출발일 · 인원</span><b style="font-size:13px">' + esc(b.tour_date || '-') + ' · ' + b.pax + '명</b></div>' +
+    '<div class="sum"><span>예상 금액(1인 ' + money((b.amount || 0) / (b.pax || 1)) + '원)</span><b>' + money(b.amount) + '원</b></div>' +
+    '<button class="btn btn-primary btn-full" data-act="mybookings">내 예약에서 확인</button>' +
+    '<div style="height:8px"></div>' +
+    '<a class="btn btn-line btn-full" href="https://open.kakao.com/o/sEjQ0z8f" target="_blank" rel="noopener">카카오톡으로 바로 문의</a>' +
+    '<p class="note">카카오톡 채널이 열리지 않으면 070-7547-5947 로 전화 주세요.</p></div>';
+  showSheet(html);
+}
+
+/* ---- my bookings / group expenses -------------------------------------- */
+function openMyBookings(tab) {
+  tab = tab || 'lookup';
+  var html = '<button class="close" data-act="close-sheet" aria-label="닫기">✕</button>' +
+    '<div class="body" style="padding-top:20px"><h3>내 예약</h3>' +
+    '<p class="note" style="margin-top:2px">예약번호로 진행 상황을 확인합니다.</p>' +
+    '<div class="tabs" style="padding:14px 0 0"><button data-tab="lookup" class="' + (tab === 'lookup' ? 'on' : '') + '">예약 조회</button>' +
+    '<button data-tab="expense" class="' + (tab === 'expense' ? 'on' : '') + '">공동경비</button></div>' +
+    '<div id="mbBody"></div></div>';
+  showSheet(html);
+  renderMB(tab);
+}
+
+function renderMB(tab) {
+  var el = $('#mbBody');
+  if (!el) return;
+  if (tab === 'lookup') {
+    el.innerHTML = '<form class="form" id="lookupForm"><div><label>예약번호</label>' +
+      '<input name="code" placeholder="MM-260302-A1B2" required maxlength="20" style="text-transform:uppercase"></div>' +
+      '<button class="btn btn-primary btn-full" type="submit">조회하기</button></form><div id="lookupResult"></div>' +
+      '<p class="note">예약번호를 잊으셨다면 070-7547-5947 또는 카카오톡으로 문의해 주세요.</p>';
+    var f = $('#lookupForm');
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); lookupBooking(new FormData(f).get('code')); });
+  } else {
+    el.innerHTML = '<div class="form"><div><label>여행 코드(예약번호 또는 모임 코드)</label>' +
+      '<input id="expTrip" placeholder="MM-260302-A1B2" maxlength="20" value="' + esc(lastTrip()) + '"></div></div>' +
+      '<div id="expList" style="margin-top:10px"></div>' +
+      '<form class="form" id="expForm" style="margin-top:12px"><label>경비 추가</label>' +
+      '<div class="two"><input name="title" placeholder="식사" required maxlength="40"><input name="amount" placeholder="금액(원)" inputmode="numeric" required></div>' +
+      '<div class="two"><input name="payer" placeholder="낸 사람" maxlength="20"><input name="split_n" type="number" min="1" max="50" placeholder="나눌 인원" value="2"></div>' +
+      '<button class="btn btn-light btn-full" type="submit">추가</button></form>' +
+      '<p class="note">같은 코드를 입력한 일행과 경비가 함께 보입니다.</p>';
+    $('#expForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(e.target);
+      addExpense({
+        trip_code: ($('#expTrip').value || 'DEMO').trim().toUpperCase(),
+        title: String(d.get('title') || '').trim(),
+        amount: parseInt(String(d.get('amount') || '0').replace(/[^0-9]/g, ''), 10) || 0,
+        payer: String(d.get('payer') || '').trim() || '나',
+        split_n: parseInt(d.get('split_n'), 10) || 2
+      });
+      e.target.reset();
+    });
+    loadExpenses();
+  }
+}
+
+function lastTrip() { var b = load('bookings', [])[0]; return (b && b.code) || 'DEMO'; }
+
+function lookupBooking(code) {
+  code = String(code || '').trim().toUpperCase();
+  var box = $('#lookupResult');
+  if (!code) return;
+  box.innerHTML = '<p class="note">조회 중…</p>';
+  var local = load('bookings', []).filter(function (b) { return b.code === code; })[0];
+  var show = function (b) {
+    if (!b) { box.innerHTML = '<div class="ok-box" style="background:#FFF6E5;border-color:#F6E3B4"><b>예약을 찾지 못했습니다</b><p class="note">번호를 다시 확인해 주시거나 070-7547-5947 로 문의해 주세요.</p></div>'; return; }
+    var st = { pending: '접수 완료 · 담당자 확인 중', confirmed: '예약 확정', paid: '결제 완료', cancelled: '취소' }[b.status] || b.status;
+    box.innerHTML = '<div class="ok-box"><b>' + esc(st) + '</b><div class="code">' + esc(b.code) + '</div>' +
+      '<div class="sum" style="margin:12px 0 0"><span>상품</span><b style="font-size:13px">' + esc(b.product_title || '-') + '</b></div>' +
+      '<div class="sum"><span>출발일 · 인원</span><b style="font-size:13px">' + esc(b.tour_date || '-') + ' · ' + (b.pax || 0) + '명</b></div></div>';
+  };
+  if (!sbOn()) { show(local); return; }
+  sbFetch('rpc/booking_lookup', { method: 'POST', body: { p_code: code } })
+    .then(function (rows) { show(rows && rows[0] ? rows[0] : local); })
+    .catch(function () { show(local); });
+}
+
+function loadExpenses() {
+  var trip = ($('#expTrip').value || 'DEMO').trim().toUpperCase();
+  var box = $('#expList');
+  var rows = load('expenses', []).filter(function (e) { return e.trip_code === trip; });
+  var paint = function (list, src) {
+    var total = list.reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+    var perPerson = 0;
+    if (list.length) {
+      var denom = list[list.length - 1].split_n || 2;
+      perPerson = Math.round(total / Math.max(1, denom));
+    }
+    box.innerHTML = (list.length ? list.map(function (e) {
+      return '<div class="exp"><div>' + esc(e.title || '') + '<small> · ' + esc(e.payer || '나') + ' · ' + (e.split_n || 1) + '명</small></div><b>' + money(e.amount) + '원</b></div>';
+    }).join('') : '<p class="note">아직 올린 경비가 없습니다.</p>') +
+      '<div class="sum"><span>합계 ' + money(total) + '원 · 1/N</span><b>' + money(perPerson) + '원</b></div>' +
+      '<p class="note">' + (src === 'db' ? 'Supabase에 저장되어 일행과 함께 보입니다.' : '이 기기에 저장됨 (DB 연결 시 일행과 공유)') + '</p>';
+  };
+  paint(rows, 'local');
+  if (!sbOn()) return;
+  sbFetch('group_expenses?select=trip_code,title,amount,payer,split_n,created_at&trip_code=eq.' + encodeURIComponent(trip) + '&order=created_at.asc')
+    .then(function (list) { if (Array.isArray(list)) paint(list, 'db'); })
+    .catch(function () {});
+}
+
+function addExpense(e) {
+  if (!e.title || !e.amount) { toast('경비 이름과 금액을 적어 주세요.'); return; }
+  var local = load('expenses', []); local.push(e); save('expenses', local);
+  loadExpenses();
+  if (sbOn()) sbFetch('group_expenses', { method: 'POST', body: e, headers: { 'Prefer': 'return=minimal' } }).catch(function () {});
+}
+
+/* ---- inquiry ------------------------------------------------------------ */
+function openInquiry(kind) {
+  kind = kind || 'general';
+  var title = kind === 'partner' ? '여행사 분양 문의' : '문의하기';
+  showSheet('<button class="close" data-act="close-sheet" aria-label="닫기">✕</button><div class="body" style="padding-top:22px">' +
+    '<h3>' + title + '</h3><p class="note" style="margin-top:2px">남겨 주시면 담당자가 연락드립니다.</p>' +
+    '<form class="form" id="inqForm" data-kind="' + kind + '">' +
+    '<div><label>이름</label><input name="name" placeholder="홍길동" required maxlength="40"></div>' +
+    '<div class="two"><div><label>연락처</label><input name="phone" placeholder="010-0000-0000" maxlength="30" inputmode="tel"></div>' +
+    '<div><label>이메일</label><input name="email" type="email" placeholder="you@example.com" maxlength="80"></div></div>' +
+    '<div><label>내용</label><textarea name="message" placeholder="예: 20명 단체 견적 / 여행사 분양 문의" maxlength="800"></textarea></div>' +
+    '<button class="btn btn-primary btn-full" type="submit">보내기</button>' +
+    '<p class="note">또는 070-7547-5947 · memberstour@kakao.com</p></form></div>');
+  $('#inqForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(e.target);
+    var payload = {
+      kind: e.target.dataset.kind, name: String(d.get('name') || '').trim(),
+      phone: String(d.get('phone') || '').trim(), email: String(d.get('email') || '').trim(),
+      message: String(d.get('message') || '').trim(), lang: lang, status: 'new', site: 'mantoman'
+    };
+    if (!payload.name) { toast('이름을 적어 주세요.'); return; }
+    var local = load('inquiries', []); local.unshift(payload); save('inquiries', local.slice(0, 30));
+    if (sbOn()) sbFetch('inquiries', { method: 'POST', body: payload, headers: { 'Prefer': 'return=minimal' } }).catch(function () {});
+    showSheet('<button class="close" data-act="close-sheet" aria-label="닫기">✕</button><div class="body" style="padding-top:22px">' +
+      '<div class="ok-box"><b>문의가 접수되었습니다</b><p class="note" style="color:var(--ink2);margin-top:6px">담당자가 영업시간 30분 안에 연락드립니다.</p></div>' +
+      '<a class="btn btn-line btn-full" href="mailto:memberstour@kakao.com">메일로도 보내기</a></div>');
+  });
+}
+
+/* ---- travel talk -------------------------------------------------------- */
+var TALK_KEY = 'mm_talk';
+function renderTalk(list, src) {
+  var box = $('#msgs');
+  var items = list.length ? list : [
+    { name: '지니', lang: 'ko', body: '안녕하세요! 맨투맨 여행 톡입니다. 일정·요금 무엇이든 물어보세요.', created_at: new Date().toISOString() },
+    { name: 'Mika', lang: 'ja', body: 'こんにちは！釜山ツアーは毎日出発ですか？', created_at: new Date().toISOString() }
+  ];
+  box.innerHTML = items.slice(-40).map(function (m) {
+    var nm = m.name || '여행자';
+    return '<div class="msg"><div class="av">' + esc(nm.slice(0, 1)) + '</div><div class="t"><b>' + esc(nm) + ' · ' + esc((m.lang || 'ko').toUpperCase()) + '</b>' + esc(m.body) + '</div></div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+  $('#talkState').textContent = src === 'db' ? '실시간 연결' : '기본 대화';
+}
+
+function loadTalk() {
+  var local = load('talk', []);
+  renderTalk(local, 'local');
+  if (!sbOn()) return;
+  sbFetch('multitalk_messages?select=name,lang,body,created_at,room&room=eq.lobby&order=created_at.desc&limit=30')
+    .then(function (rows) {
+      if (!Array.isArray(rows)) return;
+      var list = rows.slice().reverse();
+      renderTalk(list.length ? list : local, list.length ? 'db' : 'local');
+    })
+    .catch(function () {});
+}
+
+function postTalk(body) {
+  var name = ($('#talkName').value || '').trim() || '여행자';
+  var msg = String(body || '').trim();
+  if (!msg) return;
+  var item = { name: name, lang: lang, body: msg, room: 'lobby', created_at: new Date().toISOString() };
+  var local = load('talk', []); local.push(item); save('talk', local);
+  renderTalk(local, 'local');
+  $('#talkBody').value = '';
+  if (sbOn()) sbFetch('multitalk_messages', { method: 'POST', body: item, headers: { 'Prefer': 'return=minimal' } })
+    .then(function () { loadTalk(); }).catch(function () {});
+}
+
+/* ---- realtime (Supabase Realtime v1 · 실패하면 30초 폴링) -------------- */
+var pollTimer = null;
+function startRealtime() {
+  if (!sbOn()) return;
+  var ref = DB.url.replace(/^https?:\/\//, '').split('.')[0];
+  try {
+    var ws = new WebSocket('wss://' + ref + '.supabase.co/realtime/v1/websocket?apikey=' + encodeURIComponent(DB.key) + '&vsn=1.0.0');
+    var n = 0, hb = null, changed = {};
+    var join = function (table) {
+      ws.send(JSON.stringify({ topic: 'realtime:public:' + table, event: 'phx_join', ref: String(++n), payload: { config: { postgres_changes: [{ event: '*', schema: 'public', table: table }] } } }));
+    };
+    ws.onopen = function () { join('products'); join('multitalk_messages'); };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.event === 'phx_reply' && m.payload && m.payload.status === 'ok' && !hb) {
+        hb = setInterval(function () { try { ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++n) })); } catch (e) {} }, 25000);
+      }
+      if (m.event === 'postgres_changes') {
+        var tb = m.topic || '';
+        if (tb.indexOf('products') >= 0) { if (!changed.p) { changed.p = 1; setTimeout(function () { changed.p = 0; refreshProducts(); }, 800); } }
+        if (tb.indexOf('multitalk') >= 0) { if (!changed.t) { changed.t = 1; setTimeout(function () { changed.t = 0; loadTalk(); }, 500); } }
+      }
+    };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  } catch (e) { /* WebSocket 없음 → 폴링만 */ }
+
+  pollTimer = setInterval(function () {
+    if (document.hidden) return;
+    loadTalk();
+  }, 30000);
+}
+
+function refreshProducts() {
+  PRODUCTS = SEED.slice();
+  loadProducts().then(function () { renderAll(); });
+}
+
+/* ---- sheet plumbing ----------------------------------------------------- */
+function showSheet(html) {
+  $('#panel').innerHTML = html;
+  $('#sheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  $('#sheet').classList.remove('open');
+  $('#panel').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+/* ---- events ------------------------------------------------------------- */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-act],[data-r],[data-tab],[data-code],[data-lang]');
+  if (!el) return;
+  if (el.dataset.lang) { setLang(el.dataset.lang); return; }
+  if (el.dataset.r) { state.region = el.dataset.r; renderAll(); return; }
+  if (el.dataset.tab) { $$('.tabs button').forEach(function (b) { b.classList.toggle('on', b === el); }); renderMB(el.dataset.tab); return; }
+  var act = el.dataset.act;
+  if (!act) return;
+  if (act === 'close-sheet') closeSheet();
+  else if (act === 'book') { e.stopPropagation(); bookingForm(el.dataset.code); }
+  else if (act === 'mybookings') { e.preventDefault(); openMyBookings(); }
+  else if (act === 'inquiry') { e.preventDefault(); openInquiry('general'); }
+  else if (act === 'partner-inquiry') { openInquiry('partner'); }
+  else if (act === 'search') { $('#products').scrollIntoView({ behavior: 'smooth' }); }
+  else if (act === 'all') { state.region = 'all'; renderAll(); }
+});
+
+document.addEventListener('submit', function (e) {
+  if (e.target.id === 'bookForm') { e.preventDefault(); submitBooking(e.target); }
+  if (e.target.id === 'talkForm') { e.preventDefault(); postTalk($('#talkBody').value); }
+});
+
+/* 카드 전체 클릭도 상세로 */
+document.addEventListener('click', function (e) {
+  var card = e.target.closest('.card');
+  if (card && !e.target.closest('[data-act]')) openProduct(card.dataset.code);
+});
+
+function setLang(l) {
+  lang = l; localStorage.setItem('mm_lang', l);
+  $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
+  $$('[data-i18n]').forEach(function (n) { n.textContent = t(n.dataset.i18n); });
+  renderAll(); loadTalk();
+}
+
+/* ---- boot --------------------------------------------------------------- */
+function boot() {
+  renderChannels();
+  renderChips();
+  renderGrid();
+  var sel = $('#fRegion');
+  sel.innerHTML = REGIONS.filter(function (r) { return r[0] !== 'all'; }).map(function (r) { return '<option value="' + r[0] + '">' + r[1] + '</option>'; }).join('');
+  sel.addEventListener('change', function () { state.region = sel.value; renderAll(); });
+  $('#quickChips').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    $$('#quickChips button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    state.region = b.dataset.q; renderAll();
+    $('#products').scrollIntoView({ behavior: 'smooth' });
+  });
+  $('#fMonth').value = new Date().toISOString().slice(0, 7);
+  loadTalk();
+  loadProducts().then(function () { renderAll(); if (sbState === 'on') console.log('[mm] products synced from Supabase'); });
+  startRealtime();
+  setLang(lang);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+}
+boot();
+</script>
+<script defer src="https://tpembars.com/NjA1ODYw.js?t=605860"></script>
+</body>
+</html>
