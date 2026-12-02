@@ -10027,10 +10027,11 @@ var GENIE_AI_CONFIG = {
   }
 
   /* ------------------------------------------------ Klook 제휴 (입장권·액티비티)
-     Travelpayouts 마커 605860. 대시보드에서 Klook 프로그램 id(p=)를 받아
-     KLOOK.program 에 넣는 순간 이 사이트의 모든 Klook 버튼이 제휴 링크가 됩니다.
-     그 전에는 klook.com 으로 곧바로 열리고, 클릭 집계는 사이트에 실린
-     Travelpayouts Drive 스크립트가 맡습니다. */
+     Travelpayouts 마커 605860. Klook 프로그램은 p=4110 이지만 tp.media/r 직접
+     호출은 400 으로 거절되어(2026-12-02 확인), 지금은 klook.com 링크를 그대로
+     두고 사이트에 실린 Travelpayouts Drive 스크립트가 제휴 링크로 바꿔 줍니다.
+     (라이브 확인: tpembars.com/re?...&p=4110&marker=810825&trs=605860 으로 변환됨)
+     대시보드에서 링크를 직접 만들면 KLOOK.program 에 그 id 를 넣으면 됩니다. */
   var KLOOK = {
     brand: 'Klook',
     program: '',                        /* ← Travelpayouts Klook 프로그램 id (p=...) */
