@@ -5281,7 +5281,6 @@ var GENIE_AI_CONFIG = {
   function liveFlightList() {
     if (!LIVE_F.list || LIVE_F.q !== flightKeyQ()) return null;
     var list = LIVE_F.list.slice();
-    if (state.f.nonstop) list = list.filter(function (f) { return !Number(f.stops); });
     if (state.f.sort === 'cheapest') list.sort(function (a, b) {
       var pa = a.price > 0 ? a.price : Number.MAX_SAFE_INTEGER;
       var pb = b.price > 0 ? b.price : Number.MAX_SAFE_INTEGER;
