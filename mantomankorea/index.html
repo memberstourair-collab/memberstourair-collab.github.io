@@ -99,6 +99,8 @@ a{color:inherit;text-decoration:none}
 .ch b{font-size:15px;letter-spacing:-.02em}
 .ch small{font-size:11.8px;color:var(--muted);line-height:1.45;display:block}
 .ch .go{margin-top:auto;font-size:11.5px;font-weight:800;color:var(--teal-deep)}
+.ch-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.ch-links a{font-size:11.5px;font-weight:800;color:var(--teal-deep)}
 .ch .tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;color:#8A6A16;background:#FFF3D6;border-radius:999px;padding:3px 8px}
 
 /* ---------- products ---------- */
@@ -393,7 +395,7 @@ var AFF = {
   hotels: 'https://www.trip.com/hotels/list',
   flights: 'https://www.trip.com/flights/',
   activities: 'https://www.trip.com/things-to-do/',
-  booking: 'https://www.booking.com/searchresults.ko.html',
+  booking: 'https://www.booking.com/index.ko.html',
   klook: 'https://www.klook.com/ko/search/result/'
 };
 function tp(program, target) {
@@ -556,17 +558,23 @@ var state = { region: 'all' };
 
 function renderChannels() {
   var ch = [
-    { ico: '✈️', title: '항공권', sub: 'Trip.com 실시간 최저가', tag: '최저가', href: tp(AFF.trip, AFF.flights) },
-    { ico: '🏨', title: '호텔', sub: 'Trip.com · Booking.com', tag: '', href: tp(AFF.trip, AFF.hotels) },
-    { ico: '🎟️', title: '입장권·액티비티', sub: 'Klook 투어·티켓', tag: 'Klook', href: AFF.klook },
+    { ico: '✈️', title: '항공권', sub: 'Trip.com 실시간 최저가', tag: '최저가',
+      links: [{ label: '트립닷컴 항공', href: tp(AFF.trip, AFF.flights) }] },
+    { ico: '🏨', title: '호텔', sub: 'Trip.com · Booking.com', tag: '',
+      links: [{ label: '트립닷컴', href: tp(AFF.trip, AFF.hotels) },
+              { label: '부킹닷컴', href: AFF.booking }] },
+    { ico: '🎟️', title: '입장권·액티비티', sub: 'Klook 투어·티켓', tag: 'Klook',
+      links: [{ label: 'Klook', href: AFF.klook }] },
     { ico: '🧭', title: '단체·맞춤', sub: '기업·골프·성지순례', tag: '상담', act: 'inquiry' }
   ];
   $('#channelsGrid').innerHTML = ch.map(function (c) {
     var inner = '<div class="ico">' + c.ico + '</div>' + (c.tag ? '<span class="tag">' + c.tag + '</span>' : '') +
-      '<b>' + c.title + '</b><small>' + c.sub + '</small><span class="go">바로가기 →</span>';
-    return c.act
-      ? '<button class="ch" data-act="' + c.act + '" style="text-align:left">' + inner + '</button>'
-      : '<a class="ch" href="' + c.href + '" target="_blank" rel="noopener sponsored">' + inner + '</a>';
+      '<b>' + c.title + '</b><small>' + c.sub + '</small>';
+    if (c.act) return '<button class="ch" data-act="' + c.act + '" style="text-align:left">' + inner + '<span class="go">바로가기 →</span></button>';
+    if (c.links.length === 1) return '<a class="ch" href="' + c.links[0].href + '" target="_blank" rel="noopener sponsored">' + inner + '<span class="go">바로가기 →</span></a>';
+    return '<div class="ch">' + inner + '<div class="ch-links">' + c.links.map(function (l) {
+      return '<a href="' + l.href + '" target="_blank" rel="noopener sponsored">' + l.label + ' →</a>';
+    }).join('') + '</div></div>';
   }).join('');
 }
 
