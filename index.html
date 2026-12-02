@@ -7161,9 +7161,10 @@ var GENIE_AI_CONFIG = {
       '<div class="arr"><div class="t">' + fmtTime(f.arr) + '<sup style="font-size:10px;color:#B4413A">' + dayOffset(f.arr) + '</sup></div><div class="ap">' + f.to + '</div></div>' +
       '</div>' +
       '<div class="flight-bottom">' +
-      '<div class="price"><small>' + (state.f.trip === 'round' ? t('flights.roundTripPrice') : t('flights.onewayPrice')) + '</small>' +
-      (fareOk ? '<b>' + money(f.price) + '</b><em>' + t('flights.perPax') + '</em>'
-              : '<b class="fare-check">' + t('flights.fareCheck') + '</b>') + '</div>' +
+      '<div class="price">' +
+      (fareOk ? '<small>' + (state.f.trip === 'round' ? t('flights.roundTripPrice') : t('flights.onewayPrice')) + '</small>' +
+        '<b>' + money(f.price) + '</b><em>' + t('flights.perPax') + '</em>'
+              : '<b class="fare-check">' + t('flights.fareCheck') + '</b><em>' + t('flights.perPax') + '</em>') + '</div>' +
       '<div class="x6-fb-act">' +
       '<button type="button" class="x6-fb-cart" data-act="x6-flight-add" data-key="' + f.key + '" aria-label="' + t('x6.cart.add') + '" title="' + t('x6.cart.add') + '">' + ic.plus + '</button>' +
       '<button type="button" class="btn btn-primary btn-sm" data-act="flight-select" data-key="' + f.key + '">' + t('flights.select') + '</button>' +
