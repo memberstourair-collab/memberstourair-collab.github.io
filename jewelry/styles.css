@@ -1,5 +1,5 @@
 /* ============================================================
-   GOLD & CO. — 금 도소매(B2B·B2C) 자사몰 데모
+   GOLD MEMBERS — 금 도소매(B2B·B2C) 자사몰 데모
    Luxury ivory + champagne gold, mobile-first (390px)
    ============================================================ */
 :root{
@@ -122,9 +122,12 @@ body.b2b-on .btn-b2b{background:var(--gold);color:#241B0C}
 }
 @media(max-width:520px){
   .site-header .wrap{height:58px;gap:8px}
-  .brand .mark{width:30px;height:30px;font-size:13px}
-  .brand .name{font-size:17px}
-  .brand .sub{font-size:7.5px;letter-spacing:.22em}
+  .brand{gap:8px;min-width:0}
+  .brand .mark{width:28px;height:28px;font-size:12px}
+  .brand .name{font-size:15px;letter-spacing:.06em}
+  .brand .sub{font-size:7px;letter-spacing:.14em;margin-top:3px}
+  .header-actions{gap:6px}
+  .header-actions .b2b-pill{display:none}
   .header-actions .label{font-size:11px;letter-spacing:-.01em}
   .btn-b2b{padding:0 10px;height:34px;gap:4px}
   .btn-b2b svg{width:13px;height:13px}

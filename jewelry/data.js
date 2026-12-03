@@ -1,4 +1,4 @@
-/* GOLD & CO. — demo data: gold prices, products, i18n (KO/EN/JA/ZH/VI) */
+/* GOLD MEMBERS — demo data: gold prices, products, i18n (KO/EN/JA/ZH/VI) */
 
 const GOLD = {
   updated: '2026-11-29 17:32',
@@ -24,7 +24,7 @@ const CUR_META = {
 const PRODUCTS = [
   {
     id: 'gb1', cat: 'gold24', purity: '24', weight: 3.75, stone: 0, labor: 8000, disc: 8,
-    img: 'assets/p01-goldbar-1don.jpg', badge: ['today', 'best'], rating: 4.9, reviews: 328,
+    img: 'assets/web/p01-goldbar-1don.jpg', badge: ['today', 'best'], rating: 4.9, reviews: 328,
     colors: ['y'], sizes: ['1don'],
     name: {
       ko: '순금 24K 골드바 1돈 (3.75g)', en: '24K Pure Gold Bar 1 Don (3.75g)',
@@ -38,7 +38,7 @@ const PRODUCTS = [
   },
   {
     id: 'gb10', cat: 'gold24', purity: '24', weight: 37.5, stone: 0, labor: 60000, disc: 5,
-    img: 'assets/p02-goldbar-10don.jpg', badge: ['today'], rating: 4.8, reviews: 96,
+    img: 'assets/web/p02-goldbar-10don.jpg', badge: ['today'], rating: 4.8, reviews: 96,
     colors: ['y'], sizes: ['10don'],
     name: {
       ko: '순금 24K 골드바 10돈 (37.5g)', en: '24K Pure Gold Bar 10 Don (37.5g)',
@@ -52,7 +52,7 @@ const PRODUCTS = [
   },
   {
     id: 'baby', cat: 'gold24', purity: '24', weight: 3.75, stone: 0, labor: 25000, disc: 10,
-    img: 'assets/p03-babyring.jpg', badge: ['best'], rating: 5.0, reviews: 512,
+    img: 'assets/web/p03-babyring.jpg', badge: ['best'], rating: 5.0, reviews: 512,
     colors: ['y'], sizes: ['1ho', '3ho', '5ho', '7ho'],
     name: {
       ko: '순금 24K 돌반지 1돈 (3.75g)', en: '24K Gold Baby Ring 1 Don (3.75g)',
@@ -66,7 +66,7 @@ const PRODUCTS = [
   },
   {
     id: 'gnk', cat: 'gold24', purity: '24', weight: 3.75, stone: 0, labor: 90000, disc: 12,
-    img: 'assets/p04-gold-necklace.jpg', badge: ['today'], rating: 4.8, reviews: 214,
+    img: 'assets/web/p04-gold-necklace.jpg', badge: ['today'], rating: 4.8, reviews: 214,
     colors: ['y'], sizes: ['40', '45'],
     name: {
       ko: '순금 24K 체인 목걸이 1돈', en: '24K Gold Chain Necklace 1 Don',
@@ -80,7 +80,7 @@ const PRODUCTS = [
   },
   {
     id: 'gbang', cat: 'gold24', purity: '24', weight: 11.25, stone: 0, labor: 150000, disc: 10,
-    img: 'assets/p05-gold-bangle.jpg', badge: ['today', 'limited'], rating: 4.9, reviews: 142,
+    img: 'assets/web/p05-gold-bangle.jpg', badge: ['today', 'limited'], rating: 4.9, reviews: 142,
     colors: ['y'], sizes: ['15', '16', '17'],
     name: {
       ko: '순금 24K 게이지 팔찌 3돈', en: '24K Gold Gauge Bangle 3 Don',
@@ -94,7 +94,7 @@ const PRODUCTS = [
   },
   {
     id: 'k18chain', cat: 'k18', purity: '18', weight: 4.2, stone: 0, labor: 180000, disc: 15,
-    img: 'assets/p06-18k-chain.jpg', badge: ['best'], rating: 4.9, reviews: 387,
+    img: 'assets/web/p06-18k-chain.jpg', badge: ['best'], rating: 4.9, reviews: 387,
     colors: ['y', 'r', 'w'], sizes: ['45', '50'],
     name: {
       ko: '18K 볼드 커브 체인 목걸이 4.2g', en: '18K Bold Curb Chain Necklace 4.2g',
@@ -108,7 +108,7 @@ const PRODUCTS = [
   },
   {
     id: 'k18ring', cat: 'k18', purity: '18', weight: 2.8, stone: 180000, labor: 190000, disc: 18,
-    img: 'assets/p07-18k-ring.jpg', badge: ['today'], rating: 4.8, reviews: 176,
+    img: 'assets/web/p07-18k-ring.jpg', badge: ['today'], rating: 4.8, reviews: 176,
     colors: ['y', 'r', 'w'], sizes: ['7', '9', '11', '13', '15', '17'],
     name: {
       ko: '18K 랩다이아 솔리테어 링 2.8g', en: '18K Lab Diamond Solitaire Ring 2.8g',
@@ -122,7 +122,7 @@ const PRODUCTS = [
   },
   {
     id: 'k18ear', cat: 'k18', purity: '18', weight: 2.6, stone: 0, labor: 140000, disc: 15,
-    img: 'assets/p08-18k-earrings.jpg', badge: ['new'], rating: 4.7, reviews: 88,
+    img: 'assets/web/p08-18k-earrings.jpg', badge: ['new'], rating: 4.7, reviews: 88,
     colors: ['y', 'r', 'w'], sizes: [],
     name: {
       ko: '18K 오벌 후프 이어링 2.6g', en: '18K Oval Hoop Earrings 2.6g',
@@ -136,7 +136,7 @@ const PRODUCTS = [
   },
   {
     id: 'k14neck', cat: 'k14', purity: '14', weight: 1.9, stone: 0, labor: 95000, disc: 12,
-    img: 'assets/p09-14k-necklace.jpg', badge: ['today', 'best'], rating: 4.8, reviews: 421,
+    img: 'assets/web/p09-14k-necklace.jpg', badge: ['today', 'best'], rating: 4.8, reviews: 421,
     colors: ['y', 'r'], sizes: ['40', '45'],
     name: {
       ko: '14K 레이어드 펜던트 목걸이 1.9g', en: '14K Layered Pendant Necklace 1.9g',
@@ -150,7 +150,7 @@ const PRODUCTS = [
   },
   {
     id: 'k14hoop', cat: 'k14', purity: '14', weight: 1.4, stone: 0, labor: 85000, disc: 14,
-    img: 'assets/p10-14k-hoops.jpg', badge: ['today'], rating: 4.7, reviews: 263,
+    img: 'assets/web/p10-14k-hoops.jpg', badge: ['today'], rating: 4.7, reviews: 263,
     colors: ['y', 'r', 'w'], sizes: [],
     name: {
       ko: '14K 미니 후기 후프 이어링 1.4g', en: '14K Mini Huggie Hoops 1.4g',
@@ -164,7 +164,7 @@ const PRODUCTS = [
   },
   {
     id: 'k14ring', cat: 'k14', purity: '14', weight: 1.6, stone: 0, labor: 75000, disc: 10,
-    img: 'assets/p11-14k-ring.jpg', badge: [], rating: 4.6, reviews: 154,
+    img: 'assets/web/p11-14k-ring.jpg', badge: [], rating: 4.6, reviews: 154,
     colors: ['y', 'r', 'w'], sizes: ['7', '9', '11', '13', '15', '17'],
     name: {
       ko: '14K 볼 링 1.6g', en: '14K Ball Ring 1.6g',
@@ -178,7 +178,7 @@ const PRODUCTS = [
   },
   {
     id: 'couple', cat: 'couple', purity: '18', weight: 6.4, stone: 0, labor: 260000, disc: 20,
-    img: 'assets/p12-couple-rings.jpg', badge: ['best'], rating: 4.9, reviews: 309,
+    img: 'assets/web/p12-couple-rings.jpg', badge: ['best'], rating: 4.9, reviews: 309,
     colors: ['y', 'r', 'w'], sizes: ['9', '11', '13', '15', '17', '19'],
     name: {
       ko: '18K 웨딩 밴드 커플링 세트 6.4g', en: '18K Wedding Band Couple Set 6.4g',
@@ -192,7 +192,7 @@ const PRODUCTS = [
   },
   {
     id: 'promise', cat: 'couple', purity: '14', weight: 3.2, stone: 0, labor: 150000, disc: 15,
-    img: 'assets/p13-promise-rings.jpg', badge: ['new'], rating: 4.8, reviews: 121,
+    img: 'assets/web/p13-promise-rings.jpg', badge: ['new'], rating: 4.8, reviews: 121,
     colors: ['r', 'y'], sizes: ['9', '11', '13', '15', '17'],
     name: {
       ko: '14K 프라미스 페어링 3.2g', en: '14K Promise Ring Pair 3.2g',
@@ -206,7 +206,7 @@ const PRODUCTS = [
   },
   {
     id: 'lab1ct', cat: 'lab', purity: '18', weight: 3.1, stone: 1450000, labor: 320000, disc: 22,
-    img: 'assets/p14-lab-solitaire.jpg', badge: ['best', 'limited'], rating: 5.0, reviews: 64,
+    img: 'assets/web/p14-lab-solitaire.jpg', badge: ['best', 'limited'], rating: 5.0, reviews: 64,
     colors: ['w', 'y', 'r'], sizes: ['7', '9', '11', '13', '15'],
     name: {
       ko: '랩다이아 1.0ct 솔리테어 반지 18K', en: 'Lab Diamond 1.0ct Solitaire 18K',
@@ -220,7 +220,7 @@ const PRODUCTS = [
   },
   {
     id: 'tennis', cat: 'lab', purity: '18', weight: 5.4, stone: 980000, labor: 380000, disc: 20,
-    img: 'assets/p15-tennis-bracelet.jpg', badge: ['limited'], rating: 4.9, reviews: 41,
+    img: 'assets/web/p15-tennis-bracelet.jpg', badge: ['limited'], rating: 4.9, reviews: 41,
     colors: ['w', 'y'], sizes: ['16', '17', '18'],
     name: {
       ko: '랩다이아 테니스 브레이슬릿 18K', en: 'Lab Diamond Tennis Bracelet 18K',
@@ -234,7 +234,7 @@ const PRODUCTS = [
   },
   {
     id: 'studs', cat: 'lab', purity: '18', weight: 1.8, stone: 620000, labor: 180000, disc: 18,
-    img: 'assets/p16-stud-earrings.jpg', badge: ['today', 'new'], rating: 4.8, reviews: 97,
+    img: 'assets/web/p16-stud-earrings.jpg', badge: ['today', 'new'], rating: 4.8, reviews: 97,
     colors: ['w', 'y'], sizes: [],
     name: {
       ko: '랩다이아 0.5ct 스터드 이어링 18K', en: 'Lab Diamond 0.5ct Stud Earrings 18K',
@@ -252,7 +252,7 @@ const CATS = ['all', 'gold24', 'k18', 'k14', 'couple', 'lab'];
 
 const I18N = {
   ko: {
-    'brand.tagline': 'MEMBERS GOLD ATELIER',
+    'brand.tagline': '골드멤버스 · GOLD MEMBERS ATELIER',
     'top.notice': '본 화면은 금 도소매(B2B·B2C) 자사몰 <b>데모</b>이며, 표시된 금시세·상품가·결제는 예시입니다.',
     'top.demo': 'DEMO',
     'nav.price': '금시세', 'nav.shop': '상품', 'nav.b2b': '도매(B2B)', 'nav.taxfree': 'Tax-Free', 'nav.showroom': '쇼룸·픽업', 'nav.about': '브랜드',
@@ -301,7 +301,7 @@ const I18N = {
     'tf.sub': '여권만 있으면 매장에서 바로 안내해 드립니다. 공항에서 환급받는 사후면세 제도입니다.',
     'tf.calcTitle': '예상 환급액 계산', 'tf.calcHint': '구매 금액을 넣으면 예상 환급액을 계산합니다.',
     'tf.amount': '구매 금액 (원)', 'tf.amountPh': '예: 750000', 'tf.calcBtn': '계산',
-    'tf.refund': '예상 환급액 (약 7%)', 'tf.net': '면세 실구매가', 'tf.note': '1회 3만원 이상 구매 시 적용되는 데모 계산입니다. 실제 환급률은 결제 수단·환급 창구에 따라 다릅니다.',
+    'tf.refund': '예상 환급액 (약 7%)', 'tf.net': '면세 실구매가', 'tf.note': '1회 1만 5천원 이상 구매 시 적용되는 데모 계산입니다. 실제 환급률은 결제 수단·환급 창구에 따라 다릅니다.',
     'tf.how': '이용 방법', 'tf.stepHint': '매장에서 여권을 보여주고, 출국장에서 환급받으면 끝. 세 단계면 충분합니다.', 'tf.s1': '매장에서 <b>여권</b>을 제시하고 Tax-Free 서류를 받으세요.',
     'tf.s2': '출국 시 <b>인천·김포공항</b> 환급 창구 또는 키오스크에서 여권과 영수증을 제시합니다.',
     'tf.s3': '현금 또는 카드로 환급. 탑승 수속 전에 여유 있게 방문하세요.',
@@ -347,7 +347,7 @@ const I18N = {
     'common.close': '닫기', 'common.won': '원', 'common.people': '명'
   },
   en: {
-    'brand.tagline': 'MEMBERS GOLD ATELIER',
+    'brand.tagline': 'GOLD MEMBERS ATELIER',
     'top.notice': 'This page is a <b>demo</b> of a gold wholesale & retail store. All prices, rates and payments shown are examples.',
     'top.demo': 'DEMO',
     'nav.price': 'Gold price', 'nav.shop': 'Shop', 'nav.b2b': 'Wholesale', 'nav.taxfree': 'Tax-Free', 'nav.showroom': 'Showroom', 'nav.about': 'Brand',
@@ -396,7 +396,7 @@ const I18N = {
     'tf.sub': 'Show your passport in store and we handle the paperwork. You claim the refund at the airport.',
     'tf.calcTitle': 'Refund estimate', 'tf.calcHint': 'Enter your purchase amount to estimate the refund.',
     'tf.amount': 'Purchase amount (KRW)', 'tf.amountPh': 'e.g. 750000', 'tf.calcBtn': 'Calculate',
-    'tf.refund': 'Estimated refund (about 7%)', 'tf.net': 'Net price after refund', 'tf.note': 'Demo calculation applying to purchases over KRW 30,000. Actual rates vary by payment method and refund counter.',
+    'tf.refund': 'Estimated refund (about 7%)', 'tf.net': 'Net price after refund', 'tf.note': 'Demo calculation applying to purchases over KRW 15,000. Actual rates vary by payment method and refund counter.',
     'tf.how': 'How it works', 'tf.stepHint': 'Show your passport in store, claim at the airport — three steps is all it takes.', 'tf.s1': 'Show your <b>passport</b> in store and receive the Tax-Free documents.',
     'tf.s2': 'At departure, present your passport and receipts at a refund counter or kiosk in <b>Incheon or Gimpo</b> airport.',
     'tf.s3': 'Refund by cash or card. Allow extra time before check-in.',
@@ -442,7 +442,7 @@ const I18N = {
     'common.close': 'Close', 'common.won': 'KRW', 'common.people': 'people'
   },
   ja: {
-    'brand.tagline': 'MEMBERS GOLD ATELIER',
+    'brand.tagline': 'GOLD MEMBERS ATELIER',
     'top.notice': 'この画面は金の卸・小売（B2B・B2C）自社モールの<b>デモ</b>です。表示の金相場・価格・決済はすべて例です。',
     'top.demo': 'DEMO',
     'nav.price': '金相場', 'nav.shop': '商品', 'nav.b2b': '卸売(B2B)', 'nav.taxfree': '免税', 'nav.showroom': 'ショールーム', 'nav.about': 'ブランド',
@@ -491,7 +491,7 @@ const I18N = {
     'tf.sub': 'パスポートがあれば店頭ですぐにご案内します。空港で還付を受ける事後免税制度です。',
     'tf.calcTitle': '還付額の計算', 'tf.calcHint': '購入金額を入れると還付額の目安を計算します。',
     'tf.amount': '購入金額（ウォン）', 'tf.amountPh': '例：750000', 'tf.calcBtn': '計算',
-    'tf.refund': '還付額の目安（約7%）', 'tf.net': '免税実質価格', 'tf.note': '3万ウォン以上の購入に適用されるデモ計算です。実際の還付率は決済手段・還付窓口により異なります。',
+    'tf.refund': '還付額の目安（約7%）', 'tf.net': '免税実質価格', 'tf.note': '1万5千ウォン以上の購入に適用されるデモ計算です。実際の還付率は決済手段・還付窓口により異なります。',
     'tf.how': 'ご利用方法', 'tf.stepHint': '店頭でパスポートを見せ、空港で還付を受けるだけ。3ステップで完了します。', 'tf.s1': '店頭で<b>パスポート</b>を提示し、免税書類を受け取ります。',
     'tf.s2': '出国時に<b>仁川・金浦空港</b>の還付窓口またはキオスクでパスポートとレシートを提示します。',
     'tf.s3': '現金またはカードで還付。チェックイン前に余裕をもってお越しください。',
@@ -537,7 +537,7 @@ const I18N = {
     'common.close': '閉じる', 'common.won': 'ウォン', 'common.people': '名'
   },
   zh: {
-    'brand.tagline': 'MEMBERS GOLD ATELIER',
+    'brand.tagline': 'GOLD MEMBERS ATELIER',
     'top.notice': '本页面为黄金批发·零售（B2B·B2C）自营商城<b>演示</b>，所示金价、商品价格与支付均为示例。',
     'top.demo': 'DEMO',
     'nav.price': '金价', 'nav.shop': '商品', 'nav.b2b': '批发(B2B)', 'nav.taxfree': '免税', 'nav.showroom': '展厅', 'nav.about': '品牌',
@@ -586,7 +586,7 @@ const I18N = {
     'tf.sub': '出示护照即可在门店办理，离境时在机场领取退税的事后免税制度。',
     'tf.calcTitle': '预计退税额', 'tf.calcHint': '输入购买金额即可估算退税额。',
     'tf.amount': '购买金额（韩元）', 'tf.amountPh': '例：750000', 'tf.calcBtn': '计算',
-    'tf.refund': '预计退税额（约7%）', 'tf.net': '免税后实付价', 'tf.note': '适用于单次3万韩元以上购买的演示计算，实际退税率因支付方式和退税窗口而异。',
+    'tf.refund': '预计退税额（约7%）', 'tf.net': '免税后实付价', 'tf.note': '适用于单次1万5千韩元以上购买的演示计算，实际退税率因支付方式和退税窗口而异。',
     'tf.how': '使用方法', 'tf.stepHint': '门店出示护照，机场办理退税，三步即可完成。', 'tf.s1': '在门店出示<b>护照</b>并领取免税单据。',
     'tf.s2': '离境时在<b>仁川·金浦机场</b>退税窗口或自助机出示护照和收据。',
     'tf.s3': '以现金或银行卡退税。请预留充足时间办理登机。',
@@ -632,7 +632,7 @@ const I18N = {
     'common.close': '关闭', 'common.won': '韩元', 'common.people': '人'
   },
   vi: {
-    'brand.tagline': 'MEMBERS GOLD ATELIER',
+    'brand.tagline': 'GOLD MEMBERS ATELIER',
     'top.notice': 'Trang này là bản <b>demo</b> của cửa hàng vàng bán buôn & bán lẻ (B2B·B2C). Giá vàng, giá sản phẩm và thanh toán hiển thị chỉ là ví dụ.',
     'top.demo': 'DEMO',
     'nav.price': 'Giá vàng', 'nav.shop': 'Sản phẩm', 'nav.b2b': 'Bán buôn', 'nav.taxfree': 'Hoàn thuế', 'nav.showroom': 'Showroom', 'nav.about': 'Thương hiệu',
@@ -681,7 +681,7 @@ const I18N = {
     'tf.sub': 'Chỉ cần hộ chiếu, cửa hàng sẽ làm thủ tục. Bạn nhận lại tiền tại sân bay.',
     'tf.calcTitle': 'Ước tính tiền hoàn', 'tf.calcHint': 'Nhập số tiền mua để ước tính tiền hoàn.',
     'tf.amount': 'Số tiền mua (KRW)', 'tf.amountPh': 'VD: 750000', 'tf.calcBtn': 'Tính',
-    'tf.refund': 'Tiền hoàn dự kiến (khoảng 7%)', 'tf.net': 'Giá thực sau hoàn thuế', 'tf.note': 'Cách tính demo áp dụng cho đơn từ 30.000 KRW. Tỷ lệ thực tế tùy phương thức thanh toán và quầy hoàn thuế.',
+    'tf.refund': 'Tiền hoàn dự kiến (khoảng 7%)', 'tf.net': 'Giá thực sau hoàn thuế', 'tf.note': 'Cách tính demo áp dụng cho đơn từ 15.000 KRW. Tỷ lệ thực tế tùy phương thức thanh toán và quầy hoàn thuế.',
     'tf.how': 'Cách sử dụng', 'tf.stepHint': 'Xuất trình hộ chiếu tại cửa hàng, nhận tiền tại sân bay — chỉ ba bước.', 'tf.s1': 'Xuất trình <b>hộ chiếu</b> tại cửa hàng và nhận giấy tờ hoàn thuế.',
     'tf.s2': 'Khi xuất cảnh, trình hộ chiếu và hóa đơn tại quầy hoặc kiosk hoàn thuế ở <b>sân bay Incheon hoặc Gimpo</b>.',
     'tf.s3': 'Nhận tiền mặt hoặc hoàn vào thẻ. Hãy đến sớm trước khi làm thủ tục bay.',
