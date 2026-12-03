@@ -4895,6 +4895,96 @@ input.st-range::-moz-range-thumb{width:13px;height:13px;border-radius:50%;backgr
   .t3-row{border-right:1px solid #EEF3F6}
   .t3-row:nth-child(2n){border-right:0}
 }
+<style id="bright-folders-2026-12-03">
+/* ==========================================================================
+   BRIGHT FOLDERS (2026-12-03) — 채널(폴더) 카드 확대 + 화사한 화이트·민트 톤.
+   기존 채널 바/칩/카드 규칙을 덮어쓰기만 하며 기능·마크업은 건드리지 않는다.
+   ========================================================================== */
+:root{
+  --bg:#F7FCFC;
+  --line:#DCEEEB;
+  --teal-bright:#12B7B0;
+}
+body{
+  background-color:#FBFEFD;
+  background-image:radial-gradient(1200px 540px at 50% -240px,#E1F9F6 0%,rgba(255,255,255,0) 72%);
+  background-repeat:no-repeat;
+}
+
+/* ---- channel bar : dark navy strip -> bright white/mint panel ---- */
+.channel-bar{
+  background:linear-gradient(180deg,#F2FDFB 0%,#E2F7F3 100%);
+  border-bottom:1px solid #C6E8E1;
+  box-shadow:0 14px 30px -28px rgba(6,80,76,.6),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.channel-inner{--ch-n:4;--ch-gap:9px;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:var(--ch-gap);padding:12px 10px}
+.channel-bar .channel-item{
+  flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;
+  min-height:94px;padding:10px 5px;border-radius:16px;
+  background-color:#FFFFFF;background-image:none;border:1.5px solid #D6EFEB;color:#12414F;
+  box-shadow:0 10px 22px -16px rgba(6,80,76,.55),inset 0 1px 0 #FFFFFF;
+  transition:background .18s,color .18s,transform .18s,box-shadow .2s,border-color .18s;
+}
+/* 사진 타일 위에 깔던 어두운 스크림을 걷어낸다 */
+.channel-bar .channel-item::before{display:none}
+.channel-bar .channel-item:hover{
+  background:#FFFFFF;border-color:#8FDCD5;color:#0B3B47;
+  box-shadow:0 16px 28px -18px rgba(6,90,86,.7);transform:translateY(-2px);
+}
+.channel-bar .channel-item:active{transform:scale(.985)}
+.channel-bar .channel-item .ch-ico{
+  width:44px;height:44px;flex:0 0 44px;border-radius:14px;
+  background-image:linear-gradient(140deg,#E9FBF8 0%,#D6F2F8 100%);background-color:#E9FBF8;color:#0F8F89;
+  border:1px solid rgba(18,183,176,.18);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.channel-bar .channel-item .ch-ico svg{width:24px;height:24px}
+.channel-bar .channel-item .ch-txt{align-items:center;text-align:center;gap:2px}
+.channel-bar .channel-item .ch-l{display:none}
+.channel-bar .channel-item .ch-s{
+  display:block;font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.22;
+  color:#123E4C;text-shadow:none;white-space:normal;
+  word-break:keep-all;overflow-wrap:normal;overflow:visible;text-overflow:clip;
+}
+.channel-bar .channel-item .ch-sub{display:none}
+.channel-bar .channel-item.on{
+  background-color:#08938D;background-image:linear-gradient(150deg,#16BDB5 0%,#08938D 100%);
+  border-color:#08938D;color:#FFFFFF;
+  box-shadow:0 18px 32px -16px rgba(8,147,141,.85),inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.channel-bar .channel-item.on .ch-ico{background-image:none;background-color:rgba(255,255,255,.22);border-color:rgba(255,255,255,.32);color:#FFFFFF;box-shadow:none}
+.channel-bar .channel-item.on .ch-s{color:#FFFFFF}
+
+@media (min-width:560px){
+  .channel-inner{--ch-n:5}
+}
+@media (min-width:760px){
+  .channel-inner{--ch-n:6;--ch-gap:10px;padding:14px 16px}
+  .channel-bar .channel-item{min-height:108px;border-radius:18px;padding:12px 8px;gap:7px}
+  .channel-bar .channel-item .ch-ico{width:46px;height:46px;flex:0 0 46px}
+  .channel-bar .channel-item .ch-ico svg{width:25px;height:25px}
+  .channel-bar .channel-item .ch-s{font-size:13.5px}
+}
+@media (min-width:1000px){
+  .channel-inner{--ch-n:9;--ch-gap:10px;padding:16px}
+  .channel-bar .channel-item{min-height:112px}
+  .channel-bar .channel-item .ch-s{font-size:13px}
+}
+
+/* ---- category / region chips : bigger, brighter tabs ---- */
+.chip{
+  height:44px;padding:0 19px;font-size:14.5px;font-weight:800;color:#1E4A56;
+  border:1.5px solid #CBEAE4;background:#FFFFFF;
+  box-shadow:0 6px 16px -12px rgba(6,90,86,.7);
+}
+.chip.on{
+  background:linear-gradient(135deg,#16BDB5 0%,#08938D 100%);
+  border-color:transparent;color:#FFFFFF;
+  box-shadow:0 12px 22px -10px rgba(8,147,141,.8);
+}
+
+/* ---- section headers : a touch larger ---- */
+.section-head h2{font-size:23px}
 </style>
 </head>
 <body>
