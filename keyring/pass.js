@@ -2994,8 +2994,12 @@
       if (root && root.contains(e.target)) onRootChange(e);
     }, true);
     window.addEventListener('hashchange', function () {
-      var r = readRaw();
-      if (r === null) { if (root) close(); return; }
+      /* 사이트 자체 라우터가 바꾸는 해시(#tours 등)는 건드리지 않고,
+         #keyring=… 으로 들어온 경우에만 엽니다 */
+      var h = location.hash.replace(/^#/, '');
+      if (h.indexOf('keyring') !== 0) return;
+      var seg = h.split('=');
+      var r = seg.length > 1 ? decodeURIComponent(seg.slice(1).join('=')) : 'demo';
       if (root && (r === 'admin' || r === 'new') && root.getAttribute('data-kind') === 'admin') return;
       open(r);
     });
