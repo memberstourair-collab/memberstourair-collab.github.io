@@ -2977,12 +2977,14 @@
     a.id = 'kpEntryLink';
     a.href = '#keyring=demo';
     a.textContent = '🔑 스마트 키링 패스 (NFC·QR)';
-    a.style.cssText = 'color:#1F6B63;font-weight:700;text-decoration:none;border-bottom:1px dotted #C6D2DE;padding-bottom:1px';
+    a.style.cssText = 'color:#1F6B63;font-weight:700;font-size:11px;text-decoration:none;border-bottom:1px dotted #C6D2DE;padding-bottom:1px';
     var tries = 0;
     (function place() {
       var t = document.querySelector('#siteFooter .legal') || document.querySelector('.site-footer .legal');
       if (!t) { if (tries++ < 16) return setTimeout(place, 500); return; }
-      t.appendChild(a);
+      var priv = t.querySelector('a[href*="privacy"]');
+      if (priv && priv.parentNode === t) t.insertBefore(a, priv.nextSibling);
+      else t.appendChild(a);
     })();
   }
 
