@@ -10,5 +10,17 @@
         "AE:7A:30:EE:C7:FE:7D:76:5D:49:28:F3:88:D3:01:64:FA:87:95:00:09:61:74:28:28:BC:62:A4:22:47:98:D8"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.goldmembers.app",
+      "sha256_cert_fingerprints": [
+        "10:87:41:41:84:F7:F1:7A:C0:63:AF:91:62:08:17:A0:52:5E:6A:CD:F2:C1:3C:00:81:0A:32:4B:A8:FC:29:92"
+      ]
+    }
   }
 ]
