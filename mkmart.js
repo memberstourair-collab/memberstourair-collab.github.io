@@ -4,15 +4,64 @@
      · memberstourkorea.com  → renders inside <section id="view-mkmart"> (tab #mkmart)
      · mantomankorea.com    → opens as a full-screen overlay (#mkmart deep link)
    All DOM hooks are data-mk* attributes, so nothing collides with either site's
-   own handlers. Cart / seller products / applications are kept in localStorage.
-   v20261206
+   own handlers. Cart / seller products / applications are kept in localStorage
+   and, when the Supabase tables exist, in the shared database as well
+   (mart_products · mart_sellers · mart_orders). The local copy is the fallback,
+   so the shop keeps working before the SQL has been run.
+   v20261206b
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.MKMART && window.MKMART.v === '20261206') return;
+  if (window.MKMART && window.MKMART.v === '20261206b') return;
 
   var IMG = 'images/mkmart/';
   var K = { cart: 'mk_cart_v1', mine: 'mk_seller_v1', join: 'mk_join_v1', order: 'mk_order_v1' };
+
+  /* ------------------------------------------------------- shared database */
+  var DB = {
+    url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co',
+    key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT',   /* publishable key 만 (공개 가능) */
+    tables: { products: 'mart_products', sellers: 'mart_sellers', orders: 'mart_orders' }
+  };
+  var SITE = (function () {
+    try {
+      var h = String(location.hostname || '');
+      if (h.indexOf('mantoman') >= 0) return 'mantoman';
+      if (h.indexOf('memberstour') >= 0) return 'members';
+    } catch (e) { /* file:// */ }
+    return 'both';
+  })();
+  function sbReq(table, method, q, body, prefer) {
+    if (!window.fetch) return Promise.reject(new Error('no fetch'));
+    var h = { 'apikey': DB.key, 'Authorization': 'Bearer ' + DB.key, 'Content-Type': 'application/json' };
+    if (prefer) h['Prefer'] = prefer;
+    return fetch(DB.url + '/rest/v1/' + table + (q || ''), {
+      method: method, headers: h, body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (x) { throw new Error('supabase ' + r.status + ' ' + String(x).slice(0, 160)); });
+      if (r.status === 204) return null;
+      return r.text().then(function (x) { try { return x ? JSON.parse(x) : null; } catch (e) { return null; } });
+    });
+  }
+  function rowToProduct(r) {
+    if (!r || !r.id) return null;
+    return {
+      id: String(r.id), name: r.name || '', seller: r.seller || 'MK MART',
+      cat: r.cat || 'etc', ship: r.ship || '국내배송', origin: r.origin || '대한민국',
+      price: Number(r.price) || 0, list: Number(r.list_price) || 0, whole: Number(r.whole_price) || 0,
+      moq: Number(r.moq) || 1, delivery: r.delivery || '', desc: r.description || '',
+      img: r.img || '', remote: true, mine: false
+    };
+  }
+  function productToRow(p) {
+    return {
+      id: String(p.id), name: p.name, seller: p.seller || 'MK MART', seller_ref: p.sellerRef || null,
+      cat: p.cat || 'etc', ship: p.ship || '국내배송', origin: p.origin || '대한민국',
+      price: Number(p.price) || 0, list_price: Number(p.list) || 0, whole_price: Number(p.whole) || 0,
+      moq: Number(p.moq) || 1, delivery: p.delivery || '', description: p.desc || '',
+      img: p.img || '', status: 'live', site: SITE
+    };
+  }
 
   /* ---------------------------------------------------------------- storage */
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -93,7 +142,12 @@
     return prefix + '-' + today() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
   }
   function allProducts() {
-    return lsGet(K.mine, []).concat(SEED);
+    var seen = {}, out = [];
+    function push(x) { if (!x || !x.id || seen[x.id]) return; seen[x.id] = 1; out.push(x); }
+    lsGet(K.mine, []).forEach(push);
+    (S.remote || []).forEach(push);
+    SEED.forEach(push);
+    return out;
   }
   function findProduct(id) {
     var list = allProducts();
@@ -112,6 +166,7 @@
     pane: 'shop',
     chip: 'all',
     cart: lsGet(K.cart, []),
+    remote: [],         /* rows pulled from Supabase mart_products */
     roots: [],
     sheet: null,        /* {kind:'detail'|'cart'|'done', id} */
     toastT: null
@@ -179,9 +234,20 @@
     '</section>';
   }
 
+  /* small help banner — partners who cannot upload can ask head office to do it */
+  function assistBanner() {
+    return '<div class="mk-assist" role="note">' +
+      '<span class="mk-assist-ic" aria-hidden="true">✨</span>' +
+      '<div class="mk-assist-tx"><b>직접 등록이 어려우신가요?</b>' +
+      '<p>일정표 파일(엑셀·PDF·워드)과 상품 사진만 보내주시면 본사(지니 AI)가 대신 세팅·등록해 드립니다.</p></div>' +
+      '<button type="button" class="mk-btn sm primary" data-mk="assist">지니 AI / 본사에 대행 세팅 요청</button>' +
+      '</div>';
+  }
+
   function sellerPane() {
     return '<section class="mk-pane" data-pane="seller"' + (S.pane === 'seller' ? '' : ' hidden') + ' role="tabpanel" aria-label="셀러 상품 등록">' +
       '<div class="mk-wrap">' +
+        assistBanner() +
         '<div class="mk-sec">' +
           '<h3><i>📦</i>셀러 상품 등록</h3>' +
           '<p class="mk-sub">등록하면 <b>MK MART 목록에 즉시 반영</b>됩니다. 입점 전에도 상품 초안을 만들어 둘 수 있어요. (데모 저장소 · 이 기기에만 저장)</p>' +
@@ -607,6 +673,8 @@
     var mine = lsGet(K.mine, []);
     mine.unshift(p);
     lsSet(K.mine, mine);
+    sbReq(DB.tables.products, 'POST', '?on_conflict=id', productToRow(p), 'resolution=merge-duplicates,return=minimal')
+      .catch(function () { /* mart_products not created yet — the local copy stands */ });
     form.reset();
     var done = el.querySelector('[data-mk-done="seller"]');
     if (done) done.classList.add('on');
@@ -643,6 +711,12 @@
     var list = lsGet(K.join, []);
     list.unshift(app);
     lsSet(K.join, list);
+    sbReq(DB.tables.sellers, 'POST', '?on_conflict=ref', {
+      ref: app.ref, company: app.company, biz_no: app.biz, ceo: app.ceo,
+      mail_order_no: app.tel, phone: app.phone, account: app.account, items: app.items,
+      agree: true, status: 'pending', site: SITE
+    }, 'resolution=merge-duplicates,return=minimal')
+      .catch(function () { /* mart_sellers not created yet — the local copy stands */ });
     form.reset();
     var done = el.querySelector('[data-mk-done="join"]');
     if (done) {
@@ -672,6 +746,11 @@
     var list = lsGet(K.order, []);
     list.unshift(order);
     lsSet(K.order, list);
+    sbReq(DB.tables.orders, 'POST', '?on_conflict=ref', {
+      ref: order.ref, name: order.name, phone: order.phone, note: order.note,
+      items: order.items, qty: order.qty, total: order.total, status: 'new', site: SITE
+    }, 'resolution=merge-duplicates,return=minimal')
+      .catch(function () { /* mart_orders not created yet — the local copy stands */ });
     S.cart = []; saveCart(); syncBadge(el);
     S.sheet = { kind: 'done', order: order };
     renderSheets(el);
@@ -684,6 +763,7 @@
     var id = t.getAttribute('data-id');
 
     if (act === 'tab') { e.preventDefault(); setPane(el, t.getAttribute('data-pane')); return; }
+    if (act === 'assist') { e.preventDefault(); assistRequest(); return; }
     if (act === 'chip') { e.preventDefault(); S.chip = t.getAttribute('data-chip'); renderChip(el); renderGrid(el); return; }
     if (act === 'detail') { e.preventDefault(); S.sheet = { kind: 'detail', id: id }; renderSheets(el); return; }
     if (act === 'sheet-close') { e.preventDefault(); S.sheet = null; renderSheets(el); return; }
@@ -769,6 +849,48 @@
     }
   }, false);
 
+  /* --------------------------------------------- 대행 세팅 요청 (지니 AI/본사) */
+  var ASSIST_MSG = '대행 상품 세팅 요청합니다. 일정표 파일(엑셀·PDF·워드)과 상품 사진을 보내드리겠습니다.';
+  function assistRequest() {
+    var opened = false;
+    var panel = document.getElementById('geniePanel');
+    if (panel) panel.style.zIndex = '1200';   /* 화면 위로 — MK MART 오버레이(z-index 1100)보다 위 */
+    try {
+      if (window.MTA_GENIE && typeof window.MTA_GENIE.open === 'function') { window.MTA_GENIE.open(); opened = true; }
+      else if (typeof window.genieOpen === 'function') { window.genieOpen(true); opened = true; }
+    } catch (e) { opened = false; }
+    if (opened) {
+      setTimeout(function () {
+        var input = document.getElementById('genieInput');
+        if (!input) return;
+        try {
+          input.value = ASSIST_MSG;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          if (window.innerWidth > 760) input.focus();
+        } catch (e) { input.value = ASSIST_MSG; }
+      }, 80);
+      return;
+    }
+    try {
+      window.location.href = 'mailto:memberstour@kakao.com?subject=' + encodeURIComponent('[파트너 대행 세팅 요청]') +
+        '&body=' + encodeURIComponent(ASSIST_MSG);
+    } catch (e) { /* no mail app */ }
+  }
+
+  /* pull the shared catalogue (silently keeps the local list if the table is absent) */
+  function sbPull() {
+    if (!window.fetch) return Promise.resolve(false);
+    return sbReq(DB.tables.products, 'GET', '?select=*&order=created_at.desc&limit=200')
+      .then(function (rows) {
+        if (!Array.isArray(rows)) return false;
+        S.remote = rows.filter(function (r) {
+          return r && r.status !== 'hidden' && (!r.site || r.site === 'both' || r.site === SITE);
+        }).map(rowToProduct).filter(Boolean);
+        S.roots.forEach(function (el) { renderGrid(el); });
+        return true;
+      }).catch(function () { return false; });
+  }
+
   /* ------------------------------------------------------- overlay (manto) */
   function overlay() {
     var ov = document.getElementById('mkOverlay');
@@ -828,8 +950,9 @@
 
   /* ------------------------------------------------------------------ api */
   window.MKMART = {
-    v: '20261206',
+    v: '20261206b',
     mount: mount,
+    pull: sbPull,
     open: open,
     close: close,
     renderGrid: renderGrid,
@@ -838,6 +961,7 @@
 
   /* a host page that is opened with #mkmart opens the overlay by itself */
   function boot() {
+    sbPull();
     var view = document.getElementById('view-mkmart');
     if (view) {
       /* members site uses the tab; on a fresh load of #mkmart the site's router

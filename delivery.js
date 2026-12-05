@@ -4,7 +4,8 @@
      · renders inside <section id="view-delivery"> — app.js calls KFDELIVERY.mount(el)
      · 7 languages: ko · en · zh · ja · ru · es · vi (follows the site's language)
      · menu → basket → delivery form → request reference KFD-YYYYMMDD-####
-     · requests are demo records kept in localStorage on this device only
+     · requests are kept in localStorage and, once the Supabase SQL has been run,
+       also in the shared delivery_orders table (local copy stays as the fallback)
    All DOM hooks are data-kfd* attributes, so nothing collides with the site's handlers.
    v20261206
    ========================================================================== */
@@ -20,6 +21,11 @@
   var IMG = 'images/delivery/';
   var TEL = '070-7547-5947';
   var MAIL = 'memberstour@kakao.com';
+  var SB = {
+    url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co',
+    key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT',   /* publishable key 만 */
+    table: 'delivery_orders'
+  };
   var DELIVERY_FEE = 4000;                  /* estimated, 참고값 */
   var FEE_RATE = 0.15, FEE_MIN = 3000;
 
@@ -287,6 +293,27 @@
   }
   function orders() { return lsGet(K_ORD, []) || []; }
   function saveOrders(list) { lsSet(K_ORD, list.slice(0, 30)); }
+  /* shared database — 조용히 실패해도 화면·로컬 저장은 그대로 */
+  function sbSaveOrder(o) {
+    if (!window.fetch) return;
+    try {
+      fetch(SB.url + '/rest/v1/' + SB.table + '?on_conflict=ref', {
+        method: 'POST',
+        headers: {
+          'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+          ref: o.ref, lang: o.lang, hotel: o.hotel, room: o.room,
+          contact: o.contact, contact_ch: o.ch, when_type: o.when, at_time: o.atTime || null,
+          pax: o.pax, door: o.door, allergy: o.allergy, items: o.items, custom: o.custom,
+          subtotal: o.sub, delivery_fee: o.del, service_fee: o.fee, total: o.total,
+          status: 'new', site: 'members'
+        })
+      }).catch(function () { /* delivery_orders not created yet */ });
+    } catch (e) { /* ignore */ }
+  }
 
   function kstText(iso) {
     try {
@@ -629,6 +656,7 @@
     var list = orders();
     list.unshift(o);
     saveOrders(list);
+    sbSaveOrder(o);
 
     S.done = o;
     S.items = [];

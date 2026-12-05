@@ -324,5 +324,24 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important}
   .mk-card,.mk-sc,.mk-dim,.mk-ph img{animation:none!important;transition:none!important}
 }
 
+/* ---------------------------------------------------------------- 도움 배너
+   직접 등록이 어려운 파트너용 — 파일·사진만 보내면 본사(지니 AI)가 세팅 */
+.mk-assist{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#F1FBF9,#EAF6FF);border:1px solid #CFEAE6;border-radius:16px;
+  padding:13px 14px;margin:0 0 14px}
+.mk-assist-ic{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:#fff;border:1px solid #CFEAE6;font-size:17px;line-height:1}
+.mk-assist-tx{flex:1 1 220px;min-width:0}
+.mk-assist-tx b{display:block;font-size:13.5px;font-weight:900;color:#0B3B46;letter-spacing:-.02em;line-height:1.35}
+.mk-assist-tx p{margin:3px 0 0;font-size:12.3px;line-height:1.55;color:#456B76;font-weight:600}
+.mk-assist .mk-btn{flex:0 0 auto;white-space:nowrap}
+@media(max-width:759px){
+  .mk-assist{gap:9px;padding:12px;border-radius:14px}
+  .mk-assist-ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;font-size:15px}
+  .mk-assist-tx b{font-size:13px}
+  .mk-assist-tx p{font-size:12px}
+  .mk-assist .mk-btn{width:100%;min-height:40px;font-size:13px}
+}
+
 /* members site: the MK MART channel tile photograph (same 320×200 tiles as the other channels) */
 .channel-item[data-channel='mkmart']{--tile:url("images/chan-mkmart.webp")}
