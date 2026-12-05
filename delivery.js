@@ -751,10 +751,13 @@
   function mount(el) {
     if (!el) return;
     S.el = el;
-    S.lang = siteLang();
-    if (el.getAttribute('data-kfd-lang') !== S.lang || !el.firstChild) {
-      el.setAttribute('data-kfd-lang', S.lang);
-    }
+    var lang = siteLang();
+    /* the site calls renderAll() for unrelated things too (rates, currency) —
+       leave a view that is already drawn in the right language alone, so a
+       guest typing into the form does not lose the caret */
+    if (el.firstChild && el.getAttribute('data-kfd-lang') === lang) { S.lang = lang; return; }
+    S.lang = lang;
+    el.setAttribute('data-kfd-lang', S.lang);
     el.innerHTML = page();
     bind(el);
     if (S.done) {
@@ -782,12 +785,12 @@
   window.KFDELIVERY = {
     v: V,
     mount: mount,
-    setLang: function (l) { if (isLang(l)) { S.lang = l; if (S.el) mount(S.el); } },
+    setLang: function (l) { if (isLang(l) && S.lang !== l) { S.lang = l; if (S.el) { S.el.setAttribute('data-kfd-lang', ''); mount(S.el); } } },
     lang: function () { return S.lang; },
     orders: function () { return orders(); },
     cart: function () { return { items: S.items.map(function (x) { return { id: x.id, qty: x.qty }; }), custom: S.custom }; },
     totals: function () { return totals(); },
     add: function (id) { addItem(id, 1); },
-    reset: function () { S.items = []; S.custom = ''; saveCart(); if (S.el) mount(S.el); }
+    reset: function () { S.items = []; S.custom = ''; saveCart(); if (S.el) { S.el.setAttribute('data-kfd-lang', ''); mount(S.el); } }
   };
 })();
