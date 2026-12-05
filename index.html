@@ -10562,6 +10562,47 @@ var GENIE_AI_CONFIG = {
   function loadPartnerTours() {
     DATA.partner = partnerSaved().map(function (x) { x.partner = true; pRegisterPhoto(x); return x; });
     DATA.outbound = DATA.outbound || [];
+    pPullProducts();   /* 서버(products)에 등록된 파트너 상품을 함께 읽어 옵니다 */
+  }
+  /* ---- 서버(Supabase products)에 등록된 파트너 상품 → 카탈로그 ----
+     다른 기기·다른 파트너가 등록한 상품도 이 기기에서 보이게 합니다. */
+  function pRemoteTour(r) {
+    return {
+      id: 'sb-' + (r.id || r.code), code: r.code, partner: true, remote: true,
+      title: r.title_ko || '', region: r.region || 'seoul',
+      nights: Number(r.nights) || 0, days: Number(r.days) || ((Number(r.nights) || 0) + 1),
+      dur: null, price: Number(r.price_b2c) || 0, net: Number(r.price_b2b) || 0, rate: 0, fee: 0,
+      badges: [], rating: 0, reviews: 0, group: 0, deps: [], theme: 'city',
+      photo: String(r.photo || 'hero-seoul.webp').replace(/^images\//, ''),
+      supplier: { company: 'MEMBERS Tour 파트너', contact: '', email: '', phone: '', bizno: '', category: 'land' },
+      desc: r.summary_ko || '', flights: [],
+      daysItin: (Array.isArray(r.itinerary) ? r.itinerary : []).map(function (t) { return { title: String(t).slice(0, 60), items: [] }; }),
+      includeText: Array.isArray(r.includes) ? r.includes : [],
+      excludeText: Array.isArray(r.excludes) ? r.excludes : []
+    };
+  }
+  function pPullProducts() {
+    return sbReq('products', 'GET',
+      '?select=code,title_ko,summary_ko,region,days,nights,price_b2b,price_b2c,photo,badge,itinerary,includes,excludes,site,is_active' +
+      '&is_active=eq.true&or=(site.eq.members,site.eq.both)&order=created_at.desc&limit=120')
+      .then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) return false;
+        var local = DATA.partner || [];
+        var have = {};
+        local.forEach(function (x) { if (x && x.code) have[x.code] = 1; });
+        var added = 0;
+        rows.forEach(function (r) {
+          if (!r || !r.code || have[r.code]) return;
+          var t2 = pRemoteTour(r);
+          local.push(t2); pRegisterPhoto(t2); have[r.code] = 1; added++;
+        });
+        if (!added) return false;
+        DATA.partner = local;
+        catalogApply();
+        renderView('outbound');
+        return true;
+      })
+      .catch(function () { return false; });
   }
 
   /* ============================================== PRODUCT MASTER · #outbound
