@@ -10595,12 +10595,17 @@ var GENIE_AI_CONFIG = {
         rows.forEach(function (r) {
           if (!r || !r.code || have[r.code]) return;
           var t2 = pRemoteTour(r);
+          t2.scope = /해외/.test(String(r.badge || '')) ? 'outbound' : 'inbound';
           local.push(t2); pRegisterPhoto(t2); have[r.code] = 1; added++;
+          if (t2.scope !== 'outbound') {   /* 국내 인바운드 상품은 #tours 목록에도 */
+            DATA.tours = DATA.tours || [];
+            DATA.tours.push(t2);
+          }
         });
         if (!added) return false;
         DATA.partner = local;
         catalogApply();
-        renderView('outbound');
+        renderView('tours'); renderView('outbound');
         return true;
       })
       .catch(function () { return false; });
@@ -11210,7 +11215,7 @@ var GENIE_AI_CONFIG = {
       price_b2c: c.sell || null,
       currency: 'KRW',
       photo: 'images/' + (p.photo || 'hero-seoul.webp'),
-      badge: '파트너',
+      badge: p.scope === 'outbound' ? '파트너·해외' : '파트너',
       itinerary: (x.daysItin || []).map(function (d, i) {
         return 'Day ' + (i + 1) + (d.title ? ' · ' + d.title : '') + ((d.items && d.items.length) ? ': ' + d.items.join(' / ') : '');
       }),
