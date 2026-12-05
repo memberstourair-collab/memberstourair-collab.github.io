@@ -11713,6 +11713,7 @@ var GENIE_AI_CONFIG = {
           'apikey': SUPABASE_CONFIG.anonKey,
           'Authorization': 'Bearer ' + SUPABASE_CONFIG.anonKey,
           'Content-Type': 'application/json',
+          'x-partner-pin': String((BRAND && BRAND.partnerPin) || 'MTA2027'),   /* 승인·수정은 관리자만 */
           'Prefer': prefer || 'return=minimal'
         },
         body: body ? JSON.stringify(body) : undefined
