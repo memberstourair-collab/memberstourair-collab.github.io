@@ -5104,6 +5104,8 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
 </style>
 <!-- 🛒 MK MART (멤버스코리아 마트) — self-contained shop module, see mkmart.css / mkmart.js -->
 <link rel="stylesheet" href="mkmart.css?v=20261206">
+<!-- 🍗 K-FOOD DELIVERY (외국인 게스트 배달 대행) — self-contained view, see delivery.css / delivery.js -->
+<link rel="stylesheet" href="delivery.css?v=20261206">
 </head>
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -5183,6 +5185,11 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
       <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h11.5a3.5 3.5 0 0 1 3.5 3.5V18"/><path d="M3 18h18M3 18v2M21 18v2"/><path d="M7 10V8.2A1.2 1.2 0 0 1 8.2 7h3.1a1.2 1.2 0 0 1 1.2 1.2V10"/></svg></span>
       <span class="ch-txt"><span class="ch-l" data-i18n="channel.hotels">Hotels</span><span class="ch-s" data-i18n="nav.hotels">Hotels</span><span class="ch-sub" data-i18n="channel.hotels.sub">Hotels, apartments &amp; residences</span></span>
     </button>
+    <!-- 🍗 K-FOOD DELIVERY — 외국인 인바운드 게스트 한국 음식 배달 대행 (7개 국어) -->
+    <button type="button" class="channel-item" data-act="tab" data-tab="delivery" data-channel="delivery">
+      <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 11.4h17.2a8.6 8.6 0 0 1-17.2 0z"/><path d="M8 8.4c0-1.2 1-1.6 1-2.9M12 8.4c0-1.2 1-1.6 1-2.9M16 8.4c0-1.2 1-1.6 1-2.9"/></svg></span>
+      <span class="ch-txt"><span class="ch-l">배달 대행</span><span class="ch-s">K-Food Delivery</span><span class="ch-sub">외국인 호텔 배달 · 7개 국어</span></span>
+    </button>
     <button type="button" class="channel-item" data-act="tab" data-tab="transfers" data-channel="transfers">
       <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="9" rx="2"/><path d="M16 9h2.6l2.4 3v3h-5"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span>
       <span class="ch-txt"><span class="ch-l" data-i18n="channel.transfers">Airport pickup &amp; rental cars</span><span class="ch-s" data-i18n="nav.transfers">Pickup &amp; cars</span><span class="ch-sub" data-i18n="channel.transfers.sub">Private transfer · car rental</span></span>
@@ -5260,6 +5267,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
   <section class="view" id="view-insurance" hidden></section>
   <section class="view" id="view-partner" hidden></section>
   <section class="view" id="view-mkmart" hidden></section>
+  <section class="view" id="view-delivery" hidden></section>
 </main>
 
 <footer class="site-footer" id="siteFooter"></footer>
@@ -5342,6 +5350,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
       <a class="mtmn-i" href="#flights" data-mtmn-go="#flights"><span class="ic">✈️</span><span class="tx"><b>항공권 검색</b><small>Flights · 실시간 운임</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#hotels" data-mtmn-go="#hotels"><span class="ic">🏨</span><span class="tx"><b>호텔</b><small>Hotels</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#transfers" data-mtmn-go="#transfers"><span class="ic">🚐</span><span class="tx"><b>공항 픽업 · 렌터카</b><small>Pickup &amp; cars</small></span><span class="go">›</span></a>
+      <a class="mtmn-i" href="#delivery" data-mtmn-go="#delivery"><span class="ic">🍗</span><span class="tx"><b>배달 대행 (K-Food Delivery)</b><small>외국인 음식 배달 · 7개 국어</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#map" data-mtmn-go="#map"><span class="ic">🗺️</span><span class="tx"><b>여행 지도 · 동선</b><small>Map &amp; routes</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#quote" data-mtmn-go="#quote"><span class="ic">🧾</span><span class="tx"><b>지상수배 · MICE 견적</b><small>Ground &amp; MICE</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#bookings" data-mtmn-go="#bookings"><span class="ic">🎫</span><span class="tx"><b>내 예약</b><small>My bookings</small></span><span class="go">›</span></a>
@@ -5438,7 +5447,17 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
         </ul>
       </section>
       <section>
-        <h5><i>9</i>도움이 필요할 때 <em>Help</em></h5>
+        <h5><i>9</i>배달 대행 · K-Food Delivery <em>Delivery #delivery</em></h5>
+        <ul>
+          <li><b>배달 대행(#delivery)</b> — 외국인 게스트가 호텔에서 한국 음식을 주문하는 화면입니다. 치킨·분식·한식·중식·카페 <b>인기 메뉴 10종</b>과 <b>직접 입력</b>(구글 지도·인스타에서 본 매장·메뉴)으로 주문을 받습니다.</li>
+          <li>화면 오른쪽 위 지구본(언어) 또는 배달 화면의 <b>언어 칩</b>으로 한국어·영어·중국어·일본어·러시아어·스페인어·베트남어가 바뀝니다.</li>
+          <li>접수하면 <b>KFD-YYYYMMDD-####</b> 번호가 나오고, <b>내 요청</b>에 이 기기로 저장됩니다(데모). 실제 결제·배달은 담당자가 WhatsApp·이메일로 확정합니다.</li>
+          <li>금액은 음식값 + 배달비(보통 ₩3,000~6,000) + 대행 수수료 15%(최소 ₩3,000)이며, 화면의 금액은 모두 <b>예시</b>입니다.</li>
+        </ul>
+        <button type="button" class="mtgb-go" data-mtmn-go="#delivery">배달 대행 열기 →</button>
+      </section>
+      <section>
+        <h5><i>10</i>도움이 필요할 때 <em>Help</em></h5>
         <p>🆘 <b>SOS</b> — 여행 중 비상 연락처 · 📞 <b>070-7547-5947</b> · ✉️ <b>memberstour@kakao.com</b></p>
         <p>상담 가능 시간: 평일 09:00–18:00 (KST). 급한 현장 문제는 SOS를 먼저 눌러 주세요.</p>
       </section>
@@ -12912,6 +12931,8 @@ var GENIE_AI_CONFIG = {
     if (tab === 'map') { $('#view-map').innerHTML = viewMap(); setTimeout(mpMount, 0); }
     /* 🛒 MK MART — 뷰는 mkmart.js 가 그린다 (자체 상태·장바구니 유지) */
     if (tab === 'mkmart') { if (window.MKMART) MKMART.mount($('#view-mkmart')); }
+    /* 🍗 K-FOOD DELIVERY — 문제 없이 자체 상태·언어를 유지하는 뷰 (delivery.js) */
+    if (tab === 'delivery') { if (window.KFDELIVERY) KFDELIVERY.mount($('#view-delivery')); }
   }
   function renderAll() {
     renderView('tours'); renderView('outbound'); renderView('live'); renderView('flights'); renderView('hotels');
@@ -12921,6 +12942,7 @@ var GENIE_AI_CONFIG = {
     renderView('docs');
     renderView('studio');
     renderView('map');
+    renderView('delivery');
     applyChrome();
   }
 
@@ -12928,7 +12950,7 @@ var GENIE_AI_CONFIG = {
   /* Every channel tab and every detail sheet is a real history entry, so the
      browser Back button (and the iPhone swipe-back gesture) returns to the
      previous tab or closes the open sheet instead of leaving the site. */
-  var TAB_LIST = ['tours', 'outbound', 'mkmart', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'partner', 'account'];
+  var TAB_LIST = ['tours', 'outbound', 'mkmart', 'delivery', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'partner', 'account'];
   var modalTrail = [];
   var openKey = '';
   var appliedHash = '';
@@ -25828,6 +25850,7 @@ var GENIE_AI_CONFIG = {
 </script>
 <script defer src="keyring/pass.js?v=20261204c"></script>
 <script src="mkmart.js?v=20261206"></script>
+<script src="delivery.js?v=20261206"></script>
 <script id="mt-menu-script">
 /* ---- ☰ 메뉴 — drawer, guidebook, keyboard & focus handling ---- */
 (function () {
