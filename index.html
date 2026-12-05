@@ -25865,8 +25865,8 @@ var GENIE_AI_CONFIG = {
     }
   }
 
-  function openGuide() {
-    lastFocus = document.activeElement;
+  function openGuide(keepFocus) {
+    lastFocus = keepFocus || document.activeElement;
     guide.hidden = false;
     guide.setAttribute('aria-hidden', 'false');
     lockScroll(true);
@@ -25921,7 +25921,11 @@ var GENIE_AI_CONFIG = {
       if (!drawer.contains(act) && !guide.contains(act)) return;
       e.preventDefault();
       var kind = act.getAttribute('data-mtmn-act');
-      if (kind === 'guide') { openGuide(); return; }
+      if (kind === 'guide') {
+        if (drawer.classList.contains('on')) { closeMenu(false); setTimeout(function () { openGuide(btn); }, 190); }
+        else openGuide();
+        return;
+      }
       closeMenu(false);
       setTimeout(function () {
         if (kind === 'genie') {
