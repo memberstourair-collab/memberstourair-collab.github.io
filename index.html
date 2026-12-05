@@ -11520,7 +11520,7 @@ var GENIE_AI_CONFIG = {
     if (!c.net) { toast(t('ph.err.net')); pFocus('pNet'); return; }
     var x = pPreviewTour();
     x.id = p.editing || ('pt' + Date.now());
-    x.code = p.code || ('PT-' + iso(new Date()).replace(/-/g, ''));
+    x.code = p.code || ('PT-' + iso(new Date()).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase());
     x.createdAt = new Date().toISOString();
     x.desc = '';
     x.supplier = {
