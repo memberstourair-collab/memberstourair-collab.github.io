@@ -11180,9 +11180,23 @@ var GENIE_AI_CONFIG = {
       sort: 900,
       site: 'members'
     };
-    return sbReq('products', 'POST', '?on_conflict=code', row, 'resolution=merge-duplicates,return=minimal', true)
+    /* 새 상품 = INSERT. 같은 코드가 이미 있으면(수정) UPDATE — anon 은 수정 가능한 칸이
+       정해져 있어(요금·제목·기간·사진·노출) 그 칸만 보냅니다. */
+    return sbReq('products', 'POST', '', row, 'return=minimal', true)
       .then(function () { toast(pT('prodSaved')); })
-      .catch(function () { toast(pT('prodLocal')); });
+      .catch(function (err) {
+        if (err && err.status === 409) {
+          var patch = {
+            title_ko: row.title_ko, summary_ko: row.summary_ko, days: row.days, nights: row.nights,
+            price_b2b: row.price_b2b, price_b2c: row.price_b2c, photo: row.photo,
+            sort: row.sort, is_hidden: row.is_hidden, is_active: row.is_active
+          };
+          return sbReq('products', 'PATCH', '?code=eq.' + encodeURIComponent(row.code), patch, 'return=minimal', true)
+            .then(function () { toast(pT('prodSaved')); })
+            .catch(function () { toast(pT('prodLocal')); });
+        }
+        toast(pT('prodLocal'));
+      });
   }
   /* 상단 도움 배너 — 파일·사진만 보내면 본사가 대신 세팅·등록 */
   function pAssistBanner() {
