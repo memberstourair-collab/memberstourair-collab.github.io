@@ -19853,7 +19853,7 @@ var GENIE_AI_CONFIG = {
     return mpFetchJson(url, 6000).then(function (j) {
       if (j === null) {
         MP_GEO_FAIL += 1;
-        if (MP_GEO_FAIL >= 3) MP_GEO_DOWN = true;
+        if (MP_GEO_FAIL >= 3) MP_PHOTON_DOWN = true;   /* Photon만 잠시 건너뜁니다 */
         return { hit: null, net: false };
       }
       MP_GEO_FAIL = 0;
@@ -19895,6 +19895,12 @@ var GENIE_AI_CONFIG = {
       var lg = lgs[i++];
       return mpFetchJson('https://' + lg + '.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch=' +
         encodeURIComponent(q), 6000).then(function (j) {
+          if (j === null) {
+            MP_WIKI_FAIL += 1;
+            if (MP_WIKI_FAIL >= 3) MP_GEO_DOWN = true;   /* 위키까지 막히면 정말 오프라인 */
+            return null;
+          }
+          MP_WIKI_FAIL = 0;
           var hit = j && j.query && j.query.search && j.query.search[0];
           if (!hit) return next();
           return mpFetchJson('https://' + lg + '.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&origin=*&titles=' +
@@ -19918,14 +19924,17 @@ var GENIE_AI_CONFIG = {
     var hit = mpGeoCache()[key];
     if (hit) return Promise.resolve(hit.no ? null : hit);
     if (MP_GEO_DOWN) return Promise.resolve(null);
-    return mpPhoton(q, cc).then(function (r) {
-      if (r && r.hit) return r.hit;
-      if (!r || !r.net) return null;          /* 서버가 죽었으면 다른 곳도 두드리지 않습니다 */
-      return mpNominatim(q, cc).then(function (v) {
-        if (v) return v;
-        return mpWikiGeo(q, cc);
+    var first;
+    if (MP_PHOTON_DOWN) {
+      first = mpWikiGeo(q, cc);              /* Photon이 막히면 위키 좌표부터 */
+    } else {
+      first = mpPhoton(q, cc).then(function (r) {
+        if (r && r.hit) return r.hit;
+        if (!r || !r.net) return mpWikiGeo(q, cc);
+        return mpNominatim(q, cc).then(function (v) { return v || mpWikiGeo(q, cc); });
       });
-    }).then(function (v) {
+    }
+    return first.then(function (v) {
       if (!v) { mpGeoPut(key, { no: 1 }); return null; }
       mpGeoPut(key, v);
       return v;
@@ -19934,7 +19943,9 @@ var GENIE_AI_CONFIG = {
   var MP_UP_Q = [];
   var MP_UP_TM = null;
   var MP_UP_DONE = null;
-  var MP_GEO_FAIL = 0;      /* 연속 네트워크 실패 횟수 */
+  var MP_GEO_FAIL = 0;      /* Photon 연속 실패 */
+  var MP_WIKI_FAIL = 0;     /* 위키백과 연속 실패 */
+  var MP_PHOTON_DOWN = false;
   var MP_GEO_DOWN = false;  /* 지도 서버가 막혔을 때: 남은 장소는 조용히 건너뜁니다 */
   function mpUpQueue(job) { MP_UP_Q.push(job); mpUpPump(); }
   function mpUpPump() {
