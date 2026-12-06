@@ -19886,6 +19886,33 @@ var GENIE_AI_CONFIG = {
       return { lat: Number(r.lat), lon: Number(r.lon), name: r.name || q, cc: got, display: r.display_name || '' };
     });
   }
+  /* 세 번째 길: 위키백과 문서의 좌표(관광지 문서에 좌표가 붙어 있는 경우가 많습니다) */
+  function mpWikiGeo(q, cc) {
+    var lgs = (state.lang === 'ko') ? ['ko', 'en'] : [String(state.lang || 'en'), 'ko'];
+    var i = 0;
+    function next() {
+      if (i >= lgs.length) return Promise.resolve(null);
+      var lg = lgs[i++];
+      return mpFetchJson('https://' + lg + '.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch=' +
+        encodeURIComponent(q), 6000).then(function (j) {
+          var hit = j && j.query && j.query.search && j.query.search[0];
+          if (!hit) return next();
+          return mpFetchJson('https://' + lg + '.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&origin=*&titles=' +
+            encodeURIComponent(hit.title), 6000).then(function (c) {
+              var pages = (c && c.query && c.query.pages) || {}, k;
+              for (k in pages) {
+                if (!Object.prototype.hasOwnProperty.call(pages, k)) continue;
+                var v = pages[k];
+                if (v && v.coordinates && v.coordinates[0]) {
+                  return { lat: Number(v.coordinates[0].lat), lon: Number(v.coordinates[0].lon), name: hit.title, cc: '', display: hit.title };
+                }
+              }
+              return next();
+            });
+        });
+    }
+    return next();
+  }
   function mpGeoSearch(q, cc) {
     var key = (cc || '') + '|' + q;
     var hit = mpGeoCache()[key];
@@ -19893,8 +19920,11 @@ var GENIE_AI_CONFIG = {
     if (MP_GEO_DOWN) return Promise.resolve(null);
     return mpPhoton(q, cc).then(function (r) {
       if (r && r.hit) return r.hit;
-      if (!r || !r.net) return null;          /* 서버가 죽었으면 Nominatim도 두드리지 않습니다 */
-      return mpNominatim(q, cc);
+      if (!r || !r.net) return null;          /* 서버가 죽었으면 다른 곳도 두드리지 않습니다 */
+      return mpNominatim(q, cc).then(function (v) {
+        if (v) return v;
+        return mpWikiGeo(q, cc);
+      });
     }).then(function (v) {
       if (!v) { mpGeoPut(key, { no: 1 }); return null; }
       mpGeoPut(key, v);
