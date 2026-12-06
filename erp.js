@@ -1,5 +1,5 @@
 /* ==========================================================================
-   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207c)
+   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207d)
    Self-contained module for <section id="view-erp"> (hash #erp).
      · 여행 탭 : 행사별 목표/확정/대기/취소/잔여석 · 룸 배정 · 입출금 · 파트너 커미션 3~5%
      · MK 탭   : 상품별 주문 · 배송 상태 · 판매 수수료 6~8% · 구매확정 +3일 셀러 정산
@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var V = '20261207c';
+  var V = '20261207d';
   if (window.ERP && window.ERP.v === V) return;
 
   var K = 'mta_erp_v1';
@@ -846,8 +846,8 @@
         '</div><p class="erp-hint">' + esc(t('erp.md.auto')) + '</p></fieldset>' : '') +
         '<fieldset class="erp-fieldset"><h4>' + esc(t('erp.md.money')) + '</h4>' +
         (isAdmin() ? '<div class="erp-grid2">' +
-          mi('price', t('erp.md.price'), e.price) + mi('commRate', t('erp.md.rate'), e.commRate) +
-          mi('paid', t('erp.md.paid'), e.paid) + mi('cost', t('erp.md.cost'), e.cost) +
+          mi('price', t('erp.md.price'), e.price, 1) + mi('commRate', t('erp.md.rate'), e.commRate) +
+          mi('paid', t('erp.md.paid'), e.paid, 1) + mi('cost', t('erp.md.cost'), e.cost, 1) +
         '</div>' : '') +
         '<div class="erp-calc" style="margin-top:9px">' +
           '<div><span>' + esc(t('erp.md.sales')) + '</span><b id="erpCSales">' + won(c.sales) + '</b></div>' +
@@ -862,8 +862,9 @@
       '<button type="button" class="erp-btn solid" data-erp="ev-save" data-id="' + esc(e.id) + '">' + esc(t('erp.md.save')) + '</button></footer>' +
       '</div></div>';
   }
-  function mi(name, label, val) {
-    return '<div class="erp-fld"><label>' + esc(label) + '</label><input id="erp_' + name + '" data-mf="' + name + '" type="number" inputmode="numeric" value="' + esc(val) + '"></div>';
+  function mi(name, label, val, money) {
+    var v = money ? num(val) : esc(val);
+    return '<div class="erp-fld"><label>' + esc(label) + '</label><input id="erp_' + name + '" data-mf="' + name + '" type="' + (money ? 'text' : 'number') + '" inputmode="numeric" value="' + v + '"></div>';
   }
 
   function modalPin() {
@@ -934,7 +935,7 @@
 
   function modalPreview() {
     var cur = U.m ? evById(U.m.id) : null;
-    function v(id, fallback) { var el = document.getElementById(id); return el ? (+el.value || 0) : (+fallback || 0); }
+    function v(id, fallback) { var el = document.getElementById(id); return el ? (+String(el.value).replace(/[^\d.-]/g, '') || 0) : (+fallback || 0); }
     var price = v('erp_price', cur && cur.price);
     var conf = v('erp_conf', cur && cur.conf);
     var paid = v('erp_paid', cur && cur.paid);
@@ -1084,8 +1085,8 @@
       }
     });
   }
-  function val(id) { var el = document.getElementById(id); return el ? +el.value || 0 : 0; }
-  function valOr(id, cur) { var el = document.getElementById(id); return el ? (+el.value || 0) : (+cur || 0); }
+  function val(id) { var el = document.getElementById(id); return el ? +String(el.value).replace(/[^\d.-]/g, '') || 0 : 0; }
+  function valOr(id, cur) { var el = document.getElementById(id); return el ? (+String(el.value).replace(/[^\d.-]/g, '') || 0) : (+cur || 0); }
 
   /* --------------------------------------------------------------- mount */
   function mount(el, opts) {
