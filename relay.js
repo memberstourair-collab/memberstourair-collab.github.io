@@ -10,11 +10,11 @@
      · 7개 국어 UI (ko·en·zh·ja·ru·es·vi) + 지니 워커 /api/chat 번역 버튼
      · Supabase(relay_rooms·relay_messages) 실연동, SQL 전에는 로컬 데모 모드
    화면·스타일은 이 스크립트가 스스로 붙입니다(사이트 CSS 는 건드리지 않음).
-   v20261206a
+   v20261206b
    =========================================================================== */
 (function () {
   'use strict';
-  var V = '20261206a';
+  var V = '20261206b';
   if (window.RELAYCHAT && window.RELAYCHAT.v === V) return;
 
   /* ------------------------------------------------------------ languages */
@@ -137,6 +137,7 @@
     'common.ok': ['확인', 'OK', '确定', 'OK', 'OK', 'Aceptar', 'OK'],
     'err.network': ['서버에 연결하지 못했습니다. 로컬 데모 모드로 계속합니다.', 'Could not reach the server. Continuing in local demo mode.', '无法连接服务器，将继续使用本地演示模式。', 'サーバーに接続できません。ローカルデモで続けます。', 'Сервер недоступен. Продолжаем в локальном режиме.', 'No se pudo conectar al servidor. Seguimos en modo demo local.', 'Không kết nối được máy chủ. Tiếp tục ở chế độ demo cục bộ.'],
     'err.send': ['메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'The message could not be sent. Please try again shortly.', '消息发送失败，请稍后再试。', 'メッセージを送信できませんでした。しばらくして再度お試しください。', 'Не удалось отправить сообщение. Попробуйте чуть позже.', 'No se pudo enviar el mensaje. Inténtelo de nuevo en un momento.', 'Không gửi được tin nhắn. Vui lòng thử lại sau.'],
+    'err.close': ['상담을 종료하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'The room could not be closed. Please try again shortly.', '无法结束咨询，请稍后再试。', '相談を終了できませんでした。しばらくして再度お試しください。', 'Не удалось закрыть комнату. Попробуйте чуть позже.', 'No se pudo cerrar la sala. Inténtelo de nuevo en un momento.', 'Không đóng được phòng. Vui lòng thử lại sau.'],
     'err.demoRoom': ['로컬 데모 모드에서는 방이 이 브라우저에만 저장됩니다.', 'In local demo mode the room is saved only in this browser.', '本地演示模式下，房间只保存在此浏览器中。', 'ローカルデモでは部屋はこのブラウザにのみ保存されます。', 'В локальном режиме комната сохраняется только в этом браузере.', 'En modo demo local la sala se guarda solo en este navegador.', 'Ở chế độ demo cục bộ, phòng chỉ lưu trong trình duyệt này.'],
     'admin.note': ['본사·파트너용 화면입니다. 고객에게는 채팅 화면만 보입니다.', 'This screen is for HQ and partners. Guests only see the chat.', '这是总部·伙伴画面。客户只看到聊天画面。', '本部・パートナー用の画面です。お客様にはチャット画面のみ表示されます。', 'Экран для офиса и партнёров. Гости видят только чат.', 'Pantalla para sede y socios. Los clientes solo ven el chat.', 'Màn hình dành cho trụ sở và đối tác. Khách chỉ thấy khung chat.'],
     'hint.enter': ['Enter 키로 보내기 · Shift+Enter 줄바꿈', 'Enter to send · Shift+Enter for a new line', 'Enter 发送 · Shift+Enter 换行', 'Enterで送信・Shift+Enterで改行', 'Enter — отправить · Shift+Enter — новая строка', 'Enter para enviar · Shift+Enter para salto de línea', 'Enter để gửi · Shift+Enter để xuống dòng']
@@ -373,8 +374,8 @@
         '&select=id,sender_role,sender_name,body,created_at&order=created_at.asc&limit=300', undefined, 'return=minimal', { 'x-room-code': code })
         .then(function (r) {
           if (r.ok && Array.isArray(r.data)) resolve(r.data);
-          else resolve(localMsgs(code));
-        }).catch(function () { resolve(localMsgs(code)); });
+          else resolve(null);
+        }).catch(function () { resolve(null); });
     });
   }
   function createRoomServer(row) {
@@ -914,7 +915,7 @@
       }
       return fetchMsgs(code);
     }).then(function (list) {
-      if (!overlay) return;
+      if (!overlay || !list) return;
       var changed = list.length !== S.msgs.length ||
         (list.length && String(list[list.length - 1].id || list[list.length - 1].created_at) !== String(S.msgs[S.msgs.length - 1].id || S.msgs[S.msgs.length - 1].created_at));
       S.msgs = list;
@@ -1045,8 +1046,9 @@
       var made = document.getElementById('rlMade');
       if (made) made.innerHTML = '';
     };
-    if (S.mode === 'server') closeRoomServer(code).then(fin).catch(fin);
-    else fin();
+    if (S.mode === 'server') {
+      closeRoomServer(code).then(function (r) { if (r.ok) fin(); else window.alert(t('err.close')); });
+    } else fin();
   }
 
   /* ------------------------------------------------------ global delegation */
