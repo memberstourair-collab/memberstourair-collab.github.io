@@ -7,13 +7,13 @@
      · requests are kept in localStorage and also posted to the shared delivery_orders
        table on Supabase (local copy stays as the fallback; unsynced ones retry later)
    All DOM hooks are data-kfd* attributes, so nothing collides with the site's handlers.
-   v20261206e — 연락 방법에 카카오톡·웨이신(WeChat)·라인(LINE) 추가 (WhatsApp·이메일 포함 5종)
+   v20261206f — 연락 방법에 카카오톡·웨이신(WeChat)·라인(LINE) 추가 (WhatsApp·이메일 포함 5종)
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.KFDELIVERY && window.KFDELIVERY.v === '20261206e') return;
+  if (window.KFDELIVERY && window.KFDELIVERY.v === '20261206f') return;
 
-  var V = '20261206e';
+  var V = '20261206f';
   var STORE = 'morningkorea_demo_v1';       /* the site's own state key (lang lives here) */
   var K_ORD = 'kfd_orders_v1';
   var K_CART = 'kfd_cart_v1';
@@ -135,6 +135,7 @@
     'done.items': { ko: '메뉴', en: 'Items', zh: '菜品', ja: 'メニュー', ru: 'Блюда', es: 'Platos', vi: 'Món' },
     'done.place': { ko: '배달지', en: 'Deliver to', zh: '配送地址', ja: 'お届け先', ru: 'Адрес', es: 'Entrega', vi: 'Giao đến' },
     'done.time': { ko: '시간', en: 'Time', zh: '时间', ja: '時間', ru: 'Время', es: 'Hora', vi: 'Thời gian' },
+    'done.channel': { ko: '연락 방법', en: 'Channel', zh: '联系渠道', ja: '連絡方法', ru: 'Связь', es: 'Canal', vi: 'Kênh' },
     'done.new': { ko: '새 주문 만들기', en: 'Start a new order', zh: '再下一单', ja: '新しく注文する', ru: 'Новый заказ', es: 'Nuevo pedido', vi: 'Đặt đơn mới' },
     'done.mine': { ko: '내 요청 보기', en: 'See my requests', zh: '查看我的订单', ja: '自分の依頼を見る', ru: 'Мои заявки', es: 'Mis solicitudes', vi: 'Xem yêu cầu' },
 
@@ -551,7 +552,7 @@
       '<div><span>' + esc(t('done.items')) + '</span><span>' + esc(itemsText(o)) + '</span></div>' +
       '<div><span>' + esc(t('done.place')) + '</span><span>' + esc(o.hotel + (o.room ? ' · ' + o.room : '')) + '</span></div>' +
       '<div><span>' + esc(t('done.time')) + '</span><span>' + esc(whenText(o)) + '</span></div>' +
-      '<div><span>' + esc(t('form.channel')) + '</span><span>' + esc(t('form.ch.' + o.ch)) + '</span></div>' +
+      '<div><span>' + esc(t('done.channel')) + '</span><span>' + esc(t('form.ch.' + o.ch)) + '</span></div>' +
       '</div>' +
       '<div class="btns"><button type="button" class="pri" data-kfd="go-mine">' + esc(t('done.mine')) + '</button>' +
       '<button type="button" data-kfd="new">' + esc(t('done.new')) + '</button></div>' +
