@@ -20158,8 +20158,14 @@ var GENIE_AI_CONFIG = {
     mpUpRepaint(rec);
   }
   function mpUpPersist(rec) {
-    var list = mpUpList();
-    var found = false;
+    var list = mpUpList(), found = false;
+    /* 같은 파일을 다시 올리면 예전 기록을 지우고 새로 남깁니다 */
+    for (var k = list.length - 1; k >= 0; k--) {
+      if (list[k].id !== rec.id && rec.file && list[k].file === rec.file) {
+        mpUpUnregister(list[k]);
+        list.splice(k, 1);
+      }
+    }
     for (var i = 0; i < list.length; i++) if (list[i].id === rec.id) { list[i] = rec; found = true; }
     if (!found) list.unshift(rec);
     while (list.length > 6) list.pop();
