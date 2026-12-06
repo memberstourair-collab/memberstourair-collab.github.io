@@ -3317,6 +3317,75 @@ input.st-range::-moz-range-thumb{width:13px;height:13px;border-radius:50%;backgr
   .mp-navrow{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mp-leg{font-size:13.5px}
 }
+
+/* ==== 2026-12-06 · 일정표 업로드 · 관광지 카드 · 길찾기 ==== */
+.mp-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mp-up{background:linear-gradient(180deg,#F5FCFA,#ECF8F5);border:1px solid #CFE9E2;border-radius:15px;padding:11px 12px}
+.mp-up-h{display:flex;gap:8px;align-items:flex-start}
+.mp-up-ico{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:15px}
+.mp-up-h b{display:block;font-size:13px;font-weight:900;color:#0E5B52;line-height:1.3}
+.mp-up-h small{display:block;font-size:10.5px;font-weight:700;color:#5C7A88;margin-top:2px;line-height:1.4}
+.mp-up-drop{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin-top:9px;
+  border:1.5px dashed #9FD3C9;border-radius:12px;background:#fff;color:#17705F;font-size:12px;font-weight:800;
+  cursor:pointer;text-align:center;padding:8px;line-height:1.3}
+.mp-up-drop.on{background:#E8F8F4;border-color:#2A8C82}
+.mp-up-drop svg{width:15px;height:15px;flex:0 0 15px}
+.mp-up-st{display:none;margin-top:8px;font-size:11px;font-weight:800;border-radius:10px;padding:7px 9px;line-height:1.45}
+.mp-up-st.show{display:block}
+.mp-up-st.run{background:#FFF7E8;color:#7A5320;border:1px solid #F0DDBB}
+.mp-up-st.ok{background:#EAF7F4;color:#14685F;border:1px solid #CFE9E2}
+.mp-up-st.err{background:#FDF0EC;color:#A2452A;border:1px solid #F3D6CC}
+.mp-up-f{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mp-up-f .mp-chip{min-height:34px;font-size:11px;padding:4px 9px}
+.mp-up-note{font-size:10px;font-weight:700;color:#7A96A2;margin-left:auto}
+.mp-up-tools{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 1px}
+.mp-up-tools .mp-chip{min-height:32px;font-size:11px;padding:3px 9px}
+.mp-miss{margin-top:8px;border:1px solid #F3E2D6;background:#FFFBF6;border-radius:12px;padding:9px 11px}
+.mp-miss h5{margin:0 0 5px;font-size:11.5px;font-weight:900;color:#8A5320}
+.mp-miss a{display:block;font-size:11.5px;font-weight:800;color:#A05A2A;text-decoration:none;padding:2px 0;word-break:keep-all}
+.mp-miss a:hover{text-decoration:underline}
+.mp-klegend{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;font-weight:800;color:#4A6875;margin:2px 2px 0}
+.mp-klegend i{display:inline-flex;align-items:center;gap:4px;font-style:normal}
+.mp-klegend i b{display:inline-block;width:8px;height:8px;border-radius:50%}
+.mp-pl{background:none;border:0;padding:0;font:inherit;font-weight:900;cursor:pointer;text-align:left;
+  text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;min-height:0}
+.mp-pl.k-attraction,.mp-pl.k-park,.mp-pl.k-beach,.mp-pl.k-mountain,.mp-pl.k-market,.mp-pl.k-spa,.mp-pl.k-golf,.mp-pl.k-city{color:#17705F}
+.mp-pl.k-food{color:#C25A24}
+.mp-pl.k-hotel{color:#4B3E9E}
+.mp-pl.k-airport,.mp-pl.k-station,.mp-pl.k-port{color:#4A5B6B}
+.mp-freerow{display:flex;gap:5px;margin-top:5px}
+.mp-freerow input{flex:1 1 auto;min-width:0}
+.mp-freerow .mp-chip{min-height:44px}
+.mp-navh{margin:11px 2px 0;font-size:11px;font-weight:900;color:#41606F}
+.mp-transit{margin:7px 0 0;font-size:10.5px;font-weight:700;color:#8A5A18;background:#FFF7E8;
+  border:1px solid #F0DDBB;border-radius:10px;padding:7px 9px;line-height:1.5}
+.mp-sheet{position:fixed;inset:0;z-index:1300;display:flex;align-items:flex-end;justify-content:center}
+.mp-sheet[hidden]{display:none}
+.mp-sheet-bg{position:absolute;inset:0;background:rgba(9,32,42,.45)}
+.mp-sheet-c{position:relative;width:min(560px,100%);max-height:84vh;overflow:auto;background:#fff;
+  border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -14px 44px -20px rgba(0,0,0,.55)}
+.mp-sheet-x{position:absolute;right:9px;top:9px;width:38px;height:38px;border-radius:50%;border:1px solid #E3EDEA;
+  background:#fff;color:#41606F;display:grid;place-items:center;cursor:pointer}
+.mp-sheet-x svg{width:16px;height:16px}
+.mp-sh-top{display:flex;gap:6px;margin:0 44px 0 0}
+.mp-sh-k{display:inline-flex;align-items:center;border-radius:999px;color:#fff;font-size:10.5px;font-weight:900;padding:3px 9px}
+.mp-sh-t{margin:7px 0 0;font-size:17px;font-weight:900;color:#122C39;line-height:1.3;word-break:keep-all}
+.mp-sh-img{display:block;width:100%;height:172px;object-fit:cover;border-radius:13px;background:#EEF6F4;margin:10px 0 0}
+.mp-sh-b{margin:8px 0 0;font-size:12.5px;line-height:1.62;color:#3B5A68;font-weight:600;word-break:keep-all}
+.mp-sh-load{color:#7A96A2;font-weight:700}
+.mp-sh-m{margin:9px 0 0;font-size:11px;font-weight:800;color:#6A8794}
+.mp-sh-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.mp-sh-btns .mp-chip{min-height:42px;font-size:12px;text-decoration:none}
+@media (max-width:370px){
+  .mp-tab{font-size:10.5px;padding:6px 2px}
+  .mp-tab svg{width:13px;height:13px}
+}
+@media (min-width:900px){
+  .mp-tabs{grid-template-columns:repeat(4,minmax(0,200px))}
+  .mp-sheet{align-items:center}
+  .mp-sheet-c{border-radius:18px;max-height:80vh}
+}
 </style>
 </style>
 <style>
@@ -5649,7 +5718,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
     <footer>
       <a href="/privacy.html">개인정보처리방침</a>
       <span>MEMBERS Tour · 멤버스 투어</span>
-      <span style="margin-left:auto">v2026.12.06c</span>
+      <span style="margin-left:auto">v2026.12.06d</span>
     </footer>
   </div>
 </div>
@@ -14549,7 +14618,7 @@ var GENIE_AI_CONFIG = {
     var act = el.getAttribute('data-act');
     if (act.indexOf('docs-') === 0) { docsAct(act, el); return; }
     if (act.indexOf('st-') === 0) { studioAct(act, el); return; }
-    if (act.indexOf('mp-') === 0 || act === 'map-go') { mapAct(act, el); return; }
+    if (act.indexOf('mp-') === 0 || act.indexOf('mpn-') === 0 || act === 'map-go') { mapAct(act, el); return; }
     if (act.indexOf('x6-') === 0) { sixAct(act, el); return; }
     if (act.indexOf('bq-') === 0 || act.indexOf('pp-') === 0) { b2bqAct(act, el); return; }
     if (act.indexOf('callp-') === 0) { callpAct(act, el); return; }
@@ -18138,6 +18207,16 @@ var GENIE_AI_CONFIG = {
   function mpGeo() {
     MP_PINS = [];
     MP_LINES = [];
+    if (MP.tab === 'nav') {
+      var na = mpnA(), nb = mpnB();
+      if (na) MP_PINS.push({ lat: na.lat, lng: na.lon, n: 1, name: mpnLabel(na), sub: '', col: MP_COLS[0], kc: mpKCol(na.k), kd: na.k, pid: na.id });
+      if (nb) MP_PINS.push({ lat: nb.lat, lng: nb.lon, n: 2, name: mpnLabel(nb), sub: '', col: MP_COLS[1], kc: mpKCol(nb.k), kd: nb.k, pid: nb.id });
+      if (na && nb) {
+        if (MPN.path && MPN.path.length) MP_LINES.push({ pts: MPN.path, col: MP_COLS[0], w: 5 });
+        else MP_LINES.push({ pts: [[na.lat, na.lon], [nb.lat, nb.lon]], col: MP_COLS[0], dash: true, w: 3.5 });
+      }
+      return;
+    }
     if (MP.tab === 'meet') {
       if (MP.meet) {
         MP_PINS.push({ lat: MP.meet.lat, lng: MP.meet.lng, flag: true,
@@ -18151,8 +18230,8 @@ var GENIE_AI_CONFIG = {
     }
     if (MP.tab === 'seg') {
       var a = mpFromPlace(), b = mpToPlace();
-      if (a) MP_PINS.push({ lat: a.lat, lng: a.lon, n: 1, name: mpNm(a), sub: '', col: MP_COLS[0] });
-      if (b) MP_PINS.push({ lat: b.lat, lng: b.lon, n: 2, name: mpNm(b), sub: '', col: MP_COLS[1] });
+      if (a) MP_PINS.push({ lat: a.lat, lng: a.lon, n: 1, name: mpNm(a), sub: '', col: MP_COLS[0], kc: mpKCol(a.k), kd: a.k, pid: a.id });
+      if (b) MP_PINS.push({ lat: b.lat, lng: b.lon, n: 2, name: mpNm(b), sub: '', col: MP_COLS[1], kc: mpKCol(b.k), kd: b.k, pid: b.id });
       var key = 'seg|' + (a && b ? mpPairKey(a, b) : '');
       var path = MP_PATHS[key];
       if (path && path.length) MP_LINES.push({ pts: path, col: MP_COLS[0], w: 5 });
@@ -18172,7 +18251,8 @@ var GENIE_AI_CONFIG = {
         MP_LINES.push({ pts: ss.map(function (s) { return [s.p.lat, s.p.lon]; }), col: col, dash: true, w: 3.4 });
       }
       ss.forEach(function (s, i) {
-        MP_PINS.push({ lat: s.p.lat, lng: s.p.lon, n: i + 1, name: mpNm(s.p), sub: s.t, col: col, day: day.d });
+        MP_PINS.push({ lat: s.p.lat, lng: s.p.lon, n: i + 1, name: mpNm(s.p), sub: s.t, col: col, day: day.d,
+                       kc: mpKCol(s.p.k), kd: s.p.k, pid: s.p.id });
       });
     });
   }
@@ -18281,8 +18361,11 @@ var GENIE_AI_CONFIG = {
       var wp = mpWorld(p.lat, p.lng, z);
       var x = wp.x - ox, y = wp.y - oy;
       if (x < -30 || y < -30 || x > w + 30 || y > h + 30) return;
+      var pinFill = p.kc || p.col;
+      var pinIdx = MP_PINS.indexOf(p);
+      var pinAttr = ' data-i="' + pinIdx + '"' + (p.pid ? ' data-p="' + esc(p.pid) + '"' : '');
       if (p.flag) {
-        out.push('<g class="mp-pin"><circle cx="' + x + '" cy="' + y + '" r="16" fill="' + p.col +
+        out.push('<g class="mp-pin"' + pinAttr + '><circle cx="' + x + '" cy="' + y + '" r="16" fill="' + p.col +
           '" opacity=".18"/><circle cx="' + x + '" cy="' + y + '" r="10" fill="' + p.col +
           '" stroke="#fff" stroke-width="2.6"/><path d="M' + (x + 1) + ' ' + (y - 4) +
           'v9M' + (x + 1) + ' ' + (y - 5) + 'l5 2-5 2z" stroke="#fff" stroke-width="1.6" fill="#fff"/></g>');
@@ -18291,13 +18374,24 @@ var GENIE_AI_CONFIG = {
         var wq = mpWorld(q.lat, q.lng, z);
         return Math.abs(wq.x - ox - x) < 23 && Math.abs(wq.y - oy - y) < 21;
       })) {
-        /* a neighbour is too close for a readable number: show a tidy dot */
-        out.push('<g class="mp-pin"><circle cx="' + x + '" cy="' + y + '" r="6.5" fill="' + p.col +
-          '" stroke="#fff" stroke-width="2"/></g>');
+        /* a neighbour is too close for a readable number: keep the category shape */
+        if (p.kd === 'hotel') {
+          out.push('<g class="mp-pin"' + pinAttr + '><rect x="' + (x - 7.5) + '" y="' + (y - 7.5) + '" width="15" height="15" rx="4" fill="' + pinFill +
+            '" stroke="#fff" stroke-width="2"/></g>');
+        } else {
+          out.push('<g class="mp-pin"' + pinAttr + '><circle cx="' + x + '" cy="' + y + '" r="7.5" fill="' + pinFill +
+            '" stroke="#fff" stroke-width="2"/></g>');
+        }
+      } else if (p.kd === 'hotel') {
+        out.push('<g class="mp-pin"' + pinAttr + '><rect x="' + (x - 12) + '" y="' + (y - 12) + '" width="24" height="24" rx="7" fill="' + pinFill +
+          '" stroke="#fff" stroke-width="2.6"/><text x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle">H</text></g>');
+      } else if (p.kd === 'airport') {
+        out.push('<g class="mp-pin"' + pinAttr + '><circle cx="' + x + '" cy="' + y + '" r="12.5" fill="' + pinFill +
+          '" stroke="#fff" stroke-width="2.6"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">\u2708</text></g>');
       } else {
-        out.push('<g class="mp-pin"><circle cx="' + x + '" cy="' + y + '" r="13" fill="' + p.col +
+        out.push('<g class="mp-pin"' + pinAttr + '><circle cx="' + x + '" cy="' + y + '" r="13" fill="' + pinFill +
           '" stroke="#fff" stroke-width="2.6"/>' +
-          '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + (p.food ? '◎' : p.n) + '</text></g>');
+          '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + ((p.kd === 'food' || p.food) ? '\u25CE' : p.n) + '</text></g>');
       }
       if (labels && p.name) {
         var tw = Math.min(168, String(p.name).length * 7.4 + 14);
@@ -18330,6 +18424,9 @@ var GENIE_AI_CONFIG = {
         }).join('');
       } else if (MP.tab === 'meet' && MP.meet) {
         leg.innerHTML = '<i><b style="background:#C2542B"></b>' + t('mp.meet.title') + '</i>';
+      } else if (MP.tab === 'nav' && mpnA() && mpnB()) {
+        leg.innerHTML = '<i><b style="background:' + MP_COLS[0] + '"></b>' + esc(mpnLabel(mpnA())) + '</i>' +
+          '<i><b style="background:' + MP_COLS[1] + '"></b>' + esc(mpnLabel(mpnB())) + '</i>';
       } else {
         leg.innerHTML = '';
       }
@@ -18357,15 +18454,16 @@ var GENIE_AI_CONFIG = {
       '<button type="button" data-act="mp-fit" aria-label="' + t('mp.fit') + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' +
       '</div></div>' +
+      mpKindLegend() +
       '<div class="mp-gframe" id="mpGFrame" hidden></div>' +
       '<p class="mp-attr-line">' + t('mp.attrib') + '</p>' +
       '<p class="mp-note">' + t('mp.demo.note') + '</p>' +
-      '</div></div></div>';
+      '</div></div>' + mpInfoSheetHTML() + '</div>';
   }
 
   function mpTabs() {
     var rows = [['itin', 'mp.tab.itin', ic.map], ['seg', 'mp.tab.seg', ic.pin],
-                ['meet', 'mp.tab.combo', ic.flag]];
+                ['nav', 'mp.tab.nav', ic.compass], ['meet', 'mp.tab.combo', ic.flag]];
     return '<div class="mp-tabs" role="tablist">' + rows.map(function (r) {
       return '<button type="button" role="tab" class="mp-tab' + (MP.tab === r[0] ? ' on' : '') +
         '" aria-selected="' + (MP.tab === r[0]) + '" data-act="mp-tab" data-t="' + r[0] + '">' +
@@ -18392,6 +18490,7 @@ var GENIE_AI_CONFIG = {
 
   function mpSideHTML() {
     if (MP.tab === 'seg') return mpSegHTML();
+    if (MP.tab === 'nav') return mpNavHTML();
     if (MP.tab === 'meet') return mpMeetHTML() + '<div class="mp-vote" id="x6VtBox">' + x6VoteCard() + '</div>' + mpFoodHTML();
     return mpItinHTML();
   }
@@ -18409,8 +18508,10 @@ var GENIE_AI_CONFIG = {
   /* ------------------------------------------------------- itinerary tab */
   function mpItinOptions() {
     return MP_ITINS.map(function (it) {
+      var label = t('mp.it.' + it.id);
+      if (it.up) label = '\uD83D\uDCC4 ' + t('up.mine') + ' \u00b7 ' + (it.name || '');
       return '<option value="' + it.id + '"' + (it.id === MP.itin ? ' selected' : '') + '>' +
-        esc(t('mp.it.' + it.id)) + '</option>';
+        esc(label) + '</option>';
     }).join('');
   }
   function mpDayChips(itin) {
@@ -18424,14 +18525,16 @@ var GENIE_AI_CONFIG = {
   }
   function mpItinHTML() {
     var itin = mpItinOf(MP.itin);
-    return '<div class="mp-panel mp-panel--pick">' +
+    return mpUpCard() +
+      '<div class="mp-panel mp-panel--pick">' +
       '<select id="mpItin" class="mp-select" data-act="mp-itin" aria-label="' + t('mp.pick') + '">' +
       mpItinOptions() + '</select>' +
-      '<p class="mp-sub1">' + esc(t('mp.is.' + itin.id)) + '</p>' +
+      mpItinSub(itin) +
       mpDayChips(itin) + '</div>' +
       '<div class="mp-sums" id="mpSums">' + mpSumsHTML() + '</div>' +
       '<p class="mp-caption" id="mpCap">' + mpCapText() + '</p>' +
       '<div class="mp-legs" id="mpLegs">' + mpLegsHTML() + '</div>' +
+      '<div id="mpMiss">' + mpMissHTML(itin) + '</div>' +
       mpNavRow.apply(null, mpEnds()) +
       '<p class="mp-note">' + t('mp.osrm.note') + '</p>';
   }
@@ -18519,14 +18622,20 @@ var GENIE_AI_CONFIG = {
   function mpLegRow(o) {
     var flight = o.type === 'flight';
     var meta = flight ? t('mp.seg.flight') : mpKm(o.m) + ' · ' + mpDur(o.s);
+    var na = mpPlaceBtn(o.from), nb2 = mpPlaceBtn(o.to);
     return '<div class="mp-leg">' +
       '<span class="mp-legnum" style="background:' + o.col + '">' + o.n + '</span>' +
-      '<span class="mp-legtext">' + (o.ta ? '<em>' + esc(o.ta) + '</em> ' : '') + esc(mpNm(o.from)) +
-      ' <i>→</i> ' + (o.tb ? '<em>' + esc(o.tb) + '</em> ' : '') + esc(mpNm(o.to)) + '</span>' +
+      '<span class="mp-legtext">' + (o.ta ? '<em>' + esc(o.ta) + '</em> ' : '') + na +
+      ' <i>→</i> ' + (o.tb ? '<em>' + esc(o.tb) + '</em> ' : '') + nb2 + '</span>' +
       '<span class="mp-legmeta">' + meta + '</span>' +
       '<button type="button" class="mp-legnavbtn" data-act="mp-leg-nav" data-f="' + o.from.id +
       '" data-t="' + o.to.id + '" aria-label="' + t('mp.nav.title') + '">' + ic.compass + '</button>' +
       '</div>';
+  }
+  function mpPlaceBtn(p) {
+    if (!p) return '';
+    return '<button type="button" class="mp-pl k-' + esc(p.k || 'attraction') + '" data-act="mp-info" data-p="' +
+      esc(p.id) + '">' + esc(mpNm(p)) + '</button>';
   }
   function mpNavRow(a, b) {
     if (!a || !b) return '';
@@ -18552,7 +18661,7 @@ var GENIE_AI_CONFIG = {
 
   /* ----------------------------------------------------------- seg tab */
   function mpPlaceOptions(sel, markFood) {
-    var groups = {};
+    var groups = {}, used = {};
     var order = ['kr', 'jp', 'vn', 'cn', 'my', 'th', 'sg', 'es', 'us', 'fr', 'np'];
     Object.keys(MP_PLACES).forEach(function (id) {
       var p = MP_PLACES[id];
@@ -18562,6 +18671,16 @@ var GENIE_AI_CONFIG = {
     var out = MP.gps ? '<option value="gps"' + (sel === 'gps' ? ' selected' : '') + '>' + t('mp.gps') + '</option>' : '';
     order.forEach(function (c) {
       if (!groups[c]) return;
+      out += '<optgroup label="' + esc(t('mp.c.' + c)) + '">';
+      groups[c].sort(function (a, b) { return mpNm(a).localeCompare(mpNm(b)); }).forEach(function (p) {
+        out += '<option value="' + p.id + '"' + (sel === p.id ? ' selected' : '') + '>' + esc(mpNm(p)) +
+          (markFood && MP_FOOD[p.id] ? ' ★' : '') + '</option>';
+      });
+      out += '</optgroup>';
+      used[c] = 1;
+    });
+    Object.keys(groups).forEach(function (c) {
+      if (used[c]) return;
       out += '<optgroup label="' + esc(t('mp.c.' + c)) + '">';
       groups[c].sort(function (a, b) { return mpNm(a).localeCompare(mpNm(b)); }).forEach(function (p) {
         out += '<option value="' + p.id + '"' + (sel === p.id ? ' selected' : '') + '>' + esc(mpNm(p)) +
@@ -18785,6 +18904,8 @@ var GENIE_AI_CONFIG = {
   function mpMount() {
     var stage = $('#mpStage');
     if (!stage) return;
+    mpUpBindDnD();
+    mpUpToastSt();
     if (MP.tab === 'seg') mpSegDefault();
     mpBindOnce();
     mpGeo();
@@ -18805,6 +18926,7 @@ var GENIE_AI_CONFIG = {
       var el = e.target.closest ? e.target.closest('[data-act]') : null;
       if (!el) return;
       var act = el.getAttribute('data-act');
+      if (act.indexOf('mpn-') === 0 || act.indexOf('mp-up-') === 0 || act.indexOf('mpinfo') === 0) { mpUpAct(act, el); return; }
       if (act === 'mp-itin') { MP.itin = el.value; MP.day = 0; MP_VIEW = null; mpRepaintAll(); return; }
       if (act === 'mp-set-from') { MP.from = el.value; MP_SEG = null; MP_VIEW = null; mpRepaintAll(); return; }
       if (act === 'mp-set-to') { MP.to = el.value; MP_SEG = null; MP_VIEW = null; mpRepaintAll(); return; }
@@ -18848,10 +18970,18 @@ var GENIE_AI_CONFIG = {
       if (t1) t1.style.transform = tr;
       if (ov) ov.style.transform = tr;
     };
-    stage.onpointerup = function () {
+    stage.onpointerup = function (ev) {
       if (!drag || !drag.on) return;
       drag.on = false;
       stage.classList.remove('drag');
+      if (Math.abs(drag.lx) <= 3 && Math.abs(drag.ly) <= 3) {
+        var pinEl = (ev && ev.target && ev.target.closest) ? ev.target.closest('.mp-pin') : null;
+        var pid2 = pinEl ? (pinEl.getAttribute('data-p') || '') : '';
+        drag = null;
+        if (pid2 && mpPlace(pid2)) { mpInfoOpen(pid2); return; }
+        mpPaint();
+        return;
+      }
       if (MP_VIEW && (Math.abs(drag.lx) > 3 || Math.abs(drag.ly) > 3)) {
         var c = mpWorld(MP_VIEW.lat, MP_VIEW.lon, Math.round(MP_VIEW.z));
         var nc = mpUnworld(c.x - drag.lx, c.y - drag.ly, Math.round(MP_VIEW.z));
@@ -18952,6 +19082,7 @@ var GENIE_AI_CONFIG = {
   /* -------------------------------------------------------------- actions */
   function mapAct(act, el) {
     var v = el.getAttribute('data-v');
+    if (act.indexOf('mp-up-') === 0 || act.indexOf('mp-info') === 0 || act.indexOf('mpn-') === 0) { mpUpAct(act, el); return; }
     if (act === 'mp-tab') {
       MP.tab = el.getAttribute('data-t');
       MP.steps = false;
@@ -19178,6 +19309,1387 @@ var GENIE_AI_CONFIG = {
     if (!h) return '';
     return '<span class="mp-cardbtn" data-act="map-go" data-h="' + h + '">' + ic.map + t('mp.btn.view') + '</span>';
   }
+
+  /* =====================================================================
+     📄 일정표 업로드 · 관광지 카드 · 길찾기 (2026-12-06)
+     ---------------------------------------------------------------------
+     A. #map 맨 위 카드에서 엑셀·PDF·워드·PPT·CSV·TXT 일정표를 올리면
+        MTA_PARSE가 브라우저 안에서 글자를 읽고, 일차별 장소(관광지·숙소·
+        공항·식당)를 뽑아 좌표를 붙여 기존 동선 지도에 그대로 얹습니다.
+        좌표는 ① 내장 장소 사전 → ② OpenStreetMap Nominatim(초당 1건,
+        결과 캐시 mta_geo_v1) 순서로 찾고, 못 찾은 곳은 가짜 좌표를 만들지
+        않고 "위치를 찾지 못한 장소"로 따로 보여 줍니다.
+        올린 일정은 localStorage(mta_map_upload_v1)에 남아 새로고침해도
+        상품 일정 드롭다운에 "내가 올린 일정"으로 다시 나타납니다.
+     B. 관광지 이름은 분류 색(관광지=teal·식당=orange·숙소=navy·공항=slate)과
+        분류 마커(원/사각 H/원 ✈)로 구분하고, 이름을 누르면 위키백과 요약
+        카드(사진·좌표·거리·길찾기)가 열립니다.
+     C. 길찾기 탭: 일정 장소·현재 위치·직접 입력 주소로 차·도보는 OSRM 실제
+        경로, 대중교통은 직선 기준 예상값임을 밝히고 카카오내비·네이버지도·
+        구글맵으로 넘깁니다.
+     ===================================================================== */
+
+  /* ---- 7개 국어 UI 문구 (기존 I18N에 합칩니다) ---- */
+  var MP_UP_I18N = {
+    'up.title': {
+      ko: '일정표 파일을 올려 동선 보기', en: 'Upload an itinerary to draw the route',
+      zh: '上传行程表，自动绘制路线', ja: '旅程表をアップしてルート表示',
+      ru: 'Загрузите программу тура — маршрут построится сам',
+      es: 'Sube el itinerario y traza la ruta', vi: 'Tải lịch trình lên để vẽ tuyến đường'
+    },
+    'up.sub': {
+      ko: '엑셀·PDF·워드·PPT·CSV·TXT — 일차별 관광지·숙소·공항을 지도에 그립니다',
+      en: 'Excel · PDF · Word · PPT · CSV · TXT — sights, hotels and airports by day',
+      zh: 'Excel · PDF · Word · PPT · CSV · TXT — 按天绘制景点、酒店、机场',
+      ja: 'Excel · PDF · Word · PPT · CSV · TXT — 日別に観光地・宿・空港を地図に',
+      ru: 'Excel · PDF · Word · PPT · CSV · TXT — достопримечательности, отели и аэропорты по дням',
+      es: 'Excel · PDF · Word · PPT · CSV · TXT — sitios, hoteles y aeropuertos por día',
+      vi: 'Excel · PDF · Word · PPT · CSV · TXT — điểm đến, khách sạn, sân bay theo ngày'
+    },
+    'up.drop': {
+      ko: '파일을 끌어 놓거나 눌러서 선택', en: 'Drop a file here or tap to choose',
+      zh: '拖放文件或点击选择', ja: 'ファイルをドロップ／タップして選択',
+      ru: 'Перетащите файл или нажмите, чтобы выбрать', es: 'Arrastra el archivo o toca para elegir',
+      vi: 'Kéo tệp vào đây hoặc chạm để chọn'
+    },
+    'up.limit': {
+      ko: '최대 10MB · 파일은 브라우저 안에서만 읽습니다', en: 'Up to 10MB · read inside your browser only',
+      zh: '最大 10MB · 只在浏览器内读取', ja: '最大10MB · ブラウザ内だけで読み込みます',
+      ru: 'До 10MB · файл читается только в браузере', es: 'Hasta 10MB · se lee solo en el navegador',
+      vi: 'Tối đa 10MB · chỉ đọc trong trình duyệt'
+    },
+    'up.reading': {
+      ko: '{name} 읽는 중…', en: 'Reading {name}…', zh: '正在读取 {name}…', ja: '{name} を読み込み中…',
+      ru: 'Читаем {name}…', es: 'Leyendo {name}…', vi: 'Đang đọc {name}…'
+    },
+    'up.ok': {
+      ko: '{name} · {d}일 일정, 장소 {n}곳을 지도에 그렸습니다',
+      en: '{name} · {d} days, {n} places drawn on the map',
+      zh: '{name} · {d}天，已在地图上标注{n}处',
+      ja: '{name} · {d}日間・{n}か所を地図に表示しました',
+      ru: '{name} · {d} дн., на карте {n} мест',
+      es: '{name} · {d} días, {n} lugares en el mapa',
+      vi: '{name} · {d} ngày, đã vẽ {n} địa điểm'
+    },
+    'up.geo': {
+      ko: '위치 확인 중 {i}/{n}', en: 'Locating places {i}/{n}', zh: '正在定位 {i}/{n}',
+      ja: '位置を確認中 {i}/{n}', ru: 'Определяем координаты {i}/{n}', es: 'Ubicando lugares {i}/{n}',
+      vi: 'Đang xác định vị trí {i}/{n}'
+    },
+    'up.fail': {
+      ko: '일정을 읽지 못했습니다. 다른 파일이나 다른 형식으로 시도해 주세요',
+      en: 'Could not read the itinerary. Try another file or format',
+      zh: '无法读取行程表，请换一个文件或格式', ja: '旅程表を読み取れませんでした。別のファイルをお試しください',
+      ru: 'Не удалось прочитать файл. Попробуйте другой файл или формат',
+      es: 'No se pudo leer el itinerario. Prueba otro archivo o formato',
+      vi: 'Không đọc được lịch trình. Hãy thử tệp hoặc định dạng khác'
+    },
+    'up.type': {
+      ko: '지원하지 않는 형식입니다 — xlsx · csv · docx · pptx · pdf · txt',
+      en: 'Unsupported format — xlsx · csv · docx · pptx · pdf · txt',
+      zh: '不支持的格式 — xlsx · csv · docx · pptx · pdf · txt',
+      ja: '対応していない形式です — xlsx · csv · docx · pptx · pdf · txt',
+      ru: 'Формат не поддерживается — xlsx · csv · docx · pptx · pdf · txt',
+      es: 'Formato no compatible — xlsx · csv · docx · pptx · pdf · txt',
+      vi: 'Định dạng không hỗ trợ — xlsx · csv · docx · pptx · pdf · txt'
+    },
+    'up.big': {
+      ko: '10MB보다 큰 파일은 올릴 수 없습니다', en: 'Files over 10MB cannot be used',
+      zh: '无法上传超过 10MB 的文件', ja: '10MBを超えるファイルは使えません',
+      ru: 'Файл больше 10MB не поддерживается', es: 'No se pueden usar archivos de más de 10MB',
+      vi: 'Không dùng được tệp lớn hơn 10MB'
+    },
+    'up.xls': {
+      ko: '구형 .xls는 .xlsx로 저장한 뒤 올려 주세요', en: 'Save old .xls files as .xlsx first',
+      zh: '请先将旧版 .xls 另存为 .xlsx', ja: '旧形式の .xls は .xlsx で保存し直してください',
+      ru: 'Сохраните старый .xls как .xlsx', es: 'Guarda los .xls antiguos como .xlsx',
+      vi: 'Hãy lưu tệp .xls cũ thành .xlsx'
+    },
+    'up.sample': {
+      ko: '샘플로 보기', en: 'Try a sample', zh: '查看示例', ja: 'サンプルで見る',
+      ru: 'Посмотреть пример', es: 'Ver un ejemplo', vi: 'Xem mẫu'
+    },
+    'up.mine': {
+      ko: '내가 올린 일정', en: 'My uploaded itinerary', zh: '我上传的行程', ja: 'アップロードした旅程',
+      ru: 'Моя программа', es: 'Mi itinerario', vi: 'Lịch trình của tôi'
+    },
+    'up.del': {
+      ko: '삭제', en: 'Delete', zh: '删除', ja: '削除', ru: 'Удалить', es: 'Eliminar', vi: 'Xóa'
+    },
+    'up.delOk': {
+      ko: '올린 일정을 지웠습니다', en: 'Uploaded itinerary removed', zh: '已删除上传的行程',
+      ja: 'アップロードした旅程を削除しました', ru: 'Программа удалена', es: 'Itinerario eliminado',
+      vi: 'Đã xóa lịch trình'
+    },
+    'up.missing': {
+      ko: '위치를 찾지 못한 장소 {n}곳', en: '{n} places not found', zh: '{n}处未能定位',
+      ja: '位置が見つからない場所 {n}件', ru: 'Не найдено мест: {n}', es: '{n} lugares sin ubicar',
+      vi: '{n} địa điểm chưa tìm thấy vị trí'
+    },
+    'up.missingHint': {
+      ko: '이름을 누르면 지도에서 직접 검색합니다. 일정에는 그대로 남아 있습니다',
+      en: 'Tap a name to search it on the map — it stays in the itinerary',
+      zh: '点击名称可在图中搜索，行程中仍然保留', ja: '名前をタップすると地図で検索します（旅程には残ります）',
+      ru: 'Нажмите на название, чтобы найти в карте — в программе оно остаётся',
+      es: 'Toca un nombre para buscarlo en el mapa; sigue en el itinerario',
+      vi: 'Chạm tên để tìm trên bản đồ — vẫn giữ trong lịch trình'
+    },
+    'up.noPlace': {
+      ko: '일정은 읽었지만 지도에 그릴 장소가 없습니다', en: 'The file was read, but no place could be mapped',
+      zh: '已读取行程，但没有可标注的地点', ja: '旅程は読めましたが地図に出す場所がありません',
+      ru: 'Файл прочитан, но мест для карты нет', es: 'Se leyó el archivo, pero no hay lugares para el mapa',
+      vi: 'Đã đọc tệp nhưng không có địa điểm để vẽ'
+    },
+    'up.geoDown': {
+      ko: '지도 서버에 연결하지 못해 일부 장소의 위치를 확인하지 못했습니다. 잠시 뒤 "위치 다시 찾기"를 눌러 주세요',
+      en: 'The map server could not be reached, so some places have no position. Try "Retry locations" in a moment',
+      zh: '未能连接地图服务，部分地点没有定位。请稍后点击"重新定位"',
+      ja: '地図サーバーに接続できず一部の場所の位置を確認できませんでした。しばらくして「位置を再検索」を押してください',
+      ru: 'Сервер карт недоступен — у части мест нет координат. Нажмите «Искать координаты снова» позже',
+      es: 'No se pudo conectar con el servidor de mapas; algunos lugares no tienen posición. Prueba "Reintentar ubicaciones" en un momento',
+      vi: 'Không kết nối được máy chủ bản đồ nên một số địa điểm chưa có vị trí. Hãy thử "Tìm vị trí lại" sau ít phút'
+    },
+    'up.retry': {
+      ko: '위치 다시 찾기', en: 'Retry locations', zh: '重新定位', ja: '位置を再検索',
+      ru: 'Искать координаты снова', es: 'Reintentar ubicaciones', vi: 'Tìm vị trí lại'
+    },
+    'up.days': {
+      ko: '{n}일 일정', en: '{n} days', zh: '{n}天行程', ja: '{n}日間', ru: '{n} дн.', es: '{n} días', vi: '{n} ngày'
+    },
+    'up.places': {
+      ko: '장소 {n}곳', en: '{n} places', zh: '{n}处', ja: '{n}か所', ru: 'мест: {n}', es: '{n} lugares', vi: '{n} địa điểm'
+    },
+    'up.searchMap': {
+      ko: '지도에서 검색', en: 'Search on map', zh: '在地图中搜索', ja: '地図で検索',
+      ru: 'Искать на карте', es: 'Buscar en el mapa', vi: 'Tìm trên bản đồ'
+    },
+    'info.title': {
+      ko: '관광지 정보', en: 'Place details', zh: '景点信息', ja: '観光地情報',
+      ru: 'О месте', es: 'Información del lugar', vi: 'Thông tin địa điểm'
+    },
+    'info.loading': {
+      ko: '소개를 불러오는 중…', en: 'Loading the introduction…', zh: '正在加载介绍…',
+      ja: '紹介を読み込み中…', ru: 'Загружаем описание…', es: 'Cargando la descripción…',
+      vi: 'Đang tải giới thiệu…'
+    },
+    'info.none': {
+      ko: '소개 정보가 없습니다 — 지도 위치만 보여 드립니다', en: 'No introduction found — showing its location only',
+      zh: '没有介绍信息 — 只显示地图位置', ja: '紹介情報がありません — 地図の位置のみ表示します',
+      ru: 'Описания нет — показываем только место на карте', es: 'Sin descripción: solo mostramos su ubicación',
+      vi: 'Không có giới thiệu — chỉ hiển thị vị trí'
+    },
+    'info.more': {
+      ko: '위키에서 더 보기', en: 'More on Wikipedia', zh: '在维基百科查看更多', ja: 'ウィキペディアで見る',
+      ru: 'Подробнее в Википедии', es: 'Más en Wikipedia', vi: 'Xem thêm trên Wikipedia'
+    },
+    'info.show': {
+      ko: '지도에서 보기', en: 'Show on map', zh: '在地图上查看', ja: '地図で見る',
+      ru: 'Показать на карте', es: 'Ver en el mapa', vi: 'Xem trên bản đồ'
+    },
+    'info.nav': {
+      ko: '길찾기', en: 'Directions', zh: '路线', ja: 'ルート', ru: 'Маршрут', es: 'Ruta', vi: 'Chỉ đường'
+    },
+    'info.close': {
+      ko: '닫기', en: 'Close', zh: '关闭', ja: '閉じる', ru: 'Закрыть', es: 'Cerrar', vi: 'Đóng'
+    },
+    'info.fromHere': {
+      ko: '현재 위치에서 {d}', en: '{d} from here', zh: '距当前位置 {d}', ja: '現在地から {d}',
+      ru: '{d} от вас', es: '{d} desde aquí', vi: '{d} từ vị trí hiện tại'
+    },
+    'nav.title': {
+      ko: '길찾기', en: 'Directions', zh: '路线查询', ja: 'ルート検索',
+      ru: 'Маршрут', es: 'Cómo llegar', vi: 'Chỉ đường'
+    },
+    'nav.sub': {
+      ko: '일정의 장소·현재 위치·직접 입력한 주소로 차·도보·대중교통 경로를 확인합니다',
+      en: 'Pick a stop, your location or a typed address — car, walk or transit',
+      zh: '用行程地点、当前位置或输入地址查看驾车·步行·公交路线',
+      ja: '旅程の場所・現在地・入力した住所で車・徒歩・公共交通のルートを確認',
+      ru: 'Точка маршрута, ваше местоположение или адрес — авто, пешком, транспорт',
+      es: 'Un punto del itinerario, tu ubicación o una dirección: coche, a pie o transporte',
+      vi: 'Điểm trong lịch trình, vị trí hiện tại hoặc địa chỉ — xe, đi bộ, công cộng'
+    },
+    'nav.free': {
+      ko: '직접 입력', en: 'Type an address', zh: '直接输入', ja: '住所を入力',
+      ru: 'Ввести адрес', es: 'Escribir dirección', vi: 'Nhập địa chỉ'
+    },
+    'nav.freePh': {
+      ko: '주소나 장소 이름 (예: 남해 아난티)', en: 'Address or place (e.g. Ananti Namhae)',
+      zh: '地址或地点名称', ja: '住所や場所名', ru: 'Адрес или название места',
+      es: 'Dirección o lugar', vi: 'Địa chỉ hoặc tên địa điểm'
+    },
+    'nav.find': {
+      ko: '위치 찾기', en: 'Find place', zh: '查找位置', ja: '位置を検索',
+      ru: 'Найти место', es: 'Buscar lugar', vi: 'Tìm vị trí'
+    },
+    'nav.notFound': {
+      ko: '위치를 찾지 못했습니다 — 더 자세한 주소로 시도해 주세요', en: 'Place not found — try a more specific address',
+      zh: '未能定位 — 请试试更详细的地址', ja: '位置が見つかりません — より詳しい住所でお試しください',
+      ru: 'Место не найдено — укажите адрес точнее', es: 'No se encontró el lugar: prueba una dirección más concreta',
+      vi: 'Không tìm thấy vị trí — hãy thử địa chỉ chi tiết hơn'
+    },
+    'nav.transit': {
+      ko: '대중교통은 무료 실시간 경로가 없어 직선거리 기준 예상값입니다. 실제 노선·환승은 카카오맵·네이버지도에서 확인하세요',
+      en: 'Transit has no free live routing, so this is a straight-line estimate. Check real lines in Kakao Map or Naver Map',
+      zh: '公共交通暂无免费实时路线，此处为直线估算。实际线路请在 Kakao 地图·Naver 地图确认',
+      ja: '公共交通は無料のリアルタイム経路がないため直線距離からの概算です。実際の路線は Kakaoマップ・Naverマップでご確認ください',
+      ru: 'Для общественного транспорта нет бесплатной маршрутизации — это оценка по прямой. Реальные линии смотрите в Kakao Map или Naver Map',
+      es: 'El transporte público no tiene rutas gratuitas en vivo: es una estimación en línea recta. Consulta líneas reales en Kakao Map o Naver Map',
+      vi: 'Giao thông công cộng không có lộ trình miễn phí — đây là ước tính theo đường thẳng. Xem tuyến thật trên Kakao Map hoặc Naver Map'
+    },
+    'nav.appTitle': {
+      ko: '내비게이션 앱으로 열기', en: 'Open in a navigation app', zh: '用导航应用打开', ja: 'ナビアプリで開く',
+      ru: 'Открыть в навигаторе', es: 'Abrir en una app de navegación', vi: 'Mở bằng ứng dụng chỉ đường'
+    },
+    'nav.same': {
+      ko: '출발지와 도착지가 같습니다', en: 'Origin and destination are the same', zh: '出发地与目的地相同',
+      ja: '出発地と目的地が同じです', ru: 'Начало и конец совпадают', es: 'Origen y destino son el mismo',
+      vi: 'Điểm đi và điểm đến giống nhau'
+    },
+    'nav.dist': {
+      ko: '거리', en: 'Distance', zh: '距离', ja: '距離', ru: 'Расстояние', es: 'Distancia', vi: 'Khoảng cách'
+    },
+    'nav.time': {
+      ko: '예상 시간', en: 'Est. time', zh: '预计时间', ja: '所要時間', ru: 'Время', es: 'Tiempo est.', vi: 'Thời gian dự kiến'
+    },
+    'nav.here': {
+      ko: '현재 위치', en: 'My location', zh: '当前位置', ja: '現在地', ru: 'Моё местоположение',
+      es: 'Mi ubicación', vi: 'Vị trí hiện tại'
+    },
+    'nav.pick': {
+      ko: '출발지와 도착지를 골라 주세요', en: 'Choose an origin and a destination', zh: '请选择出发地和目的地',
+      ja: '出発地と目的地を選んでください', ru: 'Выберите начало и конец', es: 'Elige origen y destino',
+      vi: 'Chọn điểm đi và điểm đến'
+    },
+    'nav.typed': {
+      ko: '{name} (직접 입력)', en: '{name} (typed)', zh: '{name}（输入）', ja: '{name}（入力）',
+      ru: '{name} (введено)', es: '{name} (escrito)', vi: '{name} (nhập tay)'
+    },
+    'mp.tab.nav': {
+      ko: '길찾기', en: 'Directions', zh: '路线', ja: 'ルート',
+      ru: 'Маршрут', es: 'Ruta', vi: 'Chỉ đường'
+    },
+    'mp.k.food': {
+      ko: '식당', en: 'Food', zh: '餐厅', ja: '食事', ru: 'Еда', es: 'Comida', vi: 'Ăn uống'
+    }
+  };
+  for (var _mk in MP_UP_I18N) {
+    if (Object.prototype.hasOwnProperty.call(MP_UP_I18N, _mk)) I18N[_mk] = MP_UP_I18N[_mk];
+  }
+
+  /* ------------------------------------------------------- 기초 자료 */
+  var MP_UP_KEY = 'mta_map_upload_v1';
+  var MP_GEO_KEY = 'mta_geo_v1';
+  var MP_WIKI_KEY = 'mta_wiki_v1';
+  var MP_OEM = 'memberstour0202@nate.com';
+  var MP_KCOL = { airport: '#5B6B7C', station: '#5B6B7C', port: '#4E6E8E', hotel: '#4B3E9E', food: '#E07B4F' };
+  function mpKCol(k) { return MP_KCOL[k] || '#2A8C82'; }
+  var MPN = { from: '', to: '', ftxt: '', ttxt: '', fromP: null, toP: null, res: null, path: null, busy: false };
+  var MP_UP_ST = { msg: '', kind: '', busy: false, i: 0, n: 0 };
+
+  function mpUpToastSt() {
+    var el = $('#mpUpSt');
+    if (!el) return;
+    if (!MP_UP_ST.msg) { el.className = 'mp-up-st'; el.innerHTML = ''; return; }
+    el.className = 'mp-up-st show ' + (MP_UP_ST.kind || 'run');
+    el.innerHTML = esc(MP_UP_ST.msg);
+  }
+  function mpUpSetSt(msg, kind) {
+    MP_UP_ST.msg = msg || '';
+    MP_UP_ST.kind = kind || '';
+    mpUpToastSt();
+  }
+
+  /* ---- 저장소 ---- */
+  function mpUpList() {
+    var v = readStore(MP_UP_KEY, []);
+    return Object.prototype.toString.call(v) === '[object Array]' ? v : [];
+  }
+  function mpUpWrite(list) { writeStore(MP_UP_KEY, list); }
+  function mpUpGet(id) {
+    var list = mpUpList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function mpGeoCache() {
+    var v = readStore(MP_GEO_KEY, {});
+    return (v && typeof v === 'object') ? v : {};
+  }
+  function mpGeoPut(key, val) {
+    var c = mpGeoCache();
+    c[key] = val;
+    var keys = Object.keys(c);
+    if (keys.length > 400) {
+      for (var i = 0; i < keys.length - 320; i++) delete c[keys[i]];
+    }
+    writeStore(MP_GEO_KEY, c);
+  }
+  function mpFetchJson(url, ms) {
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var tm = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) { } }, ms || 6000);
+    var opt = { mode: 'cors' };
+    if (ctl) opt.signal = ctl.signal;
+    return fetch(url, opt).then(function (r) {
+      clearTimeout(tm);
+      return r && r.ok ? r.json() : null;
+    }).catch(function () { clearTimeout(tm); return null; });
+  }
+
+  /* ---- 장소 이름 다듬기 ---- */
+  var MP_UP_SUF = /(역|공항|터미널|정류장|항구|여객터미널|마을|정원|비치|해수욕장|해변|산|성|사|암|궁|시장|호텔|리조트|콘도|펜션|공원|수목원|박물관|미술관|기념관|전시관|전망대|거리|폭포|계곡|섬|대교|다리|유원지|랜드|월드|타워|몰|아울렛|식당|뷔페|카페|광장|항|교)$/;
+  var MP_UP_VERB = /^(하산|상산|등산|도착|출발|이동|휴식|점심|저녁|아침|식사|집결|해산|체크인|체크아웃|관광|쇼핑|자유시간|워크숍|친목|석식|중식|조식|후|전)$/;
+  var MP_UP_SKIP = /(이동\s*$|휴게소|고속도로|점호|생수\s*배부|체크인|체크아웃|객실\s*배정|자유시간|해산\s*$|조식|중식|석식|식사\s*$|준비물|유의사항|문의|취소\s*규정|요금|포함\s*사항|불포함|쇼핑센터|인솔|가이드\s*동행|해당\s*없음|워크숍|친목|레크리에이션|시상|코스\s*$|객실\s*$)/;
+
+  function mpUpScorePart(s) {
+    var sc = 0;
+    if (MP_UP_SUF.test(s)) sc += 3;
+    if (MP_UP_VERB.test(s)) sc -= 4;
+    if (/^\d/.test(s)) sc -= 3;
+    if (s.length <= 14 && s.length >= 2) sc += 1;
+    if (s.length > 22) sc -= 1;
+    return sc;
+  }
+  function mpUpBestPart(parts) {
+    var best = parts[0], bs = -99;
+    parts.forEach(function (p) {
+      var s = mpUpScorePart(p);
+      if (s > bs) { bs = s; best = p; }
+    });
+    return best;
+  }
+  function mpUpTail(s) {
+    var toks = String(s).split(' ').filter(Boolean);
+    for (var i = toks.length - 1; i >= 0; i--) {
+      if (MP_UP_SUF.test(toks[i]) && toks[i].length >= 2) {
+        var from = i;
+        if (i > 0 && /^[가-힣]{2,3}$/.test(toks[i - 1]) && !MP_UP_SUF.test(toks[i - 1])) from = i - 1;
+        return toks.slice(from).join(' ');
+      }
+    }
+    return '';
+  }
+  function mpUpClean(raw) {
+    var s = String(raw || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    s = s.replace(/^[▶►▷•·○●◆◇■□▲△※＊*\-–—\s]+/, '');
+    s = s.replace(/^(\d{1,2}\s*[:시]\s*\d{0,2}\s*분?)\s*/, '');
+    s = s.replace(/(\([^()]*\)|（[^（）]*）)\s*$/, '');
+    s = s.split(/\s+[—–]\s+|\s+-\s+/)[0];
+    if (s.indexOf('·') >= 0) s = mpUpBestPart(s.split(/\s*·\s*/).filter(Boolean));
+    if (/[,，]/.test(s)) s = s.split(/\s*[,，]\s*/).pop();
+    s = s.split(/\s*\+\s*/)[0];
+    var toks = s.split(' ').filter(Boolean);
+    var DESC = /(의|에서|부터|까지|속|전|후|위|아래|옆|근처|인근|안)$/;
+    while (toks.length > 1 && (DESC.test(toks[0]) ||
+      /^(?:랜드마크|대표|명소|최고|유명한|아름다운|거대한|독특한|작은|큰|옛|전통|현지|호텔식)$/.test(toks[0]))) toks.shift();
+    var lastMod = -1;
+    for (var i = 0; i < toks.length - 1; i++) {
+      if (/(던|한|하는|있는|없는|되는|시키는|어진|이어진|담은|품은|만든|세운|이어지는|어우러진|비치는|이어져|내려다보는)$/.test(toks[i])) lastMod = i;
+    }
+    if (lastMod >= 0) toks = toks.slice(lastMod + 1);
+    s = toks.join(' ');
+    for (var g = 0; g < 3; g++) {
+      s = s.replace(/(?:으로|로)?\s*(?:이동|출발|도착|관광|체험|탑승|방문|투숙|휴식|미팅|집결|해산|통과|관람|산책|조망|촬영|구경|이용|배정|점호|식사|체크인|체크아웃|아침|점심|저녁|새벽|오전|오후)$/, '').trim();
+      s = s.replace(/(으로|로)$/, '').trim();
+    }
+    return s.replace(/[.。]\s*$/, '').trim();
+  }
+  function mpUpKind(name, tags) {
+    var tg = (tags || []).join(' ').toLowerCase();
+    if (/숙소|호텔|숙박|리조트|hotel/.test(tg)) return 'hotel';
+    if (/중식|석식|조식|식사|맛집|카페|food|lunch|dinner|breakfast/.test(tg)) return 'food';
+    if (/(호텔|리조트|콘도|펜션|숙소|hotel|resort|hostel|스테이)/i.test(name)) return 'hotel';
+    if (/공항|airport/i.test(name)) return 'airport';
+    if (/(역|터미널|정류장|항구|여객터미널|station|terminal)$/i.test(name)) return 'station';
+    if (/(식당|맛집|뷔페|카페|한정식|레스토랑|restaurant|cafe|쌈밥|국밥|갈비|횟집)/i.test(name)) return 'food';
+    return 'attraction';
+  }
+  /* 한 줄 → {name, t, k} — 장소가 아니면 null */
+  function mpUpItem(raw) {
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return null;
+    var bullet = /^[\u25B6\u25BA\u25B7\u2022\u00b7\u25cb\u25cf\u25c6\u25c7\u25a0\u25a1\u2714\u2705\-]/.test(s);
+    /* a moving header ("서울 → 하동 → 남해") is not a stop; the detail lines are */
+    if (s.indexOf('\u2192') >= 0 || s.indexOf('->') >= 0) return null;
+    if (/^\s*(\u203b|\u25a0)/.test(s)) return null;
+    if (/^(이동|상세|일정|여행|포함|불포함|준비|숙소 소개|관광지 소개|취소|예약|문의|식사|일자별|총 |집결 안내|안내)/.test(s)) return null;
+    if (/\d+\s*(?:km|KM|킬로)/.test(s)) return null;
+    if (/(전용버스|셔틀버스|인승|휴게소|기사\s*식대|가이드\s*동행|점호|배부)/.test(s)) return null;
+    if (/^\d{1,2}\s*[\/\.]\s*\d{1,2}/.test(s)) return null;
+    var tm2 = '';
+    var m = /^(\d{1,2}:\d{2})\s+/.exec(s);
+    if (m) { tm2 = m[1]; s = s.slice(m[0].length); }
+    var tags = [];
+    var lead = /^(?:\[|\u3010|\uFF3B)\s*([^\]\u3011\uFF3D]{1,10})\s*(?:\]|\u3011|\uFF3D)\s*/.exec(s);
+    if (lead) { tags.push(lead[1]); s = s.slice(lead[0].length); }
+    var lead2 = /^(숙소|호텔|객실|식당|맛집)\s+/.exec(s);
+    if (lead2) { tags.push(lead2[1]); s = s.slice(lead2[0].length); }
+    var name = mpUpClean(s);
+    if (!name) return null;
+    if (name.replace(/[^0-9A-Za-z가-힣]/g, '').length < 2) return null;
+    /* keep a line only when it looks like a place: a time, a [관광] tag, a
+       place suffix, or a short bulleted POI name */
+    var placeish = !!tm2 || tags.length > 0 || MP_UP_SUF.test(name) ||
+      (bullet && name.length <= 12 && !MP_UP_VERB.test(name));
+    if (!placeish) return null;
+    if (MP_UP_SKIP.test(name) && !MP_UP_SUF.test(name)) {
+      var sTail = mpUpTail(name);
+      if (sTail && sTail.length >= 2 && sTail.length < name.length) name = sTail;
+      else return null;
+    }
+    if (MP_UP_SKIP.test(name) && !MP_UP_SUF.test(name)) return null;
+    if (/^(마을|관광|이동|숙소|호텔|식당|해변|정원|공원|역|공항|복귀|휴식|자유시간|상해|서울)$/.test(name)) return null;
+    if (/(습니다|합니다|입니다|됩니다|이다|였다|한다|보입니다|있습니다|없습니다|어우러진|이어집니다)/.test(name)) return null;
+    if (/^(낮에는|밤에는|아침에는|오전에는|오후에는|이후|그\s*후|다음\s*날|마지막\s*날)/.test(name)) return null;
+    if (name.length > 26 || name.split(' ').length > 4) {
+      var tail0 = mpUpTail(name);
+      if (tail0 && tail0.length >= 2) name = tail0;
+      else if (name.length > 26) return null;
+    }
+    if (name.length > 24) {
+      var tail = mpUpTail(name);
+      if (tail && tail.length >= 2) name = tail;
+    }
+    var k = mpUpKind(name, tags);
+    if (k === 'food' && MP_UP_SKIP.test(name)) return null;
+    return { name: name, t: tm2, k: k };
+  }
+
+  /* ---- 내장 장소 사전에서 찾기 ----
+     DATA.mapPlaces(108곳) + 아래 확인된 좌표(2026-12-06 OpenStreetMap/Nominatim
+     조회값) + 항공 데이터의 공항 좌표를 차례로 봅니다. 여기 있는 값만 '확인된
+     좌표'이고, 없는 곳은 지오코딩에 맡깁니다. */
+  var MP_UP_SEED = [
+    ['남해대교', 34.9442859, 127.8719606, 'attraction', 'kr'],
+    ['남해각', 34.9407625, 127.8724192, 'attraction', 'kr'],
+    ['보리암', 34.7521584, 127.9829959, 'attraction', 'kr'],
+    ['아난티 남해', 34.7725958, 127.8546889, 'hotel', 'kr'],
+    ['아난티', 34.7725958, 127.8546889, 'hotel', 'kr'],
+    ['가천 다랭이마을', 34.7278191, 127.8949541, 'attraction', 'kr'],
+    ['다랭이마을', 34.7278191, 127.8949541, 'attraction', 'kr'],
+    ['남해 독일마을', 34.7992332, 128.0401294, 'attraction', 'kr'],
+    ['독일마을', 34.7992332, 128.0401294, 'attraction', 'kr'],
+    ['원예예술촌', 34.8027137, 128.0379463, 'attraction', 'kr'],
+    ['지족해협 죽방렴', 34.8306737, 127.9956776, 'attraction', 'kr'],
+    ['죽방렴', 34.8306737, 127.9956776, 'attraction', 'kr'],
+    ['잠실역', 37.5127453, 127.0973401, 'station', 'kr'],
+    ['남해읍', 34.8385470, 127.8936556, 'city', 'kr'],
+    ['예원', 31.2289274, 121.4879752, 'attraction', 'cn'],
+    ['동방명주', 31.2419464, 121.4952604, 'attraction', 'cn'],
+    ['신천지', 31.2219311, 121.4704371, 'attraction', 'cn']
+  ];
+  function mpUpNorm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/\([^)]*\)/g, ' ').replace(/[^0-9a-z가-힣]/g, '');
+  }
+  function mpAirportFind(name, cc) {
+    var key = mpUpNorm(name);
+    if (!/\uacf5\ud56d|airport|^[a-z]{3}$/i.test(key)) return null;
+    var list = DATA.airports || [], best = null, bestLen = 0, bestCC = 0;
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (!a) continue;
+      var lat = (a.lat != null) ? Number(a.lat) : Number(a[6]);
+      var lon = (a.lon != null) ? Number(a.lon) : Number(a[7]);
+      if (!lat || !lon) continue;
+      var acc = String(a.cc || a[4] || '').toLowerCase();
+      var kws = String(a.kw || a[8] || '').split(' ').filter(function (x) { return x.length >= 2; });
+      kws.push(a.code || a[0]);
+      if (a.ap) kws.push(a.ap);
+      for (var j = 0; j < kws.length; j++) {
+        var kw = mpUpNorm(kws[j]);
+        if (kw.length < 2 || key.indexOf(kw) < 0) continue;
+        var sameCC = (cc && acc === cc) ? 1 : 0;
+        if (kw.length > bestLen || (kw.length === bestLen && sameCC > bestCC)) {
+          best = { lat: lat, lon: lon, k: 'airport', c: acc, n: a.name || a[1] || name };
+          bestLen = kw.length;
+          bestCC = sameCC;
+        }
+      }
+    }
+    return best;
+  }
+  function mpKnowFind(name, cc) {
+    var key = mpUpNorm(name);
+    if (key.length < 2) return null;
+    var seeds = MP_UP_SEED, bi = -1, bl = 0;
+    for (var si = 0; si < seeds.length; si++) {
+      var sd = seeds[si];
+      if (cc && sd[4] && sd[4] !== cc) continue;
+      var sn = mpUpNorm(sd[0]);
+      if (key === sn || (sn.length >= 4 && key.indexOf(sn) >= 0)) {
+        if (sn.length > bl) { bl = sn.length; bi = si; }
+      }
+    }
+    if (bi >= 0) {
+      var s0 = seeds[bi];
+      return { lat: s0[1], lon: s0[2], k: s0[3], c: s0[4], n: s0[0] };
+    }
+    var ap = mpAirportFind(name, cc);
+    if (ap) return ap;
+    var ids = Object.keys(MP_PLACES), best = null, bestLen = 0;
+    for (var i = 0; i < ids.length; i++) {
+      var p = MP_PLACES[ids[i]];
+      if (!p || !p.n || p.custom) continue;
+      for (var lg in p.n) {
+        if (!Object.prototype.hasOwnProperty.call(p.n, lg)) continue;
+        var kn = mpUpNorm(p.n[lg]);
+        if (kn.length < 2) continue;
+        if (kn === key && kn.length >= 2) return p;
+        if (kn.length >= 4 && (key.indexOf(kn) >= 0 || kn.indexOf(key) >= 0) && kn.length > bestLen) {
+          best = p; bestLen = kn.length;
+        }
+      }
+    }
+    return best;
+  }
+
+  /* ---- 지오코딩 (초당 1건·캐시 mta_geo_v1) --------------------------------
+     Photon(OpenStreetMap 기반, CORS 허용)을 먼저 쓰고, 답이 없으면 Nominatim을
+     한 번 더 시도합니다. 국가 코드가 다르면(예: 상해 일정인데 서울의 '예원')
+     엉뚱한 좌표를 쓰지 않고 버립니다. */
+  var MP_CCWORD = { kr: '대한민국', jp: '일본', cn: '중국', vn: '베트남', th: '태국', tw: '대만', ph: '필리핀', my: '말레이시아', sg: '싱가포르', es: '스페인', us: '미국', fr: '프랑스' };
+  function mpPhoton(q, cc) {
+    var url = 'https://photon.komoot.io/api/?limit=3&q=' + encodeURIComponent(q);
+    return mpFetchJson(url, 6000).then(function (j) {
+      if (j === null) {
+        MP_GEO_FAIL += 1;
+        if (MP_GEO_FAIL >= 3) MP_GEO_DOWN = true;
+        return { hit: null, net: false };
+      }
+      MP_GEO_FAIL = 0;
+      var fs = (j && j.features) || [];
+      var pick = null, any = null;
+      for (var i = 0; i < fs.length; i++) {
+        var f = fs[i], pr = f.properties || {}, g = f.geometry || {};
+        if (!g.coordinates) continue;
+        var cand = {
+          lat: Number(g.coordinates[1]), lon: Number(g.coordinates[0]),
+          name: pr.name || q, cc: String(pr.countrycode || '').toLowerCase(),
+          display: [pr.name, pr.street, pr.city, pr.state, pr.country].filter(Boolean).join(', ')
+        };
+        if (!any) any = cand;
+        if (!cc || cand.cc === cc) { pick = cand; break; }
+      }
+      return { hit: pick || null, net: true };
+    });
+  }
+  function mpNominatim(q, cc) {
+    var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=' +
+      encodeURIComponent(state.lang || 'ko') + '&email=' + encodeURIComponent(MP_OEM) +
+      '&q=' + encodeURIComponent(cc && MP_CCWORD[cc] ? q + ' ' + MP_CCWORD[cc] : q) +
+      (cc ? '&countrycodes=' + encodeURIComponent(cc) : '');
+    return mpFetchJson(url, 6000).then(function (j) {
+      var r = (j && j[0]) ? j[0] : null;
+      if (!r) return null;
+      var got = (r.address && r.address.country_code) ? String(r.address.country_code).toLowerCase() : '';
+      if (cc && got && got !== cc) return null;
+      return { lat: Number(r.lat), lon: Number(r.lon), name: r.name || q, cc: got, display: r.display_name || '' };
+    });
+  }
+  function mpGeoSearch(q, cc) {
+    var key = (cc || '') + '|' + q;
+    var hit = mpGeoCache()[key];
+    if (hit) return Promise.resolve(hit.no ? null : hit);
+    if (MP_GEO_DOWN) return Promise.resolve(null);
+    return mpPhoton(q, cc).then(function (r) {
+      if (r && r.hit) return r.hit;
+      if (!r || !r.net) return null;          /* 서버가 죽었으면 Nominatim도 두드리지 않습니다 */
+      return mpNominatim(q, cc);
+    }).then(function (v) {
+      if (!v) { mpGeoPut(key, { no: 1 }); return null; }
+      mpGeoPut(key, v);
+      return v;
+    });
+  }
+  var MP_UP_Q = [];
+  var MP_UP_TM = null;
+  var MP_UP_DONE = null;
+  var MP_GEO_FAIL = 0;      /* 연속 네트워크 실패 횟수 */
+  var MP_GEO_DOWN = false;  /* 지도 서버가 막혔을 때: 남은 장소는 조용히 건너뜁니다 */
+  function mpUpQueue(job) { MP_UP_Q.push(job); mpUpPump(); }
+  function mpUpPump() {
+    if (MP_UP_TM || !MP_UP_Q.length) {
+      if (!MP_UP_Q.length && MP_UP_DONE) { var f = MP_UP_DONE; MP_UP_DONE = null; f(); }
+      return;
+    }
+    var job = MP_UP_Q.shift();
+    job.run().then(function () {
+      MP_UP_TM = setTimeout(function () { MP_UP_TM = null; mpUpPump(); }, MP_GEO_DOWN ? 15 : 1100);
+    }, function () {
+      MP_UP_TM = setTimeout(function () { MP_UP_TM = null; mpUpPump(); }, MP_GEO_DOWN ? 15 : 1100);
+    });
+  }
+
+  /* ---- 올린 일정 등록·해제 ---- */
+  function mpUpRegister(rec) {
+    if (!rec || !rec.places) return;
+    Object.keys(rec.places).forEach(function (id) {
+      var pl = rec.places[id];
+      if (!pl || !pl.lat) return;              /* no coordinates yet — never invent one */
+      if (!MP_PLACES[id]) MP_PLACES[id] = pl;
+    });
+    var it = null;
+    for (var i = 0; i < MP_ITINS.length; i++) if (MP_ITINS[i].id === rec.id) it = MP_ITINS[i];
+    if (!it) { it = { id: rec.id, up: true, name: rec.name, file: rec.file, days: rec.days }; MP_ITINS.push(it); }
+    else { it.days = rec.days; it.name = rec.name; it.file = rec.file; }
+  }
+  function mpUpUnregister(rec) {
+    if (!rec) return;
+    Object.keys(rec.places || {}).forEach(function (id) { delete MP_PLACES[id]; });
+    MP_ITINS = MP_ITINS.filter(function (x) { return x.id !== rec.id; });
+  }
+  function mpUpBoot() {
+    mpUpWrite(mpUpList());
+    mpUpList().forEach(mpUpRegister);
+    if (!MP.itin && MP_ITINS.length) MP.itin = MP_ITINS[0].id;
+  }
+
+  /* ---- 일정표 글 → 일차 블록 -------------------------------------------
+     같은 문서에 "DAY 1" 요약과 "DAY 1" 상세가 두 번 나오는 큐시트가 많아
+     일차 번호별로 가장 알찬 블록(장소가 많은 쪽)을 고릅니다. 시간만 적힌
+     줄은 다음 줄에 붙여 "06:30 잠실역 …" 한 줄로 만듭니다. */
+  var MP_UP_DAYRE = /^(?:(?:DAY|Day|day)\s*[-\u2013:.]?\s*(\d{1,2})\b|(?:제\s*)?(\d{1,2})\s*일차|제\s*(\d{1,2})\s*일\b|D\s?-?(\d{1,2})\b)/;
+  function mpUpBlocks(text) {
+    var lines = String(text || '').split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); });
+    var blocks = [], cur = null, pend = '';
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (!l) continue;
+      var m = MP_UP_DAYRE.exec(l);
+      if (m) {
+        var n = parseInt(m[1] || m[2] || m[3] || m[4], 10);
+        if (n >= 1 && n <= 25) {
+          cur = { n: n, items: [], date: '' };
+          var dm = /(\d{1,2})\s*[\/\.]\s*(\d{1,2})/.exec(l);
+          if (dm) cur.date = ('0' + dm[1]).slice(-2) + '/' + ('0' + dm[2]).slice(-2);
+          blocks.push(cur);
+          pend = '';
+          continue;
+        }
+      }
+      if (!cur) continue;
+      if (cur.items.length >= 60) continue;
+      if (/^\d{1,2}:\d{2}$/.test(l)) { pend = l; continue; }
+      var l2 = l;
+      var tmx = /^(\d{1,2}:\d{2})\s+/.exec(l);
+      if (tmx) { pend = tmx[1]; l2 = l.slice(tmx[0].length); }
+      if (pend) { l2 = pend + ' ' + l2; pend = ''; }
+      cur.items.push(l2);
+    }
+    return blocks;
+  }
+  function mpUpDays(text, ex) {
+    var blocks = mpUpBlocks(text);
+    var byDay = {}, dates = {};
+    blocks.forEach(function (b) {
+      if (b.date && !dates[b.n]) dates[b.n] = b.date;
+      var sc = 0;
+      b.items.forEach(function (it) {
+        var pi2 = mpUpItem(it);
+        if (!pi2) return;
+        sc += 1;
+        if (pi2.t) sc += 3;
+      });
+      if (!byDay[b.n] || sc > byDay[b.n].score) byDay[b.n] = { n: b.n, date: b.date, items: b.items, score: sc };
+    });
+    Object.keys(byDay).forEach(function (k) { if (dates[k]) byDay[k].date = dates[k]; });
+    var days = Object.keys(byDay).map(function (k) { return byDay[k]; }).sort(function (a, b) { return a.n - b.n; });
+    days = days.filter(function (d) { return d.score > 0; });
+    if (!days.length && ex && ex.itinerary && ex.itinerary.length) {
+      days = ex.itinerary.map(function (d) { return { n: d.n, date: '', items: d.items || [], score: 0 }; });
+    }
+    return days;
+  }
+
+  /* ---- 일정표 → 일차·장소 ---- */
+  function mpUpBuild(ex, res) {
+    var fileName = String(res && res.name || 'itinerary');
+    var base = fileName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var rec = {
+      v: 1, id: 'up' + Date.now().toString(36), name: base.slice(0, 60), file: fileName,
+      at: new Date().toISOString(), scope: ex.scope || '', cc: 'kr',
+      days: [], places: {}, miss: [], done: false
+    };
+    var CC = { japan: 'jp', china: 'cn', vietnam: 'vn', thailand: 'th', taiwan: 'tw', philippines: 'ph', malaysia: 'my', other: '' };
+    if (ex.scope === 'outbound' && CC[ex.region] !== undefined) rec.cc = CC[ex.region] || '';
+    var nameMap = {};      /* 다듬은 이름 → 장소 id */
+    var pi = 0;
+    var dayList = mpUpDays(res && res.text, ex);
+    dayList.forEach(function (d, di) {
+      var day = { d: d.n || (di + 1), date: d.date || '', stops: [] };
+      var items = d.items || [];
+      for (var i = 0; i < items.length; i++) {
+        var it = mpUpItem(items[i]);
+        if (!it) continue;
+        var key = mpUpNorm(it.name) + '|' + it.k;
+        var prev = day.stops.length ? day.stops[day.stops.length - 1] : null;
+        if (prev && prev.name === it.name) { if (!prev.t && it.t) prev.t = it.t; continue; }
+        if (prev && mpUpNorm(prev.name) === mpUpNorm(it.name)) { if (!prev.t && it.t) prev.t = it.t; continue; }
+        var pid = nameMap[mpUpNorm(it.name)];
+        if (!pid) {
+          pid = rec.id + '-' + (++pi);
+          nameMap[mpUpNorm(it.name)] = pid;
+          var known = mpKnowFind(it.name, rec.cc);
+          var pl = {
+            id: pid, q: it.name, k: it.k, c: rec.cc || 'kr', lat: 0, lon: 0, custom: true,
+            n: { ko: it.name, en: it.name, zh: it.name, ja: it.name, ru: it.name, es: it.name, vi: it.name }
+          };
+          if (known) {
+            pl.lat = known.lat; pl.lon = known.lon; pl.k = it.k === 'attraction' ? (known.k || it.k) : it.k;
+            pl.src = 'dict';
+            if (known.n && typeof known.n === 'object') pl.n = known.n;
+            else if (known.n || known.name) {
+              var nmv = String(known.n || known.name);
+              pl.n = { ko: it.name, en: nmv, zh: it.name, ja: it.name, ru: it.name, es: it.name, vi: it.name };
+            }
+          } else {
+            pl.src = 'pend';
+            rec.miss.push({ id: pid, name: it.name, k: it.k, d: day.d, tries: [it.name] });
+          }
+          rec.places[pid] = pl;
+        }
+        if (!rec.places[pid].lat) {
+          rec.places[pid].src = rec.places[pid].src || 'pend';
+        }
+        day.stops.push({ p: pid, t: it.t, name: it.name });
+      }
+      day.stops = mpUpDedupe(day.stops);
+      if (day.stops.length) rec.days.push(day);
+    });
+    /* 숙소가 다음 날 출발점이 되도록: 앞 날의 마지막 숙소를 다음 날 첫 정류장으로 */
+    for (var dj = 1; dj < rec.days.length; dj++) {
+      var prevD = rec.days[dj - 1], curD = rec.days[dj], hStop = null;
+      for (var sj = prevD.stops.length - 1; sj >= 0; sj--) {
+        var hp = rec.places[prevD.stops[sj].p];
+        if (hp && hp.k === 'hotel') { hStop = prevD.stops[sj]; break; }
+      }
+      if (!hStop) continue;
+      if (curD.stops[0] && curD.stops[0].p === hStop.p) continue;
+      curD.stops.unshift({ p: hStop.p, t: '', name: hStop.name });
+    }
+    return rec;
+  }
+  function mpUpDedupe(stops) {
+    var out = [];
+    stops.forEach(function (s) {
+      var k = mpUpNorm(s.name), at = -1;
+      for (var i = 0; i < out.length; i++) {
+        var o = mpUpNorm(out[i].name);
+        if (o === k || (Math.min(o.length, k.length) >= 3 && (o.indexOf(k) >= 0 || k.indexOf(o) >= 0))) { at = i; break; }
+      }
+      if (at < 0) { out.push(s); return; }
+      if (s.k === 'hotel' && at < out.length - 1) { out.splice(at, 1); out.push(s); }
+      else if (out[at].name.length < s.name.length) out[at] = s;   /* keep the fuller name */
+    });
+    return out;
+  }
+  function mpUpCount(rec) {
+    var n = 0;
+    Object.keys(rec.places || {}).forEach(function (id) { if (rec.places[id].lat) n++; });
+    return n;
+  }
+  function mpUpResolve(rec, miss, place) {
+    var p = rec.places[miss.id];
+    if (!p || !place) return false;
+    p.lat = place.lat; p.lon = place.lon; p.src = 'osm';
+    mpUpRegister(rec);
+    return true;
+  }
+  function mpUpGeoRun(rec) {
+    var pend = (rec.miss || []).filter(function (m) { return rec.places[m.id] && !rec.places[m.id].lat; });
+    if (!pend.length) { rec.done = true; mpUpPersist(rec); return; }
+    MP_UP_ST.n = pend.length; MP_UP_ST.i = 0;
+    var left = pend.length, t0 = Date.now(), netFail = 0;
+    rec.geoDown = false;
+    /* 마무리: 네트워크로 실패한 곳이 많으면 '지도 서버 연결 실패' 안내를 남깁니다 */
+    function upFinish() {
+      if (netFail >= 2 || MP_GEO_DOWN) rec.geoDown = true;
+      rec.done = true;
+      mpUpPersist(rec);
+      mpUpStOk(rec);
+    }
+    pend.forEach(function (m) {
+      mpUpQueue({
+        run: function () {
+          if (MP_GEO_DOWN || Date.now() - t0 > 35000) {
+            /* 서버가 막혔거나 45초를 넘기면 기다리게 하지 않고 나머지를 건너뜁니다 */
+            rec.geoDown = true;
+            left -= 1;
+            MP_UP_ST.i = MP_UP_ST.n - left + 1;
+            if (!left) upFinish();
+            return Promise.resolve();
+          }
+          MP_UP_ST.i = MP_UP_ST.n - left + 1;
+          mpUpSetSt(t('up.geo', { i: MP_UP_ST.i, n: MP_UP_ST.n }), 'run');
+          var tries = [m.name];
+          var toks = m.name.split(' ').filter(Boolean);
+          if (toks.length > 1) tries.push(toks[toks.length - 1]);
+          var tl = mpUpTail(m.name);
+          if (tl && tries.indexOf(tl) < 0) tries.push(tl);
+          tries = tries.slice(0, 2);
+          var idx = 0;
+          function att() {
+            if (idx >= tries.length) {
+              left--; mpUpPersist(rec); mpUpRepaint(rec);
+              if (!left) upFinish();
+              return Promise.resolve();
+            }
+            var q = tries[idx++];
+            return mpGeoSearch(q, rec.cc).then(function (hit) {
+              if (hit) {
+                mpUpResolve(rec, m, hit);
+                left--; mpUpPersist(rec); mpUpRepaint(rec);
+                if (!left) upFinish();
+                return null;
+              }
+              if (MP_GEO_FAIL > 0) netFail += 1;
+              return att();
+            });
+          }
+          return att();
+        }
+      });
+    });
+  }
+  function mpUpStOk(rec) {
+    var n = mpUpCount(rec);
+    mpUpSetSt(t('up.ok', { name: rec.file, d: rec.days.length, n: n }), n ? 'ok' : 'err');
+    if (!n) mpUpSetSt(t('up.noPlace'), 'err');
+    mpUpRepaint(rec);
+  }
+  function mpUpPersist(rec) {
+    var list = mpUpList();
+    var found = false;
+    for (var i = 0; i < list.length; i++) if (list[i].id === rec.id) { list[i] = rec; found = true; }
+    if (!found) list.unshift(rec);
+    while (list.length > 6) list.pop();
+    mpUpWrite(list);
+    mpUpRegister(rec);
+  }
+  function mpUpRepaint(rec) {
+    mpUpToastSt();
+    if (MP.itin !== rec.id) return;
+    var legs = $('#mpLegs'), sums = $('#mpSums'), cap = $('#mpCap'), miss = $('#mpMiss');
+    if (legs) legs.innerHTML = mpLegsHTML();
+    if (sums) sums.innerHTML = mpSumsHTML();
+    if (cap) cap.innerHTML = mpCapText();
+    if (miss) miss.innerHTML = mpMissHTML(mpItinOf(MP.itin));
+    mpGeo(); mpPaint();
+  }
+
+  /* ---- 파일 읽기 ---- */
+  function mpUpFile(file) {
+    if (!file) return;
+    var nm = file.name || 'itinerary';
+    if (!window.MTA_PARSE) { mpUpSetSt(t('up.fail'), 'err'); return; }
+    var ext = (nm.split('.').pop() || '').toLowerCase();
+    if (ext === 'xls') { mpUpSetSt(t('up.xls'), 'err'); return; }
+    if (file.size > 10 * 1024 * 1024) { mpUpSetSt(t('up.big'), 'err'); return; }
+    MP_UP_ST.busy = true;
+    mpUpSetSt(t('up.reading', { name: nm }), 'run');
+    window.MTA_PARSE.readFile(file).then(function (res) {
+      var ex;
+      try { ex = window.MTA_PARSE.extract(res.text); }
+      catch (e) { MP_UP_ST.busy = false; mpUpSetSt(t('up.fail'), 'err'); return; }
+      var rec = mpUpBuild(ex, res);
+      if (!rec.days.length) {
+        MP_UP_ST.busy = false;
+        mpUpSetSt(t('up.fail'), 'err');
+        return;
+      }
+      mpUpPersist(rec);
+      MP_UP_ST.busy = false;
+      MP.itin = rec.id; MP.day = 0; MP_VIEW = null;
+      mpRepaintAll();
+      mpUpSetSt(t('up.ok', { name: nm, d: rec.days.length, n: mpUpCount(rec) }), 'ok');
+      mpUpGeoRun(rec);
+    }).catch(function (err) {
+      MP_UP_ST.busy = false;
+      var code = (err && err.code) || '';
+      mpUpSetSt(code === 'tooBig' ? t('up.big') : code === 'xls' ? t('up.xls')
+        : code === 'type' ? t('up.type') : t('up.fail'), 'err');
+    });
+  }
+  function mpUpSample() {
+    var list = DATA.samples || [], best = null, bestN = -1;
+    if (!window.MTA_PARSE) return;
+    /* 장소가 가장 많이 잡히는 샘플을 씁니다 */
+    for (var i = 0; i < list.length; i++) {
+      var ex0 = window.MTA_PARSE.extract(list[i].text);
+      var r0 = mpUpBuild(ex0, { name: (list[i].id || 'sample') + '.txt' });
+      var n2 = 0, kor = 0;
+      r0.days.forEach(function (d) {
+        d.stops.forEach(function (st2) {
+          if (/[가-힣]/.test(st2.name)) kor += 1;
+          n2 += 1;
+        });
+      });
+      var sc2 = kor * 10 + n2;      /* 한국어 장소가 많은 샘플을 먼저 */
+      if (sc2 > bestN) { bestN = sc2; best = r0; }
+    }
+    if (!best) return;
+    var rec = best;
+    rec.name = t('up.sample');
+    rec.file = t('up.sample');
+    if (!rec.days.length) { mpUpSetSt(t('up.fail'), 'err'); return; }
+    mpUpPersist(rec);
+    MP.itin = rec.id; MP.day = 0; MP_VIEW = null;
+    mpRepaintAll();
+    mpUpStOk(rec);
+    mpUpGeoRun(rec);
+  }
+  function mpUpDelete(id) {
+    var rec = mpUpGet(id);
+    mpUpUnregister(rec);
+    var list = mpUpList().filter(function (x) { return x.id !== id; });
+    mpUpWrite(list);
+    if (MP.itin === id) { MP.itin = MP_ITINS.length ? MP_ITINS[0].id : ''; MP.day = 0; MP_VIEW = null; }
+    mpRepaintAll();
+    toast(t('up.delOk'));
+  }
+  function mpUpRetry(id) {
+    var rec = mpUpGet(id);
+    if (!rec) return;
+    rec.done = false;
+    mpUpGeoRun(rec);
+  }
+
+  /* ---- 이 일정 한 줄 소개(파일명·일수·장소 수) ---- */
+  function mpItinSub(itin) {
+    if (!itin || !itin.up) return '<p class="mp-sub1">' + esc(t('mp.is.' + itin.id)) + '</p>';
+    var rec = mpUpGet(itin.id);
+    var bits = [];
+    if (rec) {
+      bits.push(rec.file);
+      bits.push(t('up.days', { n: rec.days.length }));
+      bits.push(t('up.places', { n: mpUpCount(rec) }));
+    }
+    return '<p class="mp-sub1">' + esc(bits.join(' · ')) + '</p>' + (rec ? mpUpTools(rec) : '');
+  }
+
+  /* ---- 업로드 카드 ---- */
+  function mpUpCard() {
+    var n = mpUpList().length;
+    return '<div class="mp-up" id="mpUpCard">' +
+      '<div class="mp-up-h"><span class="mp-up-ico">📄</span><div>' +
+      '<b>' + esc(t('up.title')) + '</b><small>' + esc(t('up.sub')) + '</small></div></div>' +
+      '<label class="mp-up-drop" id="mpUpDrop" for="mpUpFile">' + ic.upload +
+      '<span>' + esc(t('up.drop')) + '</span>' +
+      '<input type="file" id="mpUpFile" accept=".xlsx,.csv,.docx,.pptx,.pdf,.txt" data-act="mp-up-file" hidden></label>' +
+      '<div class="mp-up-st' + (MP_UP_ST.msg ? ' show ' + (MP_UP_ST.kind || 'run') : '') + '" id="mpUpSt">' +
+      (MP_UP_ST.msg ? esc(MP_UP_ST.msg) : '') + '</div>' +
+      '<div class="mp-up-f"><button type="button" class="mp-chip" data-act="mp-up-sample">' + ic.file +
+      '<span>' + esc(t('up.sample')) + '</span></button>' +
+      '<span class="mp-up-note">' + esc(t('up.limit')) + '</span></div>' +
+      '</div>';
+  }
+  function mpUpTools(rec) {
+    return '<div class="mp-up-tools">' +
+      '<button type="button" class="mp-chip" data-act="mp-up-retry" data-id="' + esc(rec.id) + '">' +
+      ic.compass + '<span>' + esc(t('up.retry')) + '</span></button>' +
+      '<button type="button" class="mp-chip" data-act="mp-up-del" data-id="' + esc(rec.id) + '">' +
+      ic.trash + '<span>' + esc(t('up.del')) + '</span></button></div>';
+  }
+  function mpMissHTML(itin) {
+    if (!itin || !itin.up) return '';
+    var rec = mpUpGet(itin.id);
+    if (!rec) return '';
+    var miss = (rec.miss || []).filter(function (m) { return rec.places[m.id] && !rec.places[m.id].lat; });
+    var nPlace = mpUpCount(rec);
+    var html = '';
+    if (!nPlace) html += '<p class="mp-note" style="margin:0 0 6px;color:#A2452A;font-weight:800">' + esc(t('up.noPlace')) + '</p>';
+    if (!miss.length) return html;
+    html += '<div class="mp-miss"><h5>' + esc(t('up.missing', { n: miss.length })) + '</h5>' +
+      miss.map(function (m) {
+        return '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.name) +
+          '" target="_blank" rel="noopener">📍 ' + esc(m.name) + '</a>';
+      }).join('') +
+      '<p class="mp-note" style="margin:6px 0 0">' + esc(t('up.missingHint')) + '</p>' +
+      (rec.geoDown ? '<p class="mp-note" style="margin:6px 0 0;color:#A2452A;font-weight:800">' + esc(t('up.geoDown')) + '</p>' : '') +
+      '</div>';
+    return html;
+  }
+
+  /* ---- 관광지 정보 카드 (위키백과) ---- */
+  var MP_INFO = { id: '', busy: false, data: null };
+  function mpWiki(name, cb) {
+    var key = 'w|' + (state.lang || 'ko') + '|' + name;
+    var cache = readStore(MP_WIKI_KEY, {});
+    if (cache && cache[key]) { cb(cache[key]); return; }
+    var langs = [];
+    if (state.lang === 'ko' || state.lang === 'zh' || state.lang === 'ja' || state.lang === 'ru') langs.push(state.lang);
+    if (langs.indexOf('ko') < 0) langs.push('ko');
+    if (langs.indexOf('en') < 0) langs.push('en');
+    var i = 0, done = false, netFail = 0, t0 = Date.now();
+    function finish(v) {
+      if (done) return;
+      done = true;
+      var c2 = readStore(MP_WIKI_KEY, {});
+      c2[key] = v;
+      var ks = Object.keys(c2);
+      if (ks.length > 200) { for (var j = 0; j < ks.length - 160; j++) delete c2[ks[j]]; }
+      writeStore(MP_WIKI_KEY, c2);
+      cb(v);
+    }
+    function next() {
+      if (done) return;
+      if (i >= langs.length) { finish({ none: 1 }); return; }
+      var lg = langs[i++];
+      mpFetchJson('https://' + lg + '.wikipedia.org/w/api.php?action=query&list=search&srlimit=1&format=json&origin=*&srsearch=' +
+        encodeURIComponent(name), 6000).then(function (j) {
+          if (j === null) {
+            netFail += 1;
+            /* 두 번 막히면(약 12초) 더 기다리지 않고 "소개 없음"으로 정리합니다 */
+            if (netFail >= 2 || Date.now() - t0 > 12000) { finish({ none: 1 }); return; }
+            return next();
+          }
+          var hit = j && j.query && j.query.search && j.query.search[0];
+          if (!hit) return next();
+          var title = hit.title;
+          return mpFetchJson('https://' + lg + '.wikipedia.org/api/rest_v1/page/summary/' +
+            encodeURIComponent(String(title).replace(/ /g, '_')), 6000).then(function (s2) {
+              if (s2 === null) {
+                netFail += 1;
+                if (netFail >= 2 || Date.now() - t0 > 12000) { finish({ none: 1 }); return; }
+                return next();
+              }
+              if (!s2 || !s2.extract) return next();
+              finish({
+                title: s2.title || title, extract: s2.extract, lang: lg,
+                thumb: (s2.thumbnail && s2.thumbnail.source) || '',
+                url: (s2.content_urls && s2.content_urls.desktop && s2.content_urls.desktop.page) ||
+                  ('https://' + lg + '.wikipedia.org/wiki/' + encodeURIComponent(title))
+              });
+            });
+        });
+    }
+    next();
+  }
+  function mpInfoOpen(pid) {
+    var p = mpPlace(pid);
+    if (!p) return;
+    MP_INFO = { id: pid, busy: true, data: null };
+    var sheet = $('#mpSheet');
+    if (sheet) { sheet.hidden = false; }
+    mpSheetPaint();
+    mpWiki(p.q || mpNm(p), function (w) {
+      if (MP_INFO.id !== pid) return;
+      MP_INFO.busy = false;
+      MP_INFO.data = w;
+      mpSheetPaint();
+    });
+  }
+  function mpInfoClose() {
+    MP_INFO = { id: '', busy: false, data: null };
+    var sheet = $('#mpSheet');
+    if (sheet) sheet.hidden = true;
+  }
+  function mpSheetPaint() {
+    var box = $('#mpSheetBody');
+    if (!box) return;
+    var p = mpPlace(MP_INFO.id);
+    if (!p) { box.innerHTML = ''; return; }
+    var w = MP_INFO.data;
+    var dist = '';
+    var from = null;
+    if (MP.gps) from = MP.gps;
+    else {
+      var itin = mpItinOf(MP.itin);
+      var d0 = (itin.days || [])[0];
+      if (d0 && d0.stops && d0.stops.length) from = mpPlace(d0.stops[0].p);
+    }
+    if (from && p.lat) {
+      var km = mpHav({ lat: from.lat, lon: from.lon }, { lat: p.lat, lon: p.lon });
+      dist = t('info.fromHere', { d: km >= 1 ? (Math.round(km * 10) / 10).toFixed(1) + ' km' : Math.round(km * 1000) + ' m' });
+    }
+    var html = '<div class="mp-sh-top"><span class="mp-sh-k" style="background:' + mpKCol(p.k) + '">' +
+      esc(t('mp.k.' + p.k) || '') + '</span></div>' +
+      '<h3 class="mp-sh-t">' + esc(mpNm(p) || p.q || '') + '</h3>';
+    if (!p.lat) {
+      html += '<p class="mp-sh-b">' + esc(t('info.none')) + '</p>';
+    } else if (MP_INFO.busy) {
+      html += '<p class="mp-sh-b mp-sh-load">' + esc(t('info.loading')) + '</p>';
+    } else if (!w || w.none) {
+      html += '<p class="mp-sh-b">' + esc(t('info.none')) + '</p>';
+    } else {
+      if (w.thumb) html += '<img class="mp-sh-img" src="' + esc(w.thumb) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+      html += '<p class="mp-sh-b">' + esc(w.extract) + '</p>';
+    }
+    html += '<p class="mp-sh-m">' + (p.lat ? esc(p.lat.toFixed(4) + ', ' + p.lon.toFixed(4)) : '') +
+      (dist ? ' · ' + esc(dist) : '') + '</p>' +
+      '<div class="mp-sh-btns">' +
+      (p.lat ? '<button type="button" class="mp-chip" data-act="mp-info-show" data-id="' + esc(p.id) + '">' + ic.map + '<span>' + esc(t('info.show')) + '</span></button>' : '') +
+      (p.lat ? '<button type="button" class="mp-chip" data-act="mp-info-nav" data-id="' + esc(p.id) + '">' + ic.compass + '<span>' + esc(t('info.nav')) + '</span></button>' : '') +
+      (w && w.url ? '<a class="mp-chip" href="' + esc(w.url) + '" target="_blank" rel="noopener">' + ic.info + '<span>' + esc(t('info.more')) + '</span></a>' : '') +
+      (p.lat ? '<a class="mp-chip" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '" target="_blank" rel="noopener">' + ic.pin + '<span>Google</span></a>' : '') +
+      '</div>' +
+      '<p class="mp-note">' + esc(t('mp.attrib')) + ' · Wikipedia</p>';
+    box.innerHTML = html;
+  }
+
+  /* ---- 길찾기 ---- */
+  function mpnLabel(p) {
+    if (!p) return '';
+    return mpNm(p) || p.name || p.q || '';
+  }
+  function mpnA() {
+    if (MPN.from === 'gps') return MP.gps || null;
+    if (MPN.from === 'free') return MPN.fromP;
+    return mpPlace(MPN.from) || null;
+  }
+  function mpnB() {
+    if (MPN.to === 'gps') return MP.gps || null;
+    if (MPN.to === 'free') return MPN.toP;
+    return mpPlace(MPN.to) || null;
+  }
+  function mpnOpts(sel) {
+    var itin = mpItinOf(MP.itin);
+    var seen = {}, out = '<option value="">—</option>';
+    out += '<option value="gps"' + (sel === 'gps' ? ' selected' : '') + '>' + esc(t('mp.gps')) + '</option>';
+    out += '<option value="free"' + (sel === 'free' ? ' selected' : '') + '>' + esc(t('nav.free')) + '</option>';
+    (itin.days || []).forEach(function (d) {
+      (d.stops || []).forEach(function (s) {
+        if (seen[s.p]) return;
+        seen[s.p] = 1;
+        var p = mpPlace(s.p);
+        if (!p) return;
+        out += '<option value="' + esc(p.id) + '"' + (sel === p.id ? ' selected' : '') + '>' +
+          esc(mpNm(p)) + ' · ' + esc(t('mp.k.' + p.k)) + '</option>';
+      });
+    });
+    return out;
+  }
+  function mpNavHTML() {
+    var a = mpnA(), b = mpnB();
+    return '<div class="mp-panel">' +
+      '<h4>' + ic.compass + esc(t('nav.title')) + '</h4>' +
+      '<p class="mp-sub1">' + esc(t('nav.sub')) + '</p>' +
+      '<div class="mp-two">' +
+      '<div class="mp-field"><label for="mpnFrom">' + esc(t('mp.from')) + '</label>' +
+      '<select id="mpnFrom" class="mp-select" data-act="mpn-from">' + mpnOpts(MPN.from) + '</select>' +
+      (MPN.from === 'free' ? '<div class="mp-freerow"><input id="mpnFromTxt" class="mp-select" type="text" value="' +
+        esc(MPN.ftxt) + '" placeholder="' + esc(t('nav.freePh')) + '"><button type="button" class="mp-chip" data-act="mpn-find" data-w="from">' +
+        esc(t('nav.find')) + '</button></div>' : '') + '</div>' +
+      '<div class="mp-field"><label for="mpnTo">' + esc(t('mp.to')) + '</label>' +
+      '<select id="mpnTo" class="mp-select" data-act="mpn-to">' + mpnOpts(MPN.to) + '</select>' +
+      (MPN.to === 'free' ? '<div class="mp-freerow"><input id="mpnToTxt" class="mp-select" type="text" value="' +
+        esc(MPN.ttxt) + '" placeholder="' + esc(t('nav.freePh')) + '"><button type="button" class="mp-chip" data-act="mpn-find" data-w="to">' +
+        esc(t('nav.find')) + '</button></div>' : '') + '</div>' +
+      '</div>' +
+      '<div class="mp-rowbtns" style="margin-top:8px">' +
+      '<button type="button" class="mp-btn" data-act="mpn-go">' + ic.search + '<span>' + esc(t('mp.go')) + '</span></button>' +
+      '<button type="button" class="mp-chip" data-act="mpn-swap">' + ic.swap + '<span>' + esc(t('mp.swap')) + '</span></button>' +
+      '</div></div>' + mpnResultHTML(a, b);
+  }
+  function mpnResultHTML(a, b) {
+    if (!a || !b) return '<div class="mp-panel"><p class="mp-note" style="margin:0">' + esc(t('nav.pick')) + '</p></div>';
+    var res = MPN.res;
+    if (!res) {
+      var e = mpEstimate(a, b);
+      res = { m: e.m, s: e.s, est: true };
+    }
+    var transit = MP.mode === 'transit';
+    var links = mpnLinks(a, b);
+    var html = '<div class="mp-panel">' +
+      '<p class="mp-legtype">' + esc(mpnLabel(a)) + ' → ' + esc(mpnLabel(b)) + '</p>' +
+      '<div class="mp-sums" style="margin-top:6px">' +
+      '<div class="mp-sum"><small>' + esc(t('nav.dist')) + '</small><b>' + mpKm(res.m) + '</b></div>' +
+      '<div class="mp-sum"><small>' + esc(t('nav.time')) + '</small><b>' + (transit ? '≈ ' + mpDur(res.s) : mpDur(res.s)) + '</b></div>' +
+      '</div>' +
+      '<p class="mp-caption">' + (transit ? t('mp.mode.transit') + ' · ' + t('mp.est') :
+        (res.est ? t('mp.est') + ' · ' + t('mp.est.note') : t('mp.real'))) + '</p>' +
+      (transit ? '<p class="mp-transit">' + esc(t('nav.transit')) + '</p>' : '') +
+      '<h5 class="mp-navh">' + esc(t('nav.appTitle')) + '</h5>' +
+      '<div class="mp-navrow">' +
+      '<a class="mp-navbtn k" href="' + esc(links.kakao.web) + '" data-act="mpn-app" data-app="kakao" data-scheme="' +
+      esc(links.kakao.scheme) + '" data-web="' + esc(links.kakao.web) + '">' + ic.pin + '<span>카카오내비</span></a>' +
+      '<a class="mp-navbtn n" href="' + esc(links.naver.web) + '" data-act="mpn-app" data-app="naver" data-scheme="' +
+      esc(links.naver.scheme) + '" data-web="' + esc(links.naver.web) + '">' + ic.pin + '<span>네이버지도</span></a>' +
+      '<a class="mp-navbtn g" href="' + esc(links.google.web) + '" data-act="mpn-app" data-app="google" data-scheme="' +
+      esc(links.google.web) + '" data-web="' + esc(links.google.web) + '">' + ic.compass + '<span>구글맵</span></a>' +
+      '</div>' +
+      '<p class="mp-note">' + esc(t('mp.osrm.note')) + '</p></div>';
+    return html;
+  }
+  function mpnLinks(a, b) {
+    var an = mpnLabel(a), bn = mpnLabel(b);
+    var md = MP.mode === 'walk' ? 'walk' : MP.mode === 'transit' ? 'transit' : 'car';
+    var naverMode = MP.mode === 'walk' ? 'walk' : MP.mode === 'transit' ? 'public' : 'car';
+    return {
+      kakao: {
+        scheme: 'kakaonavi://navigate?name=' + encodeURIComponent(bn) + '&x=' + b.lon + '&y=' + b.lat,
+        web: 'https://map.kakao.com/link/to/' + encodeURIComponent(bn) + ',' + b.lat + ',' + b.lon
+      },
+      naver: {
+        scheme: 'nmap://route/' + naverMode + '?slat=' + a.lat + '&slng=' + a.lon + '&sname=' + encodeURIComponent(an) +
+          '&dlat=' + b.lat + '&dlng=' + b.lon + '&dname=' + encodeURIComponent(bn) + '&appname=com.memberstour.map',
+        web: 'https://map.naver.com/p/directions/' + a.lon + ',' + a.lat + ',' + encodeURIComponent(an) + '/' +
+          b.lon + ',' + b.lat + ',' + encodeURIComponent(bn) + '/-/' + naverMode
+      },
+      google: {
+        scheme: 'https://www.google.com/maps/dir/?api=1&origin=' + a.lat + ',' + a.lon + '&destination=' + b.lat + ',' + b.lon +
+          '&travelmode=' + (md === 'walk' ? 'walking' : md === 'transit' ? 'transit' : 'driving'),
+        web: 'https://www.google.com/maps/dir/?api=1&origin=' + a.lat + ',' + a.lon + '&destination=' + b.lat + ',' + b.lon +
+          '&travelmode=' + (md === 'walk' ? 'walking' : md === 'transit' ? 'transit' : 'driving')
+      }
+    };
+  }
+  function mpnOpen(el) {
+    var app = el.getAttribute('data-app');
+    var web = el.getAttribute('data-web') || '';
+    var scheme = el.getAttribute('data-scheme') || web;
+    if (app === 'google') { window.open(web, '_blank', 'noopener'); return; }
+    var hid = false;
+    var onHide = function () { hid = true; };
+    document.addEventListener('visibilitychange', onHide);
+    try { window.location.href = scheme; } catch (e) { }
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', onHide);
+      if (!hid && !document.hidden) window.open(web, '_blank', 'noopener');
+    }, 1000);
+  }
+  function mpnGo() {
+    var a = mpnA(), b = mpnB();
+    if (!a || !b) { toast(t('nav.pick')); return; }
+    if (a.lat === b.lat && a.lon === b.lon) { toast(t('nav.same')); return; }
+    MPN.res = null; MPN.path = null;
+    MP_VIEW = null;
+    if (MP.mode === 'transit') {
+      var e = mpEstimate(a, b);
+      MPN.res = { m: e.m, s: e.s, est: true };
+      mpPaintSide(); mpGeo(); mpPaint();
+      return;
+    }
+    var base = MP.mode === 'walk' ? MP_FOOT : MP_OSRM;
+    var url = base + a.lon + ',' + a.lat + ';' + b.lon + ',' + b.lat + '?overview=full&geometries=geojson&alternatives=false';
+    MPN.busy = true;
+    mpFetchJson(url, 8000).then(function (j) {
+      MPN.busy = false;
+      var r = j && j.routes && j.routes[0];
+      if (r) {
+        MPN.res = { m: r.distance, s: r.duration, est: false };
+        var path = [];
+        ((r.geometry && r.geometry.coordinates) || []).forEach(function (c) { path.push([c[1], c[0]]); });
+        MPN.path = path;
+      } else {
+        var e2 = mpEstimate(a, b);
+        MPN.res = { m: e2.m, s: e2.s, est: true };
+      }
+      mpPaintSide(); mpGeo(); mpPaint();
+    });
+  }
+  function mpnFind(which) {
+    var txt = which === 'from' ? ($('#mpnFromTxt') ? $('#mpnFromTxt').value : MPN.ftxt)
+      : ($('#mpnToTxt') ? $('#mpnToTxt').value : MPN.ttxt);
+    txt = String(txt || '').trim();
+    if (!txt) return;
+    if (which === 'from') MPN.ftxt = txt; else MPN.ttxt = txt;
+    var hit = mpKnowFind(txt);
+    var done = function (p) {
+      if (!p) { toast(t('nav.notFound')); return; }
+      var obj = {
+        id: 'nav-' + which, k: p.k || 'city', c: p.c || 'kr', lat: p.lat, lon: p.lon,
+        n: { ko: p.name || txt, en: p.name || txt, zh: p.name || txt, ja: p.name || txt,
+             ru: p.name || txt, es: p.name || txt, vi: p.name || txt }, custom: true
+      };
+      if (which === 'from') MPN.fromP = obj; else MPN.toP = obj;
+      MPN.res = null; MPN.path = null; MP_VIEW = null;
+      mpPaintSide(); mpGeo(); mpPaint();
+    };
+    if (hit) { done({ lat: hit.lat, lon: hit.lon, k: hit.k, c: hit.c, name: mpNm(hit) }); return; }
+    mpGeoSearch(txt, '').then(function (r) {
+      if (!r) { toast(t('nav.notFound')); return; }
+      done({ lat: r.lat, lon: r.lon, k: 'city', c: r.cc || 'kr', name: r.name || txt });
+    });
+  }
+
+  /* ---- 화면 조각 ---- */
+  function mpInfoSheetHTML() {
+    return '<div class="mp-sheet" id="mpSheet" hidden>' +
+      '<div class="mp-sheet-bg" data-act="mp-info-close"></div>' +
+      '<div class="mp-sheet-c" role="dialog" aria-modal="true">' +
+      '<button type="button" class="mp-sheet-x" data-act="mp-info-close" aria-label="' + esc(t('info.close')) + '">' + ic.close + '</button>' +
+      '<div id="mpSheetBody"></div></div></div>';
+  }
+  function mpKindLegend() {
+    var rows = [['attraction', t('mp.k.attraction')], ['food', t('mp.k.food')], ['hotel', t('mp.k.hotel')], ['airport', t('mp.k.airport')]];
+    return '<div class="mp-klegend">' + rows.map(function (r) {
+      return '<i><b style="background:' + mpKCol(r[0]) + '"></b>' + esc(r[1]) + '</i>';
+    }).join('') + '</div>';
+  }
+
+  /* ---- 액션 ---- */
+  function mpUpAct(act, el) {
+    if (act === 'mp-up-file') {
+      var f = el.files && el.files[0];
+      if (f) mpUpFile(f);
+      return;
+    }
+    if (act === 'mp-up-sample') { mpUpSample(); return; }
+    if (act === 'mp-up-del') { mpUpDelete(el.getAttribute('data-id')); return; }
+    if (act === 'mp-up-retry') { mpUpRetry(el.getAttribute('data-id')); return; }
+    if (act === 'mp-info' || act === 'mp-pin-info') { mpInfoOpen(el.getAttribute('data-p') || el.getAttribute('data-id')); return; }
+    if (act === 'mp-info-close') { mpInfoClose(); return; }
+    if (act === 'mp-info-show') {
+      var p = mpPlace(el.getAttribute('data-id'));
+      if (p && p.lat) { MP_VIEW = { z: 14, lat: p.lat, lon: p.lon }; mpInfoClose(); mpPaint(); }
+      return;
+    }
+    if (act === 'mp-info-nav') {
+      var p2 = mpPlace(el.getAttribute('data-id'));
+      if (!p2) return;
+      MPN.to = p2.id;
+      MP.tab = 'nav';
+      MPN.res = null; MPN.path = null;
+      MP_VIEW = null;
+      mpInfoClose();
+      mpRepaintAll();
+      return;
+    }
+    if (act === 'mpn-from') { MPN.from = el.value; MPN.res = null; MPN.path = null; MP_VIEW = null; mpPaintSide(); mpGeo(); mpPaint(); return; }
+    if (act === 'mpn-to') { MPN.to = el.value; MPN.res = null; MPN.path = null; MP_VIEW = null; mpPaintSide(); mpGeo(); mpPaint(); return; }
+    if (act === 'mpn-find') { mpnFind(el.getAttribute('data-w') || 'to'); return; }
+    if (act === 'mpn-go') { mpnGo(); return; }
+    if (act === 'mpn-app') { mpnOpen(el); return; }
+    if (act === 'mpn-swap') {
+      var f2 = MPN.from, t3 = MPN.to, fa = MPN.fromP, fb = MPN.toP, ft = MPN.ftxt, tt = MPN.ttxt;
+      MPN.from = t3; MPN.to = f2; MPN.fromP = fb; MPN.toP = fa; MPN.ftxt = tt; MPN.ttxt = ft;
+      MPN.res = null; MPN.path = null;
+      mpPaintSide(); mpGeo(); mpPaint();
+      return;
+    }
+  }
+  function mpUpBindDnD() {
+    var drop = $('#mpUpDrop');
+    if (!drop || drop._bound) return;
+    drop._bound = true;
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) {
+        e.preventDefault();
+        drop.classList.add('on');
+      });
+    });
+    ['dragleave', 'dragend'].forEach(function (ev) {
+      drop.addEventListener(ev, function () { drop.classList.remove('on'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault();
+      drop.classList.remove('on');
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) mpUpFile(f);
+    });
+  }
+
+  mpUpBoot();
+
+  /* smoke-test hook (same idea as window.__MK): no data leaves the page */
+  window.__MKMAP = {
+    know: mpKnowFind, airport: mpAirportFind, item: mpUpItem, days: function (t) { return mpUpDays(t, null); },
+    places: function () { return MP_PLACES; }, itins: function () { return MP_ITINS; },
+    samples: function () { return (DATA.samples || []).map(function (x) { return { id: x.id, text: x.text }; }); },
+    state: function () { return { tab: MP.tab, itin: MP.itin, day: MP.day, mode: MP.mode, from: MPN.from, to: MPN.to }; },
+    flags: function () { return { geoFail: MP_GEO_FAIL, geoDown: MP_GEO_DOWN, queue: MP_UP_Q.length }; }
+  };
 
 /* =====================================================================
    🧩 SIX FEATURES — 트립닷컴·하나투어식 여섯 가지를 기존 화면 안에 접어 넣는다
@@ -24997,6 +26509,32 @@ var GENIE_AI_CONFIG = {
   /* A small PDF text reader: object scan → page tree → content stream
      operators (Tj/TJ/Td/T*) with per-font ToUnicode decoding.
      Streams are inflated with the browser's own DecompressionStream. */
+  function ascii85(u8) {
+    var s = latin1(u8), out = [], i = 0, n = s.length, grp = [], c;
+    while (i < n) {
+      c = s.charCodeAt(i);
+      if (c === 126 && s.charCodeAt(i + 1) === 62) break;              /* ~> */
+      if (c === 60 && s.charCodeAt(i + 1) === 126) { i += 2; continue; } /* <~ */
+      if (c <= 32) { i++; continue; }
+      if (c === 122 && grp.length === 0) { out.push(0, 0, 0, 0); i++; continue; }
+      if (c < 33 || c > 117) { i++; continue; }
+      grp.push(c - 33);
+      if (grp.length === 5) {
+        var v = (((grp[0] * 85 + grp[1]) * 85 + grp[2]) * 85 + grp[3]) * 85 + grp[4];
+        out.push((v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255);
+        grp = [];
+      }
+      i++;
+    }
+    if (grp.length) {
+      var k = grp.length;
+      while (grp.length < 5) grp.push(84);
+      var v2 = (((grp[0] * 85 + grp[1]) * 85 + grp[2]) * 85 + grp[3]) * 85 + grp[4];
+      var bytes = [(v2 >>> 24) & 255, (v2 >>> 16) & 255, (v2 >>> 8) & 255, v2 & 255];
+      for (var b = 0; b < k - 1; b++) out.push(bytes[b]);
+    }
+    return new Uint8Array(out);
+  }
   function inflateZlib(data) {
     if (typeof DecompressionStream === 'undefined') return Promise.reject({ code: 'browser' });
     try {
@@ -25063,8 +26601,12 @@ var GENIE_AI_CONFIG = {
       var stop = o.start + k;
       while (stop > o.start + j && (u8[stop - 1] === 10 || u8[stop - 1] === 13 || u8[stop - 1] === 32)) stop--;
       var raw = u8.subarray(o.start + j, stop);
-      if (/\/FlateDecode/.test(dict)) {
-        return inflateZlib(raw).then(function (out) { return latin1(out); }).catch(function () { return ''; });
+      if (/\/ASCII85Decode/.test(dict) || /\/FlateDecode/.test(dict)) {
+        /* ReportLab writes [/ASCII85Decode /FlateDecode]: unpack 85, then inflate */
+        var chain = Promise.resolve(raw);
+        if (/\/ASCII85Decode/.test(dict)) chain = chain.then(function (r) { return ascii85(r); });
+        if (/\/FlateDecode/.test(dict)) chain = chain.then(function (r) { return inflateZlib(r); });
+        return chain.then(function (out) { return latin1(out); }).catch(function () { return ''; });
       }
       if (/\/Filter/.test(dict)) return Promise.resolve('');
       return Promise.resolve(latin1(raw));
