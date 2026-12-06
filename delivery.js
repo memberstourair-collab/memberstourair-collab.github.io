@@ -4,20 +4,19 @@
      · renders inside <section id="view-delivery"> — app.js calls KFDELIVERY.mount(el)
      · 7 languages: ko · en · zh · ja · ru · es · vi (follows the site's language)
      · menu → basket → delivery form → request reference KFD-YYYYMMDD-####
-     · requests are kept in localStorage and, once the Supabase SQL has been run,
-       also in the shared delivery_orders table (local copy stays as the fallback)
+     · requests are kept in localStorage and also posted to the shared delivery_orders
+       table on Supabase (local copy stays as the fallback; unsynced ones retry later)
    All DOM hooks are data-kfd* attributes, so nothing collides with the site's handlers.
-   v20261206
+   v20261206d
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.KFDELIVERY && window.KFDELIVERY.v === '20261206') return;
+  if (window.KFDELIVERY && window.KFDELIVERY.v === '20261206d') return;
 
-  var V = '20261206';
+  var V = '20261206d';
   var STORE = 'morningkorea_demo_v1';       /* the site's own state key (lang lives here) */
   var K_ORD = 'kfd_orders_v1';
   var K_CART = 'kfd_cart_v1';
-  var K_SEQ = 'kfd_seq_v1';
   var IMG = 'images/delivery/';
   var TEL = '070-7547-5947';
   var MAIL = 'memberstour@kakao.com';
@@ -285,34 +284,68 @@
   }
   function nextRef() {
     var day = kstStamp();
-    var seq = lsGet(K_SEQ, {}) || {};
-    var n = (parseInt(seq[day], 10) || 0) + 1;
-    seq = {}; seq[day] = n;   /* keep only today's counter */
-    lsSet(K_SEQ, seq);
-    return 'KFD-' + day + '-' + ('000' + n).slice(-4);
+    /* 접수번호 KFD-YYYYMMDD-XXXX
+       기기별 일련번호(0001…)는 같은 날 손님 두 분이 같이 주문하면 번호가 겹쳐
+       서버(unique)가 두 번째 주문을 거절합니다. 4자리 난수로 겹치지 않게 합니다. */
+    var tail = '';
+    try {
+      var buf = new Uint32Array(1);
+      (window.crypto || window.msCrypto).getRandomValues(buf);
+      tail = ('000' + buf[0].toString(36).toUpperCase()).slice(-4);
+    } catch (e) { tail = ''; }
+    if (tail.length < 4) tail = ('000' + Math.floor(Math.random() * 1679616).toString(36).toUpperCase()).slice(-4);
+    return 'KFD-' + day + '-' + tail;
   }
   function orders() { return lsGet(K_ORD, []) || []; }
   function saveOrders(list) { lsSet(K_ORD, list.slice(0, 30)); }
-  /* shared database — 조용히 실패해도 화면·로컬 저장은 그대로 */
+  function markSynced(ref, ok) {
+    var list = orders(), hit = false;
+    for (var i = 0; i < list.length; i++) if (list[i].ref === ref) { list[i].synced = !!ok; hit = true; }
+    if (hit) saveOrders(list);
+  }
+  /* shared database — 손님(anon) 키는 '넣기(INSERT)'만 됩니다.
+     · ?on_conflict= / Prefer: return=representation 은 SELECT·UPDATE 권한을 요구해
+       401(42501)로 거절됩니다. 그래서 순수 INSERT + Prefer: return=minimal 만 씁니다.
+     · 실패·오프라인은 조용히 넘기고 localStorage 사본을 남긴 뒤, 다음 방문 때 다시 올립니다. */
   function sbSaveOrder(o) {
-    if (!window.fetch) return;
+    if (!window.fetch) return Promise.resolve(false);
+    var body;
     try {
-      fetch(SB.url + '/rest/v1/' + SB.table + '?on_conflict=ref', {
-        method: 'POST',
-        headers: {
-          'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key,
-          'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates,return=minimal'
-        },
-        body: JSON.stringify({
-          ref: o.ref, lang: o.lang, hotel: o.hotel, room: o.room,
-          contact: o.contact, contact_ch: o.ch, when_type: o.when, at_time: o.atTime || null,
-          pax: o.pax, door: o.door, allergy: o.allergy, items: o.items, custom: o.custom,
-          subtotal: o.sub, delivery_fee: o.del, service_fee: o.fee, total: o.total,
-          status: 'new', site: 'members'
-        })
-      }).catch(function () { /* delivery_orders not created yet */ });
-    } catch (e) { /* ignore */ }
+      body = JSON.stringify({
+        ref: o.ref, lang: o.lang, hotel: o.hotel, room: o.room,
+        contact: o.contact, contact_ch: o.ch, when_type: o.when, at_time: o.atTime || null,
+        pax: o.pax, door: o.door, allergy: o.allergy, items: o.items, custom: o.custom,
+        subtotal: o.sub, delivery_fee: o.del, service_fee: o.fee, total: o.total,
+        status: 'new', site: 'members'
+      });
+    } catch (e) { return Promise.resolve(false); }
+    return fetch(SB.url + '/rest/v1/' + SB.table, {
+      method: 'POST',
+      headers: {
+        'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: body,
+      keepalive: true
+    }).then(function (r) {
+      /* 201 = 접수 완료 · 409 = 같은 접수번호가 이미 들어가 있음(재전송) */
+      return r.ok || r.status === 409;
+    }).catch(function () { return false; });
+  }
+  function syncOrder(o) {
+    return sbSaveOrder(o).then(function (ok) { markSynced(o.ref, ok); return ok; });
+  }
+  /* 오프라인이었거나 서버가 잠깐 막혔던 주문을 다음 방문 때 다시 올립니다(3일 이내). */
+  function flushUnsynced() {
+    var list = orders();
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i];
+      if (!o || o.synced !== false) continue;
+      var t = Date.parse(o.at || '');
+      if (t && Date.now() - t > 3 * 864e5) continue;
+      syncOrder(o);
+    }
   }
 
   function kstText(iso) {
@@ -656,7 +689,7 @@
     var list = orders();
     list.unshift(o);
     saveOrders(list);
-    sbSaveOrder(o);
+    syncOrder(o);
 
     S.done = o;
     S.items = [];
@@ -795,6 +828,7 @@
   }
 
   loadCart();
+  flushUnsynced();
 
   /* The site's app boot can run before this file is parsed, so a direct deep link
      (#delivery on first load) may find the view still empty. Fill it ourselves. */
