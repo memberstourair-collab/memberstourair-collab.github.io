@@ -10,11 +10,11 @@
      · 7개 국어 UI (ko·en·zh·ja·ru·es·vi) + 지니 워커 /api/chat 번역 버튼
      · Supabase(relay_rooms·relay_messages) 실연동, SQL 전에는 로컬 데모 모드
    화면·스타일은 이 스크립트가 스스로 붙입니다(사이트 CSS 는 건드리지 않음).
-   v20261206b
+   v20261206c
    =========================================================================== */
 (function () {
   'use strict';
-  var V = '20261206b';
+  var V = '20261206c';
   if (window.RELAYCHAT && window.RELAYCHAT.v === V) return;
 
   /* ------------------------------------------------------------ languages */
@@ -118,6 +118,7 @@
     'chat.pinAsk': ['파트너 PIN을 입력하세요.', 'Enter the partner PIN.', '请输入伙伴 PIN。', 'パートナーPINを入力してください。', 'Введите PIN партнёра.', 'Introduzca el PIN del socio.', 'Nhập PIN đối tác.'],
     'mode.server': ['서버 실시간 연동', 'Live · server sync', '服务器实时同步', 'サーバー同期中', 'Синхронизация с сервером', 'Sincronizado con el servidor', 'Đồng bộ máy chủ'],
     'mode.local': ['로컬 데모 모드', 'Local demo mode', '本地演示模式', 'ローカルデモ', 'Локальный демо-режим', 'Modo demo local', 'Chế độ demo cục bộ'],
+    'mode.serverTip': ['모든 기기에서 같은 대화가 보입니다. Supabase에 저장됩니다.', 'The same conversation appears on every device. Stored in Supabase.', '所有设备看到同一对话，保存在 Supabase。', 'どの端末でも同じ会話が見えます。Supabaseに保存されます。', 'Одна и та же переписка на всех устройствах. Хранится в Supabase.', 'La misma conversación en todos los dispositivos. Se guarda en Supabase.', 'Cùng một cuộc trò chuyện trên mọi thiết bị. Lưu trong Supabase.'],
     'mode.localTip': ['로컬 모드에서는 이 기기(브라우저) 안에서만 대화가 보입니다. Supabase SQL을 한 번 실행하면 서버 실시간 연동으로 바뀝니다.', 'In local mode the conversation stays inside this browser. Run the Supabase SQL once to switch to live server sync.', '本地模式下对话只保存在此浏览器中。执行一次 Supabase SQL 即可切换为服务器实时同步。', 'ローカルモードではこのブラウザ内だけで会話が共有されます。Supabase SQLを一度実行するとサーバー同期に切り替わります。', 'В локальном режиме переписка хранится только в этом браузере. Выполните SQL в Supabase, чтобы включить синхронизацию.', 'En modo local la conversación solo existe en este navegador. Ejecute el SQL de Supabase para activar la sincronización.', 'Ở chế độ cục bộ, cuộc trò chuyện chỉ lưu trong trình duyệt này. Chạy SQL Supabase một lần để bật đồng bộ máy chủ.'],
     'chat.back': ['나가기', 'Leave', '退出', '閉じる', 'Выйти', 'Salir', 'Thoát'],
     'chat.role': ['내 역할', 'My role', '我的角色', '自分の役割', 'Моя роль', 'Mi rol', 'Vai trò của tôi'],
@@ -427,6 +428,9 @@
     '.rl-lang{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--rl-muted)}',
     '.rl-lang select{border:1px solid var(--rl-line);background:#fff;border-radius:10px;padding:6px 8px;font-size:12.5px}',
     '.rl-banner{display:flex;align-items:center;gap:8px;background:linear-gradient(96deg,#E8F6F3,#F2FBF9);border:1px solid #BFE6DF;color:#155E56;border-radius:14px;padding:11px 14px;font-size:13px;font-weight:700;margin-bottom:16px;line-height:1.4}',
+    '.rl-modebar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rl-line);border-radius:12px;padding:9px 12px;margin-bottom:14px}',
+    '.rl-modebar .sp{flex:1}',
+    '.rl-modebar small{font-size:11px;color:var(--rl-muted);text-align:right}',
     '.rl-points{display:grid;grid-template-columns:1fr;gap:8px;margin:16px 0 20px}',
     '@media(min-width:720px){.rl-points{grid-template-columns:1fr 1fr}}',
     '.rl-point{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--rl-line);border-radius:13px;padding:11px 13px;font-size:13.5px;color:#334155}',
@@ -593,6 +597,9 @@
 
       '<div class="rl-banner">' + t('banner') + '</div>' +
 
+      '<div class="rl-modebar">' + modeBadge() + '<span class="sp"></span><small id="rlModeHint">' +
+      (S.mode === 'server' ? t('mode.serverTip') : t('mode.localTip')) + '</small></div>' +
+
       '<div class="rl-points">' +
       ['point.1', 'point.2', 'point.3', 'point.4'].map(function (k, i) {
         return '<div class="rl-point"><b>' + (i + 1) + '</b><span>' + t(k) + '</span></div>';
@@ -647,6 +654,22 @@
       '</div>';
   }
 
+  function modeBadge() {
+    var server = S.mode === 'server';
+    return '<span class="rl-mode ' + (server ? 'server' : 'local') + '" id="rlModeBadge" title="' + esc(server ? t('mode.serverTip') : t('mode.localTip')) + '">' +
+      (server ? '● ' + t('mode.server') : '○ ' + t('mode.local')) + '</span>';
+  }
+  function refreshModeBadge() {
+    var b = document.getElementById('rlModeBadge');
+    if (!b) return;
+    var server = S.mode === 'server';
+    b.className = 'rl-mode ' + (server ? 'server' : 'local');
+    b.textContent = server ? '● ' + t('mode.server') : '○ ' + t('mode.local');
+    b.title = server ? t('mode.serverTip') : t('mode.localTip');
+    var h = document.getElementById('rlModeHint');
+    if (h) h.textContent = server ? t('mode.serverTip') : t('mode.localTip');
+  }
+
   function setErr(id, msg) {
     var el = document.getElementById(id);
     if (!el) return;
@@ -661,8 +684,8 @@
     el.innerHTML = landingHTML();
     bindLanding(el);
     if (!S.checked) {
-      serverProbe().then(function () { /* badge not shown on landing */ });
-    }
+      serverProbe().then(function () { refreshModeBadge(); });
+    } else refreshModeBadge();
   }
 
   function bindLanding(el) {
