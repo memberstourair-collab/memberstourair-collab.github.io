@@ -1,5 +1,5 @@
 /* ==========================================================================
-   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207b)
+   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207c)
    Self-contained module for <section id="view-erp"> (hash #erp).
      · 여행 탭 : 행사별 목표/확정/대기/취소/잔여석 · 룸 배정 · 입출금 · 파트너 커미션 3~5%
      · MK 탭   : 상품별 주문 · 배송 상태 · 판매 수수료 6~8% · 구매확정 +3일 셀러 정산
@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var V = '20261207b';
+  var V = '20261207c';
   if (window.ERP && window.ERP.v === V) return;
 
   var K = 'mta_erp_v1';
@@ -64,6 +64,8 @@
     'erp.picker.travel': ['여행 파트너 (현지여행사)', 'Travel partners (local agencies)', '旅游伙伴（地接社）', '旅行パートナー（現地旅行社）', 'Турпартнёры (местные агентства)', 'Socios de viaje (agencias locales)', 'Đối tác du lịch (công ty địa phương)'],
     'erp.picker.mk': ['MK 쇼핑 셀러', 'MK Shopping sellers', 'MK 购物卖家', 'MKショッピングセラー', 'Продавцы MK Shopping', 'Vendedores MK Shopping', 'Người bán MK Shopping'],
     'erp.picker.note': ['선택하면 그 파트너·셀러의 모객·정산만 보입니다. 언제든 본인 코드로 되돌릴 수 있습니다.', 'Pick one to see only that partner’s bookings and payouts. Switch back with the admin code anytime.', '选择后仅显示该伙伴的招客与结算，可随时用管理员代码切回。', '選ぶとその提携先の集客・精算だけを表示。管理者コードでいつでも戻せます。', 'Покажет только брони и выплаты выбранного партнёра. Вернуться можно по коду администратора.', 'Verá solo los cupos y pagos de ese socio. Vuelva con el código de administrador.', 'Chỉ hiện khách và quyết toán của đối tác đó. Quay lại bằng mã quản trị.'],
+    'erp.picker.events': ['행사 {n}개', '{n} events', '{n} 个活动', 'イベント {n}件', 'Событий: {n}', '{n} eventos', '{n} sự kiện'],
+    'erp.picker.orders': ['주문 {n}건', '{n} orders', '{n} 笔订单', '注文 {n}件', 'Заказов: {n}', '{n} pedidos', '{n} đơn'],
 
     'erp.f.all': ['전체', 'All', '全部', 'すべて', 'Все', 'Todos', 'Tất cả'],
     'erp.f.domestic': ['국내', 'Domestic', '国内', '国内', 'По Корее', 'Nacional', 'Nội địa'],
@@ -881,11 +883,14 @@
   function modalPick() {
     var travel = S.events.map(function (e) { return e.partner; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     var sellers = S.orders.map(function (o) { return o.seller; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    function countEv(p) { var n = 0; for (var i = 0; i < S.events.length; i++) if (S.events[i].partner === p) n++; return n; }
+    function countOrd(s) { var n = 0; for (var i = 0; i < S.orders.length; i++) if (S.orders[i].seller === s) n++; return n; }
     function rows(arr, kind, icon) {
       var h = '';
       for (var i = 0; i < arr.length; i++) {
+        var sub = kind === 'partner' ? t('erp.picker.events', { n: countEv(arr[i]) }) : t('erp.picker.orders', { n: countOrd(arr[i]) });
         h += '<button type="button" class="erp-pick" data-erp="pick-go" data-kind="' + kind + '" data-v="' + esc(arr[i]) + '">' +
-          '<span class="av">' + icon + '</span><span class="tx"><b>' + esc(t(arr[i])) + '</b><small>' + esc(t(kind === 'partner' ? 'erp.picker.travel' : 'erp.picker.mk')) + '</small></span>' +
+          '<span class="av">' + icon + '</span><span class="tx"><b>' + esc(t(arr[i])) + '</b><small>' + esc(sub) + '</small></span>' +
           '<span class="go">›</span></button>';
       }
       return h;
