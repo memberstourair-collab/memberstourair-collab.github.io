@@ -5318,6 +5318,8 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
 </style>
 <!-- 🛒 MK MART (멤버스코리아 마트) — self-contained shop module, see mkmart.css / mkmart.js -->
 <link rel="stylesheet" href="mkmart.css?v=20261206b">
+<!-- 📊 MTA MINI ERP (모객·정산) — self-contained view module, see erp.css / erp.js -->
+<link rel="stylesheet" href="erp.css?v=20261207a">
 <!-- 🍗 K-FOOD DELIVERY (외국인 게스트 배달 대행) — self-contained view, see delivery.css / delivery.js -->
 <link rel="stylesheet" href="delivery.css?v=20261206">
 
@@ -5635,6 +5637,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
   <section class="view" id="view-delivery" hidden></section>
   <section class="view" id="view-ai" hidden></section>
   <section class="view" id="view-relay" hidden></section>
+  <section class="view" id="view-erp" hidden></section>
 </main>
 
 <footer class="site-footer" id="siteFooter"></footer>
@@ -5728,6 +5731,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
     </div>
     <div class="mtmn-g">
       <h4>비즈니스</h4>
+      <a class="mtmn-i" href="#erp" data-mtmn-go="#erp"><span class="ic">📊</span><span class="tx"><b>미니 ERP (모객·정산)</b><small>여행 모객 · MK 쇼핑 정산 · 파트너 권한</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#relay" data-mtmn-go="#relay"><span class="ic">💬</span><span class="tx"><b>안심 중계 채팅</b><small>번호 비공개 고객·파트너 채팅</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#partner" data-mtmn-go="#partner"><span class="ic">🤝</span><span class="tx"><b>B2B 파트너 (코드 필요)</b><small>Partner · 상품 마스터</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#docs" data-mtmn-go="#docs"><span class="ic">📄</span><span class="tx"><b>문서 스튜디오</b><small>견적서 · 일정표 · 인보이스</small></span><span class="go">›</span></a>
@@ -5833,7 +5837,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
     <footer>
       <a href="/privacy.html">개인정보처리방침</a>
       <span>MEMBERS Tour · 멤버스 투어</span>
-      <span style="margin-left:auto">v2026.12.06d</span>
+      <span style="margin-left:auto">v2026.12.07a</span>
     </footer>
   </div>
 </div>
@@ -13741,6 +13745,8 @@ var GENIE_AI_CONFIG = {
     if (tab === 'ai') $('#view-ai').innerHTML = viewAi();
     /* 💬 안심 중계 채팅 — 번호 비공개 고객·파트너 채팅 (relay.js) */
     if (tab === 'relay') { if (window.RELAYCHAT) RELAYCHAT.mount($('#view-relay')); }
+    /* 📊 미니 ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (erp.js) */
+    if (tab === 'erp') { if (window.ERP) ERP.mount($('#view-erp'), { lang: state.lang }); }
   }
   function renderAll() {
     renderView('tours'); renderView('outbound'); renderView('live'); renderView('flights'); renderView('hotels');
@@ -13752,6 +13758,7 @@ var GENIE_AI_CONFIG = {
     renderView('map');
     renderView('delivery');
     renderView('ai');
+    renderView('erp');
     applyChrome();
   }
 
@@ -13759,7 +13766,7 @@ var GENIE_AI_CONFIG = {
   /* Every channel tab and every detail sheet is a real history entry, so the
      browser Back button (and the iPhone swipe-back gesture) returns to the
      previous tab or closes the open sheet instead of leaving the site. */
-  var TAB_LIST = ['tours', 'outbound', 'mkmart', 'delivery', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'partner', 'account', 'ai', 'relay'];
+  var TAB_LIST = ['tours', 'outbound', 'mkmart', 'delivery', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'partner', 'account', 'ai', 'relay', 'erp'];
   var modalTrail = [];
   var openKey = '';
   var appliedHash = '';
@@ -29219,6 +29226,7 @@ var GENIE_AI_CONFIG = {
 <script defer src="keyring/pass.js?v=20261204c"></script>
 <script src="relay.js?v=20261206d"></script>
 <script src="mkmart.js?v=20261206b"></script>
+<script src="erp.js?v=20261207a"></script>
 <script src="delivery.js?v=20261206f"></script>
 <script id="mt-menu-script">
 /* ---- ☰ 메뉴 — drawer, guidebook, keyboard & focus handling ---- */
