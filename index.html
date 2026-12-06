@@ -20221,6 +20221,7 @@ var GENIE_AI_CONFIG = {
     if (sums) sums.innerHTML = mpSumsHTML();
     if (cap) cap.innerHTML = mpCapText();
     if (miss) miss.innerHTML = mpMissHTML(mpItinOf(MP.itin));
+    MP_VIEW = null;              /* 새로 찾은 장소까지 보이도록 지도를 다시 맞춥니다 */
     mpGeo(); mpPaint();
   }
 
