@@ -10,11 +10,11 @@
      · 7개 국어 UI (ko·en·zh·ja·ru·es·vi) + 지니 워커 /api/chat 번역 버튼
      · Supabase(relay_rooms·relay_messages) 실연동, SQL 전에는 로컬 데모 모드
    화면·스타일은 이 스크립트가 스스로 붙입니다(사이트 CSS 는 건드리지 않음).
-   v20261206c
+   v20261206d
    =========================================================================== */
 (function () {
   'use strict';
-  var V = '20261206c';
+  var V = '20261206d';
   if (window.RELAYCHAT && window.RELAYCHAT.v === V) return;
 
   /* ------------------------------------------------------------ languages */
@@ -140,6 +140,7 @@
     'err.send': ['메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'The message could not be sent. Please try again shortly.', '消息发送失败，请稍后再试。', 'メッセージを送信できませんでした。しばらくして再度お試しください。', 'Не удалось отправить сообщение. Попробуйте чуть позже.', 'No se pudo enviar el mensaje. Inténtelo de nuevo en un momento.', 'Không gửi được tin nhắn. Vui lòng thử lại sau.'],
     'err.close': ['상담을 종료하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'The room could not be closed. Please try again shortly.', '无法结束咨询，请稍后再试。', '相談を終了できませんでした。しばらくして再度お試しください。', 'Не удалось закрыть комнату. Попробуйте чуть позже.', 'No se pudo cerrar la sala. Inténtelo de nuevo en un momento.', 'Không đóng được phòng. Vui lòng thử lại sau.'],
     'err.demoRoom': ['로컬 데모 모드에서는 방이 이 브라우저에만 저장됩니다.', 'In local demo mode the room is saved only in this browser.', '本地演示模式下，房间只保存在此浏览器中。', 'ローカルデモでは部屋はこのブラウザにのみ保存されます。', 'В локальном режиме комната сохраняется только в этом браузере.', 'En modo demo local la sala se guarda solo en este navegador.', 'Ở chế độ demo cục bộ, phòng chỉ lưu trong trình duyệt này.'],
+    'cta.partner': ['현지 파트너·가이드와 번호 없이 대화하는 방을 만드세요.', 'Create a room so guests and local guides can talk without phone numbers.', '创建一个房间，让客人可与当地导游在不留电话的情况下沟通。', 'お客様と現地ガイドが番号なしで話せる部屋を作りましょう。', 'Создайте комнату, где гости и местные гиды общаются без номеров.', 'Cree una sala para que clientes y guías hablen sin números.', 'Tạo phòng để khách và HDV địa phương trò chuyện mà không cần số điện thoại.'],
     'admin.note': ['본사·파트너용 화면입니다. 고객에게는 채팅 화면만 보입니다.', 'This screen is for HQ and partners. Guests only see the chat.', '这是总部·伙伴画面。客户只看到聊天画面。', '本部・パートナー用の画面です。お客様にはチャット画面のみ表示されます。', 'Экран для офиса и партнёров. Гости видят только чат.', 'Pantalla para sede y socios. Los clientes solo ven el chat.', 'Màn hình dành cho trụ sở và đối tác. Khách chỉ thấy khung chat.'],
     'hint.enter': ['Enter 키로 보내기 · Shift+Enter 줄바꿈', 'Enter to send · Shift+Enter for a new line', 'Enter 发送 · Shift+Enter 换行', 'Enterで送信・Shift+Enterで改行', 'Enter — отправить · Shift+Enter — новая строка', 'Enter para enviar · Shift+Enter para salto de línea', 'Enter để gửi · Shift+Enter để xuống dòng']
   };
@@ -428,9 +429,10 @@
     '.rl-lang{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--rl-muted)}',
     '.rl-lang select{border:1px solid var(--rl-line);background:#fff;border-radius:10px;padding:6px 8px;font-size:12.5px}',
     '.rl-banner{display:flex;align-items:center;gap:8px;background:linear-gradient(96deg,#E8F6F3,#F2FBF9);border:1px solid #BFE6DF;color:#155E56;border-radius:14px;padding:11px 14px;font-size:13px;font-weight:700;margin-bottom:16px;line-height:1.4}',
-    '.rl-modebar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rl-line);border-radius:12px;padding:9px 12px;margin-bottom:14px}',
+    '.rl-modebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--rl-line);border-radius:12px;padding:9px 12px;margin-bottom:14px}',
     '.rl-modebar .sp{flex:1}',
     '.rl-modebar small{font-size:11px;color:var(--rl-muted);text-align:right}',
+    '@media(max-width:600px){.rl-modebar small{flex:1 0 100%;text-align:left;margin-top:1px}}',
     '.rl-points{display:grid;grid-template-columns:1fr;gap:8px;margin:16px 0 20px}',
     '@media(min-width:720px){.rl-points{grid-template-columns:1fr 1fr}}',
     '.rl-point{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--rl-line);border-radius:13px;padding:11px 13px;font-size:13.5px;color:#334155}',
@@ -474,6 +476,11 @@
     '.rl-pill.open{background:#E9F8F1;color:#0E6B4E}',
     '.rl-pill.closed{background:#EEF1F4;color:#64748B}',
     '.rl-empty{color:var(--rl-muted);font-size:12.5px;padding:8px 0}',
+    '.rl-partner-cta{display:flex;align-items:center;gap:10px;margin:0 0 14px;background:linear-gradient(96deg,#E8F6F3,#F2FBF9);border:1px solid #BFE6DF;border-radius:14px;padding:12px 14px;text-decoration:none;color:#155E56}',
+    '.rl-partner-cta .ic{font-size:20px}',
+    '.rl-partner-cta div{flex:1;min-width:0}',
+    '.rl-partner-cta b{display:block;font-size:14px}',
+    '.rl-partner-cta small{display:block;font-size:11.5px;color:#3D7A72;margin-top:2px;line-height:1.4}',
     '.rl-foot{color:#7C8AA0;font-size:11.5px;margin-top:18px;line-height:1.5}',
 
     /* ---------------- chat overlay ---------------- */
@@ -489,7 +496,7 @@
     '.rl-top select{border:1px solid var(--rl-line);border-radius:9px;padding:5px 6px;font-size:11.5px;background:#fff;max-width:96px}',
     '.rl-band{background:linear-gradient(96deg,#E8F6F3,#F2FBF9);border-bottom:1px solid #BFE6DF;color:#155E56;font-size:11.5px;font-weight:700;padding:8px 12px;text-align:center;line-height:1.4}',
     '.rl-sbar{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--rl-line);background:#FBFDFD;flex-wrap:wrap}',
-    '.rl-mode{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px}',
+    '.rl-mode{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}',
     '.rl-mode.server{background:#E9F8F1;color:#0E6B4E}',
     '.rl-mode.local{background:#FDF3E3;color:var(--rl-amber)}',
     '.rl-sbar .sp{flex:1}',
@@ -1074,6 +1081,24 @@
     } else fin();
   }
 
+  /* #partner 화면 위에 '안심 중계 채팅' 바로가기 한 줄 (다시 그려져도 한 번만) */
+  function decoratePartner() {
+    var host = document.getElementById('view-partner');
+    if (!host || host.hidden || !host.firstElementChild) return;
+    if (host.querySelector('.rl-partner-cta')) return;
+    var a = document.createElement('a');
+    a.className = 'rl-partner-cta';
+    a.href = '#relay';
+    a.setAttribute('data-relay-cta', '1');
+    a.innerHTML = '<span class="ic">💬</span><div><b>' + t('brand') + '</b><small>' + t('cta.partner') + '</small></div><span>›</span>';
+    host.insertBefore(a, host.firstChild);
+  }
+  try {
+    var pv = document.getElementById('view-partner');
+    if (pv) new MutationObserver(function () { decoratePartner(); }).observe(pv, { childList: true });
+    window.addEventListener('hashchange', function () { setTimeout(decoratePartner, 30); });
+  } catch (e) { /* ignore */ }
+
   /* ------------------------------------------------------ global delegation */
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-rl]') : null;
@@ -1177,6 +1202,7 @@
 
   /* 앱 라우터가 먼저 #relay 탭을 열어 둔 경우(스크립트 로드 순서) 직접 한 번 그립니다 */
   function selfMount() {
+    decoratePartner();
     if (qs('chat')) return;
     var el = document.getElementById('view-relay');
     if (!el) return;
