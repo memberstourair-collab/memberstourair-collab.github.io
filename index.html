@@ -15952,6 +15952,11 @@ var GENIE_AI_CONFIG = {
     qk = qk || docsObj().quick;
     return (qk.scope === 'out' || QK_INTL[qk.region]) ? 'out' : 'in';
   }
+  /* 해외 탭에서 지역을 직접 적은 경우도 국제선으로 본다 */
+  function qkIntl(qk) {
+    qk = qk || docsObj().quick;
+    return !!(QK_INTL[qk.region] || (qk.region === 'custom' && qkScopeOf(qk) === 'out'));
+  }
   var QK_ITEMS = ['air', 'stay', 'car', 'guide', 'meal', 'adm', 'ins'];
   var QK_CATS = { air: 'air', stay: 'hotel', car: 'ground', guide: 'guide', meal: 'meal', adm: 'etc', ins: 'etc' };
   var QK_REGIONS = {
@@ -16202,7 +16207,7 @@ var GENIE_AI_CONFIG = {
     var R = QK_REGIONS[qk.region] || null;
     var items = qk.items || {};
     var nights = qkNum(qk.nights, 0);
-    var scope = qkScopeOf(qk), intlR = !!QK_INTL[qk.region];
+    var scope = qkScopeOf(qk), intlR = !!qkIntl(qk);
     var head = '<div class="qk-head"><div class="qk-ttl"><span class="qk-bolt">⚡</span><div>' +
       '<b>' + esc(t('qk.title')) + '</b><span>' + esc(t('qk.sub')) + '</span></div></div>' +
       '<button type="button" class="qk-more" data-act="docs-qk-open" aria-expanded="' + open + '">' +
@@ -16408,7 +16413,7 @@ var GENIE_AI_CONFIG = {
     var pax = Math.max(1, qkNum(qk.pax, 1));
     var R = QK_REGIONS[qk.region] || null;
     var c = {
-      intl: !!QK_INTL[qk.region],
+      intl: !!qkIntl(qk),
       nights: nights, days: days, pax: pax, rooms: Math.max(1, Math.ceil(pax / 2)),
       start: qk.start || iso(addDays(new Date(), 14)),
       fromName: qk.from === 'custom' ? (qk.fromText || '') : t('qk.f.' + qk.from),
