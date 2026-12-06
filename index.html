@@ -5623,6 +5623,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
   <section class="view" id="view-mkmart" hidden></section>
   <section class="view" id="view-delivery" hidden></section>
   <section class="view" id="view-ai" hidden></section>
+  <section class="view" id="view-relay" hidden></section>
 </main>
 
 <footer class="site-footer" id="siteFooter"></footer>
@@ -5716,6 +5717,7 @@ html.mtmn-lock,html.mtmn-lock body{overflow:hidden!important}
     </div>
     <div class="mtmn-g">
       <h4>비즈니스</h4>
+      <a class="mtmn-i" href="#relay" data-mtmn-go="#relay"><span class="ic">💬</span><span class="tx"><b>안심 중계 채팅</b><small>번호 비공개 고객·파트너 채팅</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#partner" data-mtmn-go="#partner"><span class="ic">🤝</span><span class="tx"><b>B2B 파트너 (코드 필요)</b><small>Partner · 상품 마스터</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#docs" data-mtmn-go="#docs"><span class="ic">📄</span><span class="tx"><b>문서 스튜디오</b><small>견적서 · 일정표 · 인보이스</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#studio" data-mtmn-go="#studio"><span class="ic">🎬</span><span class="tx"><b>비디오 스튜디오</b><small>Video studio</small></span><span class="go">›</span></a>
@@ -13717,6 +13719,8 @@ var GENIE_AI_CONFIG = {
     if (tab === 'delivery') { if (window.KFDELIVERY) KFDELIVERY.mount($('#view-delivery')); }
     /* ✨ AI 문의 — 지니 AI·내 키링·라이브 허브 */
     if (tab === 'ai') $('#view-ai').innerHTML = viewAi();
+    /* 💬 안심 중계 채팅 — 번호 비공개 고객·파트너 채팅 (relay.js) */
+    if (tab === 'relay') { if (window.RELAYCHAT) RELAYCHAT.mount($('#view-relay')); }
   }
   function renderAll() {
     renderView('tours'); renderView('outbound'); renderView('live'); renderView('flights'); renderView('hotels');
@@ -13735,7 +13739,7 @@ var GENIE_AI_CONFIG = {
   /* Every channel tab and every detail sheet is a real history entry, so the
      browser Back button (and the iPhone swipe-back gesture) returns to the
      previous tab or closes the open sheet instead of leaving the site. */
-  var TAB_LIST = ['tours', 'outbound', 'mkmart', 'delivery', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'partner', 'account', 'ai'];
+  var TAB_LIST = ['tours', 'outbound', 'mkmart', 'delivery', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'partner', 'account', 'ai', 'relay'];
   var modalTrail = [];
   var openKey = '';
   var appliedHash = '';
@@ -29020,6 +29024,7 @@ var GENIE_AI_CONFIG = {
 
 </script>
 <script defer src="keyring/pass.js?v=20261204c"></script>
+<script src="relay.js?v=20261206a"></script>
 <script src="mkmart.js?v=20261206b"></script>
 <script src="delivery.js?v=20261206f"></script>
 <script id="mt-menu-script">
