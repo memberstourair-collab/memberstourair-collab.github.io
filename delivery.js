@@ -7,13 +7,13 @@
      · requests are kept in localStorage and also posted to the shared delivery_orders
        table on Supabase (local copy stays as the fallback; unsynced ones retry later)
    All DOM hooks are data-kfd* attributes, so nothing collides with the site's handlers.
-   v20261206d
+   v20261206e — 연락 방법에 카카오톡·웨이신(WeChat)·라인(LINE) 추가 (WhatsApp·이메일 포함 5종)
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.KFDELIVERY && window.KFDELIVERY.v === '20261206d') return;
+  if (window.KFDELIVERY && window.KFDELIVERY.v === '20261206e') return;
 
-  var V = '20261206d';
+  var V = '20261206e';
   var STORE = 'morningkorea_demo_v1';       /* the site's own state key (lang lives here) */
   var K_ORD = 'kfd_orders_v1';
   var K_CART = 'kfd_cart_v1';
@@ -85,12 +85,14 @@
     'form.hotelPh': { ko: '예: 나인트리 프리미어 명동2', en: 'e.g. Nine Tree Premier Hotel Myeongdong 2', zh: '例：Nine Tree Premier Hotel Myeongdong 2', ja: '例：ナインツリープレミアホテル明洞2', ru: 'напр. Nine Tree Premier Hotel Myeongdong 2', es: 'ej. Nine Tree Premier Hotel Myeongdong 2', vi: 'VD: Nine Tree Premier Hotel Myeongdong 2' },
     'form.room': { ko: '호실 (Room No.)', en: 'Room number', zh: '房间号', ja: '部屋番号', ru: 'Номер комнаты', es: 'Número de habitación', vi: 'Số phòng' },
     'form.roomPh': { ko: '예: 1208', en: 'e.g. 1208', zh: '例：1208', ja: '例：1208', ru: 'напр. 1208', es: 'ej. 1208', vi: 'VD: 1208' },
-    'form.contact': { ko: '연락처 (WhatsApp · 이메일 · 카카오톡)', en: 'Contact (WhatsApp, email or KakaoTalk)', zh: '联系方式（WhatsApp·邮箱·KakaoTalk）', ja: '連絡先（WhatsApp・メール・カカオトーク）', ru: 'Контакт (WhatsApp, e-mail, KakaoTalk)', es: 'Contacto (WhatsApp, correo o KakaoTalk)', vi: 'Liên hệ (WhatsApp, email, KakaoTalk)' },
-    'form.contactPh': { ko: '예: WhatsApp +1 415 555 0132', en: 'e.g. WhatsApp +1 415 555 0132', zh: '例：WhatsApp +1 415 555 0132', ja: '例：WhatsApp +1 415 555 0132', ru: 'напр. WhatsApp +1 415 555 0132', es: 'ej. WhatsApp +1 415 555 0132', vi: 'VD: WhatsApp +1 415 555 0132' },
+    'form.contact': { ko: '연락처 (WhatsApp · 카카오톡 · 웨이신 · 라인 · 이메일)', en: 'Contact (WhatsApp, KakaoTalk, WeChat, LINE or email)', zh: '联系方式（WhatsApp·KakaoTalk·微信·LINE·邮箱）', ja: '連絡先（WhatsApp・カカオトーク・WeChat・LINE・メール）', ru: 'Контакт (WhatsApp, KakaoTalk, WeChat, LINE или e-mail)', es: 'Contacto (WhatsApp, KakaoTalk, WeChat, LINE o correo)', vi: 'Liên hệ (WhatsApp, KakaoTalk, WeChat, LINE hoặc email)' },
+    'form.contactPh': { ko: '예: WhatsApp +1 415 555 0132 · WeChat ID · LINE ID', en: 'e.g. WhatsApp +1 415 555 0132 · WeChat ID · LINE ID', zh: '例：WhatsApp +1 415 555 0132 · 微信号 · LINE ID', ja: '例：WhatsApp +1 415 555 0132 · WeChat ID · LINE ID', ru: 'напр. WhatsApp +1 415 555 0132 · WeChat ID · LINE ID', es: 'ej. WhatsApp +1 415 555 0132 · WeChat ID · LINE ID', vi: 'VD: WhatsApp +1 415 555 0132 · WeChat ID · LINE ID' },
     'form.channel': { ko: '연락 방법', en: 'Preferred channel', zh: '联系渠道', ja: '連絡方法', ru: 'Способ связи', es: 'Canal preferido', vi: 'Kênh liên hệ' },
     'form.ch.whatsapp': { ko: 'WhatsApp', en: 'WhatsApp', zh: 'WhatsApp', ja: 'WhatsApp', ru: 'WhatsApp', es: 'WhatsApp', vi: 'WhatsApp' },
     'form.ch.email': { ko: '이메일', en: 'Email', zh: '邮箱', ja: 'メール', ru: 'E-mail', es: 'Correo', vi: 'Email' },
     'form.ch.kakao': { ko: '카카오톡', en: 'KakaoTalk', zh: 'KakaoTalk', ja: 'カカオトーク', ru: 'KakaoTalk', es: 'KakaoTalk', vi: 'KakaoTalk' },
+    'form.ch.wechat': { ko: '웨이신 (WeChat)', en: 'WeChat', zh: '微信 (WeChat)', ja: 'WeChat（微信）', ru: 'WeChat', es: 'WeChat', vi: 'WeChat' },
+    'form.ch.line': { ko: '라인 (LINE)', en: 'LINE', zh: 'LINE', ja: 'LINE', ru: 'LINE', es: 'LINE', vi: 'LINE' },
     'form.ch.other': { ko: '기타', en: 'Other', zh: '其他', ja: 'その他', ru: 'Другое', es: 'Otro', vi: 'Khác' },
     'form.when': { ko: '희망 시간', en: 'Delivery time', zh: '送达时间', ja: 'ご希望の時間', ru: 'Время доставки', es: 'Hora de entrega', vi: 'Thời gian giao' },
     'form.now': { ko: '지금 바로', en: 'As soon as possible', zh: '立即配送', ja: '今すぐ', ru: 'Сейчас', es: 'Lo antes posible', vi: 'Giao ngay' },
@@ -114,7 +116,7 @@
     'form.needItems': { ko: '메뉴를 하나 이상 담거나, 원하는 매장·메뉴를 직접 적어 주세요.', en: 'Add at least one dish, or type the restaurant and menu you want.', zh: '请至少加入一个菜品，或填写想吃的店铺和菜单。', ja: 'メニューを1つ以上選ぶか、お店・メニューをご記入ください。', ru: 'Добавьте хотя бы одно блюдо или впишите ресторан и меню.', es: 'Añade al menos un plato o escribe el restaurante y el menú.', vi: 'Hãy thêm ít nhất một món hoặc ghi quán và món bạn muốn.' },
     'form.needHotel': { ko: '호텔명(또는 주소)을 입력해 주세요.', en: 'Please enter your hotel or address.', zh: '请填写酒店名称或地址。', ja: 'ホテル名または住所をご記入ください。', ru: 'Укажите отель или адрес.', es: 'Introduce tu hotel o dirección.', vi: 'Vui lòng nhập khách sạn hoặc địa chỉ.' },
     'form.needRoom': { ko: '호실(Room No.)을 입력해 주세요.', en: 'Please enter your room number.', zh: '请填写房间号。', ja: '部屋番号をご記入ください。', ru: 'Укажите номер комнаты.', es: 'Introduce el número de habitación.', vi: 'Vui lòng nhập số phòng.' },
-    'form.needContact': { ko: '연락처를 입력해 주세요 (WhatsApp·이메일·카카오톡).', en: 'Please enter a contact — WhatsApp, email or KakaoTalk.', zh: '请填写联系方式（WhatsApp·邮箱·KakaoTalk）。', ja: '連絡先をご記入ください（WhatsApp・メール・カカオトーク）。', ru: 'Укажите контакт — WhatsApp, e-mail или KakaoTalk.', es: 'Introduce un contacto: WhatsApp, correo o KakaoTalk.', vi: 'Vui lòng nhập liên hệ — WhatsApp, email hoặc KakaoTalk.' },
+    'form.needContact': { ko: '연락처를 입력해 주세요 (WhatsApp·카카오톡·웨이신·라인·이메일).', en: 'Please enter a contact — WhatsApp, KakaoTalk, WeChat, LINE or email.', zh: '请填写联系方式（WhatsApp·KakaoTalk·微信·LINE·邮箱）。', ja: '連絡先をご記入ください（WhatsApp・カカオトーク・WeChat・LINE・メール）。', ru: 'Укажите контакт — WhatsApp, KakaoTalk, WeChat, LINE или e-mail.', es: 'Introduce un contacto: WhatsApp, KakaoTalk, WeChat, LINE o correo.', vi: 'Vui lòng nhập liên hệ — WhatsApp, KakaoTalk, WeChat, LINE hoặc email.' },
     'form.needTime': { ko: '배달 받을 시각을 선택해 주세요.', en: 'Please choose the delivery time.', zh: '请选择送达时间。', ja: 'お届け日時を選んでください。', ru: 'Выберите время доставки.', es: 'Elige la hora de entrega.', vi: 'Vui lòng chọn thời điểm giao.' },
     'form.needAgree': { ko: '결제·배달 안내 확인에 동의해 주세요.', en: 'Please tick the confirmation box.', zh: '请勾选确认。', ja: '確認欄にチェックしてください。', ru: 'Отметьте подтверждение.', es: 'Marca la casilla de confirmación.', vi: 'Vui lòng tích ô xác nhận.' },
 
@@ -128,7 +130,7 @@
     'bk.custom': { ko: '직접 입력', en: 'Custom request', zh: '自填内容', ja: '自由入力', ru: 'Свой заказ', es: 'Pedido propio', vi: 'Yêu cầu tự nhập' },
 
     'done.title': { ko: '주문 요청이 접수되었습니다', en: 'Your request is in', zh: '订单已收到', ja: 'ご注文を受け付けました', ru: 'Заявка принята', es: 'Solicitud recibida', vi: 'Đã nhận yêu cầu' },
-    'done.sub': { ko: '담당자가 내용을 확인한 뒤 WhatsApp·이메일로 결제와 배달 안내를 드립니다. 연락이 늦으면 고객센터로 알려 주세요.', en: 'Our team checks the order, then sends payment and delivery details by WhatsApp or email. If we are slow to reply, please call the desk.', zh: '专员确认后，会通过 WhatsApp 或邮箱告知付款与配送事宜。如联系较慢，请致电客服。', ja: 'スタッフが確認のうえ、WhatsAppまたはメールでお支払い・配達をご案内します。ご連絡が遅い場合はお電話ください。', ru: 'Сотрудник проверит заказ и пришлёт данные об оплате и доставке в WhatsApp или на e-mail. Если ответ задержится, позвоните нам.', es: 'Nuestro equipo revisa el pedido y te envía el pago y la entrega por WhatsApp o correo. Si tardamos, llámanos.', vi: 'Nhân viên kiểm tra đơn rồi gửi hướng dẫn thanh toán và giao hàng qua WhatsApp hoặc email. Nếu chậm, bạn hãy gọi cho chúng tôi.' },
+    'done.sub': { ko: '담당자가 내용을 확인한 뒤 고르신 연락 방법(WhatsApp·카카오톡·웨이신·라인·이메일)으로 결제와 배달 안내를 드립니다. 연락이 늦으면 고객센터로 알려 주세요.', en: 'Our team checks the order, then sends payment and delivery details on the channel you chose — WhatsApp, KakaoTalk, WeChat, LINE or email. If we are slow to reply, please call the desk.', zh: '专员确认后，会通过您选择的联系方式（WhatsApp·KakaoTalk·微信·LINE·邮箱）告知付款与配送事宜。如联系较慢，请致电客服。', ja: 'スタッフが確認のうえ、お選びの連絡方法（WhatsApp・カカオトーク・WeChat・LINE・メール）でお支払い・配達をご案内します。ご連絡が遅い場合はお電話ください。', ru: 'Сотрудник проверит заказ и пришлёт данные об оплате и доставке выбранным вами способом: WhatsApp, KakaoTalk, WeChat, LINE или e-mail. Если ответ задержится, позвоните нам.', es: 'Nuestro equipo revisa el pedido y te envía el pago y la entrega por el canal que elegiste: WhatsApp, KakaoTalk, WeChat, LINE o correo. Si tardamos, llámanos.', vi: 'Nhân viên kiểm tra đơn rồi gửi hướng dẫn thanh toán và giao hàng qua kênh bạn chọn — WhatsApp, KakaoTalk, WeChat, LINE hoặc email. Nếu chậm, bạn hãy gọi cho chúng tôi.' },
     'done.ref': { ko: '접수번호', en: 'Reference', zh: '受理编号', ja: '受付番号', ru: 'Номер заявки', es: 'Referencia', vi: 'Mã yêu cầu' },
     'done.items': { ko: '메뉴', en: 'Items', zh: '菜品', ja: 'メニュー', ru: 'Блюда', es: 'Platos', vi: 'Món' },
     'done.place': { ko: '배달지', en: 'Deliver to', zh: '配送地址', ja: 'お届け先', ru: 'Адрес', es: 'Entrega', vi: 'Giao đến' },
@@ -500,7 +502,7 @@
 
       '<div class="kfd-row"><label class="kfd-f"><span class="kfd-lab">' + esc(t('form.channel')) + '</span>' +
       '<select id="kfdCh">' +
-      ['whatsapp', 'email', 'kakao', 'other'].map(function (c) {
+      ['whatsapp', 'kakao', 'wechat', 'line', 'email', 'other'].map(function (c) {
         return '<option value="' + c + '"' + (f.ch === c ? ' selected' : '') + '>' + esc(t('form.ch.' + c)) + '</option>';
       }).join('') + '</select></label>' +
       '<label class="kfd-f"><span class="kfd-lab">' + esc(t('form.pax')) + '</span>' +
@@ -549,6 +551,7 @@
       '<div><span>' + esc(t('done.items')) + '</span><span>' + esc(itemsText(o)) + '</span></div>' +
       '<div><span>' + esc(t('done.place')) + '</span><span>' + esc(o.hotel + (o.room ? ' · ' + o.room : '')) + '</span></div>' +
       '<div><span>' + esc(t('done.time')) + '</span><span>' + esc(whenText(o)) + '</span></div>' +
+      '<div><span>' + esc(t('form.channel')) + '</span><span>' + esc(t('form.ch.' + o.ch)) + '</span></div>' +
       '</div>' +
       '<div class="btns"><button type="button" class="pri" data-kfd="go-mine">' + esc(t('done.mine')) + '</button>' +
       '<button type="button" data-kfd="new">' + esc(t('done.new')) + '</button></div>' +
