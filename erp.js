@@ -1,5 +1,5 @@
 /* ==========================================================================
-   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207a)
+   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207b)
    Self-contained module for <section id="view-erp"> (hash #erp).
      · 여행 탭 : 행사별 목표/확정/대기/취소/잔여석 · 룸 배정 · 입출금 · 파트너 커미션 3~5%
      · MK 탭   : 상품별 주문 · 배송 상태 · 판매 수수료 6~8% · 구매확정 +3일 셀러 정산
@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var V = '20261207a';
+  var V = '20261207b';
   if (window.ERP && window.ERP.v === V) return;
 
   var K = 'mta_erp_v1';
@@ -201,6 +201,9 @@
     'erp.toast.partner': ['데모 파트너 보기로 전환했습니다.', 'Switched to the demo partner view.', '已切换到演示伙伴视图。', 'デモパートナー表示に切り替えました。', 'Переключено на демо-партнёра.', 'Cambiado a la vista de socio demo.', 'Đã chuyển sang đối tác demo.'],
     'erp.toast.admin': ['본사 관리자 보기로 전환했습니다.', 'Switched to the HQ admin view.', '已切换到总部管理员视图。', '本部管理者表示に切り替えました。', 'Переключено на админа HQ.', 'Cambiado a administrador central.', 'Đã chuyển sang quản trị HQ.'],
     'erp.foot': ['시연용 데모입니다. 실제 정산·입금은 담당자가 확정합니다. 저장은 이 브라우저(localStorage)에 남습니다.', 'Demo only. Real payouts and receipts are confirmed by staff. Data stays in this browser (localStorage).', '仅为演示。实际结算与收款由负责人确认，数据保存在本浏览器。', 'デモです。実際の精算・入金は担当者が確定します。保存はこのブラウザ（localStorage）です。', 'Демо. Реальные расчёты подтверждает сотрудник. Данные хранятся в этом браузере (localStorage).', 'Solo demo. Los pagos y cobros reales los confirma el equipo. Los datos quedan en este navegador.', 'Chỉ là demo. Nhân viên xác nhận thanh toán thật. Dữ liệu lưu trong trình duyệt này.'],
+    'erp.reset': ['데모 데이터 초기화', 'Reset demo data', '重置演示数据', 'デモデータ初期化', 'Сбросить демо-данные', 'Restablecer datos demo', 'Đặt lại dữ liệu demo'],
+    'erp.reset.confirm': ['저장된 시연 데이터를 처음 상태로 되돌릴까요?', 'Reset the saved demo data to its first state?', '将已保存的演示数据恢复到初始状态？', '保存したデモデータを初期状態に戻しますか？', 'Вернуть сохранённые демо-данные в исходное состояние?', '¿Restablecer los datos demo guardados al estado inicial?', 'Đặt lại dữ liệu demo đã lưu về trạng thái ban đầu?'],
+    'erp.reset.done': ['데모 데이터를 처음 상태로 되돌렸습니다.', 'Demo data reset to its first state.', '演示数据已恢复到初始状态。', 'デモデータを初期状態に戻しました。', 'Демо-данные сброшены.', 'Datos demo restablecidos.', 'Đã đặt lại dữ liệu demo.'],
 
     'erp.ev.namhae': ['남해 2박3일', 'Namhae 3D2N', '南海 3天2晚', '南海 2泊3日', 'Намхэ 3д/2н', 'Namhae 3D2N', 'Namhae 3N2Đ'],
     'erp.ev.yeosu': ['여수 2박3일', 'Yeosu 3D2N', '丽水 3天2晚', '麗水 2泊3日', 'Йосу 3д/2н', 'Yeosu 3D2N', 'Yeosu 3N2Đ'],
@@ -470,7 +473,10 @@
   }
 
   function foot() {
-    return '<div class="erp-note">ℹ️ <span>' + esc(t('erp.foot')) + '</span></div>';
+    var resetBtn = isAdmin()
+      ? ' <button type="button" class="erp-mchip sb" style="margin-left:6px;background:#fff;color:#0A7F7D;border-color:#CDE9E3" data-erp="reset-demo">↺ ' + esc(t('erp.reset')) + '</button>'
+      : '';
+    return '<div class="erp-note">ℹ️ <span>' + esc(t('erp.foot')) + resetBtn + '</span></div>';
   }
 
   /* ---- travel ---- */
@@ -1024,6 +1030,12 @@
       if (act === 'ord-settle') {
         var o2 = ordById(id); if (!o2) return;
         o2.settled = true; o2.settledAt = todayStr(); commit(); toast(t('erp.mk.toastSettled')); return;
+      }
+      if (act === 'reset-demo') {
+        var yes = true;
+        try { yes = window.confirm(t('erp.reset.confirm')); } catch (e) { yes = true; }
+        if (yes) { reset(); toast(t('erp.reset.done')); }
+        return;
       }
       if (act === 'sb') {
         U.sb = 'checking'; paint();
