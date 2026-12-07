@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var V = '20261207d';
+  var V = '20261207e';
   if (window.ERP && window.ERP.v === V) return;
 
   var K = 'mta_erp_v1';
@@ -126,6 +126,46 @@
     'erp.emptyMK': ['조건에 맞는 주문이 없습니다.', 'No orders match this filter.', '没有符合条件的订单。', '条件に合う注文がありません。', 'Нет заказов по этому фильтру.', 'No hay pedidos con este filtro.', 'Không có đơn phù hợp.'],
     'erp.noTravel': ['MK 셀러 계정에는 여행 ERP 장부가 없습니다. 파트너 보기로 전환해 보세요.', 'An MK seller account has no travel ledger. Switch to a travel partner.', 'MK 卖家账户没有旅行 ERP 账本，请切换到旅游伙伴。', 'MKセラーには旅行ERPの台帳がありません。旅行パートナーに切り替えてください。', 'У продавца MK нет книги туров. Переключитесь на турпартнёра.', 'Una cuenta de vendedor MK no tiene libro de viajes. Cambie a socio de viajes.', 'Tài khoản người bán MK không có sổ tour. Chuyển sang đối tác du lịch.'],
     'erp.noMK': ['여행 파트너 계정에는 MK 쇼핑 정산이 없습니다. 셀러 보기로 전환해 보세요.', 'A travel partner has no MK Shopping payouts. Switch to a seller.', '旅游伙伴账户没有 MK 购物结算，请切换到卖家。', '旅行パートナーにはMKショッピング精算がありません。セラーに切り替えてください。', 'У турпартнёра нет выплат MK Shopping. Переключитесь на продавца.', 'Un socio de viajes no tiene liquidaciones MK. Cambie a vendedor.', 'Đối tác du lịch không có quyết toán MK. Chuyển sang người bán.'],
+
+    'erp.tv.dash': ['월별 예약현황', 'Bookings by month', '按月预订', '月別予約状況', 'Брони по месяцам', 'Reservas por mes', 'Đặt chỗ theo tháng'],
+    'erp.tv.board': ['행사·모객 현황판', 'Event board', '活动看板', 'イベントボード', 'Доска событий', 'Tablero de eventos', 'Bảng sự kiện'],
+    'erp.dash.title': ['월별 · 날짜별 · 국가·지역별 예약현황', 'Bookings by month, date, country and region', '按月份、日期、国家与地区查看预订', '月別・日付別・国・地域別の予約状況', 'Брони по месяцам, датам, странам и регионам', 'Reservas por mes, fecha, país y región', 'Đặt chỗ theo tháng, ngày, quốc gia, khu vực'],
+    'erp.dash.sub': ['최고 관리자 전사 통합 뷰 — 월을 고르면 국가·지역별 모객·확정·매출이 한눈에 들어옵니다.', 'HQ company-wide view — pick a month and see bookings, confirmed departures and sales by country and region at a glance.', '总部全公司视图：选择月份即可一目了然地查看各国与各地区的招客、确认出团与销售额。', '本部・全社統合ビュー。月を選ぶと国・地域別の集客・確定・売上が一目で分かります。', 'Сводный вид HQ: выберите месяц и увидите брони, подтверждённые выезды и продажи по странам и регионам.', 'Vista central de toda la empresa: elige un mes y verás cupos, salidas confirmadas y ventas por país y región.', 'Chế độ tổng hợp HQ: chọn tháng để xem khách, chuyến đã chốt và doanh thu theo quốc gia, khu vực.'],
+    'erp.dash.subPartner': ['내 담당 행사의 월별·국가·지역 예약현황만 표시됩니다. 전사 통합 매출·마진은 보이지 않습니다.', 'Only your own events appear, by month, country and region. Company-wide sales and margins stay hidden.', '仅显示本人负责活动的月度、国家与地区预订，全公司销售额与毛利不可见。', 'ご担当イベントの月別・国・地域別の予約状況のみ表示され、全社の売上・マージンは表示されません。', 'Показаны только ваши события по месяцам, странам и регионам. Общие продажи и маржа скрыты.', 'Solo aparecen tus eventos por mes, país y región. Las ventas y márgenes de toda la empresa quedan ocultos.', 'Chỉ hiện sự kiện của bạn theo tháng, quốc gia, khu vực. Doanh thu và biên toàn công ty được ẩn.'],
+    'erp.dash.admin': ['🔐 최고 관리자 전용 · 전사 통합', '🔐 Company-wide · HQ admin', '🔐 仅最高管理员 · 全公司', '🔐 最高管理者専用・全社', '🔐 Только HQ-администратор · вся компания', '🔐 Solo administrador central · toda la empresa', '🔐 Chỉ quản trị cấp cao · toàn công ty'],
+    'erp.dash.partner': ['👤 {name} 담당 행사만', '👤 {name} — own events only', '👤 仅 {name} 负责的活动', '👤 {name} 担当イベントのみ', '👤 Только события {name}', '👤 Solo eventos de {name}', '👤 Chỉ sự kiện của {name}'],
+    'erp.dash.lock': ['전사 통합 매출·마진과 타 파트너 실적은 최고 관리자 보기에서만 표시됩니다.', 'Company-wide sales, margins and other partners are shown only in the HQ admin view.', '全公司销售额、毛利与其他伙伴业绩仅在最高管理员视图中显示。', '全社の売上・マージン・他パートナー実績は最高管理者表示でのみ表示されます。', 'Общие продажи, маржа и другие партнёры видны только в режиме HQ-администратора.', 'Las ventas globales, márgenes y otros socios solo se ven en la vista de administrador central.', 'Doanh thu, biên và đối tác khác chỉ hiển thị ở chế độ quản trị cấp cao.'],
+    'erp.mo.all': ['전체 기간', 'All months', '全部月份', '全期間', 'Все месяцы', 'Todos los meses', 'Tất cả tháng'],
+    'erp.mo.prev': ['이전 달', 'Previous month', '上个月', '前月', 'Предыдущий месяц', 'Mes anterior', 'Tháng trước'],
+    'erp.mo.next': ['다음 달', 'Next month', '下个月', '翌月', 'Следующий месяц', 'Mes siguiente', 'Tháng sau'],
+    'erp.cty.all': ['전체 국가', 'All countries', '全部国家', 'すべての国', 'Все страны', 'Todos los países', 'Tất cả quốc gia'],
+    'erp.cty.title': ['국가별 집계', 'By country', '按国家汇总', '国別集計', 'По странам', 'Por país', 'Theo quốc gia'],
+    'erp.cty.hint': ['국가를 누르면 그 나라의 지역별 집계와 날짜별 예약만 보입니다.', 'Tap a country to see only its regions and dates.', '点击国家即可只看该国的地区汇总与日期预订。', '国を選ぶとその国の地域別集計と日付別予約だけを表示します。', 'Нажмите страну — останутся только её регионы и даты.', 'Toca un país para ver solo sus regiones y fechas.', 'Nhấn quốc gia để chỉ xem khu vực và ngày của nước đó.'],
+    'erp.rg.title': ['지역별 집계', 'By region', '按地区汇总', '地域別集計', 'По регионам', 'Por región', 'Theo khu vực'],
+    'erp.dl.title': ['날짜별 예약현황', 'Bookings by date', '按日期预订', '日付別予約状況', 'Брони по датам', 'Reservas por fecha', 'Đặt chỗ theo ngày'],
+    'erp.dl.sub': ['출발일 오름차순 · 행을 누르면 모객·입출금 상세', 'Earliest departure first · tap a row for bookings and cash', '按出发日期排序 · 点击行查看招客与收支', '出発日順 · 行をタップで集客・入出金の詳細', 'По дате выезда · нажмите строку для деталей', 'Por fecha de salida · toca una fila para ver el detalle', 'Theo ngày khởi hành · nhấn dòng để xem chi tiết'],
+    'erp.c.date': ['날짜', 'Date', '日期', '日付', 'Дата', 'Fecha', 'Ngày'],
+    'erp.c.country': ['국가', 'Country', '国家', '国', 'Страна', 'País', 'Quốc gia'],
+    'erp.c.region': ['지역', 'Region', '地区', '地域', 'Регион', 'Región', 'Khu vực'],
+    'erp.c.product': ['상품', 'Product', '商品', '商品', 'Продукт', 'Producto', 'Sản phẩm'],
+    'erp.c.partner': ['담당', 'Partner', '负责伙伴', '担当', 'Партнёр', 'Socio', 'Đối tác'],
+    'erp.c.pax': ['모객/정원', 'Booked/Capacity', '招客/定员', '集客/定員', 'Брони/мест', 'Cupos/plazas', 'Khách/chỗ'],
+    'erp.c.fill': ['달성률', 'Fill', '达成率', '達成率', 'Заполн.', 'Ocupación', 'Lấp đầy'],
+    'erp.c.state': ['상태', 'Status', '状态', '状態', 'Статус', 'Estado', 'Trạng thái'],
+    'erp.c.book': ['예약', 'Bookings', '预订', '予約', 'Брони', 'Reservas', 'Đặt chỗ'],
+    'erp.c.sales': ['예상 매출', 'Expected sales', '预计销售额', '予想売上', 'Ожид. продажи', 'Ventas previstas', 'Doanh thu dự kiến'],
+    'erp.c.profit': ['예상 마진', 'Expected margin', '预计毛利', '予想マージン', 'Ожид. маржа', 'Margen previsto', 'Biên dự kiến'],
+    'erp.c.comm': ['내 커미션', 'My commission', '我的佣金', '自分の報酬', 'Моя комиссия', 'Mi comisión', 'Hoa hồng của tôi'],
+    'erp.a.events': ['행사', 'Events', '活动', 'イベント', 'События', 'Eventos', 'Sự kiện'],
+    'erp.a.conf': ['모객', 'Booked', '招客', '集客', 'Брони', 'Cupos', 'Khách'],
+    'erp.a.target': ['정원', 'Capacity', '定员', '定員', 'Мест', 'Plazas', 'Chỗ'],
+    'erp.a.ready': ['출발확정', 'Confirmed', '出团确认', '出発確定', 'Выезд подтв.', 'Salidas conf.', 'Đã chốt'],
+    'erp.a.wait': ['대기', 'Waiting', '候补', 'キャンセル待ち', 'Ожидание', 'En espera', 'Chờ'],
+    'erp.a.comm': ['예상 커미션', 'Expected commission', '预计佣金', '予想報酬', 'Ожид. комиссия', 'Comisión prevista', 'Hoa hồng dự kiến'],
+    'erp.a.book': ['예약 건', 'Bookings', '预订笔数', '予約件数', 'Брони', 'Reservas', 'Số đặt chỗ'],
+    'erp.a.profit': ['예상 순이익', 'Expected profit', '预计净利润', '予想純利益', 'Ожид. прибыль', 'Beneficio previsto', 'Lợi nhuận dự kiến'],
+    'erp.dash.empty': ['이 달에는 등록된 행사가 없습니다.', 'No events in this month.', '本月没有登记的活动。', 'この月に登録されたイベントはありません。', 'В этом месяце событий нет.', 'No hay eventos este mes.', 'Tháng này chưa có sự kiện.'],
+    'erp.dash.none': ['이 조건에 맞는 행사가 없습니다.', 'No events match this filter.', '没有符合条件的活动。', '条件に合うイベントがありません。', 'Нет событий по этому фильтру.', 'No hay eventos con este filtro.', 'Không có sự kiện phù hợp.'],
 
     'erp.set.title': ['파트너 커미션 정산', 'Partner commission', '伙伴佣金结算', 'パートナー報酬精算', 'Комиссия партнёров', 'Comisión de socios', 'Hoa hồng đối tác'],
     'erp.set.sub': ['마진 3~5% 기준 · 본사 승인 후 지급', '3–5% margin · paid after HQ approval', '按毛利 3~5% · 总部批准后支付', 'マージン3〜5%基準 · 本部承認後に支払', 'Маржа 3–5% · выплата после утверждения HQ', 'Margen 3–5% · pago tras aprobación', 'Biên 3–5% · chi sau khi HQ duyệt'],
@@ -246,6 +286,40 @@
     'erp.pt.danang': ['다낭선라이즈', 'Da Nang Sunrise', '岘港日出', 'ダナンサンライズ', 'Da Nang Sunrise', 'Da Nang Sunrise', 'Da Nang Sunrise'],
     'erp.pt.kyushuTravel': ['규슈 에코트래블', 'Kyushu Eco Travel', '九州生态旅游', '九州エコトラベル', 'Kyushu Eco', 'Kyushu Eco', 'Kyushu Eco'],
 
+    'erp.ct.th': ['태국', 'Thailand', '泰国', 'タイ', 'Таиланд', 'Tailandia', 'Thái Lan'],
+    'erp.ct.tw': ['대만', 'Taiwan', '台湾', '台湾', 'Тайвань', 'Taiwán', 'Đài Loan'],
+    'erp.ct.eu': ['유럽', 'Europe', '欧洲', 'ヨーロッパ', 'Европа', 'Europa', 'Châu Âu'],
+
+    'erp.rg.okinawa': ['오키나와', 'Okinawa', '冲绳', '沖縄', 'Окинава', 'Okinawa', 'Okinawa'],
+    'erp.rg.guizhou': ['구이저우', 'Guizhou', '贵州', '貴州', 'Гуйчжоу', 'Guizhou', 'Quý Châu'],
+    'erp.rg.zhangjiajie': ['장가계', 'Zhangjiajie', '张家界', '張家界', 'Чжанцзяцзе', 'Zhangjiajie', 'Trương Gia Giới'],
+    'erp.rg.hanoi': ['하노이', 'Hanoi', '河内', 'ハノイ', 'Ханой', 'Hanói', 'Hà Nội'],
+    'erp.rg.bangkok': ['방콕', 'Bangkok', '曼谷', 'バンコク', 'Бангкок', 'Bangkok', 'Bangkok'],
+    'erp.rg.taipei': ['타이베이', 'Taipei', '台北', '台北', 'Тайбэй', 'Taipéi', 'Đài Bắc'],
+    'erp.rg.kaohsiung': ['가오슝', 'Kaohsiung', '高雄', '高雄', 'Гаосюн', 'Kaohsiung', 'Cao Hùng'],
+    'erp.rg.paris': ['파리', 'Paris', '巴黎', 'パリ', 'Париж', 'París', 'Paris'],
+
+    'erp.ev.guizhou': ['구이저우 4박5일', 'Guizhou 5D4N', '贵州 5天4晚', '貴州 4泊5日', 'Гуйчжоу 5д/4н', 'Guizhou 5D4N', 'Quý Châu 4N5Đ'],
+    'erp.ev.okinawa': ['오키나와 2박3일', 'Okinawa 3D2N', '冲绳 3天2晚', '沖縄 2泊3日', 'Окинава 3д/2н', 'Okinawa 3D2N', 'Okinawa 3N2Đ'],
+    'erp.ev.hanoi': ['하노이 3박4일', 'Hanoi 4D3N', '河内 4天3晚', 'ハノイ 3泊4日', 'Ханой 4д/3н', 'Hanói 4D3N', 'Hà Nội 3N4Đ'],
+    'erp.ev.bangkok': ['방콕 3박4일', 'Bangkok 4D3N', '曼谷 4天3晚', 'バンコク 3泊4日', 'Бангкок 4д/3н', 'Bangkok 4D3N', 'Bangkok 3N4Đ'],
+    'erp.ev.taipei': ['타이베이 2박3일', 'Taipei 3D2N', '台北 3天2晚', '台北 2泊3日', 'Тайбэй 3д/2н', 'Taipéi 3D2N', 'Đài Bắc 3N2Đ'],
+    'erp.ev.kaohsiung': ['가오슝 2박3일', 'Kaohsiung 3D2N', '高雄 3天2晚', '高雄 2泊3日', 'Гаосюн 3д/2н', 'Kaohsiung 3D2N', 'Cao Hùng 3N2Đ'],
+    'erp.ev.zhangjiajie': ['장가계 4박5일', 'Zhangjiajie 5D4N', '张家界 5天4晚', '張家界 4泊5日', 'Чжанцзяцзе 5д/4н', 'Zhangjiajie 5D4N', 'Trương Gia Giới 4N5Đ'],
+    'erp.ev.paris': ['파리·서유럽 6박7일', 'Paris & West Europe 7D6N', '巴黎·西欧 7天6晚', 'パリ・西欧 6泊7日', 'Париж и Западная Европа 7д/6н', 'París y Europa Occidental 7D6N', 'Paris & Tây Âu 6N7Đ'],
+    'erp.ev.fukuokaGolf': ['후쿠오카 골프 2박3일', 'Fukuoka Golf 3D2N', '福冈高尔夫 3天2晚', '福岡ゴルフ 2泊3日', 'Гольф Фукуока 3д/2н', 'Golf Fukuoka 3D2N', 'Golf Fukuoka 3N2Đ'],
+    'erp.ev.jejuSpring': ['제주 봄맞이 2박3일', 'Jeju Spring 3D2N', '济州春季 3天2晚', '済州スプリング 2泊3日', 'Чеджу весной 3д/2н', 'Jeju primavera 3D2N', 'Jeju mùa xuân 3N2Đ'],
+
+    'erp.pt.guizhou': ['구이저우 산수여행', 'Guizhou Shanshui', '贵州山水旅游', '貴州山水旅行', 'Guizhou Shanshui', 'Guizhou Shanshui', 'Guizhou Shanshui'],
+    'erp.pt.okinawa': ['오키나와 블루시', 'Okinawa Blue Sea', '冲绳蓝海', '沖縄ブルーシー', 'Okinawa Blue Sea', 'Okinawa Blue Sea', 'Okinawa Blue Sea'],
+    'erp.pt.hanoi': ['하노이 로터스', 'Hanoi Lotus', '河内莲花', 'ハノイロータス', 'Hanoi Lotus', 'Hanoi Lotus', 'Hanoi Lotus'],
+    'erp.pt.bangkok': ['방콕 사왓디', 'Bangkok Sawasdee', '曼谷沙瓦迪', 'バンコクサワディー', 'Bangkok Sawasdee', 'Bangkok Sawasdee', 'Bangkok Sawasdee'],
+    'erp.pt.taipei': ['타이베이 원더', 'Taipei Wonder', '台北万达', '台北ワンダー', 'Taipei Wonder', 'Taipei Wonder', 'Taipei Wonder'],
+    'erp.pt.kaohsiung': ['가오슝 하버', 'Kaohsiung Harbor', '高雄港湾', '高雄ハーバー', 'Kaohsiung Harbor', 'Kaohsiung Harbor', 'Kaohsiung Harbor'],
+    'erp.pt.zhangjiajie': ['장가계 천문', 'Zhangjiajie Tianmen', '张家界天门', '張家界天門', 'Zhangjiajie Tianmen', 'Zhangjiajie Tianmen', 'Zhangjiajie Tianmen'],
+    'erp.pt.paris': ['파리 유로투어', 'Paris Euro Tour', '巴黎欧旅', 'パリユーロツアー', 'Paris Euro Tour', 'Paris Euro Tour', 'Paris Euro Tour'],
+    'erp.pt.fukuokaGolf': ['후쿠오카 골프클럽', 'Fukuoka Golf Club', '福冈高尔夫俱乐部', '福岡ゴルフクラブ', 'Fukuoka Golf Club', 'Fukuoka Golf Club', 'Fukuoka Golf Club'],
+
     'erp.sl.jeju': ['제주푸드랩', 'Jeju Food Lab', '济州食品实验室', '済州フードラボ', 'Jeju Food Lab', 'Jeju Food Lab', 'Jeju Food Lab'],
     'erp.sl.hansam': ['한삼인몰', 'Hansamin Mall', '韩参人商城', '韓参人モール', 'Hansamin', 'Hansamin', 'Hansamin'],
     'erp.sl.glow': ['글로우K', 'Glow K', 'Glow K', 'Glow K', 'Glow K', 'Glow K', 'Glow K'],
@@ -287,6 +361,13 @@
 
   /* ------------------------------------------------------------- dates */
   function ymd(d) { var m = d.getMonth() + 1, dd = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
+  /* this month + <off>, on <day> (clamped to that month's last day) — demo dates
+     stay in the months ahead whenever the demo is first opened. */
+  function md(off, day) {
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth() + off;
+    var last = new Date(y, m + 1, 0).getDate();
+    return ymd(new Date(y, m, Math.min(day, last)));
+  }
   function d2(s) { var p = String(s).split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
   function addDays(s, n) { var d = d2(s); d.setDate(d.getDate() + n); return ymd(d); }
   function todayStr() { return ymd(new Date()); }
@@ -305,17 +386,29 @@
   /* --------------------------------------------------------------- demo data */
   function seed() {
     var T = todayStr();
+    /* Demo departures spread over this month and the next three, in eight
+       countries and their regions, so every month chip has real numbers. */
     var ev = [
-      { id: 'ev_namhae', key: 'erp.ev.namhae', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.gyeongnam', dep: addDays(T, 5), nights: 2, partner: 'erp.pt.namhae', target: 40, conf: 40, wait: 3, cancel: 1, ready: true, rooms: { double: 1, single: 0 }, price: 590000, paid: 21600000, cost: 18400000, commRate: 4.5, settle: false, memo: '45인승 버스 1대 · 가이드 1명' },
-      { id: 'ev_kyushu', key: 'erp.ev.kyushu', scope: 'overseas', country: 'erp.ct.jp', region: 'erp.rg.fukuoka', dep: addDays(T, 3), nights: 2, partner: 'erp.pt.kyushu', target: 24, conf: 24, wait: 1, cancel: 0, ready: true, rooms: { double: 4, single: 0 }, price: 1290000, paid: 30960000, cost: 25200000, commRate: 4.0, settle: false, memo: '하카타 4성 · 전용 버스 28인승' },
-      { id: 'ev_sapa', key: 'erp.ev.sapa', scope: 'overseas', country: 'erp.ct.vn', region: 'erp.rg.sapa', dep: addDays(T, 6), nights: 3, partner: 'erp.pt.sapa', target: 20, conf: 18, wait: 2, cancel: 1, ready: true, rooms: { double: 1, single: 2 }, price: 890000, paid: 13000000, cost: 12700000, commRate: 3.5, settle: false, memo: '판시판 열차 · 산악 리조트 3박' },
-      { id: 'ev_jeju', key: 'erp.ev.jeju', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.jeju', dep: addDays(T, 9), nights: 2, partner: 'erp.pt.jeju', target: 30, conf: 30, wait: 0, cancel: 2, ready: true, rooms: { double: 3, single: 0 }, price: 780000, paid: 23400000, cost: 18900000, commRate: 4.0, settle: false, memo: '오션뷰 리조트 · 김포–제주 왕복' },
-      { id: 'ev_yeosu', key: 'erp.ev.yeosu', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.jeonnam', dep: addDays(T, 12), nights: 2, partner: 'erp.pt.yeosu', target: 36, conf: 32, wait: 2, cancel: 0, ready: false, rooms: { double: 2, single: 2 }, price: 560000, paid: 14000000, cost: 14000000, commRate: 4.0, settle: false, memo: '' },
-      { id: 'ev_shanghai', key: 'erp.ev.shanghai', scope: 'overseas', country: 'erp.ct.cn', region: 'erp.rg.shanghai', dep: addDays(T, 15), nights: 2, partner: 'erp.pt.shanghai', target: 32, conf: 20, wait: 3, cancel: 0, ready: false, rooms: { double: 2, single: 0 }, price: 950000, paid: 9500000, cost: 15000000, commRate: 4.5, settle: false, memo: '대한항공 · Grand Central Hotel' },
-      { id: 'ev_seoul', key: 'erp.ev.seoul', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.seoul', dep: addDays(T, 17), nights: 0, partner: 'erp.pt.gyeongju', target: 80, conf: 64, wait: 6, cancel: 2, ready: false, rooms: null, price: 190000, paid: 9120000, cost: 9600000, commRate: 5.0, settle: false, memo: '기업 인센티브 · 당일 3코스' },
-      { id: 'ev_gyeongju', key: 'erp.ev.gyeongju', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.gyeongbuk', dep: addDays(T, 20), nights: 2, partner: 'erp.pt.gyeongju', target: 40, conf: 28, wait: 4, cancel: 1, ready: false, rooms: { double: 0, single: 4 }, price: 520000, paid: 8400000, cost: 11500000, commRate: 3.5, settle: false, memo: '' },
-      { id: 'ev_hk', key: 'erp.ev.hk', scope: 'overseas', country: 'erp.ct.hk', region: 'erp.rg.hk', dep: addDays(T, 26), nights: 5, partner: 'erp.pt.hk', target: 28, conf: 26, wait: 2, cancel: 1, ready: true, rooms: { double: 3, single: 0 }, price: 1450000, paid: 20000000, cost: 30500000, commRate: 4.0, settle: false, memo: '마카오 페리 왕복 포함' },
-      { id: 'ev_danang', key: 'erp.ev.danang', scope: 'overseas', country: 'erp.ct.vn', region: 'erp.rg.danang', dep: addDays(T, 33), nights: 3, partner: 'erp.pt.danang', target: 24, conf: 12, wait: 5, cancel: 0, ready: false, rooms: { double: 1, single: 0 }, price: 1190000, paid: 4000000, cost: 11300000, commRate: 3.5, settle: false, memo: '' }
+      { id: 'ev_kyushu', key: 'erp.ev.kyushu', scope: 'overseas', country: 'erp.ct.jp', region: 'erp.rg.fukuoka', dep: md(0, 10), nights: 2, partner: 'erp.pt.kyushu', target: 24, conf: 24, wait: 1, cancel: 0, book: 3, ready: true, rooms: { double: 4, single: 0 }, price: 1290000, paid: 30960000, cost: 25200000, commRate: 4.0, settle: false, memo: '하카타 4성 · 전용 버스 28인승' },
+      { id: 'ev_namhae', key: 'erp.ev.namhae', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.gyeongnam', dep: md(0, 12), nights: 2, partner: 'erp.pt.namhae', target: 40, conf: 40, wait: 3, cancel: 1, book: 4, ready: true, rooms: { double: 1, single: 0 }, price: 590000, paid: 21600000, cost: 18400000, commRate: 4.5, settle: false, memo: '45인승 버스 1대 · 가이드 1명' },
+      { id: 'ev_sapa', key: 'erp.ev.sapa', scope: 'overseas', country: 'erp.ct.vn', region: 'erp.rg.sapa', dep: md(0, 14), nights: 3, partner: 'erp.pt.sapa', target: 20, conf: 18, wait: 2, cancel: 1, book: 3, ready: true, rooms: { double: 1, single: 2 }, price: 890000, paid: 13000000, cost: 12700000, commRate: 3.5, settle: false, memo: '판시판 열차 · 산악 리조트 3박' },
+      { id: 'ev_jeju', key: 'erp.ev.jeju', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.jeju', dep: md(0, 17), nights: 2, partner: 'erp.pt.jeju', target: 30, conf: 30, wait: 0, cancel: 2, book: 2, ready: true, rooms: { double: 3, single: 0 }, price: 780000, paid: 23400000, cost: 18900000, commRate: 4.0, settle: false, memo: '오션뷰 리조트 · 김포–제주 왕복' },
+      { id: 'ev_yeosu', key: 'erp.ev.yeosu', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.jeonnam', dep: md(0, 20), nights: 2, partner: 'erp.pt.yeosu', target: 36, conf: 32, wait: 2, cancel: 0, book: 3, ready: false, rooms: { double: 2, single: 2 }, price: 560000, paid: 14000000, cost: 14000000, commRate: 4.0, settle: false, memo: '' },
+      { id: 'ev_shanghai', key: 'erp.ev.shanghai', scope: 'overseas', country: 'erp.ct.cn', region: 'erp.rg.shanghai', dep: md(0, 23), nights: 2, partner: 'erp.pt.shanghai', target: 32, conf: 20, wait: 3, cancel: 0, book: 2, ready: false, rooms: { double: 2, single: 0 }, price: 950000, paid: 9500000, cost: 15000000, commRate: 4.5, settle: false, memo: '대한항공 · Grand Central Hotel' },
+      { id: 'ev_hk', key: 'erp.ev.hk', scope: 'overseas', country: 'erp.ct.hk', region: 'erp.rg.hk', dep: md(0, 29), nights: 5, partner: 'erp.pt.hk', target: 28, conf: 26, wait: 2, cancel: 1, book: 4, ready: true, rooms: { double: 3, single: 0 }, price: 1450000, paid: 20000000, cost: 30500000, commRate: 4.0, settle: false, memo: '마카오 페리 왕복 포함' },
+      { id: 'ev_danang', key: 'erp.ev.danang', scope: 'overseas', country: 'erp.ct.vn', region: 'erp.rg.danang', dep: md(1, 5), nights: 3, partner: 'erp.pt.danang', target: 24, conf: 12, wait: 5, cancel: 0, book: 2, ready: false, rooms: { double: 1, single: 0 }, price: 1190000, paid: 4000000, cost: 11300000, commRate: 3.5, settle: false, memo: '' },
+      { id: 'ev_guizhou', key: 'erp.ev.guizhou', scope: 'overseas', country: 'erp.ct.cn', region: 'erp.rg.guizhou', dep: md(1, 8), nights: 4, partner: 'erp.pt.guizhou', target: 32, conf: 30, wait: 1, cancel: 0, book: 3, ready: true, rooms: { double: 2, single: 0 }, price: 1080000, paid: 21600000, cost: 26800000, commRate: 4.0, settle: false, memo: 'MTA-OB-GZ5 · 황과수 폭포 · 시진 고성' },
+      { id: 'ev_okinawa', key: 'erp.ev.okinawa', scope: 'overseas', country: 'erp.ct.jp', region: 'erp.rg.okinawa', dep: md(1, 12), nights: 2, partner: 'erp.pt.okinawa', target: 24, conf: 16, wait: 3, cancel: 0, book: 2, ready: false, rooms: { double: 2, single: 0 }, price: 1150000, paid: 9200000, cost: 14200000, commRate: 4.0, settle: false, memo: '' },
+      { id: 'ev_seoul', key: 'erp.ev.seoul', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.seoul', dep: md(1, 16), nights: 0, partner: 'erp.pt.gyeongju', target: 80, conf: 64, wait: 6, cancel: 2, book: 5, ready: false, rooms: null, price: 190000, paid: 9120000, cost: 9600000, commRate: 5.0, settle: false, memo: '기업 인센티브 · 당일 3코스' },
+      { id: 'ev_hanoi', key: 'erp.ev.hanoi', scope: 'overseas', country: 'erp.ct.vn', region: 'erp.rg.hanoi', dep: md(1, 22), nights: 3, partner: 'erp.pt.hanoi', target: 28, conf: 28, wait: 0, cancel: 1, book: 3, ready: true, rooms: { double: 3, single: 0 }, price: 820000, paid: 22960000, cost: 19600000, commRate: 3.5, settle: false, memo: '하롱베이 선상 숙박 1박 포함' },
+      { id: 'ev_bangkok', key: 'erp.ev.bangkok', scope: 'overseas', country: 'erp.ct.th', region: 'erp.rg.bangkok', dep: md(1, 27), nights: 3, partner: 'erp.pt.bangkok', target: 30, conf: 18, wait: 4, cancel: 0, book: 2, ready: false, rooms: { double: 2, single: 0 }, price: 990000, paid: 11880000, cost: 16200000, commRate: 4.0, settle: false, memo: '' },
+      { id: 'ev_taipei', key: 'erp.ev.taipei', scope: 'overseas', country: 'erp.ct.tw', region: 'erp.rg.taipei', dep: md(2, 4), nights: 2, partner: 'erp.pt.taipei', target: 26, conf: 26, wait: 1, cancel: 0, book: 3, ready: true, rooms: { double: 2, single: 0 }, price: 870000, paid: 22620000, cost: 18400000, commRate: 4.0, settle: false, memo: '지우펀 · 스펀 천등 · 예류' },
+      { id: 'ev_kaohsiung', key: 'erp.ev.kaohsiung', scope: 'overseas', country: 'erp.ct.tw', region: 'erp.rg.kaohsiung', dep: md(2, 9), nights: 2, partner: 'erp.pt.kaohsiung', target: 24, conf: 14, wait: 2, cancel: 1, book: 2, ready: false, rooms: { double: 1, single: 0 }, price: 840000, paid: 7000000, cost: 11200000, commRate: 3.5, settle: false, memo: '' },
+      { id: 'ev_zhangjiajie', key: 'erp.ev.zhangjiajie', scope: 'overseas', country: 'erp.ct.cn', region: 'erp.rg.zhangjiajie', dep: md(2, 15), nights: 4, partner: 'erp.pt.zhangjiajie', target: 30, conf: 22, wait: 2, cancel: 0, book: 3, ready: false, rooms: { double: 2, single: 1 }, price: 1120000, paid: 15000000, cost: 21400000, commRate: 4.0, settle: false, memo: '천문산 유리잔도 · 장가계 국가삼림공원' },
+      { id: 'ev_gyeongju', key: 'erp.ev.gyeongju', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.gyeongbuk', dep: md(2, 22), nights: 2, partner: 'erp.pt.gyeongju', target: 40, conf: 28, wait: 4, cancel: 1, book: 4, ready: false, rooms: { double: 0, single: 4 }, price: 520000, paid: 8400000, cost: 11500000, commRate: 3.5, settle: false, memo: '' },
+      { id: 'ev_paris', key: 'erp.ev.paris', scope: 'overseas', country: 'erp.ct.eu', region: 'erp.rg.paris', dep: md(3, 5), nights: 6, partner: 'erp.pt.paris', target: 32, conf: 18, wait: 2, cancel: 1, book: 2, ready: false, rooms: { double: 4, single: 0 }, price: 3450000, paid: 22000000, cost: 51000000, commRate: 4.0, settle: false, memo: '파리 4박 · 루브르 · 베르사유 · 샤를드골 직항' },
+      { id: 'ev_fukuoka_golf', key: 'erp.ev.fukuokaGolf', scope: 'overseas', country: 'erp.ct.jp', region: 'erp.rg.fukuoka', dep: md(3, 12), nights: 2, partner: 'erp.pt.fukuokaGolf', target: 16, conf: 16, wait: 0, cancel: 0, book: 2, ready: true, rooms: { double: 2, single: 0 }, price: 1580000, paid: 25280000, cost: 20500000, commRate: 3.5, settle: false, memo: '36홀 · 전용 캐디 · 셔틀' },
+      { id: 'ev_jeju_spring', key: 'erp.ev.jejuSpring', scope: 'domestic', country: 'erp.ct.kr', region: 'erp.rg.jeju', dep: md(3, 20), nights: 2, partner: 'erp.pt.jeju', target: 30, conf: 20, wait: 5, cancel: 0, book: 3, ready: false, rooms: { double: 2, single: 0 }, price: 690000, paid: 9900000, cost: 13800000, commRate: 4.0, settle: false, memo: '유채꽃 · 성산일출봉 · 오름 트레킹' }
     ];
     var pd = {
       gamgyul: { key: 'erp.pd.gamgyul', seller: 'erp.sl.jeju', cat: 'domestic', price: 39000 },
@@ -356,12 +449,12 @@
       });
     }
     orders.sort(function (a, b) { return a.paidAt < b.paidAt ? 1 : (a.paidAt > b.paidAt ? -1 : 0); });
-    return { v: 1, seededAt: T, role: 'admin', partner: '', seller: '', events: ev, orders: orders };
+    return { v: 2, seededAt: T, role: 'admin', partner: '', seller: '', events: ev, orders: orders };
   }
 
   /* --------------------------------------------------------------- store */
   var S = null;
-  var U = { tab: 'travel', scope: 'all', region: 'all', partner: 'all', cat: 'all', seller: 'all', m: null, pin: null, pick: null, pinErr: '', hint: false, sb: '' };
+  var U = { tab: 'travel', tv: 'dash', mo: '', ct: 'all', drg: 'all', scope: 'all', region: 'all', partner: 'all', cat: 'all', seller: 'all', m: null, pin: null, pick: null, pinErr: '', hint: false, sb: '' };
   var ROOT = null;
 
   function load() {
@@ -369,7 +462,18 @@
       var raw = localStorage.getItem(K);
       if (raw) {
         var d = JSON.parse(raw);
-        if (d && d.v === 1 && d.events && d.orders) return d;
+        if (d && d.events && d.orders) {
+          if (d.v === 2) return d;
+          /* v1 → v2: the demo set now spans four months and eight countries.
+             Rebuild the event ledger, keep the MK order progress the demo had. */
+          var s = seed();
+          if (d.orders && d.orders.length) s.orders = d.orders;
+          if (d.role === 'partner' && d.partner) s.role = 'partner';
+          if (d.role === 'partner' && d.partner) s.partner = d.partner;
+          if (d.role === 'seller' && d.seller) { s.role = 'seller'; s.seller = d.seller; }
+          try { localStorage.setItem(K, JSON.stringify(s)); } catch (e2) { /* private mode */ }
+          return s;
+        }
       }
     } catch (e) { /* private mode */ }
     return seed();
@@ -484,9 +588,23 @@
   /* ---- travel ---- */
   function travelView() {
     if (S.role === 'seller') return '<div class="erp-empty" style="margin-top:18px">🛍️ ' + esc(t('erp.noTravel')) + '</div>';
-    var list = evList();
-    var h = filtersTravel(list) + kpisTravel(list) + boardSection(list) + settleSection(list);
+    var h = subNav();
+    if (U.tv === 'board') {
+      var list = evList();
+      h += filtersTravel(list) + kpisTravel(list) + boardSection(list) + settleSection(list);
+    } else {
+      h += dashView();
+    }
     return h;
+  }
+
+  function subNav() {
+    var cur = scopeEvents().filter(function (e) { return ymOf(e.dep) === curYm(); }).length;
+    function b(v, ic, label, n) {
+      return '<button type="button" role="tab" aria-selected="' + (U.tv === v) + '" class="erp-subtab' + (U.tv === v ? ' on' : '') + '" data-erp="tv" data-v="' + v + '">' +
+        '<span class="ic">' + ic + '</span><b>' + esc(label) + '</b>' + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    }
+    return '<div class="erp-subnav" role="tablist">' + b('dash', '📅', t('erp.tv.dash'), cur) + b('board', '📋', t('erp.tv.board'), 0) + '</div>';
   }
 
   function filtersTravel(list) {
@@ -589,6 +707,241 @@
       '<div class="erp-evfoot">' +
         '<button type="button" class="erp-step" data-erp="ev-dec" data-id="' + esc(e.id) + '" aria-label="' + esc(t('erp.ev.sub')) + '" title="' + esc(t('erp.ev.sub')) + '">−</button>' +
         '<button type="button" class="erp-step plus" data-erp="ev-inc" data-id="' + esc(e.id) + '" aria-label="' + esc(t('erp.ev.add')) + '" title="' + esc(t('erp.ev.add')) + '">+</button>' +
+        '<button type="button" class="erp-more" data-erp="ev-open" data-id="' + esc(e.id) + '">' + esc(t('erp.ev.detail')) + ' ›</button>' +
+      '</div></article>';
+  }
+
+  /* ------------------------------------------------- 월별·날짜별·국가·지역 대시보드
+     최고 관리자(전사) / 파트너(본인 담당만) 두 범위로 같은 화면을 그립니다.
+     파트너 범위에서는 타 파트너·전사 매출과 원가·마진이 생성되지 않습니다. */
+  var CORDER = ['erp.ct.kr', 'erp.ct.jp', 'erp.ct.cn', 'erp.ct.vn', 'erp.ct.th', 'erp.ct.tw', 'erp.ct.hk', 'erp.ct.eu'];
+  var CFLAG = { 'erp.ct.kr': '🇰🇷', 'erp.ct.jp': '🇯🇵', 'erp.ct.cn': '🇨🇳', 'erp.ct.vn': '🇻🇳', 'erp.ct.th': '🇹🇭', 'erp.ct.tw': '🇹🇼', 'erp.ct.hk': '🇭🇰', 'erp.ct.eu': '🇪🇺' };
+
+  function scopeEvents() {
+    var out = S.events.slice();
+    if (S.role === 'partner') out = out.filter(function (e) { return e.partner === S.partner; });
+    if (S.role === 'seller') return [];
+    return out;
+  }
+  function ymOf(dep) { return String(dep || '').slice(0, 7); }
+  function curYm() { return todayStr().slice(0, 7); }
+  function monthKeys() {
+    var m = uniq(scopeEvents().map(function (e) { return ymOf(e.dep); })).sort();
+    var c = curYm();
+    if (m.indexOf(c) < 0) { m.push(c); m.sort(); }
+    return m;
+  }
+  function fmon(ym) {
+    try { return d2(ym + '-01').toLocaleDateString(LOC[LANG] || 'en-US', { year: 'numeric', month: 'long' }); }
+    catch (e) { return ym; }
+  }
+  function fwd(s) {
+    try { return d2(s).toLocaleDateString(LOC[LANG] || 'en-US', { month: 'numeric', day: 'numeric', weekday: 'short' }); }
+    catch (e) { return s; }
+  }
+  function byDep(a, b) {
+    if (a.dep !== b.dep) return a.dep < b.dep ? -1 : 1;
+    return a.country < b.country ? -1 : (a.country > b.country ? 1 : 0);
+  }
+  function agg(list) {
+    var a = { n: list.length, conf: 0, target: 0, wait: 0, cancel: 0, ready: 0, book: 0, sales: 0, comm: 0, cost: 0, paid: 0 };
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i], c = calc(e);
+      a.conf += c.conf; a.target += c.target; a.wait += c.wait; a.cancel += c.cancel;
+      a.book += (+e.book || 0); a.sales += c.sales; a.comm += c.comm; a.cost += c.cost; a.paid += c.paid;
+      if (e.ready) a.ready++;
+    }
+    a.left = Math.max(0, a.target - a.conf - a.wait);
+    a.fill = pct(a.conf, a.target);
+    a.profit = a.sales - a.cost - a.comm;
+    return a;
+  }
+
+  function dashView() {
+    var all = scopeEvents();
+    var months = monthKeys();
+    var mo = U.mo || curYm();
+    if (mo !== 'all' && months.indexOf(mo) < 0) mo = curYm();
+    var inMonth = mo === 'all' ? all : all.filter(function (e) { return ymOf(e.dep) === mo; });
+
+    var map = {}, order = [];
+    for (var i = 0; i < inMonth.length; i++) {
+      var e = inMonth[i];
+      if (!map[e.country]) { map[e.country] = []; order.push(e.country); }
+      map[e.country].push(e);
+    }
+    order.sort(function (a, b) {
+      var ia = CORDER.indexOf(a), ib = CORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    var ct = U.ct || 'all';
+    if (ct !== 'all' && !map[ct]) ct = 'all';
+    var inCty = ct === 'all' ? inMonth : map[ct];
+    var rgs = uniq(inCty.map(function (e) { return e.region; }));
+    rgs.sort(function (a, b) { return t(a) < t(b) ? -1 : (t(a) > t(b) ? 1 : 0); });
+    var drg = U.drg || 'all';
+    if (drg !== 'all' && rgs.indexOf(drg) < 0) drg = 'all';
+    var rows = (drg === 'all' ? inCty.slice() : inCty.filter(function (e) { return e.region === drg; }));
+    rows.sort(byDep);
+
+    var A = agg(inMonth), AC = agg(inCty), AR = agg(rows);
+    var adm = isAdmin();
+
+    var h = '<section class="erp-sec erp-dash"><div class="erp-sech"><div><h2>📅 ' + esc(t('erp.dash.title')) + '</h2>' +
+      '<p>' + esc(t(adm ? 'erp.dash.sub' : 'erp.dash.subPartner')) + '</p></div>' +
+      '<span class="erp-scope' + (adm ? ' admin' : '') + '">' +
+      esc(adm ? t('erp.dash.admin') : t('erp.dash.partner', { name: S.partner ? t(S.partner) : '' })) + '</span></div>';
+
+    /* ---- month selector ---- */
+    var mi = months.indexOf(mo);
+    h += '<div class="erp-mobar">' +
+      '<button type="button" class="erp-mobtn" data-erp="mo-move" data-v="-1" aria-label="' + esc(t('erp.mo.prev')) + '" title="' + esc(t('erp.mo.prev')) + '"' + (mi <= 0 ? ' data-dis="1"' : '') + '>‹</button>' +
+      '<div class="erp-mochips" role="group" aria-label="' + esc(t('erp.mo.all')) + '">' +
+      '<button type="button" class="erp-chip' + (mo === 'all' ? ' on' : '') + '" data-erp="mo" data-v="all">' + esc(t('erp.mo.all')) + '</button>';
+    for (var m = 0; m < months.length; m++) {
+      h += '<button type="button" class="erp-chip' + (mo === months[m] ? ' on' : '') + '" data-erp="mo" data-v="' + esc(months[m]) + '">' + esc(fmon(months[m])) + '</button>';
+    }
+    h += '</div><button type="button" class="erp-mobtn" data-erp="mo-move" data-v="1" aria-label="' + esc(t('erp.mo.next')) + '" title="' + esc(t('erp.mo.next')) + '"' +
+      ((mo !== 'all' && mi >= months.length - 1) || (mo === 'all' && !months.length) ? ' data-dis="1"' : '') + '>›</button></div>';
+
+    h += '<div class="erp-dsum">' +
+      '<span class="k">' + esc(t('erp.a.events')) + ' <b>' + num(A.n) + '</b></span>' +
+      '<span class="k">' + esc(t('erp.a.conf')) + ' <b>' + num(A.conf) + '</b>/' + num(A.target) + '</span>' +
+      '<span class="k">' + esc(t('erp.a.ready')) + ' <b>' + num(A.ready) + '</b></span>' +
+      '<span class="k">' + esc(t('erp.a.wait')) + ' <b>' + num(A.wait) + '</b></span>' +
+      '<span class="k">' + esc(t('erp.a.book')) + ' <b>' + num(A.book) + '</b></span>' +
+      (adm ? '<span class="k">' + esc(t('erp.c.sales')) + ' <b>' + won(A.sales) + '</b></span>' : '') +
+      '</div>';
+
+    /* ---- KPI row ---- */
+    h += '<div class="erp-kpis">' +
+      kpi('hl', t('erp.a.conf') + ' / ' + t('erp.a.target'), num(A.conf) + ' / ' + num(A.target), esc(t('erp.board.rate', { n: A.fill }))) +
+      (adm
+        ? kpi('', t('erp.c.sales'), won(A.sales), esc(t('erp.a.book')) + ' ' + num(A.book)) +
+          kpi('ok', t('erp.a.profit'), won(A.profit), esc(t('erp.k.margin', { n: pct(A.profit, A.sales) }))) +
+          kpi('', t('erp.a.ready') + ' · ' + t('erp.a.wait'), num(A.ready) + ' · ' + num(A.wait), esc(t('erp.a.events')) + ' ' + num(A.n))
+        : kpi('ok', t('erp.a.comm'), won(A.comm), '') +
+          kpi('', t('erp.a.ready') + ' · ' + t('erp.a.wait'), num(A.ready) + ' · ' + num(A.wait), esc(t('erp.a.events')) + ' ' + num(A.n)) +
+          kpi('warn', t('erp.a.book'), num(A.book), '')
+      ) +
+      '</div>';
+
+    /* ---- country cards ---- */
+    h += '<div class="erp-cthead"><h3>🌏 ' + esc(t('erp.cty.title')) + '</h3><span class="hi">' + esc(t('erp.cty.hint')) + '</span></div>' +
+      '<div class="erp-ctgrid">' + ctyCard('all', '🌏', t('erp.cty.all'), A, ct === 'all');
+    for (var c2 = 0; c2 < order.length; c2++) {
+      h += ctyCard(order[c2], CFLAG[order[c2]] || '🌏', t(order[c2]), agg(map[order[c2]]), ct === order[c2]);
+    }
+    h += '</div>';
+
+    /* ---- regions of the selected country ---- */
+    if (ct !== 'all') {
+      h += '<div class="erp-rgpanel"><div class="erp-rghead"><h3>🗺 ' + esc(t('erp.rg.title')) + ' · ' + esc(t(ct)) + '</h3>' +
+        '<span class="tot">' + esc(adm ? t('erp.c.sales') : t('erp.a.comm')) + ' ' + won(adm ? AC.sales : AC.comm) + '</span></div>' +
+        '<div class="erp-rgchips" role="group">' +
+        '<button type="button" class="erp-chip' + (drg === 'all' ? ' on' : '') + '" data-erp="drg" data-v="all">' + esc(t('erp.f.regionAll')) + '</button>';
+      for (var r = 0; r < rgs.length; r++) {
+        h += '<button type="button" class="erp-chip' + (drg === rgs[r] ? ' on' : '') + '" data-erp="drg" data-v="' + esc(rgs[r]) + '">' + esc(t(rgs[r])) + '</button>';
+      }
+      h += '</div><div class="erp-tblwrap"><table class="erp-tbl erp-rgtbl"><thead><tr>' +
+        '<th>' + esc(t('erp.c.region')) + '</th>' +
+        '<th class="num">' + esc(t('erp.a.events')) + '</th>' +
+        '<th class="num">' + esc(t('erp.c.pax')) + '</th>' +
+        '<th class="num">' + esc(t('erp.a.ready')) + '</th>' +
+        '<th class="num">' + esc(t('erp.a.book')) + '</th>' +
+        '<th class="num">' + esc(adm ? t('erp.c.sales') : t('erp.a.comm')) + '</th>' +
+        '</tr></thead><tbody>';
+      for (var r2 = 0; r2 < rgs.length; r2++) {
+        var g = agg(inCty.filter(function (x) { return x.region === rgs[r2]; }));
+        h += '<tr data-erp="drg" data-v="' + esc(rgs[r2]) + '"' + (drg === rgs[r2] ? ' class="on"' : '') + '>' +
+          '<td><span class="nm">' + esc(t(rgs[r2])) + '</span></td>' +
+          '<td class="num">' + num(g.n) + '</td>' +
+          '<td class="num">' + num(g.conf) + ' / ' + num(g.target) + '</td>' +
+          '<td class="num">' + num(g.ready) + '</td>' +
+          '<td class="num">' + num(g.book) + '</td>' +
+          '<td class="num">' + won(adm ? g.sales : g.comm) + '</td></tr>';
+      }
+      h += '</tbody></table></div></div>';
+    }
+
+    /* ---- dated list ---- */
+    h += '<div class="erp-dlhead"><div><h3>📅 ' + esc(t('erp.dl.title')) + '</h3><p>' + esc(t('erp.dl.sub')) + '</p></div>' +
+      '<span class="erp-count">' + esc(t('erp.f.count', { n: rows.length })) + ' · ' + esc(t('erp.a.conf')) + ' ' + num(AR.conf) + '</span></div>';
+    if (!rows.length) {
+      h += '<div class="erp-empty">' + esc(t(mo === 'all' ? 'erp.dash.none' : 'erp.dash.empty')) + '</div>';
+    } else {
+      h += '<div class="erp-tblwrap d-only"><table class="erp-tbl erp-dtbl"><thead><tr>' +
+        '<th>' + esc(t('erp.c.date')) + '</th>' +
+        '<th>' + esc(t('erp.c.country')) + '</th>' +
+        '<th>' + esc(t('erp.c.region')) + '</th>' +
+        '<th>' + esc(t('erp.c.product')) + '</th>' +
+        (adm ? '<th>' + esc(t('erp.c.partner')) + '</th>' : '') +
+        '<th class="num">' + esc(t('erp.c.pax')) + '</th>' +
+        '<th class="num">' + esc(t('erp.c.fill')) + '</th>' +
+        '<th>' + esc(t('erp.c.state')) + '</th>' +
+        '<th class="num">' + esc(t('erp.c.book')) + '</th>' +
+        '<th class="num">' + esc(adm ? t('erp.c.sales') : t('erp.c.comm')) + '</th>' +
+        (adm ? '<th class="num">' + esc(t('erp.c.profit')) + '</th>' : '') +
+        '<th class="act"></th></tr></thead><tbody>';
+      for (var q = 0; q < rows.length; q++) {
+        var eq = rows[q], cq = calc(eq);
+        h += '<tr data-erp="ev-open" data-id="' + esc(eq.id) + '">' +
+          '<td class="mono">' + esc(fwd(eq.dep)) + '</td>' +
+          '<td><span class="erp-badge ' + (eq.scope === 'domestic' ? 'dom' : 'out') + '">' + (CFLAG[eq.country] || '🌏') + ' ' + esc(t(eq.country)) + '</span></td>' +
+          '<td>' + esc(t(eq.region)) + '</td>' +
+          '<td><span class="nm">' + esc(t(eq.key)) + '</span></td>' +
+          (adm ? '<td>' + esc(t(eq.partner)) + '</td>' : '') +
+          '<td class="num">' + num(cq.conf) + ' / ' + num(cq.target) + '</td>' +
+          '<td class="num"><span class="fill' + (cq.fill < 70 ? ' warn' : '') + '">' + cq.fill + '%</span></td>' +
+          '<td><span class="erp-badge ' + (eq.ready ? 'ready' : 'wait') + '">' + (eq.ready ? '✓ ' : '… ') + esc(t(eq.ready ? 'erp.badge.ready' : 'erp.badge.collecting')) + '</span></td>' +
+          '<td class="num">' + num(eq.book) + '</td>' +
+          '<td class="num">' + won(adm ? cq.sales : cq.comm) + '</td>' +
+          (adm ? '<td class="num">' + won(cq.profit) + '</td>' : '') +
+          '<td class="act"><button type="button" class="erp-step" data-erp="ev-dec" data-id="' + esc(eq.id) + '" aria-label="' + esc(t('erp.ev.sub')) + '">−</button>' +
+          '<button type="button" class="erp-step plus" data-erp="ev-inc" data-id="' + esc(eq.id) + '" aria-label="' + esc(t('erp.ev.add')) + '">+</button></td></tr>';
+      }
+      h += '</tbody></table></div><div class="erp-dlist">';
+      for (var q2 = 0; q2 < rows.length; q2++) h += dashCard(rows[q2]);
+      h += '</div>';
+    }
+    return h + '</section>';
+  }
+
+  function ctyCard(key, flag, label, a, on) {
+    var adm = isAdmin();
+    return '<button type="button" class="erp-ctcard' + (on ? ' on' : '') + '" data-erp="ct" data-v="' + esc(key) + '">' +
+      '<span class="fl">' + flag + '</span>' +
+      '<span class="nm">' + esc(label) + '</span>' +
+      '<span class="ln"><b>' + num(a.n) + '</b> ' + esc(t('erp.a.events')) + ' · <b>' + num(a.conf) + '</b>/' + num(a.target) + '</span>' +
+      '<span class="bar"><i style="width:' + Math.min(100, a.fill) + '%"></i></span>' +
+      '<span class="ft">' + esc(t('erp.a.ready')) + ' ' + num(a.ready) + ' · ' + esc(t('erp.a.wait')) + ' ' + num(a.wait) + ' · ' + esc(t('erp.a.book')) + ' ' + num(a.book) + '</span>' +
+      '<span class="mn">' + (adm ? esc(t('erp.c.sales')) + ' ' + won(a.sales) : esc(t('erp.a.comm')) + ' ' + won(a.comm)) + '</span>' +
+      '</button>';
+  }
+
+  function dashCard(e) {
+    var c = calc(e), adm = isAdmin();
+    var dd = diffDays(todayStr(), e.dep);
+    return '<article class="erp-dcard' + (e.ready ? ' ready' : '') + '" data-erp="ev-open" data-id="' + esc(e.id) + '">' +
+      '<div class="hd"><span class="dt">' + esc(fwd(e.dep)) + '</span>' +
+      '<span class="erp-badge ' + (e.scope === 'domestic' ? 'dom' : 'out') + '">' + (CFLAG[e.country] || '🌏') + ' ' + esc(t(e.country)) + '</span>' +
+      '<span class="erp-badge ' + (e.ready ? 'ready' : 'wait') + '">' + (e.ready ? '✓ ' : '… ') + esc(t(e.ready ? 'erp.badge.ready' : 'erp.badge.collecting')) + '</span>' +
+      (dd >= 0 && dd <= 7 ? '<span class="erp-badge dday soon">' + esc(dd === 0 ? t('erp.ev.today') : t('erp.ev.day', { n: dd })) + '</span>' : '') +
+      '</div>' +
+      '<h3>' + esc(t(e.key)) + '</h3>' +
+      '<div class="sub">' + esc(t(e.region)) + (adm ? ' · ' + esc(t(e.partner)) : '') + '</div>' +
+      '<div class="g4">' +
+        '<div class="conf"><b>' + num(c.conf) + '</b><span>' + esc(t('erp.a.conf')) + '</span></div>' +
+        '<div><b>' + num(c.target) + '</b><span>' + esc(t('erp.a.target')) + '</span></div>' +
+        '<div><b>' + c.fill + '%</b><span>' + esc(t('erp.c.fill')) + '</span></div>' +
+        '<div><b>' + num(e.book) + '</b><span>' + esc(t('erp.c.book')) + '</span></div>' +
+      '</div>' +
+      '<div class="bar erp-bar" style="height:6px"><i class="c" style="width:' + Math.min(100, c.fill) + '%"></i></div>' +
+      '<div class="money">' + esc(adm ? t('erp.c.sales') : t('erp.c.comm')) + ' ' + won(adm ? c.sales : c.comm) +
+        (adm ? '<span class="comm">' + esc(t('erp.c.profit')) + ' ' + won(c.profit) + '</span>' : '') + '</div>' +
+      '<div class="foot">' +
+        '<button type="button" class="erp-step" data-erp="ev-dec" data-id="' + esc(e.id) + '" aria-label="' + esc(t('erp.ev.sub')) + '">−</button>' +
+        '<button type="button" class="erp-step plus" data-erp="ev-inc" data-id="' + esc(e.id) + '" aria-label="' + esc(t('erp.ev.add')) + '">+</button>' +
         '<button type="button" class="erp-more" data-erp="ev-open" data-id="' + esc(e.id) + '">' + esc(t('erp.ev.detail')) + ' ›</button>' +
       '</div></article>';
   }
@@ -964,9 +1317,22 @@
       var act = el.getAttribute('data-erp'), v = el.getAttribute('data-v'), id = el.getAttribute('data-id');
 
       if (act === 'tab') { U.tab = v; paint(); return; }
+      if (act === 'tv') { U.tv = v; paint(); return; }
+      if (act === 'mo') { U.mo = v; U.ct = 'all'; U.drg = 'all'; paint(); return; }
+      if (act === 'mo-move') {
+        var mm2 = monthKeys();
+        if (U.mo === 'all') { U.mo = v === '1' ? (mm2[0] || curYm()) : (mm2[mm2.length - 1] || curYm()); }
+        else {
+          var ix = mm2.indexOf(U.mo) + (+v);
+          if (ix >= 0 && ix < mm2.length) U.mo = mm2[ix];
+        }
+        U.ct = 'all'; U.drg = 'all'; paint(); return;
+      }
+      if (act === 'ct') { U.ct = v; U.drg = 'all'; paint(); return; }
+      if (act === 'drg') { U.drg = v; paint(); return; }
       if (act === 'scope') { U.scope = v; U.region = 'all'; paint(); return; }
       if (act === 'cat') { U.cat = v; paint(); return; }
-      if (act === 'reset') { U.scope = 'all'; U.region = 'all'; U.partner = 'all'; U.cat = 'all'; U.seller = 'all'; paint(); return; }
+      if (act === 'reset') { U.scope = 'all'; U.region = 'all'; U.partner = 'all'; U.cat = 'all'; U.seller = 'all'; U.mo = ''; U.ct = 'all'; U.drg = 'all'; paint(); return; }
 
       if (act === 'role') {
         if (v === 'admin') {
