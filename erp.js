@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var V = '20261207e';
+  var V = '20261207f';
   if (window.ERP && window.ERP.v === V) return;
 
   var K = 'mta_erp_v1';
@@ -845,20 +845,20 @@
       }
       h += '</div><div class="erp-tblwrap"><table class="erp-tbl erp-rgtbl"><thead><tr>' +
         '<th>' + esc(t('erp.c.region')) + '</th>' +
-        '<th class="num">' + esc(t('erp.a.events')) + '</th>' +
+        '<th class="num c-rg-ev">' + esc(t('erp.a.events')) + '</th>' +
         '<th class="num">' + esc(t('erp.c.pax')) + '</th>' +
         '<th class="num">' + esc(t('erp.a.ready')) + '</th>' +
-        '<th class="num">' + esc(t('erp.a.book')) + '</th>' +
+        '<th class="num c-rg-bk">' + esc(t('erp.a.book')) + '</th>' +
         '<th class="num">' + esc(adm ? t('erp.c.sales') : t('erp.a.comm')) + '</th>' +
         '</tr></thead><tbody>';
       for (var r2 = 0; r2 < rgs.length; r2++) {
         var g = agg(inCty.filter(function (x) { return x.region === rgs[r2]; }));
         h += '<tr data-erp="drg" data-v="' + esc(rgs[r2]) + '"' + (drg === rgs[r2] ? ' class="on"' : '') + '>' +
           '<td><span class="nm">' + esc(t(rgs[r2])) + '</span></td>' +
-          '<td class="num">' + num(g.n) + '</td>' +
+          '<td class="num c-rg-ev">' + num(g.n) + '</td>' +
           '<td class="num">' + num(g.conf) + ' / ' + num(g.target) + '</td>' +
           '<td class="num">' + num(g.ready) + '</td>' +
-          '<td class="num">' + num(g.book) + '</td>' +
+          '<td class="num c-rg-bk">' + num(g.book) + '</td>' +
           '<td class="num">' + won(adm ? g.sales : g.comm) + '</td></tr>';
       }
       h += '</tbody></table></div></div>';
