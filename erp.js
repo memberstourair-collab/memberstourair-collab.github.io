@@ -10,7 +10,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var V = '20261208e';
+  var V = '20261209a';
   if (window.ERP && window.ERP.v === V) return;
 
   var K = 'mta_erp_v1';
@@ -57,7 +57,7 @@
     'erp.pin.cancel': ['취소', 'Cancel', '取消', 'キャンセル', 'Отмена', 'Cancelar', 'Hủy', 'ยกเลิก', 'Batalkan', '取消', 'Annuler', 'إلغاء', 'रद्द करें'],
     'erp.pin.err': ['코드가 맞지 않습니다. 다시 확인해 주세요.', 'That code is not right. Please check it.', '代码不正确，请重新确认。', 'コードが違います。もう一度ご確認ください。', 'Неверный код. Проверьте ещё раз.', 'El código no es correcto. Revísalo.', 'Mã không đúng. Vui lòng kiểm tra lại.', 'รหัสไม่ถูกต้อง กรุณาตรวจสอบ', 'Kode itu salah. Silakan periksa kembali.', '代碼錯誤，請確認。', 'Ce code est incorrect. Veuillez vérifier.', 'الكود غير صحيح. يرجى التحقق.', 'यह कोड सही नहीं है। कृपया जांचें।'],
     'erp.pin.hint': ['시연용 코드 보기', 'Show demo code', '查看演示代码', 'デモ用コードを見る', 'Показать демо-код', 'Ver código demo', 'Xem mã demo', 'แสดงรหัสสาธิต', 'Tampilkan kode demo', '顯示演示代碼', 'Afficher le code démo', 'عرض كود العرض التجريبي', 'डेमो कोड दिखाएं'],
-    'erp.pin.hintText': ['시연 코드 · MTA-ADMIN-2027', 'Demo code · MTA-ADMIN-2027', '演示代码 · MTA-ADMIN-2027', 'デモコード · MTA-ADMIN-2027', 'Демо-код · MTA-ADMIN-2027', 'Código demo · MTA-ADMIN-2027', 'Mã demo · MTA-ADMIN-2027', 'รหัสสาธิต · MTA-ADMIN-2027', 'Kode demo · MTA-ADMIN-2027', '演示代碼 · MTA-ADMIN-2027', 'Code démo · MTA-ADMIN-2027', 'كود العرض التجريبي · MTA-ADMIN-2027', 'डेमो कोड · MTA-ADMIN-2027'],
+    'erp.pin.hintText': ['관리자 인증 코드 입력', 'Enter the admin authentication code', '输入管理员认证代码', '管理者認証コードを入力', 'Введите код администратора', 'Introduce el código de administrador', 'Nhập mã xác thực quản trị', 'กรอกรหัสยืนยันผู้ดูแล', 'Masukkan kode autentikasi admin', '輸入管理員驗證碼', 'Saisissez le code d’authentification admin', 'أدخل رمز تحقق المسؤول', 'प्रशासक प्रमाणीकरण कोड दर्ज करें'],
     'erp.pin.partnerCode': ['파트너 코드(MTA2027)를 넣으면 데모 파트너 목록이 열립니다.', 'Enter the partner code (MTA2027) to open the demo partner list.', '输入合作伙伴代码（MTA2027）可打开演示伙伴列表。', 'パートナーコード（MTA2027）でデモパートナー一覧が開きます。', 'Код партнёра (MTA2027) открывает список демо-партнёров.', 'El código de socio (MTA2027) abre la lista de socios demo.', 'Mã đối tác (MTA2027) mở danh sách đối tác demo.', 'กรอกรหัสพันธมิตร (MTA2027) เพื่อเปิดรายชื่อพันธมิตรสาธิต', 'Masukkan kode mitra (MTA2027) untuk membuka daftar mitra demo.', '輸入夥伴代碼（MTA2027）以開啟演示夥伴列表。', 'Entrez le code partenaire (MTA2027) pour ouvrir la liste des partenaires démo.', 'أدخل كود الشريك (MTA2027) لفتح قائمة الشركاء التجريبية.', 'डेमो पार्टनर सूची खोलने के लिए पार्टनर कोड (MTA2027) दर्ज करें।'],
     'erp.picker.title': ['데모 파트너 선택', 'Choose a demo partner', '选择演示伙伴', 'デモパートナーを選択', 'Выберите демо-партнёра', 'Elige un socio demo', 'Chọn đối tác demo', 'เลือกพันธมิตรสาธิต', 'Pilih mitra demo', '選擇演示夥伴', 'Choisir un partenaire démo', 'اختر شريكاً تجريبياً', 'एक डेमो पार्टनर चुनें'],
     'erp.picker.sub': ['실서비스에서는 파트너 코드(MTA2027)로 본인 계정만 열립니다.', 'In production the partner code (MTA2027) opens only your own account.', '正式服务中，合作伙伴代码（MTA2027）只打开本人账户。', '本番ではパートナーコード（MTA2027）で本人アカウントのみ開きます。', 'В рабочей версии код партнёра (MTA2027) открывает только свой кабинет.', 'En producción, el código de socio (MTA2027) abre solo su cuenta.', 'Khi chạy thật, mã đối tác (MTA2027) chỉ mở tài khoản của chính họ.', 'ในระบบจริง รหัสพันธมิตร (MTA2027) เปิดบัญชีของคุณเท่านั้น', 'Dalam produksi, kode mitra (MTA2027) hanya membuka akun Anda sendiri.', '正式環境中，夥伴代碼（MTA2027）僅開啟您自己的帳號。', 'En production, le code partenaire (MTA2027) ouvre uniquement votre propre compte.', 'في الإنتاج، كود الشريك (MTA2027) يفتح حسابك فقط.', 'प्रोडक्शन में पार्टनर कोड (MTA2027) केवल आपका अपना खाता खोलता है।'],
@@ -449,7 +449,7 @@
       });
     }
     orders.sort(function (a, b) { return a.paidAt < b.paidAt ? 1 : (a.paidAt > b.paidAt ? -1 : 0); });
-    return { v: 2, seededAt: T, role: 'admin', partner: '', seller: '', events: ev, orders: orders };
+    return { v: 2, seededAt: T, role: 'partner', partner: ev[0].partner, seller: '', events: ev, orders: orders };
   }
 
   /* --------------------------------------------------------------- store */
@@ -457,7 +457,31 @@
   var U = { tab: 'travel', tv: 'dash', mo: '', ct: 'all', drg: 'all', scope: 'all', region: 'all', partner: 'all', cat: 'all', seller: 'all', m: null, pin: null, pick: null, pinErr: '', hint: false, sb: '' };
   var ROOT = null;
 
+  /* ------------------------------------------------------- admin gate
+     관리자 코드는 소스에 평문으로 두지 않습니다 — window.MTA_AUTH(해시 대조)를 씁니다.
+     새 탭·새 창에서 #erp 를 처음 열면 본사(원가·마진) 화면은 잠기고 파트너 보기로 시작합니다.
+     관리자 코드를 넣은 탭에서만 이번 세션(새로고침 포함) 동안 본사 화면을 유지합니다. */
+  var ADMIN_SESS = 'mta_erp_admin_ok_v1';
+  function adminOk(code) { return !!(window.MTA_AUTH && window.MTA_AUTH.adminOk(code)); }
+  function adminSession() { try { return sessionStorage.getItem(ADMIN_SESS) === '1'; } catch (e) { return false; } }
+  function markAdminSession() { try { sessionStorage.setItem(ADMIN_SESS, '1'); } catch (e) { /* private mode */ } }
+  function firstPartner(s) {
+    var ev = (s && s.events) || [];
+    for (var i = 0; i < ev.length; i++) if (ev[i] && ev[i].partner) return ev[i].partner;
+    return '';
+  }
+
   function load() {
+    var s = loadStored();
+    if (s && s.role === 'admin' && !adminSession()) {
+      /* 저장된 예전 세션이 본사로 남아 있어도, 새 세션에서는 파트너 보기로 잠급니다. */
+      s.role = 'partner';
+      s.partner = s.partner || firstPartner(s);
+    }
+    return s;
+  }
+
+  function loadStored() {
     try {
       var raw = localStorage.getItem(K);
       if (raw) {
@@ -1227,9 +1251,8 @@
       '<div class="body"><div class="erp-fld"><label>' + esc(t('erp.role.admin')) + '</label>' +
       '<input id="erpPin" type="password" autocomplete="off" placeholder="' + esc(t('erp.pin.ph')) + '" value=""></div>' +
       (U.pinErr ? '<div class="erp-err">' + esc(t('erp.pin.err')) + '</div>' : '') +
+      '<p class="erp-hint">' + esc(t('erp.pin.hintText')) + '</p>' +
       '<p class="erp-hint">' + esc(t('erp.pin.partnerCode')) + '</p>' +
-      '<button type="button" class="erp-btn ghost" style="margin-top:6px" data-erp="pin-hint">' + esc(t('erp.pin.hint')) + '</button>' +
-      (U.hint ? '<code class="erp-code">' + esc(t('erp.pin.hintText')) + '</code>' : '') +
       '</div><footer><button type="button" class="erp-btn ghost" data-erp="pin-close">' + esc(t('erp.pin.cancel')) + '</button>' +
       '<button type="button" class="erp-btn solid" data-erp="pin-ok">' + esc(t('erp.pin.ok')) + '</button></footer></div></div>';
   }
@@ -1346,8 +1369,8 @@
       if (act === 'pin-ok') {
         var p = (document.getElementById('erpPin') || {}).value || '';
         p = String(p).trim().toUpperCase();
-        if (p === 'MTA-ADMIN-2027' || p === 'MTA-ADMIN-2027'.replace(/-/g, '')) {
-          S.role = 'admin'; U.pin = null; U.pinErr = ''; U.hint = false; commit(); toast(t('erp.toast.admin')); return;
+        if (adminOk(p)) {
+          S.role = 'admin'; U.pin = null; U.pinErr = ''; U.hint = false; markAdminSession(); commit(); toast(t('erp.toast.admin')); return;
         }
         if (p === 'MTA2027') { U.pin = null; U.pinErr = ''; U.pick = 'partner'; U.tab = 'travel'; paint(); return; }
         U.pinErr = '1'; U.hint = false; paint(); return;
@@ -1476,7 +1499,7 @@
     for (var k = 0; k < uk.length; k++) if (!I18[uk[k]]) miss.push(uk[k]);
     return { version: V, langs: LANGS.slice(), keys: keys.length, badRows: bad, usedKeys: uk.length, usedMissing: miss };
   }
-  function reset() { try { localStorage.removeItem(K); } catch (e) { /* ignore */ } S = seed(); U.m = null; U.pin = null; U.pick = null; paint(); }
+  function reset() { var adm = !!(S && S.role === 'admin'); try { localStorage.removeItem(K); } catch (e) { /* ignore */ } S = seed(); if (adm) S.role = 'admin'; U.m = null; U.pin = null; U.pick = null; paint(); }
 
   window.ERP = {
     v: V,

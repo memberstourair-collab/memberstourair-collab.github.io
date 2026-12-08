@@ -14,7 +14,7 @@
    =========================================================================== */
 (function () {
   'use strict';
-  var V = '20261208e';
+  var V = '20261209a';
   if (window.RELAYCHAT && window.RELAYCHAT.v === V) return;
 
   /* ------------------------------------------------------------ languages */
@@ -192,7 +192,8 @@
     if (_sb && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) SB.url = _sb.replace(/\/+$/, '');
   } catch (e) { /* ignore */ }
   var HQ_PIN = String((window.BRAND && BRAND.partnerPin) || 'MTA2027').toUpperCase();
-  var ADMIN_PIN = String((window.BRAND && BRAND.adminPin) || 'MTA-ADMIN-2027').toUpperCase();
+  /* 관리자 코드 원문은 소스에 두지 않습니다 — index.html 의 window.MTA_AUTH(해시 대조)를 씁니다. */
+  function isAdminPin(v) { return !!(window.MTA_AUTH && window.MTA_AUTH.adminOk(v)); }
 
   /* ------------------------------------------------------------- storage */
   var K_ROOMS = 'mta_relay_rooms_v1';
@@ -707,7 +708,7 @@
     var title = String(d.title.value || '').trim();
     var gl = String(d.guest_label.value || '').trim();
     var pl = String(d.partner_label.value || '').trim();
-    if (pin !== HQ_PIN && pin !== ADMIN_PIN) { setErr('rlErr', t('err.pin')); return; }
+    if (pin !== HQ_PIN && !isAdminPin(pin)) { setErr('rlErr', t('err.pin')); return; }
     if (!title) { setErr('rlErr', t('err.title')); return; }
     if (scanContact(gl).length || scanContact(pl).length || scanContact(title).length) { setErr('rlErr', t('err.contact')); return; }
     setErr('rlErr', '');
@@ -779,7 +780,7 @@
       if (!room) { setErr('rlJoinErr', t('err.notfound')); return; }
       if (role === 'partner') {
         var okPin = String(room.partner_pin || '');
-        if (!pin || (pin !== okPin && pin.toUpperCase() !== HQ_PIN && pin.toUpperCase() !== ADMIN_PIN)) {
+        if (!pin || (pin !== okPin && pin.toUpperCase() !== HQ_PIN && !isAdminPin(pin))) {
           setErr('rlJoinErr', t('err.pinRoom')); return;
         }
       }
@@ -1061,7 +1062,7 @@
     var p = String(pin).trim();
     var room = S.room && S.room.room_code === code ? S.room : localRooms().filter(function (x) { return x.room_code === code; })[0];
     var okPin = room ? String(room.partner_pin || '') : '';
-    if (!(p && (p === okPin || p.toUpperCase() === HQ_PIN || p.toUpperCase() === ADMIN_PIN))) {
+    if (!(p && (p === okPin || p.toUpperCase() === HQ_PIN || isAdminPin(p)))) {
       window.alert(t('err.pin'));
       return;
     }
@@ -1176,7 +1177,7 @@
       if (!room) { fatal(t('err.notfound'), code); return; }
       if (role === 'partner') {
         var okPin = String(room.partner_pin || '');
-        if (!(pin && (pin === okPin || String(pin).toUpperCase() === HQ_PIN || String(pin).toUpperCase() === ADMIN_PIN))) {
+        if (!(pin && (pin === okPin || String(pin).toUpperCase() === HQ_PIN || isAdminPin(pin)))) {
           fatal(t('err.pinRoom'), code);
           return;
         }
