@@ -12903,12 +12903,27 @@ var GENIE_AI_CONFIG = {
     return !!err && (err.status === 404 || /PGRST202|schema cache|Could not find the function/i.test(m));
   }
   /* 결과: 'ok'(서버 반영 확인) · 'norow'(서버에 그 행이 없음) · 'blocked'(응답은 왔지만 0행) */
+  function pSrvB2B(code) {
+    /* 입금가(price_b2b)는 컬럼 SELECT 가 잠겨 있어(401) 함수로만 읽습니다.
+       함수가 없는 사이트에서는 null — 이 경우 입금가는 확인하지 않고 넘어갑니다. */
+    return sbReq('rpc/products_b2b_prices', 'POST', '', {}, 'return=representation', true)
+      .then(function (list) {
+        var v = null;
+        (Array.isArray(list) ? list : []).forEach(function (x) { if (x && x.code === code) v = x.price_b2b; });
+        return v;
+      })
+      .catch(function () { return null; });
+  }
   function pSrvUpdate(code, patch) {
     var p2 = {};
-    for (var k in patch) if (k !== 'price_b2b' && Object.prototype.hasOwnProperty.call(patch, k)) p2[k] = patch[k];
+    for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) p2[k] = patch[k];
     function check() {
-      return pSrvRow(code).then(function (row) {
-        return row ? (pSrvSame(row, patch) ? 'ok' : 'blocked') : 'norow';
+      return Promise.all([pSrvRow(code), pSrvB2B(code)]).then(function (res) {
+        var row = res[0], b2b = res[1];
+        if (!row) return 'norow';
+        if (!pSrvSame(row, patch)) return 'blocked';
+        if (patch.price_b2b != null && b2b != null && Number(b2b) !== Number(patch.price_b2b)) return 'blocked';
+        return 'ok';
       });
     }
     function viaPatch() {
@@ -12975,7 +12990,8 @@ var GENIE_AI_CONFIG = {
     };
     /* 새 상품 = INSERT. 같은 코드가 이미 있으면 409 가 오고, 그때는 서버 함수
        partner_product_update 로 고칩니다(함수가 없으면 PATCH 로 시도). 어느 쪽이든
-       보낸 뒤 다시 읽어 값이 실제로 들어갔는지 확인하고, 확인된 것만 성공이라고 알립니다. */
+       보낸 뒤 다시 읽어 값이 실제로 들어갔는지 확인하고, 확인된 것만 성공이라고 알립니다.
+       anon 의 UPDATE/DELETE 는 요청 헤더 x-partner-pin 이 파트너 코드일 때만 행에 닿습니다. */
     var patch = {
       title_ko: row.title_ko, summary_ko: row.summary_ko, days: row.days, nights: row.nights,
       price_b2c: row.price_b2c, price_b2b: row.price_b2b, photo: row.photo,
