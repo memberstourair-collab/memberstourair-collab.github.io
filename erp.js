@@ -1,3 +1,10 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: erp.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* ==========================================================================
    📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207d)
    Self-contained module for <section id="view-erp"> (hash #erp).

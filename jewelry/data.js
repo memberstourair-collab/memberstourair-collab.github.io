@@ -1,3 +1,10 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: jewelry/data.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* GOLD MEMBERS — demo data: gold prices, products, i18n (KO/EN/JA/ZH/VI) */
 
 const GOLD = {

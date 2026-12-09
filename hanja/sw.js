@@ -1,5 +1,12 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: hanja/sw.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* 킹링고 — 앱 껍데기를 캐시해 오프라인에서도 실행합니다. */
-var CACHE_NAME = "kinglingo-hanja-v11";
+var CACHE_NAME = "kinglingo-hanja-v12";
 var ASSETS = [
   "./",
   "./index.html",

@@ -1,3 +1,10 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: keyring/pass.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* ===========================================================================
    MEMBERS Tour · MAN TO MAN — 스마트 여행 키링 패스 (NFC / QR)
    손님용: ?keyring=<payload> · ?keyring=demo · #keyring=demo

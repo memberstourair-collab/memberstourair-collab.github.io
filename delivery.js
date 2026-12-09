@@ -1,3 +1,10 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: delivery.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* ==========================================================================
    🍗 K-FOOD DELIVERY — 외국인 게스트 한국 음식 배달 대행 (inbound guests only)
    Self-contained view module for memberstourkorea.com (#delivery).

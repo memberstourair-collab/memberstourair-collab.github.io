@@ -1,3 +1,10 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: relay.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* ===========================================================================
    💬 안심 중계 채팅 — 번호 비공개 고객·파트너 중계 채팅 (Relay chat)
    memberstourkorea.com  ·  #relay  ·  ?chat=<방코드>&role=guest|partner&pin=<PIN>

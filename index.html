@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <!--
+  MEMBERS Tour / MAN TO MAN Korea — proprietary website build.
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+-->
+<!--
   MEMBERS Tour — 7-language inbound Korea travel prototype.
   Styles, scripts and the logo are inline (logo as a base64 data URI); photographs live in
   ./images/ next to this file, so the page stays light on mobile.
@@ -5637,6 +5644,13 @@ html[dir="rtl"] .lvh-promo-go::after{content:'←'}
 body.lvh-lock{overflow:hidden}
 
 </style>
+<!-- copy-guard:meta -->
+<meta name="copyright" content="© 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.">
+<meta name="rights" content="Unauthorized reproduction, distribution or automated collection is prohibited. https://memberstourkorea.com/rights.html">
+<link rel="license" href="https://memberstourkorea.com/rights.html">
+<link rel="stylesheet" href="/copy-guard.css">
+<!-- /copy-guard:meta -->
+<meta property="og:site_name" content="MEMBERS Tour · MAN TO MAN Korea">
 </head>
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -7382,7 +7396,10 @@ var GENIE_AI_CONFIG = {
       (c.hours ? '<p style="margin-top:6px">' + esc(c.hours) + '</p>' : '') +
       '<button type="button" class="pinstall" id="installBtn" data-act="install">' + ic.download + t('pwa.install') + '</button></div>' +
       '</div>' +
-      '<div class="legal"><span>' + t('footer.rights', { year: new Date().getFullYear() }) + '</span>' +
+      '<div class="legal">' +
+      '<div class="cg-legal"><span class="cg-c">© 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.</span>' +
+      '<span class="cg-p">무단 복제·배포·크롤링 금지</span>' +
+      '<a class="cg-link" href="/rights.html">저작권 정책 · Copyright Policy</a></div>' +
       '<a class="partner-link" href="#partner" data-act="tab" data-tab="partner">B2B Partner</a>' +
       '<a class="partner-link" href="/privacy.html">' + t('footer.privacy') + '</a>' +
       '<span>' + t('footer.photoNote') + '</span>' +
@@ -30045,5 +30062,6 @@ var GENIE_AI_CONFIG = {
   });
 })();
 </script>
+<div data-mt-origin="MTA-ORIGIN-20261209-62B21139" hidden aria-hidden="true"></div>
 </body>
 </html>

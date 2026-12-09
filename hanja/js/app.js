@@ -1,3 +1,10 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: hanja/js/app.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* 킹링고 입문 · 킹한자 — 공통 학습 엔진
  * DOM + Web Speech + HTML5 canvas. APP_DATA만 바꾸면 두 앱이 함께 동작합니다.
  */

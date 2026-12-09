@@ -1,0 +1,26 @@
+/* ==========================================================================
+   MEMBERS Tour · MAN TO MAN Korea — copyright notice block (copy guard)
+   Origin: MTA-ORIGIN-20261209-62B21139
+   © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+   This stylesheet only styles the visible copyright block. It does not block
+   copying, selection or right-click — that is deliberate (see /rights.html).
+   ========================================================================== */
+:root{--mta-origin:"MTA-ORIGIN-20261209-62B21139"}
+
+.cg-legal{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;
+  margin:8px 0 0;padding:0;max-width:100%;
+  font-size:11px;line-height:1.65;color:inherit;
+  overflow-wrap:anywhere;word-break:keep-all
+}
+.cg-legal .cg-c{font-weight:600}
+.cg-legal .cg-p{font-weight:700}
+.cg-legal .cg-link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.cg-legal .cg-link:hover{opacity:.72}
+.cg-legal--page{margin-top:16px;padding-top:12px;border-top:1px solid currentColor;border-color:rgba(22,78,99,.12)}
+@media (max-width:430px){
+  .cg-legal{font-size:10.5px;gap:3px 10px}
+}
+@media print{
+  .cg-legal{color:#000}
+}

@@ -1,3 +1,10 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: hanja/js/data.js
+  Origin: MTA-ORIGIN-20261209-62B21139
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html
+*/
 /* 킹한자 — 한국어문회 배정한자 8급·7급·6급 (300자) + 낱말·사자성어
  * 급수와 대표 훈음은 한국어문회 배정한자 기준입니다. (8급 50자 · 7급Ⅱ 50자 · 7급 50자 · 6급Ⅱ 75자 · 6급 75자)
  * 한자 · 훈과 음 · 부수 · 총획 · 예시 낱말 · 급수 단계
