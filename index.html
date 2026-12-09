@@ -12319,11 +12319,12 @@ var GENIE_AI_CONFIG = {
     var mine = (DATA.partner || []).slice().reverse().map(function (x) {
       return '<div class="prow">' +
         '<img src="images/' + esc(x.photo || 'hero-seoul.webp') + '" alt="" loading="lazy">' +
-        '<div class="pr-t"><b>' + esc(x.title) + '</b>' +
-        '<small>' + esc(t(x.scope === 'outbound' ? 'ph.f.scopeOut' : 'ph.f.scopeIn')) + ' · ' + esc(durText(x)) + ' · ' + esc(money(x.price || 0)) + '</small></div>' +
+        '<div class="pr-t"><b>' + esc(tourTitle(x) || x.title) + '</b>' +
+        '<small>' + esc(t(x.scope === 'outbound' ? 'ph.f.scopeOut' : 'ph.f.scopeIn')) + ' · ' + esc(durText(x)) + ' · ' + esc(money(x.price || 0)) +
+        (x.db ? ' · 마스터' : '') + '</small></div>' +
         '<div class="pr-a"><button type="button" data-act="p-edit" data-id="' + x.id + '">' + pT('edit') + '</button>' +
         '<button type="button" data-act="p-open" data-id="' + x.id + '">' + t('ph.open') + '</button>' +
-        '<button type="button" class="del" data-act="p-del" data-id="' + x.id + '">' + t('ph.delete') + '</button></div>' +
+        (x.db ? '' : '<button type="button" class="del" data-act="p-del" data-id="' + x.id + '">' + t('ph.delete') + '</button>') + '</div>' +
         '</div>';
     }).join('');
     return '<div class="phero"><div class="phero-inner">' +
