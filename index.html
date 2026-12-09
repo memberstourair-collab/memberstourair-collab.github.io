@@ -11855,9 +11855,19 @@ var GENIE_AI_CONFIG = {
     var sell = net > 0 ? Math.ceil((net / (1 - rate / 100)) / 1000) * 1000 : 0;
     return { net: net, rate: rate, sell: sell, fee: Math.max(0, sell - net) };
   }
+  /* 13개 국어 사전에 없는 시·도 이름 — 파트너가 등록한 국내 상품의 지역 줄에 쓸 이름 */
+  var REGION_LABEL = {
+    gangwon: { ko: '강원', en: 'Gangwon' }, gyeongbuk: { ko: '경북', en: 'Gyeongbuk' },
+    chungnam: { ko: '충남', en: 'Chungnam' }, chungbuk: { ko: '충북', en: 'Chungbuk' },
+    jeonnam: { ko: '전남', en: 'Jeonnam' }, jeonbuk: { ko: '전북', en: 'Jeonbuk' },
+    gyeongnam: { ko: '경남', en: 'Gyeongnam' }, gyeonggi: { ko: '경기', en: 'Gyeonggi' },
+    korea: { ko: '국내', en: 'Korea' }, other: { ko: '기타', en: 'Other' }
+  };
   function pRegionLabel(r) {
     if (I18N['ob.filter.' + r]) return t('ob.filter.' + r);
     if (I18N['city.' + r]) return t('city.' + r);
+    var m = REGION_LABEL[r];
+    if (m) return m[state.lang] || m.en;
     return r;
   }
   function pLines(v) {
