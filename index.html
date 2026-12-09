@@ -11503,7 +11503,7 @@ var GENIE_AI_CONFIG = {
     var nights = Number(r.nights) || 0;
     return {
       id: 'sb-' + (r.id || r.code), code: r.code, partner: true, remote: true,
-      title: r.title_ko || '', region: r.region || 'seoul',
+      title: r.title_ko || '', region: r.region || 'seoul', regionLabel: pRegionLabel(r.region || 'seoul'),
       nights: nights, days: Number(r.days) || (nights + 1),
       cat: pCatOfNights(nights),
       dur: null, price: Number(r.price_b2c) || 0, net: Number(r.price_b2b) || 0, rate: 0, fee: 0,
@@ -11581,7 +11581,7 @@ var GENIE_AI_CONFIG = {
           if (index[r.code]) { pMergeRow(index[r.code], r); changed++; return; }
           var t2 = pRemoteTour(r);
           t2.scope = pScopeOfRegion(r.region);
-          DATA.partner.push(t2);
+          DATA.partner.push(t2); pRegisterPhoto(t2);
           index[r.code] = t2;
           added++;
           if (t2.scope !== 'outbound') DATA.tours.push(t2);   /* 국내 상품은 #tours 목록에도 */
