@@ -12590,7 +12590,9 @@ var GENIE_AI_CONFIG = {
   }
   function pPreviewTour() {
     var p = state.p, c = pCalc();
-    var days = p.daysItin.length || Math.max(1, p.days || (p.nights + 1) || 1);
+    /* 폼의 '일' 칸을 우선합니다 — 일자별 일정을 한 줄만 적었더라도 4일 상품이
+       1일로 보이면 안 됩니다. */
+    var days = pNum(p.days) || p.daysItin.length || Math.max(1, pNum(p.nights) + 1);
     return {
       id: 'preview', code: p.code || 'PT-PREVIEW', partner: true, scope: p.scope,
       title: p.title || t('ph.f.titlePh'), region: p.region, regionLabel: pRegionLabel(p.region),
@@ -13322,7 +13324,13 @@ var GENIE_AI_CONFIG = {
       if (p.replaces) catalogHide(p.replaces, true);
       catalogApply();
     } else {
-      DATA.tours.push(x);
+      /* 수정이면 같은 id 를 찾아 제자리에서 바꿉니다 — 그냥 push 하면 목록에
+         같은 상품이 두 장(예전 요금 + 새 요금) 생깁니다. */
+      var wasThere = false;
+      for (var ti = 0; ti < DATA.tours.length; ti++) {
+        if (DATA.tours[ti].id === x.id) { DATA.tours[ti] = x; wasThere = true; break; }
+      }
+      if (!wasThere) DATA.tours.push(x);
     }
     p.replaces = '';
     pSbProduct(x, p, c);
