@@ -6193,6 +6193,8 @@ html[dir="rtl"] .mtg-card:hover .mtg-go i{transform:scaleX(-1) translateX(2px)}
 
 
 <script>
+window.__MTA_ERR = [];
+window.addEventListener('error', function (e) { window.__MTA_ERR.push(String(e.message || e.type)); });
 /* ===================== BRAND — single place to swap logo, palette, contact ===================== */
 const BRAND = {"name":"MEMBERS Tour","nameKo":"멤버스 투어","abbr":"MTA","logoImage":"data:image/jpeg;base64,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","palette":{"navy":"#164E63","navy2":"#1B5E96","teal":"#2A8C82","teal2":"#38A39D","accent":"#E8826B"},"contact":{"legalName":"MEMBERS Tour (멤버스 투어 / MTA) · Inbound Land Operator","address":"Room 317, Annex, Oyang Susan Bldg., 49 Sejong-daero 21-gil, Jung-gu, Seoul, South Korea","addressKo":"서울특별시 중구 세종대로 21길 49 오양수산빌딩 별관 317호","tel":"+82-70-7547-5947","telKo":"070-7547-5947","fax":"+82-50-4487-5945","faxKo":"050-4487-5945","email":"memberstour@kakao.com","url":"https://memberstourkorea.com","hours":""},"qrImage":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQMAAAAjwMWyAAAABlBMVEUWTmP///++BsCeAAABOElEQVR42s2Ywa0EIQxDo6UASqJ1SqKASNnYAU77rx8jtGJ2Lk/BOGYsfo9pT1+4YeQqp3OB5z4/9sf4jxfmPTZSzxkN6/D3VNPIk7+xUCXnnwpUyVNILYSoqK5RutKgCpIMVElHV6didyqcwesRscYpHR4fU63hpavkWVAXxB/PdzBFPsocnDxG/T/XVaMn0BYChDZcQFe5d36K1hamaZzBrFJDB0yeaALOAFcnRiJxPV1AV7svJxK2cvdoAReFvLGD269mLt77FfzTCokNEYQK+ark7Sf7mUB3viEBp+8oX8SvduRj33EBF2UHRGsOGnsFLZHMcEROnxfYwXvHaXUSRfyq73DFxD5KVyaT2wuvBN9C5I4z6ugFTV6Hik4V1aNF7s5VJVbMdPIVa8V8VdkvRO44Ut9kvvTIg+CRs2D+AAAAAElFTkSuQmCC","siteUrl":"https://memberstourkorea.com/","partners":{"marker":"605860","drive":"https://tpembars.com/NjA1ODYw.js?t=605860","flights":{"brand":"Aviasales","program":"4114","url":"https://www.aviasales.com/"},"hotels":{"brand":"Trip.com","program":"8626","url":"https://www.trip.com/hotels/list","cities":{"seoul":274,"busan":253,"jeju":737,"gyeongju":3675}},"trains":{"brand":"Trip.com","url":"https://www.trip.com/trains/"},"transfers":{"brand":"Trip.com","url":"https://www.trip.com/airport-transfers/"},"carrental":{"brand":"Trip.com","url":"https://www.trip.com/carhire/"},"tickets":{"brand":"Trip.com","url":"https://www.trip.com/things-to-do/"},"esim":{"brand":"Trip.com","url":"https://www.trip.com/sale/w/10229/esim.html"}},"partnerPin":"MTA2027"};
 /* ===================== I18N — 7 languages ===================== */
@@ -11484,13 +11486,28 @@ var GENIE_AI_CONFIG = {
   }
   /* ---- 서버(Supabase products)에 등록된 파트너 상품 → 카탈로그 ----
      다른 기기·다른 파트너가 등록한 상품도 이 기기에서 보이게 합니다. */
+  /* region 하나로 국내/해외를 가릅니다 — products 에는 scope 컬럼이 없습니다. */
+  function pScopeOfRegion(r) {
+    var reg = String(r || '').trim();
+    if (!reg) return 'inbound';
+    if (/해외|outbound/i.test(reg)) return 'outbound';
+    return OUTBOUND_REGIONS.indexOf(reg) >= 0 ? 'outbound' : 'inbound';
+  }
+  function pCatOfNights(n) {
+    var v = Number(n) || 0;
+    if (v <= 0) return 'day';
+    if (v === 1) return '1n2d';
+    return '2n3d';
+  }
   function pRemoteTour(r) {
+    var nights = Number(r.nights) || 0;
     return {
       id: 'sb-' + (r.id || r.code), code: r.code, partner: true, remote: true,
       title: r.title_ko || '', region: r.region || 'seoul',
-      nights: Number(r.nights) || 0, days: Number(r.days) || ((Number(r.nights) || 0) + 1),
+      nights: nights, days: Number(r.days) || (nights + 1),
+      cat: pCatOfNights(nights),
       dur: null, price: Number(r.price_b2c) || 0, net: Number(r.price_b2b) || 0, rate: 0, fee: 0,
-      badges: [], rating: 0, reviews: 0, group: 0, deps: [], theme: 'city',
+      badges: [], rating: 0, reviews: 0, group: Number(r.min_pax) || 0, deps: [], theme: 'city',
       photo: String(r.photo || 'hero-seoul.webp').replace(/^images\//, ''),
       supplier: { company: 'MEMBERS Tour 파트너', contact: '', email: '', phone: '', bizno: '', category: 'land' },
       desc: r.summary_ko || '', flights: [],
@@ -11520,32 +11537,58 @@ var GENIE_AI_CONFIG = {
           .catch(function () { return rows; });
       });
   }
+  /* 서버 행 하나를 이미 카탈로그에 있는 상품에 덮어씁니다. 정적 상품은 13개 국어
+     제목·설명이 이미 있으므로 그대로 두고, 서버가 가진 요금·기간·사진만 맞춥니다. */
+  function pMergeRow(x, r) {
+    if (!x || !r) return x;
+    var sell = Number(r.price_b2c);
+    if (sell > 0) x.price = sell;
+    if (r.price_b2b != null && Number(r.price_b2b) > 0) x.priceB2B = Number(r.price_b2b);
+    if (r.days != null && Number(r.days) > 0) x.days = Number(r.days);
+    if (r.nights != null && Number(r.nights) >= 0) x.nights = Number(r.nights);
+    if (r.min_pax != null && Number(r.min_pax) > 0) x.group = Number(r.min_pax);
+    var hasTitle = !x.remote && I18N['tour.' + x.id + '.title'];
+    if (r.title_ko && !hasTitle && !x.titleOv) x.title = r.title_ko;
+    if (r.summary_ko && (x.remote || !I18N['tour.' + x.id + '.desc'])) x.desc = r.summary_ko;
+    if (r.photo && (x.remote || !x.photo)) x.photo = String(r.photo).replace(/^images\//, '');
+    x.db = true;
+    pRegisterPhoto(x);
+    return x;
+  }
+  /* 상품 마스터(products) 한 곳을 두 사이트가 같이 읽습니다.
+     · 멤버스투어는 site=members|both 를 읽고, 맨투맨은 site=both|mantoman 을 읽습니다.
+     · #partner 에서 등록·수정한 상품은 site=both 로 저장되어 양쪽 목록에 함께 뜹니다.
+     · 같은 코드가 이미 카탈로그(정적 상품·이 브라우저에 저장된 파트너 상품)에 있으면
+       서버 값으로 요금·기간만 덮어쓰고, 없으면 새 상품으로 더합니다 — 기존 상품은 사라지지 않습니다. */
   function pPullProducts() {
     return sbReq('products', 'GET',
-      '?select=code,title_ko,summary_ko,region,days,nights,price_b2c,photo,badge,itinerary,includes,excludes,site,is_active' +
-      '&is_active=eq.true&badge=eq.' + encodeURIComponent('파트너') +
-      '&or=(site.eq.members,site.eq.both)&order=created_at.desc&limit=120')
+      '?select=code,title_ko,summary_ko,region,days,nights,price_b2c,photo,badge,itinerary,includes,excludes,site,is_active,is_hidden,min_pax,sort' +
+      '&is_active=eq.true&is_hidden=eq.false&or=(site.eq.members,site.eq.both)&order=sort.asc&limit=200')
       .then(pB2BNetMerge)
       .then(function (rows) {
         if (!Array.isArray(rows) || !rows.length) return false;
-        var local = DATA.partner || [];
-        var have = {};
-        local.concat(DATA.tours || [], DATA.outbound || []).forEach(function (x) { if (x && x.code) have[x.code] = 1; });
-        var added = 0;
+        DATA.partner = DATA.partner || [];
+        DATA.tours = DATA.tours || [];
+        DATA.outbound = DATA.outbound || [];
+        var index = {};
+        function remember(list) {
+          (list || []).forEach(function (x) { if (x && x.code && !index[x.code]) index[x.code] = x; });
+        }
+        remember(DATA.tours); remember(DATA.outbound); remember(DATA.partner);
+        var added = 0, changed = 0;
         rows.forEach(function (r) {
-          if (!r || !r.code || have[r.code]) return;
+          if (!r || !r.code) return;
+          if (index[r.code]) { pMergeRow(index[r.code], r); changed++; return; }
           var t2 = pRemoteTour(r);
-          t2.scope = /해외/.test(String(r.badge || '')) ? 'outbound' : 'inbound';
-          local.push(t2); pRegisterPhoto(t2); have[r.code] = 1; added++;
-          if (t2.scope !== 'outbound') {   /* 국내 인바운드 상품은 #tours 목록에도 */
-            DATA.tours = DATA.tours || [];
-            DATA.tours.push(t2);
-          }
+          t2.scope = pScopeOfRegion(r.region);
+          DATA.partner.push(t2);
+          index[r.code] = t2;
+          added++;
+          if (t2.scope !== 'outbound') DATA.tours.push(t2);   /* 국내 상품은 #tours 목록에도 */
         });
-        if (!added) return false;
-        DATA.partner = local;
+        if (!added && !changed) return false;
         catalogApply();
-        renderView('tours'); renderView('outbound');
+        renderView('tours'); renderView('outbound'); renderView('partner');
         return true;
       })
       .catch(function () { return false; });
@@ -12148,7 +12191,7 @@ var GENIE_AI_CONFIG = {
       code: x.code,
       title_ko: x.title || '',
       title_en: '',
-      summary_ko: String(x.desc || p.title || '').slice(0, 300),
+      summary_ko: String(x.desc || pLines(p.inc).slice(0, 3).join(' · ') || '').slice(0, 300),
       region: String(x.region || p.region || ''),
       days: pNum(p.days) || (pNum(p.nights) + 1),
       nights: pNum(p.nights),
@@ -12156,7 +12199,9 @@ var GENIE_AI_CONFIG = {
       price_b2c: c.sell || null,
       currency: 'KRW',
       photo: 'images/' + (p.photo || 'hero-seoul.webp'),
-      badge: p.scope === 'outbound' ? '파트너·해외' : '파트너',
+      /* 배지는 B2C(맨투맨) 화면에도 그대로 나가므로 비워 둡니다. 파트너 상품 표시는
+         멤버스투어가 x.partner 로 직접 그립니다. */
+      badge: '',
       itinerary: (x.daysItin || []).map(function (d, i) {
         return 'Day ' + (i + 1) + (d.title ? ' · ' + d.title : '') + ((d.items && d.items.length) ? ': ' + d.items.join(' / ') : '');
       }),
@@ -12166,17 +12211,19 @@ var GENIE_AI_CONFIG = {
       is_hidden: false,
       is_active: true,
       sort: 900,
-      site: 'members'
+      /* 한 번 등록하면 두 사이트에 함께 — site=both 이고, 맨투맨에는 price_b2c 만 나갑니다. */
+      site: 'both'
     };
     /* 새 상품 = INSERT. 같은 코드가 이미 있으면(수정) UPDATE — anon 은 수정 가능한 칸이
-       정해져 있어(요금·제목·기간·사진·노출) 그 칸만 보냅니다. */
+       정해져 있어(제목·요금·기간·사진·노출) 그 칸만 보냅니다. 입금가(price_b2b)는
+       UPDATE 권한이 잠겨 있어 고칠 수 없으므로 본사가 DB/관리자에서 바꿉니다. */
     return sbReq('products', 'POST', '', row, 'return=minimal', true)
       .then(function () { toast(pT('prodSaved')); })
       .catch(function (err) {
         if (err && err.status === 409) {
           var patch = {
             title_ko: row.title_ko, summary_ko: row.summary_ko, days: row.days, nights: row.nights,
-            price_b2b: row.price_b2b, price_b2c: row.price_b2c, photo: row.photo,
+            price_b2c: row.price_b2c, photo: row.photo,
             sort: row.sort, is_hidden: row.is_hidden, is_active: row.is_active
           };
           return sbReq('products', 'PATCH', '?code=eq.' + encodeURIComponent(row.code), patch, 'return=minimal', true)
@@ -12367,6 +12414,7 @@ var GENIE_AI_CONFIG = {
       '</div>' +
       '<p class="form-note">' + t('ph.mailNote') + '</p>' +
       '<div class="pnote" style="margin-top:10px"><b>' + ic.info + t('ph.publish') + '</b>' + t('ph.publishNote') + '</div>' +
+      '<div class="pnote pnote-sync" style="margin-top:8px"><b>' + ic.checkCircle + '상품 마스터 연동</b>한 번 등록하면 <b>멤버스투어 · 맨투맨코리아</b> 두 사이트 상품 목록에 함께 뜽니다. 손님 화면(맨투맨)에는 판매가(B2C)만 보이고, 입금가(B2B)는 본사만 수정합니다.</div>' +
       (p.replaces ? '<div class="pnote pnote-rep" id="pReplaceNote"><b>' + ic.info +
         t('ph.m.replaces', { name: tourTitle(findCatalog(p.replaces) || {}) }) + '</b>' +
         t('ph.m.replacedNotice') + '<button type="button" data-act="p-replace-off">' + t('ph.m.cancelReplace') + '</button></div>' : '') +
