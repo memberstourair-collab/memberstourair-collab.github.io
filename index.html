@@ -12538,7 +12538,14 @@ var GENIE_AI_CONFIG = {
     });
     return out;
   }
-  function pRateNeeds(x) { return !priceKnown(x) && !priceLabelOf(x); }
+  /* 요금이 비어 있고, 맞춤·초청 상품(VIP·초청 팸투어)이 아닌 것 = 파트너가 요금을 넣어야 하는 상품 */
+  function pRateNeeds(x) {
+    if (priceKnown(x)) return false;
+    if (x.dur === 'custom') return false;
+    var lab = priceLabelOf(x);
+    if (lab && lab !== t('price.tbd')) return false;
+    return true;
+  }
   function pRateRow(x) {
     var code = String(x.code);
     var tbd = pRateNeeds(x);
