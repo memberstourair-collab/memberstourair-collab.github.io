@@ -5784,6 +5784,138 @@ html[dir="rtl"] .mtg-card:hover .mtg-go i{transform:scaleX(-1) translateX(2px)}
 .bhn-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--muted);
   word-break:keep-all;overflow-wrap:anywhere}
 html[dir="rtl"] .bhn-ok{text-align:right}
+
+/* ===== WFX — 실시간 날씨 · 환율 (2026-12-09) ===== */
+/* ===== 실시간 날씨 · 환율 (WFX) — 2026-12-09 ================================
+   홈 요약 카드 + #weather-fx 시트. 두 사이트 공통. 접두사 wfx- 만 쓴다.
+   ========================================================================= */
+.wfx-wrap { display: block; }
+.wfx-wrap--page { width: 100%; max-width: 1120px; margin: 12px auto 0; padding: 0 16px; }
+#wfx-home:empty, #wfx-home-m:empty { display: none; }
+
+/* ---------- 홈 요약 카드 ---------- */
+.wfx-card {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  width: 100%; max-width: 100%; margin: 0; padding: 11px 13px;
+  border: 1px solid #DCEBE7; border-radius: 16px; background: #fff;
+  color: #123230; font: inherit; font-size: 12.5px; font-weight: 700;
+  text-align: start; cursor: pointer;
+  box-shadow: 0 14px 30px -26px rgba(9, 80, 78, .85);
+  transition: border-color .16s, transform .12s;
+}
+.wfx-card:hover { border-color: #9FD9D3; }
+.wfx-card:active { transform: scale(.995); }
+.wfx-c-wx, .wfx-c-fx { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+.wfx-c-wx .wfx-i { font-style: normal; font-size: 15px; line-height: 1; }
+.wfx-c-wx b { font-size: 12.5px; letter-spacing: -.02em; }
+.wfx-c-wx em { font-style: normal; font-size: 14px; font-weight: 800; color: #0A6B69; letter-spacing: -.02em; }
+.wfx-c-wx small { font-size: 11px; color: #7C9490; font-weight: 700; }
+.wfx-c-sep { width: 1px; height: 18px; background: #DCEBE7; flex: none; }
+.wfx-c-fx { font-size: 11.5px; color: #4A6866; }
+.wfx-c-fx .wfx-i { font-style: normal; font-size: 14px; line-height: 1; }
+.wfx-c-fx b { color: #123230; font-size: 12px; }
+.wfx-dot { color: #B9CFCA; }
+.wfx-c-go { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 800; color: #0B8F8C; white-space: nowrap; }
+.wfx-c-go i { font-style: normal; transition: transform .16s; }
+.wfx-card:hover .wfx-c-go i { transform: translateX(2px); }
+html[dir="rtl"] .wfx-c-go i { transform: scaleX(-1); }
+html[dir="rtl"] .wfx-card:hover .wfx-c-go i { transform: scaleX(-1) translateX(2px); }
+html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
+
+/* ---------- 시트 ---------- */
+.wfx-mod { position: fixed; inset: 0; z-index: 2147483000; display: flex;
+  align-items: center; justify-content: center; padding: 14px; }
+.wfx-mod[hidden] { display: none; }
+.wfx-dim { position: absolute; inset: 0; background: rgba(6, 28, 32, .52); opacity: 0; transition: opacity .2s; }
+.wfx-mod.on .wfx-dim { opacity: 1; }
+.wfx-panel { position: relative; width: 100%; max-width: 620px; max-height: min(88vh, 780px);
+  display: flex; flex-direction: column; overflow: hidden; background: #fff;
+  border-radius: 22px; box-shadow: 0 30px 80px -20px rgba(4, 30, 34, .55);
+  transform: translateY(12px); opacity: 0; transition: transform .22s, opacity .22s; }
+.wfx-mod.on .wfx-panel { transform: none; opacity: 1; }
+.wfx-hd { display: flex; align-items: center; gap: 10px; flex: none; padding: 13px 14px;
+  background: linear-gradient(135deg, #0B8F8C, #12AFAB); color: #fff; }
+.wfx-hd > div { flex: 1; min-width: 0; }
+.wfx-hd b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.03em; }
+.wfx-hd small { display: block; margin-top: 2px; font-size: 10.5px; opacity: .92; }
+.wfx-x { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .2); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+.wfx-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: 14px; padding: 12px 14px 16px; background: #F7FBFA; }
+
+/* 도시 */
+.wfx-cities { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.wfx-cities::-webkit-scrollbar { display: none; }
+.wfx-city { flex: none; padding: 7px 12px; border: 1px solid #DCEBE7; border-radius: 999px;
+  background: #fff; color: #3C5C5A; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.wfx-city.on { background: #0B8F8C; border-color: #0B8F8C; color: #fff; }
+
+/* 현재 날씨 */
+.wfx-now { display: flex; align-items: center; gap: 12px; padding: 14px;
+  border: 1px solid #E6F2EE; border-radius: 16px; background: #fff; }
+.wfx-big { display: flex; align-items: center; gap: 8px; flex: none; }
+.wfx-big i { font-style: normal; font-size: 34px; line-height: 1; }
+.wfx-big b { font-size: 30px; font-weight: 800; letter-spacing: -.04em; color: #123230; }
+.wfx-nowtx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wfx-nowtx b { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+.wfx-nowtx span { font-size: 12.5px; font-weight: 700; color: #4A6866; }
+.wfx-nowtx small { font-size: 11.5px; font-weight: 700; color: #8AA0A8; }
+.wfx-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.wfx-days[hidden] { display: none; }
+.wfx-day { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+  padding: 8px 2px; border: 1px solid #E6F2EE; border-radius: 12px; background: #fff; }
+.wfx-day b { max-width: 100%; font-size: 10.5px; font-weight: 800; color: #8AA0A8;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wfx-day i { font-style: normal; font-size: 17px; line-height: 1; }
+.wfx-day span { font-size: 12.5px; font-weight: 800; color: #123230; }
+.wfx-day small { font-size: 10.5px; font-weight: 700; color: #8AA0A8; }
+
+/* 환율 */
+.wfx-fxh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.wfx-fxh h4, .wfx-calch { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: #123230; }
+.wfx-fxh span { font-size: 10.5px; font-weight: 700; color: #8AA0A8; white-space: nowrap; }
+.wfx-calch { margin: 14px 0 8px; }
+.wfx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.wfx-rc { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 8px 9px;
+  border: 1px solid #E6F2EE; border-radius: 11px; background: #fff; text-align: start; cursor: pointer; }
+.wfx-rc:hover { border-color: #9FD9D3; }
+.wfx-rc span { font-size: 10.5px; font-weight: 800; color: #8AA0A8; }
+.wfx-rc b { font-size: 13px; font-weight: 800; letter-spacing: -.02em; color: #123230;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wfx-calc { display: flex; gap: 8px; }
+.wfx-in { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1.5px solid #DCEBE7;
+  border-radius: 12px; background: #fff; color: #123230; font-size: 15px; font-weight: 800; }
+.wfx-sel { flex: none; width: 96px; height: 44px; padding: 0 8px; border: 1.5px solid #DCEBE7;
+  border-radius: 12px; background: #fff; color: #123230; font-size: 14px; font-weight: 800; }
+.wfx-in:focus, .wfx-sel:focus { outline: 2px solid #9FD9D3; outline-offset: 1px; }
+.wfx-res { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.wfx-res-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 9px 11px; border-radius: 11px; background: #F1FAF8; }
+.wfx-res-row span { font-size: 11.5px; font-weight: 800; color: #4A6866; }
+.wfx-res-row b { font-size: 14px; font-weight: 800; color: #0A6B69; letter-spacing: -.02em;
+  text-align: end; word-break: break-word; }
+.wfx-note { margin: 10px 0 0; font-size: 10.5px; line-height: 1.6; font-weight: 600; color: #8AA0A8; }
+.wfx-hint, .wfx-fail { margin: 0; font-size: 12px; font-weight: 700; color: #8AA0A8; }
+.wfx-retry { margin-top: 6px; padding: 6px 10px; border: 0; border-radius: 9px;
+  background: #0B8F8C; color: #fff; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+
+@media (min-width: 560px) { .wfx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .wfx-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .wfx-mod { align-items: flex-end; padding: 0; }
+  .wfx-panel { max-width: none; border-radius: 22px 22px 0 0; max-height: 92vh; }
+}
+@media (max-width: 420px) {
+  .wfx-card { gap: 6px; padding: 10px 11px; }
+  .wfx-c-sep { display: none; }
+  .wfx-c-go { font-size: 10.5px; }
+  .wfx-big b { font-size: 26px; }
+  .wfx-big i { font-size: 28px; }
+}
+
+/* ===== /WFX ===== */
 </style>
 </head>
 <body>
@@ -6116,6 +6248,7 @@ html[dir="rtl"] .bhn-ok{text-align:right}
     </div>
     <div class="mtmn-g">
       <h4>예약 · 서비스</h4>
+      <button type="button" class="mtmn-i" data-wfx-open><span class="ic">🌤️</span><span class="tx"><b>오늘 날씨 · 환율</b><small>현지 날씨 · 주요 통화 환율 · 계산기</small></span><span class="go">›</span></button>
       <a class="mtmn-i" href="#flights" data-mtmn-go="#flights"><span class="ic">✈️</span><span class="tx"><b>항공권 검색</b><small>Flights · 실시간 운임</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#hotels" data-mtmn-go="#hotels"><span class="ic">🏨</span><span class="tx"><b>호텔</b><small>Hotels</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#transfers" data-mtmn-go="#transfers"><span class="ic">🚐</span><span class="tx"><b>공항 픽업 · 렌터카</b><small>Pickup &amp; cars</small></span><span class="go">›</span></a>
@@ -7930,6 +8063,7 @@ var GENIE_AI_CONFIG = {
       '<div><b>' + LANGS.length + '</b><span>' + t('tours.hero.stat3') + '</span></div>' +
       '</div></div>' +
       '</div></div>' +
+      '<div class="wfx-wrap wfx-wrap--page" id="wfx-home"></div>' +
       foldSvcCard('domestic') +
       rgBand() +
       viewSuperSearch() +
@@ -30442,6 +30576,614 @@ var GENIE_AI_CONFIG = {
   });
 })();
 </script>
+
+<!-- ===== WFX — 실시간 날씨 · 환율 (2026-12-09) ===== -->
+<script>
+/* ============================================================================
+   실시간 날씨 · 환율 (WFX) — 2026-12-09
+   · 날씨: Open-Meteo (키 없음, CORS 허용)  https://api.open-meteo.com/v1/forecast
+   · 환율: genie-api /api/rates (실패하면 open.er-api.com/v6/latest/KRW)
+   · 홈 요약 카드 + ☰ 메뉴 / #weather-fx 로 여는 시트. UI 라벨은 자체 13개 국어.
+   · 이 파일은 두 사이트(memberstourkorea.com · mantomankorea.com)에 같은 내용으로 들어간다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.WFX && window.WFX.v === '20261209a') return;
+
+  var RATE_URL = 'https://genie-api.memberstourair.workers.dev/api/rates';
+  var RATE_BACKUP = 'https://open.er-api.com/v6/latest/KRW';
+  var WX_URL = 'https://api.open-meteo.com/v1/forecast';
+  var CACHE_KEY = 'wfx_cache_v1';
+  var CACHE_MS = 6 * 3600 * 1000;      /* 환율: 6시간 */
+  var WX_MS = 30 * 60 * 1000;          /* 날씨: 30분 */
+
+  var LANGS = ['ko', 'en', 'zh', 'zh-TW', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'fr', 'ar', 'hi'];
+
+  /* ---- 13개 국어 라벨 ---------------------------------------------------- */
+  var TXT = {
+    title: { ko: '날씨 · 환율', en: 'Weather & exchange rates', zh: '天气与汇率', 'zh-TW': '天氣與匯率', ja: '天気・為替', ru: 'Погода и курсы валют', es: 'Clima y tipo de cambio', vi: 'Thời tiết & tỷ giá', th: 'สภาพอากาศและอัตราแลกเปลี่ยน', id: 'Cuaca & kurs', fr: 'Météo et taux de change', ar: 'الطقس وأسعار الصرف', hi: 'मौसम और विनिमय दर' },
+    sub: { ko: '실시간 날씨 · 오늘의 환율', en: "Live weather · today's rates", zh: '实时天气 · 今日汇率', 'zh-TW': '即時天氣 · 今日匯率', ja: 'リアルタイム天気・本日の為替', ru: 'Погода в реальном времени · курсы на сегодня', es: 'Clima en vivo · tipos de hoy', vi: 'Thời tiết trực tiếp · tỷ giá hôm nay', th: 'อากาศสด · อัตราแลกเปลี่ยนวันนี้', id: 'Cuaca langsung · kurs hari ini', fr: 'Météo en direct · taux du jour', ar: 'طقس مباشر · أسعار اليوم', hi: 'लाइव मौसम · आज की दरें' },
+    home: { ko: '날씨·환율 계산기', en: 'Weather & FX calculator', zh: '天气·汇率计算器', 'zh-TW': '天氣·匯率計算機', ja: '天気・為替計算', ru: 'Погода и калькулятор валют', es: 'Clima y calculadora de cambio', vi: 'Thời tiết & máy tính tỷ giá', th: 'อากาศและเครื่องคำนวณอัตราแลกเปลี่ยน', id: 'Cuaca & kalkulator kurs', fr: 'Météo et calcul de change', ar: 'الطقس وحاسبة الصرف', hi: 'मौसम और मुद्रा कैलकुलेटर' },
+    wx: { ko: '현지 날씨', en: 'Local weather', zh: '当地天气', 'zh-TW': '當地天氣', ja: '現地の天気', ru: 'Погода на месте', es: 'Clima local', vi: 'Thời tiết tại điểm đến', th: 'สภาพอากาศปลายทาง', id: 'Cuaca setempat', fr: 'Météo sur place', ar: 'الطقس في الوجهة', hi: 'स्थानीय मौसम' },
+    fx: { ko: '오늘의 환율', en: "Today's exchange rates", zh: '今日汇率', 'zh-TW': '今日匯率', ja: '本日の為替レート', ru: 'Курсы валют на сегодня', es: 'Tipos de cambio de hoy', vi: 'Tỷ giá hôm nay', th: 'อัตราแลกเปลี่ยนวันนี้', id: 'Kurs hari ini', fr: 'Taux de change du jour', ar: 'أسعار الصرف اليوم', hi: 'आज की विनिमय दर' },
+    calc: { ko: '간편 계산기', en: 'Quick calculator', zh: '简易计算器', 'zh-TW': '簡易計算機', ja: 'かんたん計算', ru: 'Быстрый расчёт', es: 'Calculadora rápida', vi: 'Máy tính nhanh', th: 'เครื่องคำนวณด่วน', id: 'Kalkulator cepat', fr: 'Calcul rapide', ar: 'حاسبة سريعة', hi: 'त्वरित कैलकुलेटर' },
+    amount: { ko: '금액', en: 'Amount', zh: '金额', 'zh-TW': '金額', ja: '金額', ru: 'Сумма', es: 'Importe', vi: 'Số tiền', th: 'จำนวนเงิน', id: 'Jumlah', fr: 'Montant', ar: 'المبلغ', hi: 'राशि' },
+    toKrw: { ko: '원화로', en: 'In KRW', zh: '换算韩元', 'zh-TW': '換算韓元', ja: 'ウォン換算', ru: 'В вонах', es: 'En wones', vi: 'Quy đổi KRW', th: 'เป็นวอน', id: 'Dalam KRW', fr: 'En wons', ar: 'بالوون', hi: 'वॉन में' },
+    fromKrw: { ko: '원화에서', en: 'From KRW', zh: '韩元换算', 'zh-TW': '韓元換算', ja: 'ウォンから', ru: 'Из вон', es: 'Desde wones', vi: 'Từ KRW', th: 'จากวอน', id: 'Dari KRW', fr: 'Depuis les wons', ar: 'من الوون', hi: 'वॉन से' },
+    days: { ko: '사흘 예보', en: 'Next days', zh: '未来几天', 'zh-TW': '未來幾天', ja: 'この先の予報', ru: 'Прогноз на дни', es: 'Próximos días', vi: 'Dự báo những ngày tới', th: 'พยากรณ์ล่วงหน้า', id: 'Prakiraan berikutnya', fr: 'Jours à venir', ar: 'توقعات الأيام القادمة', hi: 'आगे के दिन' },
+    loading: { ko: '불러오는 중…', en: 'Loading…', zh: '正在加载…', 'zh-TW': '載入中…', ja: '読み込み中…', ru: 'Загрузка…', es: 'Cargando…', vi: 'Đang tải…', th: 'กำลังโหลด…', id: 'Memuat…', fr: 'Chargement…', ar: 'جارٍ التحميل…', hi: 'लोड हो रहा है…' },
+    fail: { ko: '지금은 불러올 수 없어요.', en: 'Could not load right now.', zh: '暂时无法加载。', 'zh-TW': '暫時無法載入。', ja: 'いま読み込めません。', ru: 'Сейчас не удалось загрузить.', es: 'Ahora no se puede cargar.', vi: 'Hiện chưa tải được.', th: 'ตอนนี้โหลดไม่ได้', id: 'Saat ini tidak dapat dimuat.', fr: 'Chargement impossible pour le moment.', ar: 'تعذّر التحميل الآن.', hi: 'अभी लोड नहीं हो सका।' },
+    retry: { ko: '다시 시도', en: 'Retry', zh: '重试', 'zh-TW': '重試', ja: '再試行', ru: 'Повторить', es: 'Reintentar', vi: 'Thử lại', th: 'ลองใหม่', id: 'Coba lagi', fr: 'Réessayer', ar: 'إعادة المحاولة', hi: 'फिर कोशिश करें' },
+    note: { ko: '참고용 고시 환율입니다. 은행·카드사 우대율에 따라 실제 결제 금액이 달라질 수 있어요.', en: 'Indicative rates only — the amount your bank or card charges may differ.', zh: '仅供参考的基准汇率，实际结算金额可能因银行或发卡行汇率而不同。', 'zh-TW': '僅供參考的基準匯率，實際結算金額可能因銀行或發卡行匯率而不同。', ja: '参考レートです。銀行・カード会社のレートにより実際の決済額は異なります。', ru: 'Справочный курс. Итоговая сумма зависит от курса банка или карты.', es: 'Tipo orientativo. El importe real puede variar según el banco o la tarjeta.', vi: 'Tỷ giá tham khảo. Số tiền thực tế có thể khác tùy ngân hàng hoặc thẻ.', th: 'เป็นอัตราอ้างอิง ยอดชำระจริงอาจต่างตามธนาคารหรือบัตร', id: 'Kurs indikatif. Jumlah sebenarnya dapat berbeda menurut bank atau kartu.', fr: 'Taux indicatif. Le montant réel dépend de la banque ou de la carte.', ar: 'سعر استرشادي. قد يختلف المبلغ الفعلي حسب البنك أو البطاقة.', hi: 'यह संकेतात्मक दर है। असल राशि बैंक या कार्ड के अनुसार बदल सकती है।' },
+    base: { ko: '기준', en: 'as of', zh: '基准', 'zh-TW': '基準', ja: '基準', ru: 'на', es: 'a las', vi: 'lúc', th: 'ณ', id: 'per', fr: 'à', ar: 'بتوقيت', hi: 'समय' },
+    maxmin: { ko: '최고 {a}° · 최저 {b}°', en: 'High {a}° · Low {b}°', zh: '最高 {a}° · 最低 {b}°', 'zh-TW': '最高 {a}° · 最低 {b}°', ja: '最高 {a}°・最低 {b}°', ru: 'Макс. {a}° · мин. {b}°', es: 'Máx. {a}° · mín. {b}°', vi: 'Cao {a}° · thấp {b}°', th: 'สูง {a}° · ต่ำ {b}°', id: 'Tertinggi {a}° · terendah {b}°', fr: 'Max {a}° · min {b}°', ar: 'العليا {a}° · الدنيا {b}°', hi: 'अधिकतम {a}° · न्यूनतम {b}°' },
+    rain: { ko: '강수 {p}%', en: 'Rain {p}%', zh: '降水 {p}%', 'zh-TW': '降水 {p}%', ja: '降水 {p}%', ru: 'Осадки {p}%', es: 'Lluvia {p}%', vi: 'Mưa {p}%', th: 'ฝน {p}%', id: 'Hujan {p}%', fr: 'Pluie {p} %', ar: 'أمطار {p}%', hi: 'वर्षा {p}%' },
+    today: { ko: '오늘', en: 'Today', zh: '今天', 'zh-TW': '今天', ja: '今日', ru: 'Сегодня', es: 'Hoy', vi: 'Hôm nay', th: 'วันนี้', id: 'Hari ini', fr: "Aujourd'hui", ar: 'اليوم', hi: 'आज' },
+    close: { ko: '닫기', en: 'Close', zh: '关闭', 'zh-TW': '關閉', ja: '閉じる', ru: 'Закрыть', es: 'Cerrar', vi: 'Đóng', th: 'ปิด', id: 'Tutup', fr: 'Fermer', ar: 'إغلاق', hi: 'बंद करें' },
+    city: { ko: '도시', en: 'City', zh: '城市', 'zh-TW': '城市', ja: '都市', ru: 'Город', es: 'Ciudad', vi: 'Thành phố', th: 'เมือง', id: 'Kota', fr: 'Ville', ar: 'المدينة', hi: 'शहर' },
+    unit: { ko: '통화', en: 'Currency', zh: '货币', 'zh-TW': '貨幣', ja: '通貨', ru: 'Валюта', es: 'Moneda', vi: 'Tiền tệ', th: 'สกุลเงิน', id: 'Mata uang', fr: 'Devise', ar: 'العملة', hi: 'मुद्रा' }
+  };
+
+  /* ---- 날씨 상태 (WMO 코드) ---------------------------------------------- */
+  var COND = {
+    clear: { ic: '☀️', ko: '맑음', en: 'Clear', zh: '晴', 'zh-TW': '晴', ja: '晴れ', ru: 'Ясно', es: 'Despejado', vi: 'Trời quang', th: 'แจ่มใส', id: 'Cerah', fr: 'Dégagé', ar: 'صافٍ', hi: 'साफ़' },
+    partly: { ic: '⛅', ko: '구름 조금', en: 'Partly cloudy', zh: '多云', 'zh-TW': '多雲', ja: '晴れ時々くもり', ru: 'Переменная облачность', es: 'Parcialmente nublado', vi: 'Có mây', th: 'มีเมฆบางส่วน', id: 'Berawan sebagian', fr: 'Partiellement nuageux', ar: 'غائم جزئياً', hi: 'कुछ बादल' },
+    cloudy: { ic: '☁️', ko: '흐림', en: 'Overcast', zh: '阴', 'zh-TW': '陰', ja: 'くもり', ru: 'Облачно', es: 'Nublado', vi: 'Nhiều mây', th: 'เมฆมาก', id: 'Mendung', fr: 'Couvert', ar: 'غائم', hi: 'बादल' },
+    fog: { ic: '🌫️', ko: '안개', en: 'Fog', zh: '雾', 'zh-TW': '霧', ja: '霧', ru: 'Туман', es: 'Niebla', vi: 'Sương mù', th: 'หมอก', id: 'Kabut', fr: 'Brouillard', ar: 'ضباب', hi: 'कोहरा' },
+    drizzle: { ic: '🌦️', ko: '이슬비', en: 'Drizzle', zh: '毛毛雨', 'zh-TW': '毛毛雨', ja: '霧雨', ru: 'Морось', es: 'Llovizna', vi: 'Mưa phùn', th: 'ฝนปรอย', id: 'Gerimis', fr: 'Bruine', ar: 'رذاذ', hi: 'फुहार' },
+    rain: { ic: '🌧️', ko: '비', en: 'Rain', zh: '雨', 'zh-TW': '雨', ja: '雨', ru: 'Дождь', es: 'Lluvia', vi: 'Mưa', th: 'ฝน', id: 'Hujan', fr: 'Pluie', ar: 'مطر', hi: 'बारिश' },
+    snow: { ic: '🌨️', ko: '눈', en: 'Snow', zh: '雪', 'zh-TW': '雪', ja: '雪', ru: 'Снег', es: 'Nieve', vi: 'Tuyết', th: 'หิมะ', id: 'Salju', fr: 'Neige', ar: 'ثلج', hi: 'बर्फ़' },
+    shower: { ic: '🌦️', ko: '소나기', en: 'Showers', zh: '阵雨', 'zh-TW': '陣雨', ja: 'にわか雨', ru: 'Ливни', es: 'Chubascos', vi: 'Mưa rào', th: 'ฝนซู่', id: 'Hujan lokal', fr: 'Averses', ar: 'زخات مطر', hi: 'बौछारें' },
+    storm: { ic: '⛈️', ko: '뇌우', en: 'Thunderstorm', zh: '雷雨', 'zh-TW': '雷雨', ja: '雷雨', ru: 'Гроза', es: 'Tormenta', vi: 'Dông', th: 'พายุฝนฟ้าคะนอง', id: 'Badai petir', fr: 'Orage', ar: 'عاصفة رعدية', hi: 'आंधी' }
+  };
+  function wmo(code) {
+    var c = Number(code);
+    if (c === 0) return 'clear';
+    if (c === 1 || c === 2) return 'partly';
+    if (c === 3) return 'cloudy';
+    if (c === 45 || c === 48) return 'fog';
+    if (c >= 51 && c <= 57) return 'drizzle';
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return (c >= 80 ? 'shower' : 'rain');
+    if (c >= 71 && c <= 77) return 'snow';
+    if (c === 85 || c === 86) return 'snow';
+    if (c >= 95) return 'storm';
+    return 'cloudy';
+  }
+
+  /* ---- 도시 -------------------------------------------------------------- */
+  function C(id, lat, lon, cur, names) { return { id: id, lat: lat, lon: lon, cur: cur, n: names }; }
+  var CITIES = [
+    C('seoul', 37.5665, 126.9780, 'KRW', { ko: '서울', en: 'Seoul', zh: '首尔', 'zh-TW': '首爾', ja: 'ソウル', ru: 'Сеул', es: 'Seúl', vi: 'Seoul', th: 'โซล', id: 'Seoul', fr: 'Séoul', ar: 'سيول', hi: 'सियोल' }),
+    C('tokyo', 35.6812, 139.7671, 'JPY', { ko: '도쿄', en: 'Tokyo', zh: '东京', 'zh-TW': '東京', ja: '東京', ru: 'Токио', es: 'Tokio', vi: 'Tokyo', th: 'โตเกียว', id: 'Tokyo', fr: 'Tokyo', ar: 'طوكيو', hi: 'टोक्यो' }),
+    C('osaka', 34.6937, 135.5023, 'JPY', { ko: '오사카', en: 'Osaka', zh: '大阪', 'zh-TW': '大阪', ja: '大阪', ru: 'Осака', es: 'Osaka', vi: 'Osaka', th: 'โอซาก้า', id: 'Osaka', fr: 'Osaka', ar: 'أوساكا', hi: 'ओसाका' }),
+    C('fukuoka', 33.5904, 130.4017, 'JPY', { ko: '후쿠오카', en: 'Fukuoka', zh: '福冈', 'zh-TW': '福岡', ja: '福岡', ru: 'Фукуока', es: 'Fukuoka', vi: 'Fukuoka', th: 'ฟุกุโอกะ', id: 'Fukuoka', fr: 'Fukuoka', ar: 'فوكوكا', hi: 'फुकुओका' }),
+    C('danang', 16.0544, 108.2022, 'VND', { ko: '다낭', en: 'Da Nang', zh: '岘港', 'zh-TW': '峴港', ja: 'ダナン', ru: 'Дананг', es: 'Da Nang', vi: 'Đà Nẵng', th: 'ดานัง', id: 'Da Nang', fr: 'Da Nang', ar: 'دا نانغ', hi: 'दा नांग' }),
+    C('hanoi', 21.0278, 105.8342, 'VND', { ko: '하노이', en: 'Hanoi', zh: '河内', 'zh-TW': '河內', ja: 'ハノイ', ru: 'Ханой', es: 'Hanói', vi: 'Hà Nội', th: 'ฮานอย', id: 'Hanoi', fr: 'Hanoï', ar: 'هانوي', hi: 'हनोई' }),
+    C('bangkok', 13.7563, 100.5018, 'THB', { ko: '방콕', en: 'Bangkok', zh: '曼谷', 'zh-TW': '曼谷', ja: 'バンコク', ru: 'Бангкок', es: 'Bangkok', vi: 'Bangkok', th: 'กรุงเทพ', id: 'Bangkok', fr: 'Bangkok', ar: 'بانكوك', hi: 'बैंकॉक' }),
+    C('taipei', 25.0330, 121.5654, 'TWD', { ko: '타이베이', en: 'Taipei', zh: '台北', 'zh-TW': '台北', ja: '台北', ru: 'Тайбэй', es: 'Taipéi', vi: 'Đài Bắc', th: 'ไทเป', id: 'Taipei', fr: 'Taipei', ar: 'تايبيه', hi: 'ताइपे' }),
+    C('hongkong', 22.3193, 114.1694, 'HKD', { ko: '홍콩', en: 'Hong Kong', zh: '香港', 'zh-TW': '香港', ja: '香港', ru: 'Гонконг', es: 'Hong Kong', vi: 'Hồng Kông', th: 'ฮ่องกง', id: 'Hong Kong', fr: 'Hong Kong', ar: 'هونغ كونغ', hi: 'हांगकांग' }),
+    C('shanghai', 31.2304, 121.4737, 'CNY', { ko: '상하이', en: 'Shanghai', zh: '上海', 'zh-TW': '上海', ja: '上海', ru: 'Шанхай', es: 'Shanghái', vi: 'Thượng Hải', th: 'เซี่ยงไฮ้', id: 'Shanghai', fr: 'Shanghai', ar: 'شنغهاي', hi: 'शंघाई' }),
+    C('singapore', 1.3521, 103.8198, 'SGD', { ko: '싱가포르', en: 'Singapore', zh: '新加坡', 'zh-TW': '新加坡', ja: 'シンガポール', ru: 'Сингапур', es: 'Singapur', vi: 'Singapore', th: 'สิงคโปร์', id: 'Singapura', fr: 'Singapour', ar: 'سنغافورة', hi: 'सिंगापुर' }),
+    C('cebu', 10.3157, 123.8854, 'PHP', { ko: '세부', en: 'Cebu', zh: '宿务', 'zh-TW': '宿霧', ja: 'セブ', ru: 'Себу', es: 'Cebú', vi: 'Cebu', th: 'เซบู', id: 'Cebu', fr: 'Cebu', ar: 'سيبو', hi: 'सेबू' }),
+    C('kota', 5.9804, 116.0735, 'SGD', { ko: '코타키나발루', en: 'Kota Kinabalu', zh: '亚庇', 'zh-TW': '亞庇', ja: 'コタキナバル', ru: 'Кота-Кинабалу', es: 'Kota Kinabalu', vi: 'Kota Kinabalu', th: 'โคตาคินาบาลู', id: 'Kota Kinabalu', fr: 'Kota Kinabalu', ar: 'كوتا كينابالو', hi: 'कोटा किनाबालु' }),
+    C('paris', 48.8566, 2.3522, 'EUR', { ko: '파리', en: 'Paris', zh: '巴黎', 'zh-TW': '巴黎', ja: 'パリ', ru: 'Париж', es: 'París', vi: 'Paris', th: 'ปารีส', id: 'Paris', fr: 'Paris', ar: 'باريس', hi: 'पेरिस' })
+  ];
+
+  /* ---- 표시 통화 (원화 기준) --------------------------------------------- */
+  var CURS = [
+    { c: 'USD', u: 1, dp: 2 },
+    { c: 'JPY', u: 100, dp: 0 },
+    { c: 'EUR', u: 1, dp: 2 },
+    { c: 'CNY', u: 1, dp: 2 },
+    { c: 'THB', u: 1, dp: 2 },
+    { c: 'VND', u: 100, dp: 2 },
+    { c: 'TWD', u: 1, dp: 2 },
+    { c: 'HKD', u: 1, dp: 2 },
+    { c: 'SGD', u: 1, dp: 2 },
+    { c: 'PHP', u: 1, dp: 2 }
+  ];
+
+  /* ---- 상태 -------------------------------------------------------------- */
+  var S = {
+    lang: 'ko', city: 'seoul', cur: 'JPY', amt: '100000',
+    per: null, at: 0, src: '', upd: '',
+    wx: {}, wxBusy: {}, wxFail: {}, rateFail: false,
+    sheet: null, busy: false
+  };
+
+  /* ---- 도구 -------------------------------------------------------------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function t(key, vars) {
+    var row = TXT[key];
+    var s = row ? (row[S.lang] || row.en || row.ko) : key;
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(vars[k]);
+    return s;
+  }
+  function cn(city) { return (city.n[S.lang] || city.n.en || city.n.ko); }
+  function condOf(code) { return COND[wmo(code)] || COND.cloudy; }
+  function nf(v, dp) {
+    var n = Number(v);
+    if (!isFinite(n)) return '-';
+    return n.toLocaleString('en-US', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 });
+  }
+  function krw(v, dp) { return nf(v, dp == null ? 0 : dp) + (S.lang === 'ko' ? '원' : ' KRW'); }
+  function hm(ts) {
+    var d = ts ? new Date(ts) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function get(url, ms) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 12000) : null;
+    var opt = ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' };
+    return fetch(url, opt).then(function (r) {
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
+  function cacheRead() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null') || {}; } catch (e) { return {}; }
+  }
+  function cacheWrite(patch) {
+    try {
+      var c = cacheRead();
+      for (var k in patch) c[k] = patch[k];
+      localStorage.setItem(CACHE_KEY, JSON.stringify(c));
+    } catch (e) { /* private mode */ }
+  }
+  function siteLang() {
+    var l = String(document.documentElement.getAttribute('lang') || 'ko').toLowerCase();
+    if (l.indexOf('zh-tw') === 0 || l.indexOf('zh-hant') === 0) return 'zh-TW';
+    if (l.indexOf('zh') === 0) return 'zh';
+    var b = l.split('-')[0];
+    return LANGS.indexOf(b) >= 0 ? b : 'ko';
+  }
+
+  /* ---- 환율 -------------------------------------------------------------- */
+  function applyRates(per, src, upd, at) {
+    if (!per || !Number(per.USD)) return false;
+    S.per = per; S.src = src || ''; S.upd = upd || ''; S.at = at || Date.now(); S.rateFail = false;
+    return true;
+  }
+  function loadRates(force) {
+    var now = Date.now();
+    if (!force && S.per && now - S.at < 10 * 60 * 1000) return;
+    if (!force) {
+      var c = cacheRead();
+      if (c.rates && c.rates.per && now - (c.rates.at || 0) < CACHE_MS) {
+        applyRates(c.rates.per, c.rates.src, c.rates.upd, c.rates.at);
+      }
+    }
+    get(RATE_URL, 12000).then(function (d) {
+      if (!d || !d.krw_per) throw new Error('no-rates');
+      if (applyRates(d.krw_per, d.source || 'genie-api', d.updated || '', Date.now())) {
+        cacheWrite({ rates: { per: d.krw_per, src: d.source || 'genie-api', upd: d.updated || '', at: Date.now() } });
+        paintRates(); paintHome();
+      }
+    }).catch(function () {
+      /* 워커가 없거나 막히면 공개 환율 API로 */
+      get(RATE_BACKUP, 12000).then(function (d) {
+        if (!d || !d.rates) throw new Error('no-backup');
+        var per = {};
+        for (var k in d.rates) {
+          var r = Number(d.rates[k]);
+          if (r > 0) per[k] = 1 / r;
+        }
+        if (applyRates(per, 'open.er-api.com', d.time_last_update_utc || '', Date.now())) {
+          cacheWrite({ rates: { per: per, src: 'open.er-api.com', upd: d.time_last_update_utc || '', at: Date.now() } });
+          paintRates(); paintHome();
+        }
+      }).catch(function () {
+        if (!S.per) { S.rateFail = true; paintRates(); paintHome(); }
+      });
+    });
+  }
+
+  /* ---- 날씨 -------------------------------------------------------------- */
+  function cityById(id) {
+    for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id === id) return CITIES[i];
+    return CITIES[0];
+  }
+  function loadWx(id, force) {
+    var city = cityById(id);
+    var now = Date.now();
+    if (!force && S.wx[id] && now - S.wx[id].at < WX_MS) { paintWx(); return; }
+    if (!force) {
+      var c = cacheRead();
+      if (c.wx && c.wx[id] && now - (c.wx[id].at || 0) < WX_MS) {
+        S.wx[id] = c.wx[id];
+        paintWx(); paintHome();
+        return;
+      }
+    }
+    if (S.wxBusy[id]) return;
+    S.wxBusy[id] = true; S.wxFail[id] = false;
+    paintWx(); paintHome();
+    var u = WX_URL + '?latitude=' + city.lat + '&longitude=' + city.lon +
+      '&current=temperature_2m,weather_code' +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+      '&timezone=auto&forecast_days=4';
+    get(u, 12000).then(function (j) {
+      var cur = j && j.current, dl = j && j.daily;
+      if (!cur || cur.temperature_2m == null) throw new Error('wx');
+      var days = [];
+      if (dl && dl.time && dl.time.length) {
+        for (var i = 0; i < dl.time.length; i++) {
+          days.push({
+            d: dl.time[i],
+            c: (dl.weather_code && dl.weather_code[i] != null) ? dl.weather_code[i] : 3,
+            max: (dl.temperature_2m_max ? dl.temperature_2m_max[i] : null),
+            min: (dl.temperature_2m_min ? dl.temperature_2m_min[i] : null),
+            p: (dl.precipitation_probability_max ? dl.precipitation_probability_max[i] : null)
+          });
+        }
+      }
+      var rec = { at: Date.now(), t: cur.temperature_2m, c: cur.weather_code, days: days };
+      S.wx[id] = rec;
+      delete S.wxBusy[id];
+      cacheWrite({ wx: (function () { var o = (cacheRead().wx) || {}; o[id] = rec; return o; })() });
+      paintWx(); paintHome();
+    }).catch(function () {
+      delete S.wxBusy[id];
+      S.wxFail[id] = true;
+      paintWx(); paintHome();
+    });
+  }
+
+  /* ---- 홈 요약 카드 ------------------------------------------------------ */
+  function homeHTML() {
+    var city = cityById(S.city);
+    var rec = S.wx[S.city];
+    var cnd = rec ? condOf(rec.c) : null;
+    var wx;
+    if (rec) {
+      wx = '<i class="wfx-i" aria-hidden="true">' + cnd.ic + '</i>' +
+        '<b>' + esc(cn(city)) + '</b> <em>' + Math.round(rec.t) + '°</em>' +
+        '<small>' + esc(cnd[S.lang] || cnd.en) + '</small>';
+    } else if (S.wxBusy[S.city] || !S.wxFail[S.city]) {
+      wx = '<i class="wfx-i" aria-hidden="true">🌤️</i><b>' + esc(cn(city)) + '</b><small>' + esc(t('loading')) + '</small>';
+    } else {
+      wx = '<i class="wfx-i" aria-hidden="true">🌤️</i><b>' + esc(cn(city)) + '</b><small>' + esc(t('fail')) + '</small>';
+    }
+    var fx;
+    if (S.per && Number(S.per.USD)) {
+      var usd = Number(S.per.USD), jpy = Number(S.per.JPY), eur = Number(S.per.EUR);
+      fx = '<i class="wfx-i" aria-hidden="true">💱</i><span><b>$1</b> ' + krw(usd, 0) +
+        (jpy ? ' <span class="wfx-dot">·</span> <b>¥100</b> ' + krw(jpy * 100, 0) : '') +
+        (eur ? ' <span class="wfx-dot">·</span> <b>€1</b> ' + krw(eur, 0) : '') + '</span>';
+    } else {
+      fx = '<i class="wfx-i" aria-hidden="true">💱</i><span>' + esc(S.rateFail ? t('fail') : t('loading')) + '</span>';
+    }
+    return '<button type="button" class="wfx-card" data-wfx-open aria-haspopup="dialog" ' +
+      'aria-label="' + esc(t('home')) + '">' +
+      '<span class="wfx-c-wx">' + wx + '</span>' +
+      '<span class="wfx-c-sep" aria-hidden="true"></span>' +
+      '<span class="wfx-c-fx">' + fx + '</span>' +
+      '<span class="wfx-c-go">' + esc(t('calc')) + '<i aria-hidden="true">›</i></span>' +
+      '</button>';
+  }
+  function paintHome() {
+    var hosts = document.querySelectorAll('#wfx-home, #wfx-home-m');
+    if (!hosts.length) return;
+    var html = homeHTML();
+    var sig = [S.lang, S.city, S.per ? Math.round(Number(S.per.USD) * 100) : 0,
+      S.wx[S.city] ? Math.round(S.wx[S.city].t * 10) + ':' + S.wx[S.city].c : (S.wxFail[S.city] ? 'f' : 'l'),
+      S.rateFail ? 'rf' : 'r'].join('|');
+    for (var i = 0; i < hosts.length; i++) {
+      var h = hosts[i];
+      /* 이미 같은 내용이면 다시 쓰지 않는다 — MutationObserver 로 인한 무한 반복 방지 */
+      if (h.getAttribute('data-wfx-sig') === sig && h.firstChild) continue;
+      h.innerHTML = html;
+      h.setAttribute('data-wfx-sig', sig);
+    }
+  }
+
+  /* ---- 시트 -------------------------------------------------------------- */
+  function ensureSheet() {
+    if (S.sheet) return S.sheet;
+    var wrap = document.createElement('div');
+    wrap.className = 'wfx-mod';
+    wrap.id = 'weather-fx';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.setAttribute('aria-labelledby', 'wfxTitle');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.hidden = true;
+    wrap.innerHTML =
+      '<div class="wfx-dim" data-wfx-close></div>' +
+      '<div class="wfx-panel">' +
+        '<header class="wfx-hd">' +
+          '<div><b id="wfxTitle">' + esc(t('title')) + '</b><small id="wfxSub">' + esc(t('sub')) + '</small></div>' +
+          '<button type="button" class="wfx-x" data-wfx-close aria-label="' + esc(t('close')) + '">✕</button>' +
+        '</header>' +
+        '<div class="wfx-body">' +
+          '<section class="wfx-sec wfx-sec-wx">' +
+            '<div class="wfx-cities" id="wfxCities" role="tablist" aria-label="' + esc(t('city')) + '"></div>' +
+            '<div class="wfx-now" id="wfxNow"></div>' +
+            '<div class="wfx-days" id="wfxDays"></div>' +
+          '</section>' +
+          '<section class="wfx-sec wfx-sec-fx">' +
+            '<div class="wfx-fxh"><h4 id="wfxFxH">' + esc(t('fx')) + '</h4><span id="wfxFxAt"></span></div>' +
+            '<div class="wfx-grid" id="wfxRates" role="list"></div>' +
+            '<h4 class="wfx-calch" id="wfxCalcH">' + esc(t('calc')) + '</h4>' +
+            '<div class="wfx-calc">' +
+              '<input class="wfx-in" id="wfxAmt" type="text" inputmode="decimal" autocomplete="off" ' +
+                'aria-label="' + esc(t('amount')) + '" value="' + esc(S.amt) + '">' +
+              '<select class="wfx-sel" id="wfxCur" aria-label="' + esc(t('unit')) + '"></select>' +
+            '</div>' +
+            '<div class="wfx-res" id="wfxRes" aria-live="polite"></div>' +
+            '<p class="wfx-note" id="wfxNote">' + esc(t('note')) + '</p>' +
+          '</section>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    S.sheet = wrap;
+
+    var sel = $('#wfxCur', wrap);
+    sel.innerHTML = CURS.map(function (x) {
+      return '<option value="' + x.c + '">' + x.c + '</option>';
+    }).join('');
+    sel.value = S.cur;
+
+    wrap.addEventListener('click', function (e) {
+      var closer = e.target.closest ? e.target.closest('[data-wfx-close]') : null;
+      if (closer) { close(); return; }
+      var cityBtn = e.target.closest ? e.target.closest('[data-wfx-city]') : null;
+      if (cityBtn) {
+        S.city = cityBtn.getAttribute('data-wfx-city');
+        loadWx(S.city);
+        paintCities(); paintWx();
+        return;
+      }
+      var rateBtn = e.target.closest ? e.target.closest('[data-wfx-cur]') : null;
+      if (rateBtn) {
+        S.cur = rateBtn.getAttribute('data-wfx-cur');
+        var row = null;
+        for (var i = 0; i < CURS.length; i++) if (CURS[i].c === S.cur) row = CURS[i];
+        S.amt = String(row ? row.u : 1);
+        var amtEl = $('#wfxAmt', wrap);
+        if (amtEl) amtEl.value = S.amt;
+        if (sel) sel.value = S.cur;
+        paintResult();
+      }
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+    });
+    $('#wfxAmt', wrap).addEventListener('input', function (e) {
+      S.amt = e.target.value;
+      if (resTimer) clearTimeout(resTimer);
+      resTimer = setTimeout(paintResult, 120);
+    });
+    sel.addEventListener('change', function (e) {
+      S.cur = e.target.value;
+      paintResult();
+    });
+    return wrap;
+  }
+  var resTimer = null;
+
+  function paintCities() {
+    var box = S.sheet && $('#wfxCities', S.sheet);
+    if (!box) return;
+    box.innerHTML = CITIES.map(function (c) {
+      var on = c.id === S.city;
+      return '<button type="button" class="wfx-city' + (on ? ' on' : '') + '" role="tab" ' +
+        'aria-selected="' + (on ? 'true' : 'false') + '" data-wfx-city="' + c.id + '">' +
+        esc(cn(c)) + '</button>';
+    }).join('');
+  }
+
+  function paintWx() {
+    if (!S.sheet) return;
+    var nowBox = $('#wfxNow', S.sheet);
+    var dayBox = $('#wfxDays', S.sheet);
+    if (!nowBox || !dayBox) return;
+    var city = cityById(S.city);
+    var rec = S.wx[S.city];
+
+    if (rec) {
+      var cnd = condOf(rec.c);
+      var d0 = rec.days && rec.days[0] ? rec.days[0] : null;
+      nowBox.innerHTML =
+        '<div class="wfx-big"><i aria-hidden="true">' + cnd.ic + '</i><b>' + Math.round(rec.t) + '°</b></div>' +
+        '<div class="wfx-nowtx"><b>' + esc(cn(city)) + '</b><span>' + esc(cnd[S.lang] || cnd.en) + '</span>' +
+        (d0 && d0.max != null
+          ? '<small>' + esc(t('maxmin', { a: Math.round(d0.max), b: Math.round(d0.min) })) +
+            (d0.p != null ? ' · ' + esc(t('rain', { p: Math.round(d0.p) })) : '') + '</small>'
+          : '') +
+        '</div>';
+      var wk = [];
+      if (rec.days && rec.days.length) {
+        rec.days.slice(0, 4).forEach(function (d, i) {
+          var c2 = condOf(d.c);
+          var dt = new Date(String(d.d) + 'T00:00:00');
+          var label = i === 0 ? t('today')
+            : (isNaN(dt.getTime()) ? '' : dt.toLocaleDateString(localeOf(), { weekday: 'short' }));
+          wk.push('<div class="wfx-day"><b>' + esc(label) + '</b><i aria-hidden="true">' + c2.ic + '</i>' +
+            '<span>' + (d.max != null ? Math.round(d.max) + '°' : '-') + '</span>' +
+            '<small>' + (d.min != null ? Math.round(d.min) + '°' : '-') + '</small></div>');
+        });
+      }
+      dayBox.innerHTML = wk.join('');
+      dayBox.hidden = !wk.length;
+    } else if (S.wxBusy[S.city] || !S.wxFail[S.city]) {
+      nowBox.innerHTML = '<div class="wfx-nowtx"><b>' + esc(cn(city)) + '</b><span>' + esc(t('loading')) + '</span></div>';
+      dayBox.innerHTML = ''; dayBox.hidden = true;
+    } else {
+      nowBox.innerHTML = '<div class="wfx-nowtx"><b>' + esc(cn(city)) + '</b><span>' + esc(t('fail')) + '</span>' +
+        '<button type="button" class="wfx-retry" data-wfx-city="' + S.city + '">' + esc(t('retry')) + '</button></div>';
+      dayBox.innerHTML = ''; dayBox.hidden = true;
+    }
+  }
+  function localeOf() {
+    var m = { ko: 'ko-KR', en: 'en-US', zh: 'zh-CN', 'zh-TW': 'zh-TW', ja: 'ja-JP', ru: 'ru-RU', es: 'es-ES', vi: 'vi-VN', th: 'th-TH', id: 'id-ID', fr: 'fr-FR', ar: 'ar-SA', hi: 'hi-IN' };
+    return m[S.lang] || 'en-US';
+  }
+
+  function paintRates() {
+    if (!S.sheet) return;
+    var box = $('#wfxRates', S.sheet), at = $('#wfxFxAt', S.sheet);
+    if (!box) return;
+    if (!S.per || !Number(S.per.USD)) {
+      box.innerHTML = '<p class="wfx-fail">' + esc(S.rateFail ? t('fail') : t('loading')) +
+        (S.rateFail ? ' <button type="button" class="wfx-retry" data-wfx-retry="1">' + esc(t('retry')) + '</button>' : '') + '</p>';
+      if (at) at.textContent = '';
+      return;
+    }
+    box.innerHTML = CURS.map(function (x) {
+      var v = Number(S.per[x.c]) * x.u;
+      return '<button type="button" class="wfx-rc" role="listitem" data-wfx-cur="' + x.c + '">' +
+        '<span>' + (x.u === 1 ? '1' : String(x.u)) + ' ' + x.c + '</span><b>' + krw(v, x.dp) + '</b></button>';
+    }).join('');
+    if (at) at.textContent = t('base') + ' ' + hm(S.at);
+  }
+
+  function paintResult() {
+    if (!S.sheet) return;
+    var box = $('#wfxRes', S.sheet);
+    if (!box) return;
+    var amt = Number(String(S.amt).replace(/[^0-9.\-]/g, ''));
+    var row = null;
+    for (var i = 0; i < CURS.length; i++) if (CURS[i].c === S.cur) row = CURS[i];
+    if (!row || !S.per || !Number(S.per[row.c]) || !isFinite(amt) || amt <= 0) {
+      box.innerHTML = '<p class="wfx-hint">' + esc(t('amount')) + ' · ' + esc(S.cur) + '</p>';
+      return;
+    }
+    var per = Number(S.per[row.c]);           /* 원 / 1단위 */
+    var krwSide = amt * per;
+    var fdp = krwSide >= 1000 ? 0 : 2;
+    var unitSide = amt / per;
+    var udp = unitSide >= 100 ? 0 : 2;
+    box.innerHTML =
+      '<div class="wfx-res-row"><span>' + esc(S.cur) + ' → ' + esc(S.lang === 'ko' ? '원' : 'KRW') + '</span>' +
+      '<b>' + krw(krwSide, fdp) + '</b></div>' +
+      '<div class="wfx-res-row"><span>' + esc(S.lang === 'ko' ? '원' : 'KRW') + ' → ' + esc(S.cur) + '</span>' +
+      '<b>' + nf(unitSide, udp) + ' ' + esc(S.cur) + '</b></div>';
+  }
+
+  function paintTexts() {
+    if (!S.sheet) return;
+    var T = function (sel, txt) { var el = $(sel, S.sheet); if (el) el.textContent = txt; };
+    T('#wfxTitle', t('title'));
+    T('#wfxSub', t('sub'));
+    T('#wfxFxH', t('fx'));
+    T('#wfxCalcH', t('calc'));
+    T('#wfxNote', t('note'));
+    var x = $('.wfx-x', S.sheet);
+    if (x) x.setAttribute('aria-label', t('close'));
+    var amtEl = $('#wfxAmt', S.sheet);
+    if (amtEl) amtEl.setAttribute('aria-label', t('amount'));
+    var cities = $('#wfxCities', S.sheet);
+    if (cities) cities.setAttribute('aria-label', t('city'));
+  }
+
+  function paint() {
+    if (!S.sheet) return;
+    paintTexts();
+    paintCities();
+    paintWx();
+    paintRates();
+    paintResult();
+    paintHome();
+  }
+
+  /* ---- 열기 / 닫기 ------------------------------------------------------- */
+  var scrollPrev = '';
+  function open() {
+    ensureSheet();
+    loadRates(false);
+    loadWx(S.city, false);
+    paint();
+    S.sheet.hidden = false;
+    S.sheet.setAttribute('aria-hidden', 'false');
+    scrollPrev = (document.body.style.overflow === 'hidden') ? '' : document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { S.sheet.classList.add('on'); });
+    var x = $('.wfx-x', S.sheet);
+    if (x) { try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); } }
+  }
+  function close() {
+    if (!S.sheet) return;
+    S.sheet.classList.remove('on');
+    S.sheet.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = scrollPrev || '';
+    setTimeout(function () { if (!S.sheet.classList.contains('on')) S.sheet.hidden = true; }, 200);
+  }
+
+  /* ---- 이벤트 ------------------------------------------------------------ */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-wfx-open]') : null;
+    if (el) {
+      e.preventDefault();
+      var drawer = document.querySelector('.mtmn-drawer.on, .mmmn-drawer.on');
+      if (drawer) {
+        var x = drawer.querySelector('.mtmn-x, .mmmn-x');
+        if (x) x.click();
+        setTimeout(open, 200);
+      } else {
+        open();
+      }
+      return;
+    }
+    var rt = e.target.closest ? e.target.closest('[data-wfx-retry]') : null;
+    if (rt) { e.preventDefault(); loadRates(true); loadWx(S.city, true); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && S.sheet && !S.sheet.hidden) close();
+  });
+
+  /* 홈 카드가 다시 그려지는 화면(SPA 뷰 전환)에서도 살아 있게 */
+  var frame = 0;
+  function rescan() {
+    if (frame) return;
+    frame = requestAnimationFrame(function () {
+      frame = 0;
+      paintHome();
+    });
+  }
+
+  function boot() {
+    S.lang = siteLang();
+    ensureSheet();
+    paint();
+    if (location.hash === '#weather-fx') open();
+
+    try {
+      new MutationObserver(function () {
+        var l = siteLang();
+        if (l !== S.lang) { S.lang = l; paint(); return; }
+        rescan();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'], subtree: false });
+    } catch (e) { /* older browsers */ }
+    try {
+      new MutationObserver(rescan).observe(document.body, { childList: true, subtree: true });
+    } catch (e) { /* older browsers */ }
+
+    loadRates(false);
+    loadWx(S.city, false);
+  }
+
+  window.WFX = {
+    v: '20261209a',
+    open: open, close: close,
+    refresh: function () { loadRates(true); loadWx(S.city, true); },
+    rates: function () { return S.per; },
+    weather: function (id) { return S.wx[id || S.city]; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<!-- ===== /WFX ===== -->
 <div data-mt-origin="MTA-ORIGIN-20261209-62B21139" hidden aria-hidden="true"></div>
 </body>
 </html>
