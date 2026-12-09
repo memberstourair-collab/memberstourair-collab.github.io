@@ -7295,7 +7295,9 @@ var GENIE_AI_CONFIG = {
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toast._tm);
-    toast._tm = setTimeout(function () { el.classList.remove('show'); }, 2600);
+    /* 긴 안내(서버 저장 결과 등)는 읽을 시간을 더 줍니다 */
+    var ms = String(msg == null ? '' : msg).length > 40 ? 4600 : 2600;
+    toast._tm = setTimeout(function () { el.classList.remove('show'); }, ms);
   }
   function save() {
     try {
