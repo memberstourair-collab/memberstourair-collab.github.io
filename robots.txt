@@ -5,6 +5,8 @@
 # Search engines may index this site.
 # AI-training and bulk-collection robots are not permitted. See /rights.html
 
+Sitemap: https://memberstourkorea.com/sitemap.xml
+
 # ---- search engines: allowed ----
 User-agent: Googlebot
 Allow: /
