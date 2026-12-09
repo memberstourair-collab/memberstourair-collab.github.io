@@ -21,7 +21,7 @@
    =========================================================================== */
 (function () {
   'use strict';
-  var V = '20261209a';
+  var V = '20261209b';
   if (window.RELAYCHAT && window.RELAYCHAT.v === V) return;
 
   /* ------------------------------------------------------------ languages */
@@ -489,6 +489,9 @@
     '.rl-partner-cta div{flex:1;min-width:0}',
     '.rl-partner-cta b{display:block;font-size:14px}',
     '.rl-partner-cta small{display:block;font-size:11.5px;color:#3D7A72;margin-top:2px;line-height:1.4}',
+    '.rl-partner-cta:hover{border-color:#8CCFC4}',
+    /* 파트너 화면 본문(.pmain) 안에 들어갈 때는 카드 사이 간격(gap)이 이미 있어 바깥 여백을 없앱니다 */
+    '.pmain>.rl-partner-cta{margin:0}',
     '.rl-foot{color:#7C8AA0;font-size:11.5px;margin-top:18px;line-height:1.5}',
 
     /* ---------------- chat overlay ---------------- */
@@ -576,6 +579,7 @@
     if (!syncLang()) return;
     if (overlay) { overlay.innerHTML = chatHTML(); bindChat(); renderMsgs(false); }
     rerenderLanding();
+    decoratePartner();          /* #partner 바로가기 문구도 현재 언어로 */
   }
   try {
     new MutationObserver(onSiteLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
@@ -1090,17 +1094,33 @@
     } else fin();
   }
 
-  /* #partner 화면 위에 '안심 중계 채팅' 바로가기 한 줄 (다시 그려져도 한 번만) */
+  /* #partner 화면 위에 '안심 중계 채팅' 바로가기 한 줄
+     · 코드 입력 전 잠금 화면에는 띄우지 않고, 열린 파트너 화면의 본문 첫머리에만 둡니다.
+     · 이 화면에서는 mount() 가 돌지 않으므로 스타일시트를 여기서 직접 넣습니다
+       (예전에는 #relay 를 거치지 않고 #partner 로 바로 들어오면 CSS 가 없어
+        안내 문구가 스타일 없이 날것으로 노출됐습니다). */
+  function partnerCtaHtml() {
+    return '<span class="ic">💬</span><div><b>' + esc(t('brand')) + '</b><small>' + esc(t('cta.partner')) + '</small></div><span aria-hidden="true">›</span>';
+  }
   function decoratePartner() {
     var host = document.getElementById('view-partner');
     if (!host || host.hidden || !host.firstElementChild) return;
-    if (host.querySelector('.rl-partner-cta')) return;
-    var a = document.createElement('a');
-    a.className = 'rl-partner-cta';
-    a.href = '#relay';
-    a.setAttribute('data-relay-cta', '1');
-    a.innerHTML = '<span class="ic">💬</span><div><b>' + t('brand') + '</b><small>' + t('cta.partner') + '</small></div><span>›</span>';
-    host.insertBefore(a, host.firstChild);
+    var a = host.querySelector('.rl-partner-cta');
+    if (host.querySelector('.pgate')) { if (a && a.parentNode) a.parentNode.removeChild(a); return; }
+    injectCSS();
+    syncLang();                 /* 사이트 언어 버튼을 따라갑니다 */
+    if (!a) {
+      a = document.createElement('a');
+      a.className = 'rl-partner-cta';
+      a.href = '#relay';
+      a.setAttribute('data-relay-cta', '1');
+    }
+    if (a.getAttribute('data-lang') !== LANG || !a.firstChild) {
+      a.innerHTML = partnerCtaHtml();
+      a.setAttribute('data-lang', LANG);
+    }
+    var main = host.querySelector('.pwrap .pmain') || host;
+    if (a.parentNode !== main || main.firstElementChild !== a) main.insertBefore(a, main.firstElementChild);
   }
   try {
     var pv = document.getElementById('view-partner');
