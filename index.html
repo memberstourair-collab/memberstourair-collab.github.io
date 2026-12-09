@@ -5784,6 +5784,14 @@ html[dir="rtl"] .mtg-card:hover .mtg-go i{transform:scaleX(-1) translateX(2px)}
 .bhn-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--muted);
   word-break:keep-all;overflow-wrap:anywhere}
 html[dir="rtl"] .bhn-ok{text-align:right}
+/* 홈·견적·항공 상단의 보훈 슬림 배너 */
+.lvh-promo.bhn-promo{background:radial-gradient(520px 180px at 92% -30%,rgba(197,155,39,.55),transparent 70%),
+  linear-gradient(105deg,#3B2A05 0%,#5A4310 46%,#8A6A15 78%,#B08A20 100%);color:#FFF9EC;
+  box-shadow:0 14px 30px -18px rgba(90,67,16,.85)}
+.bhn-promo .lvh-promo-ic{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22)}
+.bhn-promo .lvh-promo-tx b{color:#FFFFFF}
+.bhn-promo .lvh-promo-tx small{color:#F3E3B8}
+.bhn-promo .lvh-promo-go{background:#FFF9EC;color:#5A4310}
 
 /* ===== WFX — 실시간 날씨 · 환율 (2026-12-09) ===== */
 /* ===== 실시간 날씨 · 환율 (WFX) — 2026-12-09 ================================
@@ -6097,6 +6105,18 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
       <small data-i18n="living.banner.sub">한국에 사는 외국인·다문화 가정을 위한 8가지 생활 서비스 · 주거·통신·교육·쇼핑·의료·문화·일자리·창업</small>
     </span>
     <span class="lvh-promo-go" data-i18n="living.banner.cta">생활관 열기</span>
+  </a>
+</div>
+
+<!-- 🎖️ 국가유공자·보훈 우대 — 홈·맞춤 견적·항공 화면 상단 슬림 배너 (2026-12-09) -->
+<div class="lvh-promo-wrap" id="bohunBarWrap">
+  <a class="lvh-promo bhn-promo" href="#bohun" data-act="tab" data-tab="bohun">
+    <span class="lvh-promo-ic" aria-hidden="true">🎖️</span>
+    <span class="lvh-promo-tx">
+      <b data-i18n="bohun.title">국가유공자 · 보훈대상자 우대 안내</b>
+      <small data-i18n="bohun.promoSub">항공·철도·공항 우대 · 보훈단체 맞춤</small>
+    </span>
+    <span class="lvh-promo-go" data-i18n="bohun.cta">보훈 우대 상담하기</span>
   </a>
 </div>
 
@@ -7622,6 +7642,9 @@ var GENIE_AI_CONFIG = {
     /* 🏠 생활관 배너는 홈(국내) 탭에서만 */
     var lbw = $('#livingBarWrap');
     if (lbw) lbw.hidden = state.tab !== 'tours';
+    /* 🎖️ 보훈 배너는 홈·맞춤 견적·항공에서 */
+    var bbw = $('#bohunBarWrap');
+    if (bbw) bbw.hidden = ['tours', 'quote', 'flights'].indexOf(state.tab) < 0;
     renderAuthButton();
     renderFooter();
   }
