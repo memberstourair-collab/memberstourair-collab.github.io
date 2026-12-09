@@ -11502,7 +11502,7 @@ var GENIE_AI_CONFIG = {
   function pRemoteTour(r) {
     var nights = Number(r.nights) || 0;
     return {
-      id: 'sb-' + (r.id || r.code), code: r.code, partner: true, remote: true,
+      id: 'sb-' + (r.id || r.code), code: r.code, partner: true, remote: true, db: true,
       title: r.title_ko || '', region: r.region || 'seoul', regionLabel: pRegionLabel(r.region || 'seoul'),
       nights: nights, days: Number(r.days) || (nights + 1),
       cat: pCatOfNights(nights),
