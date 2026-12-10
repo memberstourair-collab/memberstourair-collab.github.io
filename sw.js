@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v6';   /* 2026-12-10 쥬얼리 브랜드 표기 변경(멤버스 골드) · 자산 캐시 갱신 */
+var CACHE = 'mta-pwa-v7';   /* 2026-12-11 아프리카 폴더를 해외 안으로 접음 · 상단 폴더·메뉴 정리 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {

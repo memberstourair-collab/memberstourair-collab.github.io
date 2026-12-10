@@ -6242,10 +6242,7 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
       <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></span>
       <span class="ch-txt"><span class="ch-s" data-i18n="folder.overseas">해외</span></span>
     </button>
-    <button type="button" class="channel-item ch-folder" data-act="folder" data-folder="africa" data-tab="africa" data-tabs="africa" data-channel="africa">
-      <span class="ch-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg></span>
-      <span class="ch-txt"><span class="ch-s" data-i18n="folder.africa">아프리카</span></span>
-    </button>
+    <!-- 아프리카는 별도 폴더 없이 해외(#outbound) 안의 「아프리카 15」 필터로만 들어갑니다 (2026-12-11) -->
     <button type="button" class="channel-item ch-folder" data-act="folder" data-folder="flights" data-tab="flights" data-tabs="flights" data-channel="flights">
       <span class="ch-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.6a1.6 1.6 0 0 0-3.2 0v4.9l-8 5v2l8-2.6v5.4l-2.2 1.6V21l3.8-1.1 3.8 1.1v-1.7L13.2 18v-5.4z"/></svg></span>
       <span class="ch-txt"><span class="ch-s" data-i18n="folder.flights">항공</span></span>
@@ -6518,7 +6515,6 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
       <h4>여행 상품</h4>
       <a class="mtmn-i" href="#tours" data-mtmn-go="#tours"><span class="ic">🧳</span><span class="tx"><b>투어 상품 둘러보기</b><small>Tours · 한국 투어</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#outbound" data-mtmn-go="#outbound"><span class="ic">🌏</span><span class="tx"><b>해외여행</b><small>Overseas tours</small></span><span class="go">›</span></a>
-      <a class="mtmn-i" href="#africa" data-mtmn-go="#africa"><span class="ic">🌍</span><span class="tx"><b>아프리카 전문관</b><small>케이프타운 · 빅토리아 폴스 · 세렝게티 15종 (랜드 온리)</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#live" data-mtmn-go="#live"><span class="ic">📺</span><span class="tx"><b>여행 TV · 라이브</b><small>Travel TV &amp; Live</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#golf" data-mtmn-go="#golf"><span class="ic">⛳</span><span class="tx"><b>해외 골프</b><small>Golf</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#pilgrimage" data-mtmn-go="#pilgrimage"><span class="ic">✝️</span><span class="tx"><b>성지순례</b><small>Pilgrimage</small></span><span class="go">›</span></a>
@@ -7927,12 +7923,6 @@ var GENIE_AI_CONFIG = {
       b.classList.toggle('on', on);
       b.setAttribute('aria-current', on ? 'page' : 'false');
     });
-    /* 아프리카 폴더는 zone 으로 켜짐을 표시합니다 */
-    $$('#channelBar button[data-folder="africa"]').forEach(function (b) {
-      var on = state.tab === 'outbound' && state.ob.zone === 'africa';
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-current', on ? 'page' : 'false');
-    });
     $$('.bn-item').forEach(function (b) { b.setAttribute('aria-label', t('nav.' + b.getAttribute('data-tab'))); });
     $$('.lang-sheet button').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang') === state.lang);
@@ -8446,31 +8436,28 @@ var GENIE_AI_CONFIG = {
   function obRegions() {
     /* one list for the whole site: the chips, the partner form and the region
        form all read it, so a new country on sale appears everywhere at once */
-    var order = state.ob.zone === 'africa' ? AFRICA_REGIONS : OUTBOUND_REGIONS;
+    var order = OUTBOUND_REGIONS;
     var seen = {};
     (DATA.outbound || []).forEach(function (x) { if (x.region) seen[x.region] = 1; });
     var out = ['all'];
-    /* 2026-12-10 — 해외 파트 안에서는 아프리카 15종을 대륙 칩 하나(AFRICACONT)로 묶습니다.
-       나라별 칩은 #africa 전문관 안에서 그대로 씁니다 (같은 지역을 두 줄로 늘어놓지 않게). */
+    /* 아프리카 15종은 대륙 칩 하나(AFRICACONT)로 묶습니다 — 나라 칩을 따로 늘어놓지 않습니다.
+       전문관 폴더를 없애고 이 칩 하나가 아프리카로 들어가는 유일한 길입니다 (2026-12-11). */
     var afChip = false, afLive = afAfricaList().length > 0;
     order.forEach(function (r) {
-      if (state.ob.zone !== 'africa' && AFRICA_REGIONS.indexOf(r) >= 0) {
+      if (AFRICA_REGIONS.indexOf(r) >= 0) {
         if (!afChip && afLive) { out.push(AFRICACONT); afChip = true; }
         return;
       }
       if (seen[r]) out.push(r);
     });
-    if (state.ob.zone !== 'africa') {
-      Object.keys(seen).forEach(function (r) {
-        if (out.indexOf(r) < 0 && AFRICA_REGIONS.indexOf(r) < 0) out.push(r);
-      });
-    }
+    Object.keys(seen).forEach(function (r) {
+      if (out.indexOf(r) < 0 && AFRICA_REGIONS.indexOf(r) < 0) out.push(r);
+    });
     return out;
   }
   function obCount(r) {
     /* 나라 칩의 숫자는 지금 고른 여행 스타일 안에서 센다 */
     var list = (DATA.outbound || []).filter(function (x) {
-      if (state.ob.zone === 'africa' && !afIsAfrica(x)) return false;
       return state.ob.style === 'all' || obStylesOf(x).indexOf(state.ob.style) >= 0;
     });
     if (r === 'all') return list.length;
@@ -8511,7 +8498,6 @@ var GENIE_AI_CONFIG = {
   }
   function obStyleCount(s) {
     var list = (DATA.outbound || []).filter(function (x) {
-      if (state.ob.zone === 'africa' && !afIsAfrica(x)) return false;
       if (state.ob.region === AFRICACONT) return afIsAfrica(x);
       return state.ob.region === 'all' || x.region === state.ob.region;
     });
@@ -8717,7 +8703,7 @@ var GENIE_AI_CONFIG = {
 
   /* ==================================================================
      2026-12-10 · 아프리카 전문 라인업 (MTA-AF-*)
-     · #africa = 해외 채널을 zone='africa' 로 좁혀 보는 진입점
+     · #africa = 「해외」 채널 + 아프리카 대륙 칩 (전문관 폴더는 2026-12-11 해외 안으로 접음)
      · 모든 상품은 현지 랜드사 운용 · 국제선 항공료 불포함(랜드 온리)
      · 「공급·책임 안내」는 상품 상세에 항상 붙습니다
      ================================================================== */
@@ -8725,17 +8711,6 @@ var GENIE_AI_CONFIG = {
     return (DATA.outbound || []).filter(function (x) { return AFRICA_REGIONS.indexOf(x.region) >= 0; });
   }
   function afIsAfrica(x) { return !!x && AFRICA_REGIONS.indexOf(x.region) >= 0; }
-
-  function afZoneBand() {
-    var n = afAfricaList().length;
-    return '<div class="container af-band"><div class="af-band-in">' +
-      '<div class="af-band-t"><span class="af-band-k">' + esc(t('af.hero.kicker')) + '</span>' +
-      '<h2>' + esc(t('af.title')) + '</h2>' +
-      '<p>' + esc(t('af.sub')) + '</p></div>' +
-      '<div class="af-band-s"><b>' + n + '</b><span>' + esc(t('ob.africa.only')) + '</span></div>' +
-      '</div><p class="af-band-note">' + esc(t('af.note')) + '</p>' +
-      '<a class="af-band-back" href="#outbound">' + esc(t('af.back')) + '</a></div>';
-  }
 
   /* 공급 · 책임 안내 — 주최·기획이 아니라 알선·중개임을 상세에 항상 밝힙니다 */
   function afRespBlock(x) {
@@ -8788,7 +8763,6 @@ var GENIE_AI_CONFIG = {
 
   function viewOutbound() {
     var list = (DATA.outbound || []).filter(function (x) {
-      if (state.ob.zone === 'africa' && !afIsAfrica(x)) return false;
       if (state.ob.region === AFRICACONT) { if (!afIsAfrica(x)) return false; }
       else if (state.ob.region !== 'all' && x.region !== state.ob.region) return false;
       return state.ob.style === 'all' || obStylesOf(x).indexOf(state.ob.style) >= 0;
@@ -8819,16 +8793,15 @@ var GENIE_AI_CONFIG = {
       '<button type="button" class="btn btn-ghost btn-x" data-act="tab" data-tab="docs">' + ic.file + t('ob.hero.cta3') + '</button>' +
       '</div>' +
       '<div class="hero-stats">' +
-      '<div><b>' + (state.ob.zone === 'africa' ? afAfricaList().length : (DATA.outbound || []).length) + '</b><span>' + t('ob.hero.stat1') + '</span></div>' +
+      '<div><b>' + (DATA.outbound || []).length + '</b><span>' + t('ob.hero.stat1') + '</span></div>' +
       '<div><b>3</b><span>' + t('ob.hero.stat2') + '</span></div>' +
       '<div><b>' + LANGS.length + '</b><span>' + t('ob.hero.stat3') + '</span></div>' +
       '</div></div></div></div>' +
       foldSvcCard('abroad') +
-      (state.ob.zone === 'africa' ? '' : themeRail()) +
-      (state.ob.zone === 'africa' ? afZoneBand() : '') +
+      themeRail() +
       /* the band keeps its B2B call to action; its continent chips would be a
          second country filter under the ones this channel already has */
-      (state.ob.zone === 'africa' ? '' : rgBand(true)) +
+      rgBand(true) +
       '<div class="container" id="obList">' +
       '<div class="scope-tabs">' +
       '<button type="button" data-act="tab" data-tab="tours">' + ic.compass + t('scope.inbound') + '</button>' +
@@ -8843,11 +8816,11 @@ var GENIE_AI_CONFIG = {
       '<div class="ob-styles"><div class="ob-styles-h"><b>' + t('ob.style.label') + '</b><span>' + t('ob.style.sub') + '</span></div>' +
       '<div class="ob-chips">' + styleChips + '</div></div>' +
       '<p class="ob-demo">' + ic.info + '<span>' + t('ob.demo.note') + '</span></p>' +
-      /* 아프리카 대륙 칩을 고르면 전문관(#africa)으로 나라별 보기를 안내 (2026-12-10) */
+      /* 아프리카 대륙 칩을 고르면 15종이 모두 현지 랜드 상품임을 그 자리에서 밝힙니다 (2026-12-11) */
       (state.ob.region === AFRICACONT
         ? '<div class="ch-note" style="margin:0 0 14px"><span class="ic">' + ic.globe + '</span><div>' +
-          '<b>' + t('ob.africa.zone') + '</b><p>' + t('ob.africa.zoneLink') + '</p>' +
-          '<a class="btn btn-light" href="#africa">' + t('folder.africa') + ic.arrow + '</a></div></div>' : '') +
+          '<b>' + t('ob.africa.only') + '</b><p>' + t('af.sub') + '</p>' +
+          '<p style="margin-top:5px;font-size:11.5px;line-height:1.55;color:var(--muted)">' + t('af.note') + '</p></div></div>' : '') +
       (list.length ? '<div class="grid">' + list.map(tourCard).join('') + '</div>'
         : '<div class="empty">' + ic.globe + '<h3>' + t('ob.empty') + '</h3></div>') +
       '<div class="panel" style="margin-top:18px;display:flex;gap:12px;align-items:flex-start">' +
@@ -12483,7 +12456,7 @@ var GENIE_AI_CONFIG = {
   var OUTBOUND_REGIONS = ['japan', 'china', 'vietnam', 'thailand', 'taiwan', 'malaysia',
                           'philippines', 'europe', 'oceania', 'america', 'southafrica', 'namibia',
                           'zimbabwe', 'kenya', 'tanzania', 'madagascar', 'africa', 'other'];
-  /* 아프리카 전문관(#africa) — 해외 채널 안에서 이 지역들만 모아 봅니다 */
+  /* 아프리카 지역들 — #africa 로 들어오면 이 지역 상품만 (해외 채널 안의 「아프리카」 칩) */
   var AFRICA_REGIONS = ['southafrica', 'namibia', 'zimbabwe', 'kenya', 'tanzania', 'madagascar', 'africa'];
   /* 해외 파트 목록의 대륙 칩 — 나라 칩 대신 아프리카 15종을 한 번에 (2026-12-10) */
   var AFRICACONT = 'africacont';
@@ -16031,7 +16004,8 @@ var GENIE_AI_CONFIG = {
   function parseRoute() {
     var parts = hashNow().replace(/^#/, '').split('/').filter(function (p) { return p; });
     var head = parts[0] || '';
-    if (head === 'africa') return { tab: 'outbound', zone: 'africa' };
+    /* 옛 주소 #africa(외부 공유·즐겨찾기) — 이제 「해외」 안의 아프리카 필터로 들어옵니다 (2026-12-11) */
+    if (head === 'africa') return { tab: 'outbound', africa: true };
     if (head === 'bookings' && parts[1] === 'cancel') return { tab: 'bookings', modal: { kind: 'cancel', id: parts[2] || '' } };
     if (head === 'live' && parts[1] === 'watch' && parts[2]) return { tab: 'live', modal: { kind: 'live', id: decodeURIComponent(parts[2]) } };
     if (head === 'live' && parts[1] === 'submit') return { tab: 'live', modal: { kind: 'liveform', id: 'form' } };
@@ -16111,11 +16085,12 @@ var GENIE_AI_CONFIG = {
   }
   function applyRoute() {
     var r = parseRoute();
-    /* #africa 는 해외 채널을 아프리카로 좁혀 봅니다. 다른 진입(#outbound)은 다시 전체로 */
-    if (r.zone === 'africa') {
-      if (state.ob.zone !== 'africa') { state.ob.zone = 'africa'; state.ob.region = 'all'; }
-    } else if (r.tab === 'outbound' && hashNow().indexOf('#tour') !== 0) {
-      state.ob.zone = 'all';
+    /* #africa 는 「해외」 채널에 아프리카 대륙 칩을 자동으로 골라 둡니다 — 그 15종이 그대로 열립니다 (2026-12-11) */
+    if (r.africa) {
+      var afChanged = state.ob.region !== AFRICACONT || state.ob.style !== 'all';
+      state.ob.region = AFRICACONT;
+      state.ob.style = 'all';
+      if (afChanged && state.tab === 'outbound') $('#view-outbound').innerHTML = viewOutbound();
     }
     if (r.paytab) {
       var pyD = payInit();
@@ -17036,7 +17011,6 @@ var GENIE_AI_CONFIG = {
   function folderGo(el) {
     var f = el.getAttribute('data-folder');
     if (f === 'ground') { go('#transfers'); return; }
-    if (f === 'africa') { go('#africa'); return; }
     if (f === 'ai') { go('#ai'); return; }
     var tab = el.getAttribute('data-tab');
     if (tab) go('#' + tab);
