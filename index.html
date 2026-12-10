@@ -8819,8 +8819,7 @@ var GENIE_AI_CONFIG = {
       /* 아프리카 대륙 칩을 고르면 15종이 모두 현지 랜드 상품임을 그 자리에서 밝힙니다 (2026-12-11) */
       (state.ob.region === AFRICACONT
         ? '<div class="ch-note" style="margin:0 0 14px"><span class="ic">' + ic.globe + '</span><div>' +
-          '<b>' + t('ob.africa.only') + '</b><p>' + t('af.sub') + '</p>' +
-          '<p style="margin-top:5px;font-size:11.5px;line-height:1.55;color:var(--muted)">' + t('af.note') + '</p></div></div>' : '') +
+          '<b>' + t('ob.africa.only') + '</b><p>' + t('af.sub') + '</p></div></div>' : '') +
       (list.length ? '<div class="grid">' + list.map(tourCard).join('') + '</div>'
         : '<div class="empty">' + ic.globe + '<h3>' + t('ob.empty') + '</h3></div>') +
       '<div class="panel" style="margin-top:18px;display:flex;gap:12px;align-items:flex-start">' +
