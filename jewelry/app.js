@@ -5,7 +5,7 @@
   Unauthorized reproduction, distribution or automated collection is prohibited.
   https://memberstourkorea.com/rights.html
 */
-/* GOLD MEMBERS demo app — vanilla JS, no dependencies */
+/* MEMBERS GOLD demo app — vanilla JS, no dependencies */
 (function () {
   'use strict';
 
@@ -87,7 +87,7 @@
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === state.lang ? 'true' : 'false');
     });
     document.documentElement.lang = state.lang;
-    document.title = 'GOLD MEMBERS — ' + t('shop.title') + ' | GOLD MEMBERS ATELIER';
+    document.title = 'MEMBERS GOLD — ' + t('shop.title') + ' | MEMBERS GOLD ATELIER';
   }
 
   /* ---------- money ---------- */
@@ -768,7 +768,7 @@
     var p = state.detail;
     if (!p) return;
     var pr = priceOf(p);
-    $('#detailTitle').textContent = 'GOLD MEMBERS';
+    $('#detailTitle').textContent = 'MEMBERS GOLD';
     var colors = p.colors.map(function (c) {
       return '<button class="opt" type="button" data-dcolor="' + c + '" aria-pressed="' + (state.detailColor === c) + '">' +
         '<span class="sw ' + c + '"></span>' + colorName(c) + '</button>';
@@ -1011,7 +1011,7 @@
     var phone = $('#bulkPhone').value || '-';
     var memo = $('#bulkMemo').value || '-';
     var lines = [
-      '[GOLD MEMBERS B2B 발주서] (데모)',
+      '[MEMBERS GOLD B2B 발주서] (데모)',
       '상호: ' + biz + ' / 사업자번호: ' + no,
       '연락처: ' + phone,
       '상품: ' + pname(r.p) + ' (' + purityLabel(r.p) + ', ' + fmtG(r.p.weight) + 'g)',
@@ -1033,8 +1033,8 @@
     var no2 = 'B2B-' + Date.now().toString(36).toUpperCase().slice(-6);
     $('#printLayer').innerHTML =
       '<div class="sheet">' +
-      '<div class="phead"><div><h1>GOLD MEMBERS</h1>' +
-      '<div style="font-size:11px;letter-spacing:.18em;color:#8C6A33">WHOLESALE ORDER · GOLD MEMBERS ATELIER</div></div>' +
+      '<div class="phead"><div><h1>MEMBERS GOLD</h1>' +
+      '<div style="font-size:11px;letter-spacing:.18em;color:#8C6A33">WHOLESALE ORDER · MEMBERS GOLD ATELIER</div></div>' +
       '<div style="text-align:right;font-size:11px;line-height:1.7">발주번호 <b>' + no2 + '</b><br>' + today + '<br>데모 문서</div></div>' +
       '<table><tbody>' +
       '<tr><th style="width:120px">상호</th><td>' + biz + '</td><th style="width:110px">사업자번호</th><td>' + no + '</td></tr>' +
@@ -1045,7 +1045,7 @@
       '</tbody></table>' +
       '<div class="tot">합계 (VAT 별도): ' + fmt(r.unit * r.qty) + '</div>' +
       '<div style="font-size:12px;margin-top:8px">요청사항: ' + memo + '</div>' +
-      '<div class="note">본 발주서는 GOLD MEMBERS 데모 화면에서 생성된 예시 문서이며, 실제 주문·결제·출고가 이루어지지 않습니다. 표시 단가는 데모 금시세 기준입니다.<br>GOLD MEMBERS 골드멤버스 · Seoul Jongno · B2B Desk</div>' +
+      '<div class="note">본 발주서는 MEMBERS GOLD 데모 화면에서 생성된 예시 문서이며, 실제 주문·결제·출고가 이루어지지 않습니다. 표시 단가는 데모 금시세 기준입니다.<br>MEMBERS GOLD 멤버스 골드 · Seoul Jongno · B2B Desk</div>' +
       '</div>';
     window.print();
   }

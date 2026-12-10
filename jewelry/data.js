@@ -5,7 +5,7 @@
   Unauthorized reproduction, distribution or automated collection is prohibited.
   https://memberstourkorea.com/rights.html
 */
-/* GOLD MEMBERS — demo data: gold prices, products, i18n (KO/EN/JA/ZH/VI) */
+/* MEMBERS GOLD — demo data: gold prices, products, i18n (KO/EN/JA/ZH/VI) */
 
 const GOLD = {
   updated: '2026-11-29 17:32',
@@ -259,7 +259,7 @@ const CATS = ['all', 'gold24', 'k18', 'k14', 'couple', 'lab'];
 
 const I18N = {
   ko: {
-    'brand.tagline': '골드멤버스 · GOLD MEMBERS ATELIER',
+    'brand.tagline': '멤버스 골드 · MEMBERS GOLD ATELIER',
     'top.notice': '본 화면은 금 도소매(B2B·B2C) 자사몰 <b>데모</b>이며, 표시된 금시세·상품가·결제는 예시입니다.',
     'top.demo': 'DEMO',
     'nav.price': '금시세', 'nav.shop': '상품', 'nav.b2b': '도매(B2B)', 'nav.taxfree': 'Tax-Free', 'nav.showroom': '쇼룸·픽업', 'nav.about': '브랜드',
@@ -354,7 +354,7 @@ const I18N = {
     'common.close': '닫기', 'common.won': '원', 'common.people': '명'
   },
   en: {
-    'brand.tagline': 'GOLD MEMBERS ATELIER',
+    'brand.tagline': 'MEMBERS GOLD ATELIER',
     'top.notice': 'This page is a <b>demo</b> of a gold wholesale & retail store. All prices, rates and payments shown are examples.',
     'top.demo': 'DEMO',
     'nav.price': 'Gold price', 'nav.shop': 'Shop', 'nav.b2b': 'Wholesale', 'nav.taxfree': 'Tax-Free', 'nav.showroom': 'Showroom', 'nav.about': 'Brand',
@@ -449,7 +449,7 @@ const I18N = {
     'common.close': 'Close', 'common.won': 'KRW', 'common.people': 'people'
   },
   ja: {
-    'brand.tagline': 'GOLD MEMBERS ATELIER',
+    'brand.tagline': 'MEMBERS GOLD ATELIER',
     'top.notice': 'この画面は金の卸・小売（B2B・B2C）自社モールの<b>デモ</b>です。表示の金相場・価格・決済はすべて例です。',
     'top.demo': 'DEMO',
     'nav.price': '金相場', 'nav.shop': '商品', 'nav.b2b': '卸売(B2B)', 'nav.taxfree': '免税', 'nav.showroom': 'ショールーム', 'nav.about': 'ブランド',
@@ -544,7 +544,7 @@ const I18N = {
     'common.close': '閉じる', 'common.won': 'ウォン', 'common.people': '名'
   },
   zh: {
-    'brand.tagline': 'GOLD MEMBERS ATELIER',
+    'brand.tagline': 'MEMBERS GOLD ATELIER',
     'top.notice': '本页面为黄金批发·零售（B2B·B2C）自营商城<b>演示</b>，所示金价、商品价格与支付均为示例。',
     'top.demo': 'DEMO',
     'nav.price': '金价', 'nav.shop': '商品', 'nav.b2b': '批发(B2B)', 'nav.taxfree': '免税', 'nav.showroom': '展厅', 'nav.about': '品牌',
@@ -639,7 +639,7 @@ const I18N = {
     'common.close': '关闭', 'common.won': '韩元', 'common.people': '人'
   },
   vi: {
-    'brand.tagline': 'GOLD MEMBERS ATELIER',
+    'brand.tagline': 'MEMBERS GOLD ATELIER',
     'top.notice': 'Trang này là bản <b>demo</b> của cửa hàng vàng bán buôn & bán lẻ (B2B·B2C). Giá vàng, giá sản phẩm và thanh toán hiển thị chỉ là ví dụ.',
     'top.demo': 'DEMO',
     'nav.price': 'Giá vàng', 'nav.shop': 'Sản phẩm', 'nav.b2b': 'Bán buôn', 'nav.taxfree': 'Hoàn thuế', 'nav.showroom': 'Showroom', 'nav.about': 'Thương hiệu',

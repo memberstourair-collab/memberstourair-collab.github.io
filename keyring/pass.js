@@ -2664,7 +2664,7 @@
       '<div class="kp-card"><h2>🎒 준비물 체크 <em>' + kit.length + '개</em></h2>' + kitHTML + '</div>' +
 
       '<a class="kp-gold" href="' + TAXFREE + '" target="_blank" rel="noopener">' +
-      '<span class="coin">₩</span><span class="tx"><b>골드멤버스 · 외국인 Tax-Free</b>' +
+      '<span class="coin">₩</span><span class="tx"><b>멤버스 골드 · 외국인 Tax-Free</b>' +
       '<small>금 24K·18K·14K 매장 안내 · 출국장 환급</small></span><span class="arw">›</span></a>' +
 
       '<div class="kp-foot"><div class="code">PASS ' + passId(p) + (p.d ? ' · ' + esc(p.d) : '') + '</div>' +
