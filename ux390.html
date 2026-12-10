@@ -1,4 +1,19 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>390px 검증</title>
-<style>body{margin:0;background:#111;font-family:sans-serif}
-#frame{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}</style></head>
-<body><iframe id="frame" src="/#outbound"></iframe></body></html>
+<style>html,body{margin:0;background:#111}#frame{display:block;width:390px;height:844px;border:0;background:#fff;margin:0 auto}</style></head>
+<body><iframe id="frame" src="/"></iframe>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), f=document.getElementById('frame');
+  f.src=q.get('u')||'/';
+  f.addEventListener('load',function(){
+    setTimeout(function(){
+      try{
+        var w=f.contentWindow,d=f.contentDocument;
+        if(q.get('fn')&&typeof w[q.get('fn')]==='function'){ w[q.get('fn')].apply(null,JSON.parse(q.get('args')||'[]')); }
+        var s=q.get('sel'); if(s){ var el=d.querySelector(s); if(el) el.scrollIntoView({block:'center'}); }
+        var y=q.get('y'); if(y) w.scrollTo(0,Number(y));
+      }catch(e){}
+    },Number(q.get('wait')||1200));
+  });
+})();
+</script></body></html>
