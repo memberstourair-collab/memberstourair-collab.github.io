@@ -38,7 +38,9 @@ window.MKT_PRODUCTS = [
    "markets/mk01-b.webp",
    "markets/mk01-c.webp"
   ],
-  "galleryCaption": "2층 한복·개량한복·노리개 — 아이 한복과 폐백 용품까지"
+  "galleryCaption": "2층 한복·개량한복·노리개 — 아이 한복과 폐백 용품까지",
+  "res": true,
+  "supCountry": "대한민국"
  },
  {
   "id": "mk02",
@@ -76,7 +78,9 @@ window.MKT_PRODUCTS = [
    "markets/mk02-b.webp",
    "markets/mk02-c.webp"
   ],
-  "galleryCaption": "안경·카메라·주방용품 — 상가별로 전문점이 모여 있습니다"
+  "galleryCaption": "안경·카메라·주방용품 — 상가별로 전문점이 모여 있습니다",
+  "res": true,
+  "supCountry": "대한민국"
  },
  {
   "id": "mk03",
@@ -114,7 +118,9 @@ window.MKT_PRODUCTS = [
    "markets/mk03-b.webp",
    "markets/mk03-c.webp"
   ],
-  "galleryCaption": "평화시장 — 2,070개 점포의 의류 도매, 밤에 문을 여는 시장"
+  "galleryCaption": "평화시장 — 2,070개 점포의 의류 도매, 밤에 문을 여는 시장",
+  "res": true,
+  "supCountry": "대한민국"
  },
  {
   "id": "mk04",
@@ -152,7 +158,9 @@ window.MKT_PRODUCTS = [
    "markets/mk04-b.webp",
    "markets/mk04-c.webp"
   ],
-  "galleryCaption": "서촌 골목 — 작은 공방·카페·서점이 이어지는 동네"
+  "galleryCaption": "서촌 골목 — 작은 공방·카페·서점이 이어지는 동네",
+  "res": true,
+  "supCountry": "대한민국"
  },
  {
   "id": "mk05",
@@ -190,7 +198,9 @@ window.MKT_PRODUCTS = [
    "markets/mk05-b.webp",
    "markets/mk05-c.webp"
   ],
-  "galleryCaption": "참기름·들기름 즉석 착유 — 짜는 냄새부터 다른 기름"
+  "galleryCaption": "참기름·들기름 즉석 착유 — 짜는 냄새부터 다른 기름",
+  "res": true,
+  "supCountry": "대한민국"
  },
  {
   "id": "mk06",
@@ -228,7 +238,9 @@ window.MKT_PRODUCTS = [
    "markets/mk06-b.webp",
    "markets/mk06-c.webp"
   ],
-  "galleryCaption": "국제시장 잡화 — 가방·문구·주방기구·침구, 12개 동의 미로"
+  "galleryCaption": "국제시장 잡화 — 가방·문구·주방기구·침구, 12개 동의 미로",
+  "res": true,
+  "supCountry": "대한민국"
  },
  {
   "id": "mk07",
@@ -266,7 +278,9 @@ window.MKT_PRODUCTS = [
    "markets/mk07-b.webp",
    "markets/mk07-c.webp"
   ],
-  "galleryCaption": "남부시장 청년몰 — 젊은 가게들이 모인 2층 공간"
+  "galleryCaption": "남부시장 청년몰 — 젊은 가게들이 모인 2층 공간",
+  "res": true,
+  "supCountry": "대한민국"
  },
  {
   "id": "mk08",
@@ -304,7 +318,9 @@ window.MKT_PRODUCTS = [
    "markets/mk08-b.webp",
    "markets/mk08-c.webp"
   ],
-  "galleryCaption": "젓갈어시장골목 — 상인과 직거래로 고르는 젓갈"
+  "galleryCaption": "젓갈어시장골목 — 상인과 직거래로 고르는 젓갈",
+  "res": true,
+  "supCountry": "대한민국"
  }
 ];
 
