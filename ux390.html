@@ -10,7 +10,7 @@
       try{
         var w=f.contentWindow,d=f.contentDocument;
         if(q.get('fn')&&typeof w[q.get('fn')]==='function'){ w[q.get('fn')].apply(null,JSON.parse(q.get('args')||'[]')); }
-        var s=q.get('sel'); if(s){ var el=d.querySelector(s); if(el) el.scrollIntoView({block:'center'}); }
+        var s=q.get('sel'); if(s){ var el=d.querySelector(s); if(el) el.scrollIntoView({block:'center',inline:'center'}); }
         var y=q.get('y'); if(y) w.scrollTo(0,Number(y));
       }catch(e){}
     },Number(q.get('wait')||1200));
