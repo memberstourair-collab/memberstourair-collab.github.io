@@ -534,6 +534,66 @@ window.MKT_I18N = {
   "ar": "جولة سيرًا على الأقدام",
   "hi": "पैदल टूर"
  },
+ "ob.filter.seoul": {
+  "ko": "서울",
+  "en": "Seoul",
+  "zh": "首尔",
+  "ja": "ソウル",
+  "ru": "Сеул",
+  "es": "Seúl",
+  "vi": "Seoul",
+  "th": "โซล",
+  "id": "Seoul",
+  "zh-TW": "首爾",
+  "fr": "Séoul",
+  "ar": "سيول",
+  "hi": "सियोल"
+ },
+ "ob.filter.busan": {
+  "ko": "부산",
+  "en": "Busan",
+  "zh": "釜山",
+  "ja": "釜山",
+  "ru": "Пусан",
+  "es": "Busán",
+  "vi": "Busan",
+  "th": "ปูซาน",
+  "id": "Busan",
+  "zh-TW": "釜山",
+  "fr": "Busan",
+  "ar": "بوسان",
+  "hi": "बुसान"
+ },
+ "ob.filter.jeonju": {
+  "ko": "전주",
+  "en": "Jeonju",
+  "zh": "全州",
+  "ja": "全州",
+  "ru": "Чонджу",
+  "es": "Jeonju",
+  "vi": "Jeonju",
+  "th": "ช็อนจู",
+  "id": "Jeonju",
+  "zh-TW": "全州",
+  "fr": "Jeonju",
+  "ar": "جونجو",
+  "hi": "जियोनजू"
+ },
+ "ob.filter.gangwon": {
+  "ko": "강원",
+  "en": "Gangwon",
+  "zh": "江原",
+  "ja": "江原",
+  "ru": "Канвон",
+  "es": "Gangwon",
+  "vi": "Gangwon",
+  "th": "คังวอน",
+  "id": "Gangwon",
+  "zh-TW": "江原",
+  "fr": "Gangwon",
+  "ar": "غانغوون",
+  "hi": "गांगवोन"
+ },
  "tour.mk01.title": {
   "ko": "광장시장 먹거리·한복·빈티지 반일 투어",
   "en": ""
@@ -795,7 +855,6 @@ window.MKT_I18N = {
 window.MKT_SEED = function (DATA, I18N) {
   var added = [];
   if (!DATA || !DATA.tours) return added;
-  if (/[?&]nomkt/.test(location.search)) return added;   /* 진단용 — ?nomkt 로 8종 주입을 끄고 본다 */
   var have = {};
   DATA.tours.forEach(function (x) { if (x && x.id) have[x.id] = 1; });
   (window.MKT_PRODUCTS || []).forEach(function (x) {
