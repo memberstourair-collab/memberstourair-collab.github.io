@@ -795,6 +795,7 @@ window.MKT_I18N = {
 window.MKT_SEED = function (DATA, I18N) {
   var added = [];
   if (!DATA || !DATA.tours) return added;
+  if (/[?&]nomkt/.test(location.search)) return added;   /* 진단용 — ?nomkt 로 8종 주입을 끄고 본다 */
   var have = {};
   DATA.tours.forEach(function (x) { if (x && x.id) have[x.id] = 1; });
   (window.MKT_PRODUCTS || []).forEach(function (x) {
