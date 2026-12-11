@@ -486,6 +486,14 @@
   function stayRange(ci, co, nights) {
     return stayDay(ci) + ' ~ ' + stayDay(co) + ' · ' + T('nights', { n: nights });
   }
+  /* 영어는 1 room / 1 adult 로 단수 표기 (2026-12-11) */
+  function paxText() {
+    var a = Number(state.adults) || 2, r = Number(state.rooms) || 1;
+    if (langCode() === 'en') {
+      return a + (a === 1 ? ' adult' : ' adults') + ' · ' + r + (r === 1 ? ' room' : ' rooms');
+    }
+    return T('paxLine', { a: a, r: r });
+  }
   /* LiteAPI 객실의 boardType(RO·BB·HB·FB·AI)과 board 문구를 우리 말로. 값이 낯설면
      실제 응답 문구를 그대로 쓰고, 아예 없으면 「식사 조건 객실별 상이」로 둡니다. */
   function boardKey(r) {
@@ -882,7 +890,7 @@
     var ci = (view.query && view.query.checkin) || state.cin;
     var co = (view.query && view.query.checkout) || state.cout;
     var stay = stayRange(ci, co, nights);
-    var pax = T('paxLine', { a: state.adults, r: state.rooms });
+    var pax = paxText();
     var gal = photos.length
       ? photos.map(function (p, i) {
         return '<img src="' + esc(p) + '" alt="" ' + (i === 0 ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async">';
