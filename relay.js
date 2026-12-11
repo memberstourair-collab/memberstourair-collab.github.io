@@ -35,6 +35,8 @@
   /* 키 하나에 13개 언어를 순서대로: ko · en · zh · ja · ru · es · vi · th · id · zh-TW · fr · ar · hi */
   var I = {
     'brand': ['안심 중계 채팅', 'Relay chat', '安心中转聊天', '安心中継チャット', 'Безопасный чат', 'Chat seguro', 'Trò chuyện an toàn', 'แชทร่วม', 'Obrolan Relay', '中繼聊天', 'Chat relais', 'دردشة الترحيل', 'रिले चैट'],
+    'talk.promo': ['멤버스 톡 — 파트너·랜드사·본사 전용 메신저', 'MEMBERS Talk — messenger for partners, land operators and head office', '会员旅游 Talk — 合作伙伴·地接社·总部专用聊天', 'メンバースTalk — パートナー・ランド社・本社専用', 'MEMBERS Talk — для партнёров, наземных операторов и офиса', 'MEMBERS Talk — para socios, operadores y oficina', 'MEMBERS Talk — dành cho đối tác, nhà điều hành và trụ sở', 'MEMBERS Talk — สำหรับพาร์ทเนอร์ แลนด์ และสำนักงานใหญ่', 'MEMBERS Talk — untuk mitra, operator lokal, dan kantor pusat', 'MEMBERS Talk — 合作夥伴·地接社·總部專用', 'MEMBERS Talk — partenaires, réceptifs et siège', 'MEMBERS Talk — للشركاء ومنظمي الرحلات والمقر', 'MEMBERS Talk — पार्टनर, लैंड ऑपरेटर और मुख्यालय के लिए'],
+    'talk.open': ['열기 →', 'Open →', '打开 →', '開く →', 'Открыть →', 'Abrir →', 'Mở →', 'เปิด →', 'Buka →', '開啟 →', 'Ouvrir →', 'فتح →', 'खोलें →'],
     'banner': ['🔒 안심 중계 채팅 · 연락처 비공개 보호중 · 멤버스투어 공식 창구',
       '🔒 Relay chat · Contact details protected · Official MEMBERS Tour channel',
       '🔒 安心中转聊天 · 联系方式受保护 · 会员旅游官方窗口',
@@ -616,6 +618,9 @@
       '</div><div class="rl-lang">🌐 ' + t('chat.lang') + langSelect() + '</div></div>' +
 
       '<div class="rl-banner">' + t('banner') + '</div>' +
+      '<a class="rl-banner" href="/talk.html" style="text-decoration:none;background:linear-gradient(96deg,#0F4C5C,#17697A);border-color:#17697A;color:#fff;padding-right:18px">' +
+      '<span style="font-size:15px;flex:0 0 auto">🗨️</span><span style="flex:1;min-width:0">' + t('talk.promo') +
+      ' <b style="white-space:nowrap;text-decoration:underline;text-underline-offset:2px">' + t('talk.open') + '</b></span></a>' +
 
       '<div class="rl-modebar">' + modeBadge() + '<span class="sp"></span><small id="rlModeHint">' +
       (S.mode === 'server' ? t('mode.serverTip') : t('mode.localTip')) + '</small></div>' +

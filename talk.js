@@ -1,0 +1,1251 @@
+/*
+  MEMBERS Tour / MAN TO MAN Korea — proprietary file: talk.js
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  Unauthorized reproduction, distribution or automated collection is prohibited.
+  https://memberstourkorea.com/rights.html · https://mantomankorea.com/rights.html
+
+  멤버스 톡 (B2B) · 맨투맨 톡 (B2C) — 전용 메신저
+  · 방 코드 초대 / 로그인 없는 입장 / 13개 국어 UI + 지니 워커 번역
+  · Supabase(talk_rooms·talk_messages) 실시간, SQL 전에는 로컬 체험 모드
+    (localStorage + BroadcastChannel 로 같은 브라우저 탭끼리 즉시 동기화)
+  v20261211a
+*/
+(function () {
+  'use strict';
+  var V = '20261211a';
+  if (window.TALK && window.TALK.v === V) return;
+
+  /* ---------------------------------------------------------------- site */
+  var SITE = ((document.documentElement.getAttribute('data-site') || (document.body && document.body.getAttribute('data-site'))) === 'mm') ? 'mm' : 'mt';
+  var IS_MM = SITE === 'mm';
+
+  /* ---------------------------------------------------------------- i18n */
+  var LANGS = ['ko', 'en', 'zh', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'zh-TW', 'fr', 'ar', 'hi'];
+  var LNAME = {
+    ko: '한국어', en: 'English', zh: '中文', ja: '日本語', ru: 'Русский', es: 'Español',
+    vi: 'Tiếng Việt', th: 'ไทย', id: 'Bahasa Indonesia', 'zh-TW': '繁體中文',
+    fr: 'Français', ar: 'العربية', hi: 'हिन्दी'
+  };
+  var LOCALE = {
+    ko: 'ko-KR', en: 'en-US', zh: 'zh-CN', ja: 'ja-JP', ru: 'ru-RU', es: 'es-ES',
+    vi: 'vi-VN', th: 'th-TH', id: 'id-ID', 'zh-TW': 'zh-TW', fr: 'fr-FR', ar: 'ar-SA', hi: 'hi-IN'
+  };
+  var ASK = {
+    ko: 'Korean', en: 'English', zh: 'Simplified Chinese', ja: 'Japanese', ru: 'Russian',
+    es: 'Spanish', vi: 'Vietnamese', th: 'Thai', id: 'Indonesian',
+    'zh-TW': 'Traditional Chinese (Taiwan)', fr: 'French', ar: 'Arabic', hi: 'Hindi'
+  };
+
+  /* 키 하나에 13개 언어 — ko · en · zh · ja · ru · es · vi · th · id · zh-TW · fr · ar · hi */
+  var D = {
+    'tag.mt': ['본사 · 파트너 · 랜드사 전용', 'For head office, partners & land operators', '总部 · 合作伙伴 · 地接社专用', '本社・パートナー・ランド社専用', 'Для офиса, партнёров и наземных операторов', 'Para oficina central, socios y operadores locales', 'Dành cho trụ sở, đối tác và nhà điều hành địa phương', 'สำหรับสำนักงานใหญ่ พาร์ทเนอร์ และแลนด์', 'Untuk kantor pusat, mitra & operator lokal', '總部 · 合作夥伴 · 地接社專用', 'Pour le siège, les partenaires et les réceptifs', 'للمقر والشركاء ومنظمي الرحلات المحليين', 'मुख्यालय, पार्टनर और स्थानीय ऑपरेटर के लिए'],
+    'tag.mm': ['손님 · 가이드 · 인솔자', 'Guests, guides & tour leaders', '游客 · 导游 · 领队', 'お客様・ガイド・添乗員', 'Гости, гиды и сопровождающие', 'Clientes, guías y jefes de grupo', 'Khách, hướng dẫn viên và trưởng đoàn', 'ผู้เข้าพัก ไกด์ และหัวหน้าทัวร์', 'Tamu, pemandu & ketua rombongan', '旅客 · 導遊 · 領隊', 'Clients, guides et accompagnateurs', 'الضيوف والمرشدون وقادة المجموعات', 'गेस्ट, गाइड और टूर लीडर'],
+
+    'hero.mt.title': ['파트너와 랜드사가 바로 통하는 곳', 'Where partners and land operators talk directly', '合作伙伴与地接社直接沟通的地方', 'パートナーとランド社が直接つながる場所', 'Где партнёры и наземные операторы говорят напрямую', 'Donde socios y operadores hablan directamente', 'Nơi đối tác và nhà điều hành trao đổi trực tiếp', 'ที่ที่พาร์ทเนอร์และแลนด์คุยกันได้ทันที', 'Tempat mitra dan operator lokal bicara langsung', '合作夥伴與地接社直接溝通的地方', 'Là où partenaires et réceptifs échangent directement', 'حيث يتحدث الشركاء ومنظمو الرحلات مباشرة', 'जहाँ पार्टनर और स्थानीय ऑपरेटर सीधे बात करते हैं'],
+    'hero.mt.sub': ['방 코드 하나로 초대하고 13개 국어로 주고받습니다. 안심 중계 모드에서는 연락처가 자동으로 가려집니다.', 'Invite with one room code and talk in 13 languages. In relay mode, contact details are masked automatically.', '用一个房间代码邀请，13种语言自动翻译。安心中转模式下联系方式自动隐藏。', 'ルームコード1つで招待し、13言語でやり取り。安心中継モードでは連絡先が自動で伏せられます。', 'Приглашайте по коду комнаты и общайтесь на 13 языках. В режиме защиты контакты скрываются автоматически.', 'Invita con un código y habla en 13 idiomas. En modo seguro los contactos se ocultan automáticamente.', 'Mời bằng một mã phòng và trò chuyện bằng 13 ngôn ngữ. Chế độ an toàn tự ẩn thông tin liên hệ.', 'เชิญด้วยรหัสห้องเดียว พูดคุยได้ 13 ภาษา โหมดปลอดภัยซ่อนข้อมูลติดต่ออัตโนมัติ', 'Undang dengan satu kode ruang dan bicara dalam 13 bahasa. Mode aman menyembunyikan kontak otomatis.', '用一個房間代碼邀請，13種語言自動翻譯。安心中繼模式下聯絡資訊自動隱藏。', 'Invitez avec un code de salle et échangez en 13 langues. Les coordonnées sont masquées en mode sécurisé.', 'ادعُ برمز غرفة واحد وتحدث بـ13 لغة. تُخفى بيانات الاتصال تلقائياً في وضع الأمان.', 'एक रूम कोड से आमंत्रित करें और 13 भाषाओं में बात करें। सेफ मोड में संपर्क विवरण अपने आप छिपते हैं।'],
+    'hero.mm.title': ['손님·가이드·인솔자가 한 방에서', 'Guests, guides and leaders in one room', '游客、导游、领队同在一个房间', 'お客様・ガイド・添乗員が一つの部屋で', 'Гости, гиды и сопровождающие в одной комнате', 'Clientes, guías y jefes de grupo en una sala', 'Khách, hướng dẫn viên và trưởng đoàn trong một phòng', 'ผู้เข้าพัก ไกด์ และหัวหน้าทัวร์ในห้องเดียว', 'Tamu, pemandu, dan ketua rombongan dalam satu ruang', '旅客、導遊、領隊同在一間房', 'Clients, guides et accompagnateurs dans une seule salle', 'الضيوف والمرشدون وقادة المجموعات في غرفة واحدة', 'गेस्ट, गाइड और टूर लीडर एक ही रूम में'],
+    'hero.mm.sub': ['집결 시간·위치를 카드로 보내고, 한국어로 써도 손님 화면에는 손님 언어로 함께 보입니다.', 'Send meeting time and location as a card — write in Korean and guests see it in their language too.', '用卡片发送集合时间和位置，用韩语写客人也能看到母语翻译。', '集合時間と場所をカードで送信。韓国語で書いてもお客様の画面には現地語で併記されます。', 'Отправляйте время и место сбора карточкой — гость увидит перевод на свой язык.', 'Envía hora y lugar de encuentro en una tarjeta; el cliente lo ve también en su idioma.', 'Gửi giờ và địa điểm tập trung bằng thẻ; khách cũng thấy bản dịch tiếng của mình.', 'ส่งเวลานัดพบและสถานที่เป็นการ์ด ผู้เข้าพักเห็นพร้อมคำแปลภาษาของตน', 'Kirim waktu dan lokasi temu sebagai kartu; tamu melihat terjemahan dalam bahasanya.', '用卡片傳送集合時間與位置，用韓語寫旅客也能看到母語翻譯。', 'Envoyez l’heure et le lieu de rendez-vous en carte ; le client voit aussi la traduction.', 'أرسل وقت ومكان التجمع كبطاقة، ويرى الضيف الترجمة بلغته.', 'मिलने का समय और स्थान कार्ड से भेजें; गेस्ट अपनी भाषा में अनुवाद भी देखता है।'],
+
+    'feat.code.title': ['코드로 바로 초대', 'Invite by code', '用代码邀请', 'コードで招待', 'Приглашение по коду', 'Invita con un código', 'Mời bằng mã', 'เชิญด้วยรหัส', 'Undang dengan kode', '用代碼邀請', 'Inviter par code', 'دعوة بالرمز', 'कोड से आमंत्रित करें'],
+    'feat.code.sub': ['로그인 없이 닉네임·언어만 고르면 입장', 'No sign-in — pick a nickname and language', '无需登录，选昵称和语言即可进入', 'ログインなし、ニックネームと言語だけで入室', 'Без входа: имя и язык', 'Sin registro: apodo e idioma', 'Không cần đăng nhập, chỉ chọn tên và ngôn ngữ', 'ไม่ต้องล็อกอิน เลือกชื่อเล่นและภาษา', 'Tanpa login, cukup nama dan bahasa', '免登入，選暱稱和語言即可', 'Sans compte : pseudo et langue', 'بدون تسجيل: اسم مستعار ولغة', 'बिना लॉगिन: उपनाम और भाषा'],
+    'feat.tr.title': ['13개 국어 자동 번역', 'Translation in 13 languages', '13种语言自动翻译', '13言語の自動翻訳', 'Перевод на 13 языков', 'Traducción en 13 idiomas', 'Dịch 13 ngôn ngữ', 'แปล 13 ภาษา', 'Terjemahan 13 bahasa', '13種語言自動翻譯', 'Traduction en 13 langues', 'ترجمة بـ13 لغة', '13 भाषाओं में अनुवाद'],
+    'feat.tr.sub': ['한국어로 써도 상대 언어로 보입니다', 'Write Korean, they read their language', '用韩语写，对方看到母语', '韓国語で書いても相手の言語で表示', 'Пишите по-корейски — прочтут на своём', 'Escribe en coreano y leen en su idioma', 'Viết tiếng Hàn, họ đọc bằng tiếng của mình', 'เขียนภาษาเกาหลี ผู้รับอ่านภาษาตัวเอง', 'Tulis Korea, mereka baca bahasanya', '用韓語寫，對方看到母語', 'Écrivez en coréen, ils lisent dans leur langue', 'اكتب بالكورية ويقرأون بلغتهم', 'कोरियाई में लिखें, वे अपनी भाषा में पढ़ें'],
+    'feat.safe.title': ['안심 중계 · 연락처 가림', 'Relay mode · contacts hidden', '安心中转 · 隐藏联系方式', '安心中継・連絡先を伏せる', 'Защита контактов', 'Modo seguro: contactos ocultos', 'Chế độ an toàn: ẩn liên hệ', 'โหมดปลอดภัย: ซ่อนข้อมูลติดต่อ', 'Mode aman: kontak disembunyikan', '安心中繼 · 隱藏聯絡方式', 'Mode sécurisé : coordonnées masquées', 'وضع آمن: إخفاء جهات الاتصال', 'सेफ मोड: संपर्क छिपे'],
+    'feat.safe.sub': ['전화·메일·카톡 ID 자동 마스킹', 'Phone, email and KakaoTalk IDs masked', '电话、邮箱、KakaoTalk ID 自动隐藏', '電話・メール・カカオIDを自動で伏せる', 'Телефоны, e-mail и ID скрываются', 'Teléfono, correo y KakaoTalk ocultos', 'Số điện thoại, email, KakaoTalk được ẩn', 'ซ่อนเบอร์ อีเมล และ KakaoTalk', 'Nomor, email, KakaoTalk disembunyikan', '電話、電子郵件、KakaoTalk ID 自動隱藏', 'Téléphone, e-mail et KakaoTalk masqués', 'تُخفى الهواتف والبريد ومعرفات كاكاو', 'फोन, ईमेल और काकाओ आईडी छिपे'],
+    'feat.card.title': ['집결·일정 카드', 'Meeting & plan cards', '集合与行程卡片', '集合・日程カード', 'Карточки сбора и плана', 'Tarjetas de encuentro y plan', 'Thẻ tập trung và lịch trình', 'การ์ดนัดพบและแผน', 'Kartu temu dan rencana', '集合與行程卡片', 'Cartes de rendez-vous et programme', 'بطاقات التجمع والبرنامج', 'मिलने और योजना कार्ड'],
+    'feat.card.sub': ['시간·장소·일정을 카드로 한 번에', 'Time, place and plan in one tap', '时间、地点、行程一次发送', '時間・場所・日程を一度に', 'Время, место и план одним касанием', 'Hora, lugar y plan en un toque', 'Giờ, địa điểm và lịch trình trong một chạm', 'เวลา สถานที่ และแผนในครั้งเดียว', 'Waktu, tempat, rencana sekali ketuk', '時間、地點、行程一次送出', 'Heure, lieu et programme en un geste', 'الوقت والمكان والبرنامج بلمسة', 'समय, स्थान और योजना एक टैप में'],
+
+    'intro': ['13개 국어 · 코드로 초대 · 실시간', '13 languages · invite by code · live', '13种语言 · 代码邀请 · 实时', '13言語・コード招待・リアルタイム', '13 языков · приглашение по коду', '13 idiomas · invita por código', '13 ngôn ngữ · mời bằng mã', '13 ภาษา · เชิญด้วยรหัส', '13 bahasa · undang dengan kode', '13種語言 · 代碼邀請 · 即時', '13 langues · invitation par code', '13 لغة · دعوة بالرمز', '13 भाषाएँ · कोड से आमंत्रण'],
+    'newRoom': ['새 방', 'New room', '新建房间', '新しい部屋', 'Новая комната', 'Nueva sala', 'Phòng mới', 'ห้องใหม่', 'Ruang baru', '新房間', 'Nouvelle salle', 'غرفة جديدة', 'नया रूम'],
+    'joinByCode': ['코드로 입장', 'Join by code', '用代码进入', 'コードで入室', 'Войти по коду', 'Entrar con código', 'Vào bằng mã', 'เข้าด้วยรหัส', 'Masuk dengan kode', '用代碼進入', 'Entrer par code', 'الدخول برمز', 'कोड से जुड़ें'],
+    'search': ['방 이름·코드 검색', 'Search rooms or codes', '搜索房间或代码', '部屋名・コードを検索', 'Поиск комнат и кодов', 'Buscar salas o códigos', 'Tìm phòng hoặc mã', 'ค้นหาห้องหรือรหัส', 'Cari ruang atau kode', '搜尋房間或代碼', 'Rechercher salle ou code', 'ابحث عن غرفة أو رمز', 'रूम या कोड खोजें'],
+    'all': ['전체', 'All', '全部', 'すべて', 'Все', 'Todas', 'Tất cả', 'ทั้งหมด', 'Semua', '全部', 'Toutes', 'الكل', 'सभी'],
+    'roomTitle': ['방 이름', 'Room name', '房间名称', '部屋の名前', 'Название', 'Nombre de la sala', 'Tên phòng', 'ชื่อห้อง', 'Nama ruang', '房間名稱', 'Nom de la salle', 'اسم الغرفة', 'रूम का नाम'],
+    'roomType': ['방 유형', 'Room type', '房间类型', '部屋の種類', 'Тип комнаты', 'Tipo de sala', 'Loại phòng', 'ประเภทห้อง', 'Jenis ruang', '房間類型', 'Type de salle', 'نوع الغرفة', 'रूम प्रकार'],
+    'name': ['이름', 'Name', '姓名', 'お名前', 'Имя', 'Nombre', 'Tên', 'ชื่อ', 'Nama', '姓名', 'Nom', 'الاسم', 'नाम'],
+    'role': ['역할', 'Role', '角色', '役割', 'Роль', 'Rol', 'Vai trò', 'บทบาท', 'Peran', '角色', 'Rôle', 'الدور', 'भूमिका'],
+    'lang': ['언어', 'Language', '语言', '言語', 'Язык', 'Idioma', 'Ngôn ngữ', 'ภาษา', 'Bahasa', '語言', 'Langue', 'اللغة', 'भाषा'],
+    'create': ['방 만들기', 'Create room', '创建房间', '部屋を作る', 'Создать комнату', 'Crear sala', 'Tạo phòng', 'สร้างห้อง', 'Buat ruang', '建立房間', 'Créer la salle', 'إنشاء غرفة', 'रूम बनाएँ'],
+    'enter': ['입장', 'Enter', '进入', '入室', 'Войти', 'Entrar', 'Vào', 'เข้า', 'Masuk', '進入', 'Entrer', 'دخول', 'जुड़ें'],
+    'invite': ['초대', 'Invite', '邀请', '招待', 'Пригласить', 'Invitar', 'Mời', 'เชิญ', 'Undang', '邀請', 'Inviter', 'دعوة', 'आमंत्रित करें'],
+    'inviteSub': ['이 링크를 보내면 상대는 로그인 없이 닉네임과 언어만 고르고 들어옵니다.', 'Send this link — they pick a nickname and language, no sign-in.', '发送链接，对方无需登录，选昵称和语言即可进入。', 'リンクを送ると、相手はログインなしで名前と言語だけで入れます。', 'Отправьте ссылку — войдут без входа, указав имя и язык.', 'Envía el enlace: entran sin registro con apodo e idioma.', 'Gửi liên kết — họ vào chỉ với tên và ngôn ngữ, không cần đăng nhập.', 'ส่งลิงก์นี้ ผู้รับเข้าห้องได้ด้วยชื่อเล่นและภาษา ไม่ต้องล็อกอิน', 'Kirim tautan ini — mereka masuk tanpa login, cukup nama dan bahasa.', '傳送連結，對方免登入，選暱稱和語言即可進入。', 'Envoyez ce lien : ils entrent sans compte, pseudo et langue suffisent.', 'أرسل الرابط — يدخلون دون تسجيل بالاسم واللغة.', 'यह लिंक भेजें — वे बिना लॉगिन नाम और भाषा से जुड़ जाएँगे।'],
+    'copy': ['복사', 'Copy', '复制', 'コピー', 'Копировать', 'Copiar', 'Sao chép', 'คัดลอก', 'Salin', '複製', 'Copier', 'نسخ', 'कॉपी'],
+    'copied': ['복사했습니다', 'Copied', '已复制', 'コピーしました', 'Скопировано', 'Copiado', 'Đã sao chép', 'คัดลอกแล้ว', 'Disalin', '已複製', 'Copié', 'تم النسخ', 'कॉपी हो गया'],
+    'close': ['닫기', 'Close', '关闭', '閉じる', 'Закрыть', 'Cerrar', 'Đóng', 'ปิด', 'Tutup', '關閉', 'Fermer', 'إغلاق', 'बंद करें'],
+    'cancel': ['취소', 'Cancel', '取消', 'キャンセル', 'Отмена', 'Cancelar', 'Hủy', 'ยกเลิก', 'Batal', '取消', 'Annuler', 'إلغاء', 'रद्द करें'],
+    'send': ['보내기', 'Send', '发送', '送信', 'Отправить', 'Enviar', 'Gửi', 'ส่ง', 'Kirim', '傳送', 'Envoyer', 'إرسال', 'भेजें'],
+    'msgPh': ['메시지를 입력하세요', 'Type a message', '输入消息', 'メッセージを入力', 'Введите сообщение', 'Escribe un mensaje', 'Nhập tin nhắn', 'พิมพ์ข้อความ', 'Tulis pesan', '輸入訊息', 'Écrivez un message', 'اكتب رسالة', 'संदेश लिखें'],
+    'autoTr': ['자동 번역', 'Auto-translate', '自动翻译', '自動翻訳', 'Автоперевод', 'Traducir auto', 'Tự động dịch', 'แปลอัตโนมัติ', 'Terjemahan otomatis', '自動翻譯', 'Traduction auto', 'ترجمة تلقائية', 'स्वतः अनुवाद'],
+    'translate': ['번역', 'Translate', '翻译', '翻訳', 'Перевести', 'Traducir', 'Dịch', 'แปล', 'Terjemahkan', '翻譯', 'Traduire', 'ترجم', 'अनुवाद'],
+    'translated': ['번역', 'Translation', '翻译', '翻訳', 'Перевод', 'Traducción', 'Bản dịch', 'คำแปล', 'Terjemahan', '翻譯', 'Traduction', 'الترجمة', 'अनुवाद'],
+    'trFail': ['번역을 불러오지 못했습니다', 'Translation unavailable', '无法加载翻译', '翻訳を取得できませんでした', 'Перевод недоступен', 'Traducción no disponible', 'Không tải được bản dịch', 'โหลดคำแปลไม่ได้', 'Terjemahan tidak tersedia', '無法載入翻譯', 'Traduction indisponible', 'الترجمة غير متاحة', 'अनुवाद उपलब्ध नहीं'],
+    'live': ['실시간 연결됨', 'Live', '实时连接', 'リアルタイム接続', 'Онлайн', 'En vivo', 'Trực tuyến', 'เชื่อมต่อแล้ว', 'Tersambung', '即時連線', 'Connecté', 'متصل', 'लाइव जुड़ा'],
+    'local': ['로컬 체험 모드 (DB 대기)', 'Local demo (DB pending)', '本地体验（待连接DB）', 'ローカル体験（DB待ち）', 'Локально (нет БД)', 'Demo local (sin BD)', 'Thử cục bộ (chưa DB)', 'โหมดทดลอง (รอ DB)', 'Demo lokal (DB belum)', '本機體驗（待連接DB）', 'Démo locale (sans BD)', 'تجربة محلية (بانتظار DB)', 'लोकल डेमो (DB बाकी)'],
+    'connecting': ['연결 중…', 'Connecting…', '连接中…', '接続中…', 'Подключение…', 'Conectando…', 'Đang kết nối…', 'กำลังเชื่อมต่อ…', 'Menghubungkan…', '連線中…', 'Connexion…', 'جارٍ الاتصال…', 'जुड़ रहा है…'],
+    'rest': ['실시간 재연결 중 · 폴링', 'Reconnecting · polling', '重连中 · 轮询', '再接続中・ポーリング', 'Переподключение · опрос', 'Reconectando · sondeo', 'Đang kết nối lại · dò', 'กำลังเชื่อมต่อใหม่ · ดึงข้อมูล', 'Menyambung ulang · polling', '重連中 · 輪詢', 'Reconnexion · sondage', 'إعادة الاتصال · استعلام', 'फिर जुड़ रहा · पोलिंग'],
+    'localNote': ['지금은 이 브라우저에만 저장됩니다. Supabase에 talk SQL을 실행하면 다른 기기와 실시간으로 이어집니다.', 'Saved in this browser only. Run the talk SQL on Supabase to connect devices live.', '目前仅保存在本浏览器。在 Supabase 运行 talk SQL 后即可跨设备实时连接。', '今はこのブラウザにのみ保存されます。Supabase で talk SQL を実行すると端末間でリアルタイムにつながります。', 'Сейчас сохраняется только в этом браузере. Выполните SQL в Supabase — и устройства соединятся.', 'Se guarda solo en este navegador. Ejecuta el SQL en Supabase para conectar dispositivos.', 'Hiện chỉ lưu trong trình duyệt này. Chạy SQL talk trên Supabase để kết nối các thiết bị.', 'ตอนนี้บันทึกในเบราว์เซอร์นี้เท่านั้น รัน SQL talk บน Supabase เพื่อเชื่อมต่อข้ามอุปกรณ์', 'Saat ini hanya tersimpan di browser ini. Jalankan SQL talk di Supabase untuk terhubung antar perangkat.', '目前僅存在此瀏覽器。在 Supabase 執行 talk SQL 後即可跨裝置即時連線。', 'Enregistré dans ce navigateur seulement. Exécutez le SQL talk sur Supabase pour connecter les appareils.', 'يُحفظ في هذا المتصفح فقط. نفّذ SQL talk على Supabase للاتصال بين الأجهزة.', 'अभी केवल इस ब्राउज़र में सहेजा जाता है। Supabase पर talk SQL चलाएँ तो डिवाइस जुड़ जाएँगे।'],
+    'sample': ['예시', 'Sample', '示例', '例', 'Пример', 'Ejemplo', 'Mẫu', 'ตัวอย่าง', 'Contoh', '範例', 'Exemple', 'نموذج', 'नमूना'],
+    'sampleMake': ['예시 방 만들기', 'Create a sample room', '创建示例房间', 'サンプルの部屋を作る', 'Создать пример', 'Crear sala de ejemplo', 'Tạo phòng mẫu', 'สร้างห้องตัวอย่าง', 'Buat ruang contoh', '建立範例房間', 'Créer une salle d’exemple', 'إنشاء غرفة نموذجية', 'नमूना रूम बनाएँ'],
+    'emptyRooms': ['아직 대화방이 없습니다', 'No rooms yet', '还没有房间', 'まだ部屋がありません', 'Комнат пока нет', 'Aún no hay salas', 'Chưa có phòng', 'ยังไม่มีห้อง', 'Belum ada ruang', '還沒有房間', 'Aucune salle', 'لا توجد غرف بعد', 'अभी कोई रूम नहीं'],
+    'emptyRoomSub': ['첫 방을 만들고 파트너를 초대해 보세요.', 'Create the first room and invite a partner.', '创建第一个房间并邀请伙伴。', '最初の部屋を作ってパートナーを招待しましょう。', 'Создайте первую комнату и пригласите партнёра.', 'Crea la primera sala e invita a un socio.', 'Tạo phòng đầu tiên và mời đối tác.', 'สร้างห้องแรกและเชิญพาร์ทเนอร์', 'Buat ruang pertama dan undang mitra.', '建立第一個房間並邀請夥伴。', 'Créez la première salle et invitez un partenaire.', 'أنشئ الغرفة الأولى وادعُ شريكاً.', 'पहला रूम बनाएँ और पार्टनर को आमंत्रित करें।'],
+    'emptyChat': ['왼쪽에서 방을 고르세요', 'Pick a room on the left', '在左侧选择房间', '左から部屋を選んでください', 'Выберите комнату слева', 'Elige una sala a la izquierda', 'Chọn phòng bên trái', 'เลือกห้องทางซ้าย', 'Pilih ruang di kiri', '從左側選擇房間', 'Choisissez une salle à gauche', 'اختر غرفة من اليسار', 'बाईं ओर से रूम चुनें'],
+    'firstMsg': ['첫 메시지를 보내 보세요', 'Send the first message', '发送第一条消息', '最初のメッセージを送りましょう', 'Отправьте первое сообщение', 'Envía el primer mensaje', 'Gửi tin nhắn đầu tiên', 'ส่งข้อความแรก', 'Kirim pesan pertama', '傳送第一則訊息', 'Envoyez le premier message', 'أرسل أول رسالة', 'पहला संदेश भेजें'],
+    'masked': ['연락처는 자동으로 가려집니다', 'Contact details are masked', '联系方式会自动隐藏', '連絡先は自動で伏せられます', 'Контакты скрываются автоматически', 'Los contactos se ocultan', 'Thông tin liên hệ được ẩn tự động', 'ข้อมูลติดต่อถูกซ่อนอัตโนมัติ', 'Kontak disembunyikan otomatis', '聯絡資訊自動隱藏', 'Coordonnées masquées', 'تُخفى بيانات الاتصال تلقائياً', 'संपर्क विवरण अपने आप छिपते हैं'],
+    'maskedDone': ['연락처를 가려서 보냈습니다', 'Sent with contacts masked', '已隐藏联系方式后发送', '連絡先を伏せて送信しました', 'Отправлено со скрытыми контактами', 'Enviado con contactos ocultos', 'Đã gửi và ẩn liên hệ', 'ส่งโดยซ่อนข้อมูลติดต่อ', 'Terkirim dengan kontak disembunyikan', '已隱藏聯絡資訊後傳送', 'Envoyé avec coordonnées masquées', 'أُرسلت مع إخفاء جهات الاتصال', 'संपर्क छिपाकर भेजा'],
+    'joinTitle': ['방에 입장', 'Join the room', '进入房间', '部屋に入室', 'Вход в комнату', 'Entrar en la sala', 'Vào phòng', 'เข้าห้อง', 'Masuk ruang', '進入房間', 'Rejoindre la salle', 'دخول الغرفة', 'रूम में जुड़ें'],
+    'joinSub': ['닉네임과 언어만 고르면 바로 들어갑니다.', 'Just pick a nickname and language.', '只需选择昵称和语言。', 'ニックネームと言語だけで入れます。', 'Укажите имя и язык.', 'Solo apodo e idioma.', 'Chỉ cần tên và ngôn ngữ.', 'เลือกชื่อเล่นและภาษา', 'Cukup nama dan bahasa.', '選暱稱和語言即可。', 'Pseudo et langue suffisent.', 'الاسم واللغة فقط.', 'केवल नाम और भाषा चुनें।'],
+    'notFound': ['방을 찾을 수 없습니다. 코드를 확인해 주세요.', 'Room not found — check the code.', '找不到房间，请确认代码。', '部屋が見つかりません。コードを確認してください。', 'Комната не найдена — проверьте код.', 'Sala no encontrada: revisa el código.', 'Không tìm thấy phòng — kiểm tra mã.', 'ไม่พบห้อง — ตรวจสอบรหัส', 'Ruang tidak ditemukan — periksa kode.', '找不到房間，請確認代碼。', 'Salle introuvable — vérifiez le code.', 'لم يتم العثور على الغرفة — تحقق من الرمز.', 'रूम नहीं मिला — कोड जाँचें।'],
+    'codePh': ['예: MT-261211-K7Q2', 'e.g. MT-261211-K7Q2', '例：MT-261211-K7Q2', '例：MT-261211-K7Q2', 'Напр. MT-261211-K7Q2', 'Ej. MT-261211-K7Q2', 'VD: MT-261211-K7Q2', 'เช่น MT-261211-K7Q2', 'Mis. MT-261211-K7Q2', '例：MT-261211-K7Q2', 'Ex. MT-261211-K7Q2', 'مثال MT-261211-K7Q2', 'जैसे MT-261211-K7Q2'],
+    'participants': ['참여 인원', 'members', '人参与', '参加', 'участников', 'miembros', 'thành viên', 'สมาชิก', 'anggota', '人參與', 'membres', 'أعضاء', 'सदस्य'],
+    'backList': ['목록', 'Rooms', '列表', '一覧', 'Список', 'Salas', 'Danh sách', 'รายการ', 'Daftar', '列表', 'Salles', 'القائمة', 'सूची'],
+    'today': ['오늘', 'Today', '今天', '今日', 'Сегодня', 'Hoy', 'Hôm nay', 'วันนี้', 'Hari ini', '今天', 'Aujourd’hui', 'اليوم', 'आज'],
+    'yesterday': ['어제', 'Yesterday', '昨天', '昨日', 'Вчера', 'Ayer', 'Hôm qua', 'เมื่อวาน', 'Kemarin', '昨天', 'Hier', 'أمس', 'कल'],
+    'siteHome': ['사이트로', 'Site home', '返回网站', 'サイトへ', 'На сайт', 'Ir al sitio', 'Về trang chủ', 'ไปเว็บไซต์', 'Ke situs', '回網站', 'Au site', 'إلى الموقع', 'साइट पर'],
+    'noName': ['이름을 먼저 입력해 주세요', 'Please enter your name first', '请先输入姓名', '先にお名前を入力してください', 'Сначала укажите имя', 'Primero escribe tu nombre', 'Hãy nhập tên trước', 'กรุณาใส่ชื่อก่อน', 'Isi nama dulu', '請先輸入姓名', 'Entrez d’abord votre nom', 'أدخل اسمك أولاً', 'पहले नाम लिखें'],
+    'codeLabel': ['방 코드', 'Room code', '房间代码', 'ルームコード', 'Код комнаты', 'Código de sala', 'Mã phòng', 'รหัสห้อง', 'Kode ruang', '房間代碼', 'Code de salle', 'رمز الغرفة', 'रूम कोड'],
+    'share': ['공유', 'Share', '分享', '共有', 'Поделиться', 'Compartir', 'Chia sẻ', 'แชร์', 'Bagikan', '分享', 'Partager', 'مشاركة', 'साझा करें'],
+    'attach': ['빠른 첨부', 'Quick attach', '快速附件', 'クイック添付', 'Быстрое вложение', 'Adjunto rápido', 'Đính kèm nhanh', 'แนบด่วน', 'Lampiran cepat', '快速附件', 'Pièce jointe rapide', 'مرفق سريع', 'त्वरित अटैच'],
+    'a.itin': ['일정표', 'Itinerary', '行程表', '日程表', 'Программа', 'Itinerario', 'Lịch trình', 'กำหนดการ', 'Itinerary', '行程表', 'Programme', 'البرنامج', 'इटिनररी'],
+    'a.quote': ['견적서', 'Quotation', '报价单', '見積書', 'Смета', 'Cotización', 'Báo giá', 'ใบเสนอราคา', 'Penawaran', '報價單', 'Devis', 'عرض السعر', 'कोटेशन'],
+    'a.product': ['상품 코드', 'Product code', '产品代码', '商品コード', 'Код продукта', 'Código de producto', 'Mã sản phẩm', 'รหัสสินค้า', 'Kode produk', '產品代碼', 'Code produit', 'رمز المنتج', 'प्रोडक्ट कोड'],
+    'a.meet': ['집결 안내', 'Meeting point', '集合信息', '集合案内', 'Место сбора', 'Punto de encuentro', 'Điểm tập trung', 'จุดนัดพบ', 'Titik temu', '集合資訊', 'Point de rendez-vous', 'نقطة التجمع', 'मिलने का स्थान'],
+    'a.plan': ['일정 확인', 'Check the plan', '确认行程', '日程確認', 'Проверить план', 'Ver el plan', 'Xem lịch trình', 'ตรวจสอบแผน', 'Cek rencana', '確認行程', 'Voir le programme', 'تحقق من البرنامج', 'योजना देखें'],
+    'a.map': ['위치 공유', 'Share location', '分享位置', '位置を共有', 'Поделиться местом', 'Compartir ubicación', 'Chia sẻ vị trí', 'แชร์ตำแหน่ง', 'Bagikan lokasi', '分享位置', 'Partager le lieu', 'مشاركة الموقع', 'स्थान साझा करें'],
+    'f.title': ['제목', 'Title', '标题', 'タイトル', 'Название', 'Título', 'Tiêu đề', 'หัวข้อ', 'Judul', '標題', 'Titre', 'العنوان', 'शीर्षक'],
+    'f.time': ['일시', 'Date & time', '日期时间', '日時', 'Дата и время', 'Fecha y hora', 'Ngày giờ', 'วันเวลา', 'Tanggal & jam', '日期時間', 'Date et heure', 'التاريخ والوقت', 'तारीख और समय'],
+    'f.place': ['장소', 'Place', '地点', '場所', 'Место', 'Lugar', 'Địa điểm', 'สถานที่', 'Tempat', '地點', 'Lieu', 'المكان', 'स्थान'],
+    'f.link': ['링크', 'Link', '链接', 'リンク', 'Ссылка', 'Enlace', 'Liên kết', 'ลิงก์', 'Tautan', '連結', 'Lien', 'الرابط', 'लिंक'],
+    'f.value': ['값', 'Value', '值', '値', 'Значение', 'Valor', 'Giá trị', 'ค่า', 'Nilai', '值', 'Valeur', 'القيمة', 'मान'],
+    'role.host': ['본사', 'Head office', '总部', '本社', 'Офис', 'Oficina', 'Trụ sở', 'สำนักงานใหญ่', 'Kantor pusat', '總部', 'Siège', 'المقر', 'मुख्यालय'],
+    'role.partner': ['파트너', 'Partner', '合作伙伴', 'パートナー', 'Партнёр', 'Socio', 'Đối tác', 'พาร์ทเนอร์', 'Mitra', '合作夥伴', 'Partenaire', 'شريك', 'पार्टनर'],
+    'role.land': ['랜드사', 'Land operator', '地接社', 'ランド社', 'Наземный оператор', 'Operador local', 'Nhà điều hành', 'แลนด์', 'Operator lokal', '地接社', 'Réceptif', 'منظم محلي', 'लैंड ऑपरेटर'],
+    'role.staff': ['인솔자', 'Tour leader', '领队', '添乗員', 'Сопровождающий', 'Jefe de grupo', 'Trưởng đoàn', 'หัวหน้าทัวร์', 'Ketua rombongan', '領隊', 'Accompagnateur', 'قائد المجموعة', 'टूर लीडर'],
+    'role.guide': ['가이드', 'Guide', '导游', 'ガイド', 'Гид', 'Guía', 'Hướng dẫn viên', 'ไกด์', 'Pemandu', '導遊', 'Guide', 'مرشد', 'गाइड'],
+    'role.guest': ['손님', 'Guest', '游客', 'お客様', 'Гость', 'Cliente', 'Khách', 'ผู้เข้าพัก', 'Tamu', '旅客', 'Client', 'ضيف', 'गेस्ट'],
+    'type.partner': ['파트너방', 'Partner room', '合作伙伴房', 'パートナー部屋', 'Комната партнёров', 'Sala de socios', 'Phòng đối tác', 'ห้องพาร์ทเนอร์', 'Ruang mitra', '合作夥伴房', 'Salle partenaires', 'غرفة الشركاء', 'पार्टनर रूम'],
+    'type.land': ['랜드·수배방', 'Land & booking', '地接与预订', 'ランド・手配', 'Лэнд и бронь', 'Operador y reservas', 'Điều hành & đặt chỗ', 'แลนด์และจอง', 'Operator & booking', '地接與預訂', 'Réceptif & résa', 'المنظم والحجوزات', 'लैंड और बुकिंग'],
+    'type.relay': ['안심 중계', 'Relay', '安心中转', '安心中継', 'Защищённый', 'Seguro', 'An toàn', 'ปลอดภัย', 'Aman', '安心中繼', 'Sécurisé', 'آمن', 'सेफ'],
+    'type.notice': ['사내 공지', 'Notice', '内部公告', '社内連絡', 'Объявления', 'Avisos', 'Thông báo', 'ประกาศ', 'Pengumuman', '內部公告', 'Annonces', 'إعلانات', 'सूचना'],
+    'type.group': ['투어 단체방', 'Tour group', '旅游团房', 'ツアー団体', 'Группа тура', 'Grupo del tour', 'Nhóm tour', 'กลุ่มทัวร์', 'Grup tur', '旅遊團房', 'Groupe du tour', 'مجموعة الرحلة', 'टूर ग्रुप'],
+    'type.oneone': ['1:1 상담', '1:1 chat', '一对一咨询', '1対1相談', 'Личный чат', 'Chat 1:1', 'Tư vấn 1:1', 'แชท 1:1', 'Chat 1:1', '一對一諮詢', 'Chat 1:1', 'محادثة فردية', '1:1 चैट'],
+    'type.living': ['외국인 생활관', 'Living hub', '外国人生活馆', '外国人生活館', 'Центр жизни', 'Centro de vida', 'Trung tâm sống', 'ศูนย์การใช้ชีวิต', 'Pusat hidup', '外國人生活館', 'Espace vie', 'مركز المعيشة', 'लिविंग हब'],
+    'maskOn': ['연락처 가리기', 'Hide contacts', '隐藏联系方式', '連絡先を伏せる', 'Скрывать контакты', 'Ocultar contactos', 'Ẩn liên hệ', 'ซ่อนข้อมูลติดต่อ', 'Sembunyikan kontak', '隱藏聯絡方式', 'Masquer les coordonnées', 'إخفاء جهات الاتصال', 'संपर्क छिपाएँ'],
+    'maskOff': ['연락처 그대로', 'Contacts visible', '显示联系方式', '連絡先を表示', 'Показывать контакты', 'Contactos visibles', 'Hiện liên hệ', 'แสดงข้อมูลติดต่อ', 'Kontak terlihat', '顯示聯絡方式', 'Coordonnées visibles', 'إظهار جهات الاتصال', 'संपर्क दिखाएँ'],
+    'you': ['나', 'Me', '我', '自分', 'Я', 'Yo', 'Tôi', 'ฉัน', 'Saya', '我', 'Moi', 'أنا', 'मैं'],
+    'roomNotFoundShort': ['코드를 확인해 주세요', 'Check the code', '请确认代码', 'コードを確認してください', 'Проверьте код', 'Revisa el código', 'Kiểm tra mã', 'ตรวจรหัส', 'Periksa kode', '請確認代碼', 'Vérifiez le code', 'تحقق من الرمز', 'कोड जाँचें']
+  };
+  function t(k) {
+    var a = D[k];
+    if (!a) return k;
+    var i = LANGS.indexOf(S.lang);
+    return (i >= 0 && a[i]) ? a[i] : (a[1] || a[0] || k);
+  }
+
+  /* ---------------------------------------------------------------- sites */
+  var CFG = IS_MM ? {
+    site: 'mm', mark: 'MM', name: '맨투맨 톡', en: 'MAN TO MAN Talk',
+    home: 'https://mantomankorea.com/', homeLabel: '맨투맨코리아',
+    tagKey: 'tag.mm', heroKey: 'hero.mm.title', heroSubKey: 'hero.mm.sub',
+    feat: [['🧭', 'feat.code'], ['🌐', 'feat.tr'], ['📍', 'feat.card']],
+    types: ['group', 'oneone', 'living'],
+    roles: ['guest', 'guide', 'staff'],
+    defRole: 'guest', codePrefix: 'MM',
+    quick: [['📍', 'a.meet', 'meet'], ['🗓', 'a.plan', 'plan'], ['🧭', 'a.map', 'map']],
+    heroIcon: '💬'
+  } : {
+    site: 'mt', mark: 'MT', name: '멤버스 톡', en: 'MEMBERS Talk',
+    home: 'https://memberstourkorea.com/', homeLabel: '멤버스투어',
+    tagKey: 'tag.mt', heroKey: 'hero.mt.title', heroSubKey: 'hero.mt.sub',
+    feat: [['🔑', 'feat.code'], ['🌐', 'feat.tr'], ['🛡️', 'feat.safe']],
+    types: ['partner', 'land', 'relay', 'notice'],
+    roles: ['partner', 'land', 'host', 'staff'],
+    defRole: 'partner', codePrefix: 'MT',
+    quick: [['🗓', 'a.itin', 'itin'], ['🧾', 'a.quote', 'quote'], ['🏷', 'a.product', 'product']],
+    heroIcon: '💬'
+  };
+
+  /* ------------------------------------------------------------- endpoints */
+  var SB = {
+    url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co',
+    key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT'   /* publishable 키만 */
+  };
+  var WORKER = 'https://genie-api.memberstourair.workers.dev';
+  function qsv(name) {
+    var q = location.search.replace(/^\?/, '').split('&'), i, kv;
+    for (i = 0; i < q.length; i++) {
+      kv = q[i].split('=');
+      if (decodeURIComponent(kv[0] || '') === name) {
+        return kv.length > 1 ? decodeURIComponent((kv[1] || '').replace(/\+/g, ' ')) : '';
+      }
+    }
+    return null;
+  }
+  /* 로컬 시험용: localhost 에서만 ?sb=http://127.0.0.1:PORT 로 REST 주소 변경 */
+  try {
+    var _sb = qsv('sb');
+    if (_sb && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) SB.url = _sb.replace(/\/+$/, '');
+  } catch (e) { /* ignore */ }
+
+  /* --------------------------------------------------------------- storage */
+  var K = {
+    rooms: 'mta_talk_rooms_' + SITE + '_v1',
+    msgs: 'mta_talk_msgs_' + SITE + '_v1',
+    me: 'mta_talk_me_' + SITE + '_v1',
+    lang: 'mta_talk_lang_' + SITE + '_v1',
+    tr: 'mta_talk_tr_v1',
+    read: 'mta_talk_read_' + SITE + '_v1',
+    auto: 'mta_talk_auto_' + SITE + '_v1',
+    last: 'mta_talk_last_' + SITE + '_v1'
+  };
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+
+  var S = {
+    lang: 'ko', me: null, rooms: [], room: null, msgs: [], type: 'all', q: '',
+    db: false, mode: 'local', rt: null, autoTr: true, trCache: {}, unread: {},
+    lastAt: {}, busy: false, echo: [], typing: {}, poll: null
+  };
+
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* ignore */ }
+    return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function nowISO() { return new Date().toISOString(); }
+  function dayKey(iso) { var d = new Date(iso); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    try { return new Intl.DateTimeFormat(LOCALE[S.lang] || 'ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(d); }
+    catch (e) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  }
+  function dayLabel(iso) {
+    var k = dayKey(iso), n = dayKey(nowISO());
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    if (k === n) return t('today');
+    if (k === dayKey(y.toISOString())) return t('yesterday');
+    var d = new Date(iso);
+    try { return new Intl.DateTimeFormat(LOCALE[S.lang] || 'ko-KR', { month: 'short', day: 'numeric', weekday: 'short' }).format(d); }
+    catch (e) { return k; }
+  }
+  function initial(s) {
+    var x = String(s || '').trim();
+    if (!x) return '·';
+    if (/^[0-9]+:/.test(x)) return x.slice(0, 3);
+    if (/^[0-9]/.test(x)) return x.slice(0, 2);
+    return x.slice(0, /[\uAC00-\uD7A3]/.test(x) ? 1 : 2).toUpperCase();
+  }
+  var PAL = IS_MM ? [
+    'linear-gradient(135deg,#14B2AC,#06807D)', 'linear-gradient(135deg,#7FC8B8,#4E8F82)',
+    'linear-gradient(135deg,#D6BE84,#B08C42)', 'linear-gradient(135deg,#7FB2C4,#4E8497)',
+    'linear-gradient(135deg,#E0AA92,#BA7659)', 'linear-gradient(135deg,#9FC7A8,#6C9C78)'
+  ] : [
+    'linear-gradient(135deg,#1E7183,#0F4C5C)', 'linear-gradient(135deg,#3E6E86,#274C63)',
+    'linear-gradient(135deg,#6B8F9C,#45616E)', 'linear-gradient(135deg,#C9A24A,#A17C28)',
+    'linear-gradient(135deg,#2F7F76,#15544F)', 'linear-gradient(135deg,#4F6D7A,#2C4650)'
+  ];
+  function pal(seed) {
+    var h = 0, s = String(seed || '');
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973;
+    return PAL[h % PAL.length];
+  }
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('on'); }, 2200);
+  }
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).then(function () { toast(t('copied')); }, function () { fallbackCopy(txt); });
+    }
+    fallbackCopy(txt);
+  }
+  function fallbackCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta); toast(t('copied'));
+    } catch (e) { toast(txt); }
+  }
+
+  /* ---------------------------------------------------------------- seeds */
+  function seedRooms() {
+    var now = Date.now();
+    function iso(m) { return new Date(now - m * 60000).toISOString(); }
+    if (IS_MM) {
+      return [
+        { id: 'seed-mm-1', site: 'mm', room_code: 'MM-261211-T4P8', title: '부산 3박4일 · 12/20 출발', room_type: 'group', mask_contact: false, created_by: '이승우', created_at: iso(720), seed: true, unread: 2, last: '가이드 김도현: 08:30 서면역 2번 출구에서 만나요', lastAt: iso(6) },
+        { id: 'seed-mm-2', site: 'mm', room_code: 'MM-261211-S2K6', title: '1:1 상담 · 민지님', room_type: 'oneone', mask_contact: false, created_by: '상담팀', created_at: iso(1500), seed: true, unread: 1, last: '12월 22일 출발 가능합니다', lastAt: iso(38) },
+        { id: 'seed-mm-3', site: 'mm', room_code: 'MM-261211-L9H3', title: '외국인 생활관 · 통신 상담', room_type: 'living', mask_contact: false, created_by: 'Living Desk', created_at: iso(2600), seed: true, unread: 0, last: 'Emma: Which SIM works for 3 months?', lastAt: iso(96) },
+        { id: 'seed-mm-4', site: 'mm', room_code: 'MM-261211-F5D1', title: '서울 시티투어 · 오늘 집결', room_type: 'group', mask_contact: false, created_by: '인솔자 박', created_at: iso(3000), seed: true, unread: 0, last: '📍 집결 안내 · 09:20 광화문 6번 출구', lastAt: iso(180) }
+      ];
+    }
+    return [
+      { id: 'seed-mt-1', site: 'mt', room_code: 'MT-261211-K7Q2', title: '교토 208명 단체 · 수배 조율', room_type: 'land', mask_contact: false, created_by: '이승우', created_at: iso(3000), seed: true, unread: 2, last: 'Kenji: 12/18 식사 인원 확정 부탁드립니다', lastAt: iso(4) },
+      { id: 'seed-mt-2', site: 'mt', room_code: 'MT-261211-B3F9', title: '2027 파트너 제휴관 · 판매가', room_type: 'partner', mask_contact: false, created_by: '본사', created_at: iso(2800), seed: true, unread: 1, last: '입금가 기준으로 판매가 두 칸 넣어 주세요', lastAt: iso(52) },
+      { id: 'seed-mt-3', site: 'mt', room_code: 'MT-261211-R8M5', title: '안심 중계 · 가족여행 4명', room_type: 'relay', mask_contact: true, created_by: '본사', created_at: iso(1200), seed: true, unread: 0, last: '연락처는 자동으로 가려져 전달됩니다', lastAt: iso(210) },
+      { id: 'seed-mt-4', site: 'mt', room_code: 'MT-261211-N1C4', title: '12월 사내 공지', room_type: 'notice', mask_contact: false, created_by: '본사', created_at: iso(5000), seed: true, unread: 0, last: '12/15 오전 정산 마감 · ERP 확인', lastAt: iso(420) }
+    ];
+  }
+  function seedMsgs() {
+    if (IS_MM) {
+      return {
+        'MM-261211-T4P8': [
+          { id: 'sm1', room_id: 'seed-mm-1', sender_name: '김도현', sender_role: 'guide', sender_lang: 'ko', body: '안녕하세요! 12월 20일 부산 3박4일 일정 담당 가이드 김도현입니다.', created_at: new Date(Date.now() - 620000).toISOString() },
+          { id: 'sm2', room_id: 'seed-mm-1', sender_name: 'Mika', sender_role: 'guest', sender_lang: 'ja', body: 'こんにちは！集合時間は何時ですか？', created_at: new Date(Date.now() - 480000).toISOString() },
+          { id: 'sm3', room_id: 'seed-mm-1', sender_name: '김도현', sender_role: 'guide', sender_lang: 'ko', body: '08:30 서면역 2번 출구에서 만나요. 명찰 들고 있겠습니다.', created_at: new Date(Date.now() - 360000).toISOString(), attachment_json: { kind: 'meet', label: '집결 안내', when: '12/20(일) 08:30', where: '부산 서면역 2번 출구' } },
+          { id: 'sm4', room_id: 'seed-mm-1', sender_name: '이승우', sender_role: 'staff', sender_lang: 'ko', body: '숙소는 해운대 쪽으로 잡아 두었습니다. 첫날 저녁은 자유 식사입니다.', created_at: new Date(Date.now() - 600000 + 600000).toISOString() }
+        ],
+        'MM-261211-S2K6': [
+          { id: 'sm5', room_id: 'seed-mm-2', sender_name: '상담팀', sender_role: 'staff', sender_lang: 'ko', body: '민지님, 문의 주신 12월 22일 부산 출발 3박4일 가능합니다. 2인 1실 기준으로 안내드릴게요.', created_at: new Date(Date.now() - 400000).toISOString() },
+          { id: 'sm6', room_id: 'seed-mm-2', sender_name: '민지', sender_role: 'guest', sender_lang: 'ko', body: '아이 1명 포함이면 요금이 어떻게 되나요?', created_at: new Date(Date.now() - 200000).toISOString() }
+        ],
+        'MM-261211-L9H3': [
+          { id: 'sm7', room_id: 'seed-mm-3', sender_name: 'Emma', sender_role: 'guest', sender_lang: 'en', body: 'Hi! Which SIM card is best for a 3-month stay in Seoul?', created_at: new Date(Date.now() - 900000).toISOString() },
+          { id: 'sm8', room_id: 'seed-mm-3', sender_name: 'Living Desk', sender_role: 'staff', sender_lang: 'ko', body: '3개월이면 선불 eSIM보다 통신사 알뜰폰이 저렴합니다. 외국인등록증 있으면 바로 개통돼요.', created_at: new Date(Date.now() - 800000).toISOString() }
+        ],
+        'MM-261211-F5D1': [
+          { id: 'sm9', room_id: 'seed-mm-4', sender_name: '인솔자 박', sender_role: 'staff', sender_lang: 'ko', body: '오늘 서울 시티투어 집결 안내입니다.', created_at: new Date(Date.now() - 700000).toISOString(), attachment_json: { kind: 'meet', label: '집결 안내', when: '오늘 09:20', where: '광화문역 6번 출구' } }
+        ]
+      };
+    }
+    return {
+      'MT-261211-K7Q2': [
+        { id: 'sm11', room_id: 'seed-mt-1', sender_name: '이승우', sender_role: 'host', sender_lang: 'ko', body: '교토 208명 단체 12/18 저녁 식사 인원을 오늘까지 확정해야 합니다. 랜드 쪽 확인 부탁드립니다.', created_at: new Date(Date.now() - 900000).toISOString() },
+        { id: 'sm12', room_id: 'seed-mt-1', sender_name: 'Kenji', sender_role: 'land', sender_lang: 'ja', body: '承知しました。12月18日の夕食は208名で確保します。アレルギー対応は別途リストをいただけますか。', created_at: new Date(Date.now() - 700000).toISOString() },
+        { id: 'sm13', room_id: 'seed-mt-1', sender_name: '이승우', sender_role: 'host', sender_lang: 'ko', body: '네, 알레르기 명단은 오늘 오후에 올리겠습니다. 차량 5대 배차도 함께 확인해 주세요.', created_at: new Date(Date.now() - 300000).toISOString(), attachment_json: { kind: 'doc', label: '일정표', title: '교토 208명 3박4일 최종안', url: 'https://memberstourkorea.com/#docs' } }
+      ],
+      'MT-261211-B3F9': [
+        { id: 'sm21', room_id: 'seed-mt-2', sender_name: '본사', sender_role: 'host', sender_lang: 'ko', body: '2027 파트너 제휴관 오픈 준비입니다. 상품은 본사가 올리고, 요금 두 칸만 파트너가 넣어 주세요.', created_at: new Date(Date.now() - 1200000).toISOString() },
+        { id: 'sm22', room_id: 'seed-mt-2', sender_name: '부산 하나투어', sender_role: 'partner', sender_lang: 'ko', body: '네 확인했습니다. B2C 판매가 기준으로 넣으면 되나요?', created_at: new Date(Date.now() - 600000).toISOString() }
+      ],
+      'MT-261211-R8M5': [
+        { id: 'sm31', room_id: 'seed-mt-3', sender_name: '본사', sender_role: 'host', sender_lang: 'ko', body: '안심 중계 방입니다. 서로의 전화번호·이메일·카톡 ID는 자동으로 가려집니다.', created_at: new Date(Date.now() - 1500000).toISOString() },
+        { id: 'sm32', room_id: 'seed-mt-3', sender_name: '김민지', sender_role: 'guest', sender_lang: 'ko', body: '12월 22일 출발 맞나요? 아이 1명 포함입니다.', created_at: new Date(Date.now() - 1400000).toISOString() }
+      ],
+      'MT-261211-N1C4': [
+        { id: 'sm41', room_id: 'seed-mt-4', sender_name: '본사', sender_role: 'host', sender_lang: 'ko', body: '12월 정산 마감은 15일 오전입니다. 미니 ERP에서 파트너별 정산서를 확인해 주세요.', created_at: new Date(Date.now() - 2600000).toISOString() }
+      ]
+    };
+  }
+  var SEED_MSGS = seedMsgs();
+
+  /* ------------------------------------------------------------ local store */
+  function localRooms() {
+    var a = lsGet(K.rooms, null);
+    if (!Array.isArray(a)) return null;
+    var have = {};
+    a.forEach(function (r) { have[r.room_code] = 1; });
+    var extra = seedRooms().filter(function (r) { return !have[r.room_code]; });
+    return a.concat(extra);
+  }
+  function saveLocalRooms(arr) { lsSet(K.rooms, arr.slice(0, 80)); }
+  function localMsgs(code) {
+    var all = lsGet(K.msgs, null);
+    if (!all || typeof all !== 'object') return (SEED_MSGS[code] || []).slice();
+    var a = all[code];
+    return Array.isArray(a) ? a : (SEED_MSGS[code] || []).slice();
+  }
+  function saveLocalMsgs(code, arr) {
+    var all = lsGet(K.msgs, {}); if (!all || typeof all !== 'object') all = {};
+    all[code] = arr.slice(-400);
+    lsSet(K.msgs, all);
+  }
+
+  /* -------------------------------------------------------------- Supabase */
+  function sbUrl(path) { return SB.url.replace(/\/+$/, '') + '/rest/v1/' + path; }
+  function sbReq(method, path, body, prefer, extra) {
+    var hd = {
+      'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key,
+      'Content-Type': 'application/json', 'Prefer': prefer || 'return=representation'
+    };
+    if (extra) for (var k in extra) hd[k] = extra[k];
+    var opt = { method: method, headers: hd, cache: 'no-store' };
+    if (body !== undefined) opt.body = JSON.stringify(body);
+    return fetch(sbUrl(path), opt).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+        if (!res.ok) { var err = new Error('sb ' + res.status); err.status = res.status; err.data = data; throw err; }
+        return data;
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- mode UI */
+  function setMode(m) {
+    S.mode = m;
+    var txt = (m === 'live' ? '● ' : (m === 'local' ? '○ ' : '◐ ')) + t(m === 'live' ? 'live' : (m === 'local' ? 'local' : (m === 'rest' ? 'rest' : 'connecting')));
+    $$('.js-pill').forEach(function (pill) {
+      pill.className = pill.className.replace(/\blive\b|\blocal\b|\bconnecting\b/g, '').replace(/\s+/g, ' ').trim() +
+        ' ' + (m === 'live' ? 'live' : (m === 'local' ? 'local' : 'connecting'));
+      pill.textContent = txt;
+    });
+    var note = $('#localNote');
+    if (note) note.style.display = (m === 'local') ? '' : 'none';
+  }
+
+  /* ------------------------------------------------------------- rendering */
+  function roomByCode(code) {
+    for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].room_code === code) return S.rooms[i];
+    return null;
+  }
+  function lastMsgOf(r) {
+    if (r.last) return r.last;
+    var a = (S.room && S.room.room_code === r.room_code) ? S.msgs : localMsgs(r.room_code);
+    var m = a && a.length ? a[a.length - 1] : null;
+    if (!m) return '';
+    return (m.sender_name ? m.sender_name + ': ' : '') + (m.attachment_json ? '📎 ' + m.attachment_json.label : String(m.body || '').slice(0, 60));
+  }
+  function roomTime(r) {
+    var iso = r.lastAt || (r.created_at || '');
+    if (!iso) return '';
+    var d = new Date(iso), n = new Date();
+    if (isNaN(d)) return '';
+    if (dayKey(iso) === dayKey(n.toISOString())) return fmtTime(iso);
+    return (d.getMonth() + 1) + '/' + d.getDate();
+  }
+  function unreadOf(r) {
+    var m = lsGet(K.read, {});
+    if (m[r.room_code] === 1) return 0;
+    return r.unread || 0;
+  }
+  function markRead(r) {
+    var m = lsGet(K.read, {}); m[r.room_code] = 1; lsSet(K.read, m);
+    r.unread = 0;
+  }
+
+  function renderTabs() {
+    var box = $('#typeTabs');
+    if (!box) return;
+    var items = [['all', t('all')]].concat(CFG.types.map(function (ty) { return [ty, t('type.' + ty)]; }));
+    box.innerHTML = items.map(function (it) {
+      return '<button type="button" class="tk-tab' + (S.type === it[0] ? ' on' : '') + '" data-type="' + it[0] + '">' + esc(it[1]) + '</button>';
+    }).join('');
+    $$('.tk-tab', box).forEach(function (b) {
+      b.addEventListener('click', function () { S.type = b.getAttribute('data-type'); renderTabs(); renderRooms(); });
+    });
+  }
+
+  function roomAvatar(r) {
+    return '<span class="av" style="background:' + pal(r.title) + '">' + esc(initial(r.title)) + (r.seed ? '' : '<span class="dot on"></span>') + '</span>';
+  }
+
+  function renderRooms() {
+    var box = $('#roomList');
+    if (!box) return;
+    var list = S.rooms.filter(function (r) {
+      if (S.type !== 'all' && r.room_type !== S.type) return false;
+      if (S.q) {
+        var q = S.q.toLowerCase();
+        if ((r.title || '').toLowerCase().indexOf(q) < 0 && (r.room_code || '').toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    list.sort(function (a, b) {
+      var ta = new Date(a.lastAt || a.created_at || 0).getTime() || 0;
+      var tb = new Date(b.lastAt || b.created_at || 0).getTime() || 0;
+      return tb - ta;
+    });
+    if (!list.length) {
+      box.innerHTML = '<div class="tk-empty-list"><b>' + esc(t('emptyRooms')) + '</b>' + esc(t('emptyRoomSub')) +
+        (S.db ? '<br><button type="button" class="btn tk-go ghost" id="emptyNew" style="max-width:220px;margin:12px auto 0">＋ ' + esc(t('newRoom')) + '</button>' : '') + '</div>';
+      var eb = $('#emptyNew');
+      if (eb) eb.addEventListener('click', function () { openNewRoom(); });
+      return;
+    }
+    box.innerHTML = list.map(function (r) {
+      var un = unreadOf(r);
+      return '<button type="button" class="tk-room' + (S.room && S.room.room_code === r.room_code ? ' on' : '') + '" data-code="' + esc(r.room_code) + '">' +
+        roomAvatar(r) +
+        '<span class="bd"><span class="r1"><b>' + esc(r.title) + '</b><time>' + esc(roomTime(r)) + '</time></span>' +
+        '<span class="r2"><span class="tagx">' + esc(t('type.' + r.room_type)) + '</span>' +
+        (r.mask_contact ? '<span class="maskx">🔒</span>' : '') +
+        '<p>' + esc(lastMsgOf(r)) + '</p>' + (un ? '<span class="unread">' + un + '</span>' : '') + '</span></span></button>';
+    }).join('');
+    $$('.tk-room', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = roomByCode(b.getAttribute('data-code'));
+        if (r) openRoom(r);
+      });
+    });
+  }
+
+  function attHTML(at) {
+    if (!at) return '';
+    var icon = at.kind === 'product' ? '🏷' : (at.kind === 'meet' ? '📍' : (at.kind === 'map' ? '🧭' : '📄'));
+    var title = at.title || at.value || at.where || at.label || '';
+    var sub = '';
+    if (at.kind === 'meet') {
+      title = at.when || at.where || at.label || '';
+      sub = (at.when && at.where) ? at.where : '';
+    } else if (at.kind === 'product') sub = at.code || at.value || '';
+    else if (at.kind === 'map') { title = at.title || at.where || ''; sub = ''; }
+    else if (at.url) sub = at.url;
+    return '<div class="tk-card"><div class="ch">' + icon + ' ' + esc(at.label || '') + '</div>' +
+      (title ? '<div class="ct">' + esc(title) + '</div>' : '') +
+      (sub && sub !== title ? '<div class="cv">' + esc(sub) + '</div>' : '') +
+      (at.url ? '<a href="' + esc(at.url) + '" target="_blank" rel="noopener">↗ ' + esc(t('siteHome')) + '</a>' : '') +
+      '</div>';
+  }
+
+  function maskContact(s) {
+    return String(s || '')
+      .replace(/(?:\+?82[-\s]?)?0?1[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/g, '010-****-****')
+      .replace(/\b\d{2,3}[-\s]\d{3,4}[-\s]\d{4}\b/g, '***-****-****')
+      .replace(/[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/g, '****@****')
+      .replace(/(?:https?:\/\/)?(?:open\.kakao\.com|t\.me)\/[^\s]+/gi, '[링크 비공개]')
+      .replace(/(카카오톡|카톡|kakaotalk|kakao|kakaoid)\s*[:：]?\s*[A-Za-z0-9._-]{3,}/gi, '카톡 ****');
+  }
+
+  function renderMsgs() {
+    var box = $('#msgs');
+    if (!box || !S.room) return;
+    var list = S.msgs.slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+    var html = '', lastDay = '';
+    if (!list.length) {
+      html = '<div class="tk-empty-list" style="margin:auto"><b>' + esc(t('firstMsg')) + '</b></div>';
+    }
+    list.forEach(function (m) {
+      var dk = dayKey(m.created_at);
+      if (dk !== lastDay) { lastDay = dk; html += '<div class="tk-day">' + esc(dayLabel(m.created_at)) + '</div>'; }
+      var mine = S.me && m.sender_name === S.me.name && String(m.sender_role) === String(S.me.role);
+      var body = String(m.body == null ? '' : m.body);
+      if (S.room.mask_contact) body = maskContact(body);
+      var at = m.attachment_json;
+      if (typeof at === 'string') { try { at = JSON.parse(at); } catch (e) { at = null; } }
+      var foreign = m.sender_lang && m.sender_lang !== S.lang;
+      html += '<div class="tk-m' + (mine ? ' mine' : '') + '" data-id="' + esc(m.id) + '">' +
+        (mine ? '' : '<span class="mav" style="background:' + pal(m.sender_name) + '">' + esc(initial(m.sender_name)) + '</span>') +
+        '<div class="body">' +
+        (mine ? '' : '<div class="who"><b>' + esc(m.sender_name || '·') + '</b>' +
+          (m.sender_role && t('role.' + m.sender_role) !== m.sender_name ? '<span class="role">' + esc(t('role.' + m.sender_role) === 'role.' + m.sender_role ? m.sender_role : t('role.' + m.sender_role)) + '</span>' : '') +
+          (m.sender_lang ? '<span class="lg">' + esc(m.sender_lang) + '</span>' : '') + '</div>') +
+        '<div class="tk-bubble">' + esc(body).replace(/\n/g, '<br>') + '</div>' +
+        (at ? attHTML(at) : '') +
+        '<div class="trslot" data-lang="' + esc(m.sender_lang || '') + '"></div>' +
+        '<div class="meta"><span>' + esc(fmtTime(m.created_at)) + '</span>' +
+        (foreign ? '<button type="button" class="trbtn" data-id="' + esc(m.id) + '">🌐 ' + esc(t('translate')) + '</button>' : '') +
+        '</div></div></div>';
+    });
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+    $$('.trbtn', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var m = findMsg(b.getAttribute('data-id'));
+        if (m) doTranslate(m, true);
+      });
+    });
+    /* 자동 번역: 외국어 메시지 */
+    if (S.autoTr) {
+      list.forEach(function (m) {
+        var mine = S.me && m.sender_name === S.me.name && String(m.sender_role) === String(S.me.role);
+        if (mine) return;
+        if (!m.sender_lang || m.sender_lang === S.lang) return;
+        doTranslate(m, false);
+      });
+    }
+  }
+
+  function findMsg(id) { for (var i = 0; i < S.msgs.length; i++) if (S.msgs[i].id === id) return S.msgs[i]; return null; }
+  function slotFor(id) { return $('.tk-m[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] .trslot'); }
+
+  function trCacheGet(text) { return S.trCache[S.lang + '|' + text] || null; }
+  function trCacheSet(text, v) {
+    S.trCache[S.lang + '|' + text] = v;
+    var ks = Object.keys(S.trCache);
+    if (ks.length > 400) delete S.trCache[ks[0]];
+    lsSet(K.tr, S.trCache);
+  }
+
+  var trQueue = [], trRunning = 0;
+  function doTranslate(m, force) {
+    var text = String(m.body || '').trim();
+    if (!text || !m.sender_lang || m.sender_lang === S.lang) return;
+    var slot = slotFor(m.id);
+    if (!slot) return;
+    if (slot.getAttribute('data-shown') === '1' && !force) return;
+    slot.setAttribute('data-shown', '1');
+    var hit = trCacheGet(text);
+    if (hit) { paintTr(slot, hit); return; }
+    slot.innerHTML = '<div class="tk-tr load"><i></i><i></i><i></i></div>';
+    trQueue.push({ m: m, text: text, slot: slot, force: !!force });
+    pumpTr();
+  }
+  function pumpTr() {
+    if (trRunning >= 2 || !trQueue.length) return;
+    var job = trQueue.shift();
+    trRunning++;
+    fetch(WORKER + '/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        lang: S.lang, site: SITE,
+        messages: [{
+          role: 'user',
+          content: 'Translate the message below into ' + (ASK[S.lang] || 'English') +
+            '. Output only the translation, with no explanation and no quotes.\n\n' + job.text
+        }]
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      trRunning--;
+      if (j && j.ok && j.reply) {
+        trCacheSet(job.text, j.reply);
+        var cur = slotFor(job.m.id) || job.slot;
+        paintTr(cur, j.reply);
+      } else {
+        var cur2 = slotFor(job.m.id) || job.slot;
+        if (cur2) { if (job.force) cur2.innerHTML = '<div class="tk-tr">' + esc(t('trFail')) + '</div>'; else cur2.innerHTML = ''; }
+      }
+      pumpTr();
+    }).catch(function () {
+      trRunning--;
+      var cur3 = slotFor(job.m.id) || job.slot;
+      if (cur3) { if (job.force) cur3.innerHTML = '<div class="tk-tr">' + esc(t('trFail')) + '</div>'; else cur3.innerHTML = ''; }
+      pumpTr();
+    });
+  }
+  function paintTr(slot, txt) {
+    if (!slot) return;
+    slot.innerHTML = '<div class="tk-tr"><em>🌐 ' + esc(t('translated')) + ' · ' + esc(LNAME[S.lang] || '') + '</em>' + esc(txt) + '</div>';
+  }
+
+  function renderChatHead() {
+    var r = S.room;
+    if (!r) return;
+    $('#chatAv').style.background = pal(r.title);
+    $('#chatAv').textContent = initial(r.title);
+    $('#chatTitle').textContent = r.title;
+    var members = {};
+    S.msgs.forEach(function (m) { if (m.sender_name) members[m.sender_name] = 1; });
+    var n = Object.keys(members).length || 1;
+    $('#chatMeta').innerHTML = esc(t('type.' + r.room_type)) + ' · ' + esc(t('participants')) + ' ' + n +
+      ' · <span class="code">' + esc(r.room_code) + '</span>';
+    $('#chatBanner').style.display = r.mask_contact ? '' : 'none';
+    var ab = $('#autoBtn');
+    if (ab) ab.classList.toggle('on', !!S.autoTr);
+  }
+
+  function openRoom(r) {
+    S.room = r;
+    lsSet(K.last, r.room_code);
+    markRead(r);
+    $('#app').classList.add('in-chat');
+    $('#hero').style.display = 'none';
+    $('#conv').style.display = 'flex';
+    renderChatHead();
+    renderRooms();
+    S.msgs = [];
+    renderMsgs();
+    loadMessages(r).then(function () { renderMsgs(); renderChatHead(); });
+  }
+
+  function closeRoom() {
+    S.room = null;
+    $('#app').classList.remove('in-chat');
+    $('#conv').style.display = 'none';
+    $('#hero').style.display = '';
+    renderRooms();
+  }
+
+  function loadMessages(r) {
+    if (S.db && r.id && String(r.id).indexOf('local-') !== 0 && String(r.id).indexOf('seed-') !== 0) {
+      return sbReq('GET', 'talk_messages?select=*&room_id=eq.' + encodeURIComponent(r.id) + '&order=created_at.asc&limit=300')
+        .then(function (rows) {
+          if (!Array.isArray(rows)) return;
+          S.msgs = rows;
+          if (rows.length) { r.lastAt = rows[rows.length - 1].created_at; r.last = preview(rows[rows.length - 1]); }
+          saveLocalMsgs(r.room_code, rows);
+        })
+        .catch(function () { S.msgs = localMsgs(r.room_code); });
+    }
+    S.msgs = localMsgs(r.room_code);
+    return Promise.resolve();
+  }
+  function preview(m) {
+    if (!m) return '';
+    return (m.sender_name ? m.sender_name + ': ' : '') + (m.attachment_json ? '📎 ' + (m.attachment_json.label || '') : String(m.body || '').slice(0, 60));
+  }
+
+  /* ---------------------------------------------------------------- rooms */
+  function newCode() {
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate());
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+    for (var i = 0; i < 4; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return CFG.codePrefix + '-' + ymd + '-' + s;
+  }
+
+  function createRoom(data) {
+    var code = newCode();
+    var room = {
+      id: 'local-' + code, site: SITE, room_code: code, title: data.title, room_type: data.type,
+      mask_contact: !!data.mask, created_by: data.name || '', created_at: nowISO(), seed: false
+    };
+    var done = function (rr) {
+      S.rooms.unshift(rr);
+      if (!S.db) { var lr = localRooms() || []; lr.unshift(rr); saveLocalRooms(lr); }
+      renderRooms();
+      openRoom(rr);
+      showInvite(rr);
+    };
+    if (S.db) {
+      sbReq('POST', 'talk_rooms', {
+        site: SITE, room_code: code, title: data.title, room_type: data.type,
+        mask_contact: !!data.mask, created_by: data.name || ''
+      }).then(function (rows) {
+        var saved = Array.isArray(rows) && rows[0] ? rows[0] : room;
+        saved.seed = false;
+        saveRoster(saved);
+        done(saved);
+      }).catch(function () {
+        saveLocalRooms([room].concat(localRooms() || []));
+        toast(t('local'));
+        done(room);
+      });
+    } else {
+      saveLocalRooms([room].concat(localRooms() || []));
+      done(room);
+    }
+  }
+  function saveRoster(r) {
+    var lr = (localRooms() || []).filter(function (x) { return x.room_code !== r.room_code; });
+    lr.unshift(r); saveLocalRooms(lr);
+  }
+
+  function joinRoom(code, me, cb) {
+    code = String(code || '').trim().toUpperCase();
+    var found = roomByCode(code);
+    if (found) { if (me) { S.me = me; saveMe(); } openRoom(found); if (cb) cb(true); return; }
+    if (S.db) {
+      sbReq('GET', 'talk_rooms?select=*&room_code=eq.' + encodeURIComponent(code) + '&limit=1')
+        .then(function (rows) {
+          if (Array.isArray(rows) && rows[0]) {
+            var r = rows[0]; saveRoster(r); S.rooms.push(r);
+            if (me) { S.me = me; saveMe(); }
+            renderRooms(); openRoom(r); if (cb) cb(true);
+          } else { cb && cb(false); }
+        })
+        .catch(function () { cb && cb(false); });
+      return;
+    }
+    cb && cb(false);
+  }
+
+  /* --------------------------------------------------------------- sending */
+  function sendText(body, attachment) {
+    if (!S.room) return;
+    if (!S.me || !S.me.name) { askProfile(); return; }
+    var text = String(body || '').trim();
+    if (!text && !attachment) return;
+    if (text.length > 2000) text = text.slice(0, 2000);
+    if (S.room.mask_contact && text) {
+      var masked = maskContact(text);
+      if (masked !== text) { text = masked; toast(t('maskedDone')); }
+    }
+    var row = {
+      id: 'tmp-' + uid(), room_id: S.room.id, room_code: S.room.room_code,
+      sender_name: S.me.name, sender_role: S.me.role, sender_lang: S.me.lang || S.lang,
+      body: text, body_translated: null, attachment_json: attachment || null, created_at: nowISO(), mine: true
+    };
+    S.msgs.push(row);
+    S.room.lastAt = row.created_at; S.room.last = preview(row);
+    renderMsgs(); renderRooms();
+    bcPost({ type: 'msg', room_code: S.room.room_code, msg: row });
+    S.echo.push({ body: text, at: Date.now() });
+
+    var hasDbRoom = S.db && S.room.id && String(S.room.id).indexOf('local-') !== 0;
+    if (hasDbRoom) {
+      sbReq('POST', 'talk_messages', {
+        room_id: S.room.id, sender_name: row.sender_name, sender_role: row.sender_role,
+        sender_lang: row.sender_lang, body: row.body, body_translated: null,
+        attachment_json: row.attachment_json
+      }).then(function (rows) {
+        var saved = Array.isArray(rows) && rows[0] ? rows[0] : null;
+        if (saved) {
+          var m = findMsg(row.id);
+          if (m) { m.id = saved.id; m.created_at = saved.created_at || m.created_at; }
+          saveLocalMsgs(S.room.room_code, S.msgs.filter(function (x) { return String(x.id).indexOf('tmp-') !== 0; }));
+        }
+      }).catch(function () {
+        toast(t('local'));
+        var all = localMsgs(S.room.room_code); all.push(row); saveLocalMsgs(S.room.room_code, all);
+      });
+    } else {
+      var all = localMsgs(S.room.room_code); all.push(row); saveLocalMsgs(S.room.room_code, all);
+    }
+  }
+
+  /* --------------------------------------------------------------- realtime */
+  var bc = null;
+  try { if ('BroadcastChannel' in window) bc = new BroadcastChannel('mta_talk_' + SITE); } catch (e) { bc = null; }
+  function bcPost(obj) { try { if (bc) bc.postMessage(obj); } catch (e) { /* ignore */ } }
+  if (bc) {
+    bc.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'msg' && d.room_code) {
+        var r = roomByCode(d.room_code);
+        if (r) { r.lastAt = d.msg.created_at; r.last = preview(d.msg); }
+        if (S.room && S.room.room_code === d.room_code) {
+          if (!findMsg(d.msg.id)) { S.msgs.push(d.msg); renderMsgs(); }
+        } else if (r) { r.unread = (r.unread || 0) + 1; }
+        renderRooms();
+      }
+      if (d.type === 'room') { refreshRooms(); }
+    };
+  }
+
+  function rtConnect() {
+    if (!S.db || S.rt) return;
+    var ref;
+    try { ref = SB.url.replace(/^https?:\/\//, '').split('.')[0]; } catch (e) { return; }
+    var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    var url = proto + ref + '.supabase.co/realtime/v1/websocket?apikey=' + encodeURIComponent(SB.key) + '&vsn=1.0.0';
+    var ws;
+    try { ws = new WebSocket(url); } catch (e) { setMode('rest'); startPoll(); return; }
+    var n = 0, hb = null, joined = 0, dead = false;
+    var rt = { ws: ws, ok: false };
+    S.rt = rt;
+    setMode('connecting');
+    function join(table) {
+      try {
+        ws.send(JSON.stringify({
+          topic: 'realtime:public:' + table, event: 'phx_join', ref: String(++n),
+          payload: { config: { postgres_changes: [{ event: '*', schema: 'public', table: table }] } }
+        }));
+      } catch (e) { /* ignore */ }
+    }
+    ws.onopen = function () { join('talk_messages'); join('talk_rooms'); };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.event === 'phx_reply' && m.payload) {
+        if (m.payload.status === 'ok') {
+          joined++;
+          if (!hb) hb = setInterval(function () {
+            try { ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++n) })); } catch (e) { /* ignore */ }
+          }, 25000);
+          if (joined >= 2) { rt.ok = true; setMode('live'); stopPoll(); }
+        } else if (m.payload.status === 'error') {
+          rt.ok = false; setMode('rest'); startPoll();
+        }
+      }
+      if (m.event === 'postgres_changes' && m.payload) {
+        var tb = String(m.topic || '');
+        if (tb.indexOf('talk_messages') >= 0) onRealtimeMsg(m.payload.record || (m.payload.data && m.payload.data.record));
+        if (tb.indexOf('talk_rooms') >= 0) onRealtimeRoom(m.payload.record || (m.payload.data && m.payload.data.record));
+      }
+    };
+    ws.onerror = function () { try { ws.close(); } catch (e) { /* ignore */ } };
+    ws.onclose = function () {
+      if (dead) return;
+      dead = true;
+      if (hb) clearInterval(hb);
+      S.rt = null;
+      rt.ok = false;
+      if (S.db) { setMode('rest'); startPoll(); setTimeout(function () { if (S.db) rtConnect(); }, 12000); }
+    };
+  }
+
+  function onRealtimeMsg(rec) {
+    if (!rec || !rec.id) return;
+    var mineEcho = S.echo.some(function (e) { return e.body === rec.body && Date.now() - e.at < 8000; });
+    if (mineEcho) { S.echo = S.echo.filter(function (e) { return e.body !== rec.body; }); }
+    var room = null;
+    for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].id === rec.room_id) { room = S.rooms[i]; break; }
+    if (room) { room.lastAt = rec.created_at; room.last = preview(rec); }
+    if (S.room && rec.room_id === S.room.id) {
+      if (!findMsg(rec.id)) {
+        if (mineEcho) { /* my echo: replace temp */ var tmp = null;
+          for (var j = S.msgs.length - 1; j >= 0; j--) { if (String(S.msgs[j].id).indexOf('tmp-') === 0 && S.msgs[j].body === rec.body) { tmp = S.msgs[j]; break; } }
+          if (tmp) { tmp.id = rec.id; tmp.created_at = rec.created_at; } else S.msgs.push(rec);
+        } else S.msgs.push(rec);
+        renderMsgs();
+      }
+    } else if (room) {
+      room.unread = (room.unread || 0) + 1;
+    }
+    renderRooms();
+  }
+  function onRealtimeRoom(rec) {
+    if (!rec || rec.site !== SITE) return;
+    var found = false;
+    for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].id === rec.id || S.rooms[i].room_code === rec.room_code) found = true;
+    if (!found) { S.rooms.unshift(rec); saveRoster(rec); renderRooms(); }
+  }
+
+  function startPoll() {
+    if (S.poll) return;
+    S.poll = setInterval(function () {
+      if (document.hidden || !S.db) return;
+      refreshRooms();
+      if (S.room && S.room.id && String(S.room.id).indexOf('local-') !== 0 && String(S.room.id).indexOf('seed-') !== 0) {
+        var r = S.room;
+        sbReq('GET', 'talk_messages?select=*&room_id=eq.' + encodeURIComponent(r.id) + '&order=created_at.asc&limit=300')
+          .then(function (rows) {
+            if (!Array.isArray(rows) || !S.room || S.room.room_code !== r.room_code) return;
+            if (rows.length !== S.msgs.filter(function (m) { return String(m.id).indexOf('tmp-') !== 0; }).length) {
+              S.msgs = rows; renderMsgs();
+            }
+          }).catch(function () {});
+      }
+    }, 6000);
+  }
+  function stopPoll() { if (S.poll) { clearInterval(S.poll); S.poll = null; } }
+
+  function refreshRooms() {
+    if (!S.db) return Promise.resolve();
+    return sbReq('GET', 'talk_rooms?select=*&site=eq.' + SITE + '&order=created_at.desc&limit=120')
+      .then(function (rows) {
+        if (!Array.isArray(rows)) return;
+        var byCode = {};
+        S.rooms.forEach(function (r) { byCode[r.room_code] = r; });
+        rows.forEach(function (r) {
+          var old = byCode[r.room_code];
+          if (old) { r.lastAt = old.lastAt || r.created_at; r.last = old.last || ''; r.unread = old.unread || 0; }
+        });
+        S.rooms = rows;
+        renderRooms();
+      }).catch(function () {});
+  }
+
+  function probe() {
+    return sbReq('GET', 'talk_rooms?select=id&limit=1').then(function () {
+      S.db = true;
+      return refreshRooms().then(function () {
+        rtConnect(); startPoll();
+        return true;
+      });
+    }).catch(function (e) {
+      S.db = false; setMode('local');
+      var lr = localRooms();
+      S.rooms = lr || seedRooms();
+      renderRooms();
+      return false;
+    });
+  }
+
+  /* ---------------------------------------------------------------- modals */
+  function closeModal() { var m = $('#modal'); if (m) { m.classList.remove('open'); m.innerHTML = ''; } }
+  function openSheet(html) {
+    var m = $('#modal');
+    m.innerHTML = '<div class="tk-sheet"><button type="button" class="x" id="sheetX" aria-label="' + esc(t('close')) + '">✕</button>' + html + '</div>';
+    m.classList.add('open');
+    $('#sheetX').addEventListener('click', closeModal);
+    m.addEventListener('click', function (e) { if (e.target === m) closeModal(); }, { once: true });
+    return m;
+  }
+
+  function meDefaults() {
+    var m = S.me || {};
+    return {
+      name: m.name || '',
+      role: m.role || CFG.defRole,
+      lang: m.lang || S.lang
+    };
+  }
+  function saveMe() { if (S.me) { lsSet(K.me, S.me); } }
+  function roleOptions(sel) {
+    return CFG.roles.map(function (r) {
+      return '<option value="' + r + '"' + (r === sel ? ' selected' : '') + '>' + esc(t('role.' + r)) + '</option>';
+    }).join('');
+  }
+  function langOptions(sel) {
+    return LANGS.map(function (l) {
+      return '<option value="' + l + '"' + (l === sel ? ' selected' : '') + '>' + esc(LNAME[l]) + '</option>';
+    }).join('');
+  }
+
+  function openNewRoom() {
+    var d = meDefaults();
+    var types = CFG.types.slice();
+    var maskRow = IS_MM ? '' :
+      '<div class="tk-maskrow" id="maskRow"><span class="sw"></span><span><b>' + esc(t('maskOn')) + '</b><small>' + esc(t('feat.safe.sub')) + '</small></span></div>';
+    openSheet('<h3>＋ ' + esc(t('newRoom')) + '</h3><p class="sub">' + esc(t('inviteSub')) + '</p>' +
+      '<label class="tk-f"><span>' + esc(t('roomTitle')) + '</span><input id="nrTitle" maxlength="60" placeholder="' + esc(IS_MM ? '예: 부산 3박4일 · 12/20 출발' : '예: 교토 208명 단체 · 수배 조율') + '"></label>' +
+      '<label class="tk-f"><span>' + esc(t('roomType')) + '</span><select id="nrType">' +
+      types.map(function (ty) { return '<option value="' + ty + '">' + esc(t('type.' + ty)) + '</option>'; }).join('') + '</select></label>' +
+      maskRow +
+      '<div class="tk-two"><label class="tk-f"><span>' + esc(t('name')) + '</span><input id="nrName" maxlength="30" value="' + esc(d.name) + '"></label>' +
+      '<label class="tk-f"><span>' + esc(t('role')) + '</span><select id="nrRole">' + roleOptions(d.role) + '</select></label></div>' +
+      '<div class="tk-err" id="nrErr"></div>' +
+      '<button type="button" class="tk-go" id="nrGo">' + esc(t('create')) + '</button>');
+    var mask = false;
+    if (!IS_MM) {
+      $('#maskRow').addEventListener('click', function () { mask = !mask; this.classList.toggle('on', mask); });
+      $('#nrType').addEventListener('change', function () {
+        if (this.value === 'relay') { mask = true; $('#maskRow').classList.add('on'); }
+      });
+    }
+    $('#nrGo').addEventListener('click', function () {
+      var title = $('#nrTitle').value.trim();
+      if (!title) { $('#nrErr').textContent = t('roomTitle'); $('#nrErr').classList.add('on'); return; }
+      var ty = $('#nrType').value, nm = $('#nrName').value.trim(), ro = $('#nrRole').value;
+      S.me = { name: nm || t('role.guest'), role: ro, lang: S.lang };
+      saveMe();
+      closeModal();
+      createRoom({ title: title, type: ty, mask: mask, name: S.me.name });
+    });
+  }
+
+  function askProfile(cb) {
+    var d = meDefaults();
+    openSheet('<h3>👤 ' + esc(t('name')) + '</h3><p class="sub">' + esc(t('joinSub')) + '</p>' +
+      '<label class="tk-f"><span>' + esc(t('name')) + '</span><input id="pfName" maxlength="30" value="' + esc(d.name) + '"></label>' +
+      '<div class="tk-two"><label class="tk-f"><span>' + esc(t('role')) + '</span><select id="pfRole">' + roleOptions(d.role) + '</select></label>' +
+      '<label class="tk-f"><span>' + esc(t('lang')) + '</span><select id="pfLang">' + langOptions(d.lang) + '</select></label></div>' +
+      '<button type="button" class="tk-go" id="pfGo">' + esc(t('enter')) + '</button>');
+    $('#pfGo').addEventListener('click', function () {
+      var nm = $('#pfName').value.trim();
+      if (!nm) { $('#pfName').focus(); return; }
+      S.me = { name: nm, role: $('#pfRole').value, lang: $('#pfLang').value };
+      saveMe(); closeModal();
+      if (S.me.lang && S.me.lang !== S.lang) setLang(S.me.lang, true);
+      renderMsgs();
+      if (cb) cb();
+      if ($('#body')) $('#body').focus();
+    });
+  }
+
+  function openJoin(code, errMsg) {
+    var d = meDefaults();
+    openSheet('<h3>🔑 ' + esc(t('joinTitle')) + '</h3><p class="sub">' + esc(t('joinSub')) + '</p>' +
+      '<label class="tk-f"><span>' + esc(t('codeLabel')) + '</span><input id="jnCode" maxlength="20" autocomplete="off" value="' + esc((code || '').toUpperCase()) + '" placeholder="' + esc(t('codePh')) + '"></label>' +
+      '<div class="tk-two"><label class="tk-f"><span>' + esc(t('name')) + '</span><input id="jnName" maxlength="30" value="' + esc(d.name) + '"></label>' +
+      '<label class="tk-f"><span>' + esc(t('role')) + '</span><select id="jnRole">' + roleOptions(d.role) + '</select></label></div>' +
+      '<label class="tk-f"><span>' + esc(t('lang')) + '</span><select id="jnLang">' + langOptions(d.lang) + '</select></label>' +
+      '<div class="tk-err' + (errMsg ? ' on' : '') + '" id="jnErr">' + esc(errMsg || '') + '</div>' +
+      '<button type="button" class="tk-go" id="jnGo">' + esc(t('enter')) + '</button>');
+    $('#jnGo').addEventListener('click', function () {
+      var c = $('#jnCode').value.trim().toUpperCase();
+      var nm = $('#jnName').value.trim();
+      if (!nm) { $('#jnErr').textContent = t('noName'); $('#jnErr').classList.add('on'); return; }
+      if (!c) { $('#jnErr').textContent = t('codeLabel'); $('#jnErr').classList.add('on'); return; }
+      var me = { name: nm, role: $('#jnRole').value, lang: $('#jnLang').value };
+      S.me = me; saveMe();
+      if (me.lang && me.lang !== S.lang) setLang(me.lang, true);
+      $('#jnErr').classList.remove('on');
+      joinRoom(c, me, function (ok) {
+        if (ok) closeModal();
+        else { $('#jnErr').textContent = t('notFound'); $('#jnErr').classList.add('on'); }
+      });
+    });
+  }
+
+  function inviteURL(code) {
+    var base = location.origin + location.pathname.replace(/\/talk\.html$/, '/talk.html');
+    return base + '?room=' + encodeURIComponent(code);
+  }
+  function showInvite(r) {
+    var url = inviteURL(r.room_code);
+    openSheet('<h3>🔗 ' + esc(t('invite')) + '</h3><p class="sub">' + esc(t('inviteSub')) + '</p>' +
+      '<div class="tk-code"><span class="cc">' + esc(r.room_code) + '</span><button type="button" class="cp" id="cpCode">' + esc(t('copy')) + '</button></div>' +
+      '<div class="tk-linkbox"><input id="invUrl" readonly value="' + esc(url) + '"><button type="button" class="cp" id="cpUrl">' + esc(t('copy')) + '</button></div>' +
+      '<div class="tk-share"><button type="button" class="tk-go ghost" id="shBtn">📤 ' + esc(t('share')) + '</button>' +
+      '<button type="button" class="tk-go" id="okBtn">' + esc(t('close')) + '</button></div>');
+    $('#cpCode').addEventListener('click', function () { copyText(r.room_code); });
+    $('#cpUrl').addEventListener('click', function () { copyText(url); });
+    $('#okBtn').addEventListener('click', closeModal);
+    $('#shBtn').addEventListener('click', function () {
+      var data = { title: CFG.name + ' · ' + r.title, text: t('inviteSub') + ' ' + r.room_code, url: url };
+      if (navigator.share) navigator.share(data).catch(function () {});
+      else copyText(url);
+    });
+  }
+
+  function openAttach(kind) {
+    var q = null;
+    CFG.quick.forEach(function (x) { if (x[2] === kind) q = x; });
+    if (!q) return;
+    var fields = '';
+    if (kind === 'itin' || kind === 'quote' || kind === 'plan') {
+      fields = '<label class="tk-f"><span>' + esc(t('f.title')) + '</span><input id="atTitle" maxlength="80" placeholder="' + esc(IS_MM ? '예: 부산 3박4일 최종안' : '예: 교토 208명 최종안') + '"></label>' +
+        '<label class="tk-f"><span>' + esc(t('f.link')) + '</span><input id="atUrl" maxlength="300" value="' + esc(IS_MM ? 'https://mantomankorea.com/#products' : 'https://memberstourkorea.com/#docs') + '"></label>';
+    } else if (kind === 'product') {
+      fields = '<label class="tk-f"><span>' + esc(t('a.product')) + '</span><input id="atValue" maxlength="40" placeholder="MTA-OB-GZ5"></label>' +
+        '<label class="tk-f"><span>' + esc(t('f.title')) + '</span><input id="atTitle" maxlength="80" placeholder="' + esc('구이저우 5일') + '"></label>';
+    } else if (kind === 'meet') {
+      fields = '<div class="tk-two"><label class="tk-f"><span>' + esc(t('f.time')) + '</span><input id="atWhen" maxlength="60" placeholder="12/20(일) 08:30"></label>' +
+        '<label class="tk-f"><span>' + esc(t('f.place')) + '</span><input id="atWhere" maxlength="80" placeholder="부산 서면역 2번 출구"></label></div>';
+    } else if (kind === 'map') {
+      fields = '<label class="tk-f"><span>' + esc(t('f.place')) + '</span><input id="atWhere" maxlength="80" placeholder="' + esc('해운대 해수욕장') + '"></label>';
+    }
+    openSheet('<h3>' + q[0] + ' ' + esc(t(q[1])) + '</h3><p class="sub">' + esc(t('attach')) + '</p>' + fields +
+      '<button type="button" class="tk-go" id="atGo">' + esc(t('send')) + '</button>');
+    $('#atGo').addEventListener('click', function () {
+      var at = { kind: kind, label: t(q[1]) };
+      var note = '';
+      if (kind === 'meet') {
+        at.when = $('#atWhen').value.trim(); at.where = $('#atWhere').value.trim();
+        if (!at.when && !at.where) return;
+        note = '📍 ' + (at.when || '') + (at.where ? ' · ' + at.where : '');
+      } else if (kind === 'map') {
+        var ph = $('#atWhere').value.trim(); if (!ph) return;
+        at.where = ph; at.title = ph; at.url = 'https://map.naver.com/p/search/' + encodeURIComponent(ph);
+        note = '🧭 ' + ph;
+      } else if (kind === 'product') {
+        at.value = $('#atValue').value.trim(); at.title = $('#atTitle').value.trim() || at.value;
+        if (!at.value) return;
+        note = '🏷 ' + at.value;
+      } else {
+        at.title = $('#atTitle').value.trim(); at.url = $('#atUrl').value.trim();
+        if (!at.title && !at.url) return;
+        note = '📄 ' + at.title;
+      }
+      sendText(note, at);
+      closeModal();
+      $('#body').focus();
+    });
+  }
+
+  /* ---------------------------------------------------------------- events */
+  function bind() {
+    $('#newRoomBtn').addEventListener('click', openNewRoom);
+    $('#joinBtn').addEventListener('click', function () { openJoin(''); });
+    $('#inviteBtn').addEventListener('click', function () { if (S.room) showInvite(S.room); else openNewRoom(); });
+    $('#backList').addEventListener('click', closeRoom);
+    $('#autoBtn').addEventListener('click', function () {
+      S.autoTr = !S.autoTr; lsSet(K.auto, S.autoTr); this.classList.toggle('on', S.autoTr);
+      renderMsgs();
+    });
+    $('#plusBtn').addEventListener('click', function () {
+      var q = CFG.quick[0];
+      openAttach(q[2]);
+    });
+    $('#quickBar').innerHTML = CFG.quick.map(function (q) {
+      return '<button type="button" class="tk-q" data-q="' + q[2] + '">' + q[0] + ' ' + esc(t(q[1])) + '</button>';
+    }).join('') + '<button type="button" class="tk-q" data-q="more">＋ ' + esc(t('attach')) + '</button>';
+    $$('#quickBar .tk-q').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-q');
+        if (k === 'more') openAttach(CFG.quick[0][2]);
+        else openAttach(k);
+      });
+    });
+    var form = $('#composer');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ta = $('#body');
+      sendText(ta.value, null);
+      ta.value = ''; ta.style.height = 'auto';
+      ta.focus();
+    });
+    var ta = $('#body');
+    ta.addEventListener('input', function () {
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(120, ta.scrollHeight) + 'px';
+    });
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true })); }
+    });
+    $('#langSel').addEventListener('change', function () { setLang(this.value); });
+    $('#searchIn').addEventListener('input', function () { S.q = this.value.trim(); renderRooms(); });
+    $('#heroNew').addEventListener('click', openNewRoom);
+    $('#heroJoin').addEventListener('click', function () { openJoin(''); });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && S.db) { refreshRooms(); if (S.room) loadMessages(S.room).then(renderMsgs); }
+    });
+    window.addEventListener('storage', function (e) {
+      if (e.key === K.msgs && S.room) {
+        var a = localMsgs(S.room.room_code);
+        if (a.length !== S.msgs.length) { S.msgs = a; renderMsgs(); }
+      }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+  }
+
+  function setLang(l, silent) {
+    if (LANGS.indexOf(l) < 0) l = 'ko';
+    S.lang = l; lsSet(K.lang, l);
+    document.documentElement.lang = l;
+    document.body.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    $('#langSel').value = l;
+    document.title = CFG.name + ' · ' + (IS_MM ? 'MAN TO MAN Talk' : 'MEMBERS Talk');
+    renderStatic();
+    renderTabs(); renderRooms();
+    if (S.room) { renderChatHead(); renderMsgs(); }
+    if (!silent) { if (S.me) { S.me.lang = S.me.lang || l; } }
+  }
+
+  function st(sel, txt) { var el = $(sel); if (el) el.textContent = txt; }
+  function renderStatic() {
+    $('#brandTag').textContent = t(CFG.tagKey);
+    st('#introStrong', t('intro'));
+    st('#langName', LNAME[S.lang] || '한국어');
+    $('#heroTitle').textContent = t(CFG.heroKey);
+    $('#heroSub').textContent = t(CFG.heroSubKey);
+    $('#heroFeats').innerHTML = CFG.feat.map(function (f) {
+      return '<div class="tk-feat"><i>' + f[0] + '</i><span><b>' + esc(t(f[1] + '.title')) + '</b><small>' + esc(t(f[1] + '.sub')) + '</small></span></div>';
+    }).join('');
+    $('#heroNew').textContent = '＋ ' + t('newRoom');
+    $('#heroJoin').textContent = '🔑 ' + t('joinByCode');
+    $('#newRoomLbl').textContent = '＋ ' + t('newRoom');
+    $('#joinLbl').textContent = '🔑 ' + t('joinByCode');
+    $('#searchIn').placeholder = t('search');
+    $('#body').placeholder = t('msgPh');
+    st('#autoLbl', t('autoTr'));
+    st('#chatBanTx', t('masked'));
+    st('#localNote', t('localNote'));
+    if ($('#homeLink')) $('#homeLink').href = CFG.home;
+    st('#inviteLbl', t('invite'));
+    var ab = $('#autoBtn'); if (ab) ab.classList.toggle('on', !!S.autoTr);
+    setMode(S.mode);
+  }
+
+  /* ------------------------------------------------------------------ boot */
+  function boot() {
+    S.trCache = lsGet(K.tr, {}) || {};
+    var saved = lsGet(K.lang, null);
+    var nav = (navigator.language || 'ko').toLowerCase();
+    var guess = 'ko';
+    LANGS.forEach(function (l) { if (nav.indexOf(l.toLowerCase()) === 0) guess = l; });
+    if (nav.indexOf('zh-tw') === 0) guess = 'zh-TW';
+    S.lang = LANGS.indexOf(saved) >= 0 ? saved : guess;
+    var ql = qsv('lang');
+    if (ql && LANGS.indexOf(ql) >= 0) S.lang = ql;
+    $('#langSel').innerHTML = LANGS.map(function (l) {
+      return '<option value="' + l + '"' + (l === S.lang ? ' selected' : '') + '>' + esc(LNAME[l]) + '</option>';
+    }).join('');
+    S.me = lsGet(K.me, null);
+    S.autoTr = lsGet(K.auto, true) !== false;
+    bind();
+    setLang(S.lang, true);
+    setMode('connecting');
+    renderRooms();
+
+    probe().then(function (db) {
+      if (db) {
+        var last = lsGet(K.last, null);
+        if (last) { var r = roomByCode(last); if (r) openRoom(r); }
+      } else {
+        var lr = lsGet(K.last, null);
+        if (lr) { var rr = roomByCode(lr); if (rr) openRoom(rr); }
+      }
+      var deep = qsv('room');
+      if (deep) setTimeout(function () { openJoin(deep); }, 260);
+    });
+
+    /* 폴백: 4초 안에 DB 응답이 없으면 로컬로 시작 */
+    setTimeout(function () {
+      if (S.mode === 'connecting' && !S.rooms.length) {
+        S.db = false;
+        S.rooms = localRooms() || seedRooms();
+        setMode('local'); renderRooms();
+      }
+    }, 4000);
+  }
+
+  window.TALK = { v: V, t: t, state: S, openRoom: openRoom, openJoin: openJoin };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
