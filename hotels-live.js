@@ -19,7 +19,7 @@
   'use strict';
   if (window.HOTELS_LIVE && window.HOTELS_LIVE.v === '20261211a') return;
 
-  var V = '20261211a';
+  var V = '20261211e';
   var SITE = /mantomankorea/.test(location.hostname) ? 'mm' : 'mt';
   var SITE_NAME = SITE === 'mm' ? 'mantoman' : 'memberstourkorea.com';
   var DEFAULT_WORKER = 'https://genie-api.memberstourair.workers.dev';
@@ -134,14 +134,111 @@
       hi: 'वर्कर अभी जुड़ा नहीं है — यह सियोल (19 होटल) का वास्तविक नमूना है, 10–12 जनवरी 2027। वर्कर तैनात होने पर आपकी तिथियों से खोज होगी।'
     },
     taxIn: {
-      ko: '세금 포함', en: 'Taxes included', zh: '含税', 'zh-TW': '含稅', ja: '税込', ru: 'С налогами',
-      es: 'Impuestos incluidos', vi: 'Đã gồm thuế', th: 'รวมภาษี', id: 'Termasuk pajak',
-      fr: 'Taxes incluses', ar: 'شامل الضرائب', hi: 'कर सहित'
+      ko: '세금·봉사료 포함', en: 'Taxes & fees included', zh: '含税及服务费', 'zh-TW': '含稅及服務費',
+      ja: '税・サービス料込', ru: 'С налогами и сборами', es: 'Impuestos y tasas incluidos',
+      vi: 'Đã gồm thuế & phí', th: 'รวมภาษีและค่าบริการ', id: 'Termasuk pajak & biaya',
+      fr: 'Taxes et frais inclus', ar: 'شامل الضرائب والرسوم', hi: 'कर व शुल्क सहित'
     },
     taxEx: {
-      ko: '세금 별도', en: 'Taxes excluded', zh: '不含税', 'zh-TW': '不含稅', ja: '税別', ru: 'Без налогов',
-      es: 'Impuestos aparte', vi: 'Chưa gồm thuế', th: 'ไม่รวมภาษี', id: 'Belum termasuk pajak',
-      fr: 'Taxes en sus', ar: 'الضرائب غير شاملة', hi: 'कर अलग'
+      ko: '현장 결제 세금 별도', en: 'Taxes & fees paid at hotel', zh: '税费现场另付', 'zh-TW': '稅費現場另付',
+      ja: '税・サービス料は現地払い', ru: 'Налоги и сборы оплачиваются в отеле',
+      es: 'Impuestos y tasas se pagan en el hotel', vi: 'Thuế & phí thanh toán tại khách sạn',
+      th: 'ภาษีและค่าบริการชำระที่โรงแรม', id: 'Pajak & biaya dibayar di hotel',
+      fr: 'Taxes et frais à payer sur place', ar: 'الضرائب والرسوم تُدفع في الفندق', hi: 'कर व शुल्क होटल में देय'
+    },
+    taxUnknown: {
+      ko: '세금·봉사료 조건 확인 필요', en: 'Tax & fee terms to confirm', zh: '税费条件待确认',
+      'zh-TW': '稅費條件待確認', ja: '税・サービス料の条件は要確認', ru: 'Условия по налогам уточняются',
+      es: 'Condiciones de tasas por confirmar', vi: 'Điều kiện thuế & phí cần xác nhận',
+      th: 'เงื่อนไขภาษีและค่าบริการรอยืนยัน', id: 'Ketentuan pajak & biaya perlu konfirmasi',
+      fr: 'Conditions de taxes à confirmer', ar: 'شروط الضرائب والرسوم قيد التأكيد', hi: 'कर व शुल्क की शर्तें पुष्टि बाकी'
+    },
+    taxAmountIn: {
+      ko: '세금·봉사료 {a} 포함', en: 'Tax & fees {a} included', zh: '含税费 {a}', 'zh-TW': '含稅費 {a}',
+      ja: '税・サービス料 {a} 込', ru: 'С налогами и сборами {a}', es: 'Impuestos y tasas {a} incluidos',
+      vi: 'Đã gồm thuế & phí {a}', th: 'รวมภาษีและค่าบริการ {a}', id: 'Termasuk pajak & biaya {a}',
+      fr: 'Taxes et frais {a} inclus', ar: 'شامل الضرائب والرسوم {a}', hi: 'कर व शुल्क {a} सहित'
+    },
+    boardRO: {
+      ko: '조식 불포함', en: 'No breakfast', zh: '不含早餐',
+      'zh-TW': '不含早餐', ja: '朝食なし', ru: 'Без завтрака',
+      es: 'Sin desayuno', vi: 'Không gồm bữa sáng', th: 'ไม่รวมอาหารเช้า',
+      id: 'Tanpa sarapan', fr: 'Sans petit-déjeuner', ar: 'بدون إفطار', hi: 'नाश्ता नहीं'
+    },
+    boardBB: {
+      ko: '조식 포함', en: 'Breakfast included', zh: '含早餐', 'zh-TW': '含早餐', ja: '朝食付き',
+      ru: 'С завтраком', es: 'Desayuno incluido', vi: 'Gồm bữa sáng', th: 'รวมอาหารเช้า',
+      id: 'Termasuk sarapan', fr: 'Petit-déjeuner inclus', ar: 'يشمل الإفطار', hi: 'नाश्ता शामिल'
+    },
+    boardHB: {
+      ko: '조식·석식 포함 (하프보드)', en: 'Breakfast & dinner (half board)', zh: '含早晚餐（半膳）',
+      'zh-TW': '含早晚餐（半膳）', ja: '朝食・夕食付き（ハーフボード）', ru: 'Завтрак и ужин (полупансион)',
+      es: 'Desayuno y cena (media pensión)', vi: 'Gồm sáng & tối (bán trú)',
+      th: 'รวมเช้าและเย็น (ฮาล์ฟบอร์ด)', id: 'Sarapan & makan malam (half board)',
+      fr: 'Petit-déj. et dîner (demi-pension)', ar: 'إفطار وعشاء (نصف إقامة)', hi: 'नाश्ता व रात का खाना (हाफ बोर्ड)'
+    },
+    boardFB: {
+      ko: '1일 3식 포함 (풀보드)', en: 'All meals (full board)', zh: '含三餐（全膳）', 'zh-TW': '含三餐（全膳）',
+      ja: '3食付き（フルボード）', ru: 'Трёхразовое питание (полный пансион)', es: 'Pensión completa',
+      vi: 'Gồm 3 bữa (toàn phần)', th: 'รวม 3 มื้อ (ฟูลบอร์ด)', id: 'Tiga kali makan (full board)',
+      fr: 'Pension complète', ar: 'ثلاث وجبات (إقامة كاملة)', hi: 'तीनों समय भोजन (फुल बोर्ड)'
+    },
+    boardAI: {
+      ko: '1일 3식·음료 포함 (올인클루시브)', en: 'All meals & drinks (all inclusive)',
+      zh: '含三餐及饮品（全包）', 'zh-TW': '含三餐及飲品（全包）',
+      ja: '3食・飲み物付き（オールインクルーシブ）', ru: 'Питание и напитки (всё включено)',
+      es: 'Pensión completa con bebidas (todo incluido)', vi: 'Gồm 3 bữa & đồ uống (trọn gói)',
+      th: 'รวมอาหารและเครื่องดื่ม (ออลอินคลูซีฟ)', id: 'Makan & minum (all inclusive)',
+      fr: 'Repas et boissons (tout compris)', ar: 'وجبات ومشروبات (شامل كلياً)', hi: 'भोजन व पेय (ऑल इन्क्लूसिव)'
+    },
+    boardUnknown: {
+      ko: '식사 조건 객실별 상이', en: 'Meal plan varies by room', zh: '餐食条件因房型而异',
+      'zh-TW': '餐食條件因房型而異', ja: '食事条件は部屋ごとに異なります', ru: 'Питание зависит от номера',
+      es: 'Las comidas varían según la habitación', vi: 'Điều kiện ăn theo từng phòng',
+      th: 'เงื่อนไขอาหารแตกต่างตามห้อง', id: 'Ketentuan makan berbeda per kamar',
+      fr: 'Formule repas selon la chambre', ar: 'شروط الوجبات تختلف حسب الغرفة', hi: 'भोजन की शर्त कमरे के अनुसार'
+    },
+    pickThis: {
+      ko: '이 조건 선택', en: 'Select this rate', zh: '选择此条件', 'zh-TW': '選擇此條件', ja: 'この条件を選ぶ',
+      ru: 'Выбрать этот тариф', es: 'Elegir esta tarifa', vi: 'Chọn điều kiện này', th: 'เลือกเงื่อนไขนี้',
+      id: 'Pilih tarif ini', fr: 'Choisir ce tarif', ar: 'اختر هذا السعر', hi: 'यह दर चुनें'
+    },
+    picked: {
+      ko: '선택한 객실', en: 'Selected room', zh: '已选客房', 'zh-TW': '已選客房', ja: '選択中の客室',
+      ru: 'Выбранный номер', es: 'Habitación elegida', vi: 'Phòng đã chọn', th: 'ห้องที่เลือก',
+      id: 'Kamar dipilih', fr: 'Chambre choisie', ar: 'الغرفة المختارة', hi: 'चुना गया कमरा'
+    },
+    fAll: {
+      ko: '전체', en: 'All', zh: '全部', 'zh-TW': '全部', ja: 'すべて', ru: 'Все', es: 'Todos',
+      vi: 'Tất cả', th: 'ทั้งหมด', id: 'Semua', fr: 'Tous', ar: 'الكل', hi: 'सभी'
+    },
+    fBoard: {
+      ko: '조식 포함', en: 'Breakfast', zh: '含早餐', 'zh-TW': '含早餐', ja: '朝食付き', ru: 'С завтраком',
+      es: 'Con desayuno', vi: 'Có bữa sáng', th: 'มีอาหารเช้า', id: 'Dengan sarapan',
+      fr: 'Avec petit-déj.', ar: 'مع إفطار', hi: 'नाश्ते सहित'
+    },
+    fRfn: {
+      ko: '무료 취소', en: 'Free cancel', zh: '免费取消', 'zh-TW': '免費取消', ja: '無料キャンセル',
+      ru: 'Бесплатная отмена', es: 'Cancelación gratis', vi: 'Hủy miễn phí', th: 'ยกเลิกฟรี',
+      id: 'Batal gratis', fr: 'Annulation gratuite', ar: 'إلغاء مجاني', hi: 'मुफ़्त रद्द'
+    },
+    rNone: {
+      ko: '이 조건의 객실이 없습니다', en: 'No room matches this filter', zh: '没有符合该条件的客房',
+      'zh-TW': '沒有符合該條件的客房', ja: 'この条件に合う部屋がありません', ru: 'Нет номеров по этому фильтру',
+      es: 'Ninguna habitación cumple el filtro', vi: 'Không có phòng phù hợp', th: 'ไม่พบห้องตามเงื่อนไขนี้',
+      id: 'Tidak ada kamar untuk filter ini', fr: 'Aucune chambre pour ce filtre',
+      ar: 'لا توجد غرفة بهذا الشرط', hi: 'इस फ़िल्टर से कोई कमरा नहीं'
+    },
+    selNote: {
+      ko: '객실을 고르면 아래 문의에 선택 조건이 담깁니다', en: 'Pick a room — its terms go into the inquiry below',
+      zh: '选择客房后，条件会写入下方咨询', 'zh-TW': '選擇客房後，條件會寫入下方諮詢',
+      ja: '部屋を選ぶと、下の問い合わせに条件が入ります', ru: 'Выберите номер — условия попадут в запрос ниже',
+      es: 'Elige una habitación: sus condiciones pasan a la consulta',
+      vi: 'Chọn phòng — điều kiện sẽ vào phần hỏi đáp bên dưới',
+      th: 'เลือกห้อง แล้วเงื่อนไขจะถูกใส่ในคำถามด้านล่าง',
+      id: 'Pilih kamar — ketentuannya masuk ke pertanyaan di bawah',
+      fr: 'Choisissez une chambre : ses conditions passent dans la demande',
+      ar: 'اختر غرفة لتُدرج شروطها في الاستفسار أدناه', hi: 'कमरा चुनें — उसकी शर्तें नीचे पूछताछ में जाएँगी'
     },
     freeCancel: {
       ko: '무료 취소', en: 'Free cancellation', zh: '免费取消', 'zh-TW': '免費取消', ja: '無料キャンセル',
@@ -365,6 +462,57 @@
     var n = Math.round((t2 - t1) / 86400000);
     return n > 0 ? n : 1;
   }
+
+  /* ---- 숙박 기간 · 식사 · 세금 표기 (2026-12-11) ----------------------------
+     카드와 객실 행마다 「12/12(토) ~ 12/14(월) · 2박」처럼 같은 형식으로 보여 줍니다. */
+  var LOC = {
+    ko: 'ko-KR', en: 'en-US', zh: 'zh-CN', 'zh-TW': 'zh-TW', ja: 'ja-JP', ru: 'ru-RU',
+    es: 'es-ES', vi: 'vi-VN', th: 'th-TH', id: 'id-ID', fr: 'fr-FR', ar: 'ar-EG', hi: 'hi-IN'
+  };
+  function weekdayShort(d) {
+    try {
+      return new Intl.DateTimeFormat(LOC[langCode()] || 'en-US', { weekday: 'short' }).format(d);
+    } catch (e) { return ''; }
+  }
+  function stayDay(v) {
+    var s = String(v || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return dstr(s);
+    var d = new Date(s + 'T00:00:00');
+    if (isNaN(d.getTime())) return s.slice(5).replace('-', '/');
+    var md = (d.getMonth() + 1) + '/' + d.getDate();
+    var w = weekdayShort(d);
+    return w ? md + '(' + w + ')' : md;
+  }
+  function stayRange(ci, co, nights) {
+    return stayDay(ci) + ' ~ ' + stayDay(co) + ' · ' + T('nights', { n: nights });
+  }
+  /* LiteAPI 객실의 boardType(RO·BB·HB·FB·AI)과 board 문구를 우리 말로. 값이 낯설면
+     실제 응답 문구를 그대로 쓰고, 아예 없으면 「식사 조건 객실별 상이」로 둡니다. */
+  function boardKey(r) {
+    var t = String((r && r.boardType) || '').toUpperCase();
+    var b = String((r && r.board) || '').toUpperCase();
+    var s = t + ' ' + b;
+    if (/\bRO\b|ROOM ?ONLY|NO MEAL|SELF ?CATERING/.test(s)) return 'boardRO';
+    if (/\bFB\b|FULL ?BOARD|ALL MEALS/.test(s)) return 'boardFB';
+    if (/\bHB\b|HALF ?BOARD|HALFBOARD/.test(s)) return 'boardHB';
+    if (/\bAI\b|ALL ?INCLUSIVE/.test(s)) return 'boardAI';
+    if (/\bBB\b|\bBI\b|BED ?AND ?BREAKFAST|BED ?& ?BREAKFAST|BREAKFAST/.test(s)) return 'boardBB';
+    if (String((r && r.board) || '').trim()) return 'boardOther';
+    return 'boardUnknown';
+  }
+  function boardText(r) {
+    var k = boardKey(r);
+    if (k === 'boardOther') return String(r.board || '').trim();
+    return T(k);
+  }
+  function boardOk(r) {
+    var k = boardKey(r);
+    return k === 'boardBB' || k === 'boardHB' || k === 'boardFB' || k === 'boardAI';
+  }
+  function taxKey(r) {
+    if (!r || r.taxesIncluded == null) return 'taxUnknown';
+    return r.taxesIncluded ? 'taxIn' : 'taxEx';
+  }
   function workerUrl() {
     var w = window.HOTELS_WORKER_URL || DEFAULT_WORKER;
     return String(w).replace(/\/+$/, '');
@@ -490,8 +638,13 @@
       : (it.refundable ? '<span class="hl-tag no">' + esc(T('noRefund')) + '</span>' : '');
     var tax = it.taxesIncluded === false
       ? '<span class="hl-tag warn">' + esc(T('taxEx')) + '</span>'
-      : '<span class="hl-tag">' + esc(T('taxIn')) + '</span>';
+      : (it.taxesIncluded == null
+        ? '<span class="hl-tag warn">' + esc(T('taxUnknown')) + '</span>'
+        : '<span class="hl-tag ok">' + esc(T('taxIn')) + '</span>');
+    var board = '<span class="hl-tag' + (boardOk(it) ? ' ok' : '') + '">' + esc(boardText(it)) + '</span>';
     var nights = view.query && view.query.nights ? view.query.nights : diffDays(state.cin, state.cout);
+    var ci = (view.query && view.query.checkin) || state.cin;
+    var co = (view.query && view.query.checkout) || state.cout;
     var stars = it.stars ? '<span class="hl-stars">' + '★'.repeat(Math.min(5, it.stars)) + '</span>' : '';
     var rating = it.rating ? '<span class="hl-score">' + Number(it.rating).toFixed(1) + '</span>' +
       (it.reviews ? '<span class="hl-rev">(' + Number(it.reviews).toLocaleString('en-US') + ')</span>' : '') : '';
@@ -502,7 +655,8 @@
       '<div class="hl-bd">' +
       '<div class="hl-nm">' + esc(it.name) + '</div>' +
       '<div class="hl-sub">' + stars + rating + (it.address ? '<span class="hl-addr">' + esc(it.address) + '</span>' : '') + '</div>' +
-      '<div class="hl-tags">' + tax + refund + (it.board ? '<span class="hl-tag">' + esc(it.board) + '</span>' : '') + '</div>' +
+      '<div class="hl-stay">' + esc(stayRange(ci, co, nights)) + '</div>' +
+      '<div class="hl-tags">' + tax + board + refund + '</div>' +
       '<div class="hl-ft">' +
       '<div class="hl-pr"><b>' + won(it.price) + '</b><small>' + esc(T('total')) + ' · ' + esc(T('nights', { n: nights })) + '</small></div>' +
       '<button type="button" class="hl-more" data-hl-open="' + esc(it.hotelId) + '">' + esc(T('detail')) + '</button>' +
@@ -563,7 +717,15 @@
     for (var i = 0; i < mounted.length; i++) {
       var el = mounted[i];
       if (!el || !el.isConnected) continue;
-      el.innerHTML = rootHTML();
+      var html = rootHTML();
+      /* 같은 내용이면 DOM 을 새로 만들지 않습니다 (2026-12-11 버그 수정).
+         페이지 번역 스크립트가 html[lang] 을 되풀이해 다시 쓰면 아래 lang 감시자가
+         render() 를 끝없이 불러 목록이 초당 10번 넘게 통째로 다시 그려졌고,
+         그 순간 손가락이 닿은 「객실 · 상세 보기」 버튼이 DOM 에서 떨어져 나가
+         상세 모달이 열리지 않았습니다. */
+      if (el.__hlHtml === html && el.firstElementChild) continue;
+      el.__hlHtml = html;
+      el.innerHTML = html;
     }
   }
 
@@ -660,17 +822,50 @@
     return s;
   }
 
-  function roomHTML(r, id) {
-    var meta = [];
-    if (r.board) meta.push(r.board);
-    if (r.maxOccupancy) meta.push(T('maxOcc', { n: r.maxOccupancy }));
-    return '<div class="hl-room">' +
+  function roomHTML(r, id, nights, ci, co) {
+    var stay = stayRange(ci, co, nights);
+    var bk = boardKey(r), bTxt = boardText(r), tk = taxKey(r);
+    var cancelShort = r && r.refundable === 'RFN' ? T('freeCancel') : T('noRefund');
+    var cd = cancelText(r);
+    var cancelDetail = (cd && cd !== T('freeCancel') && cd !== T('noRefund')) ? cd : '';
+    var term = bTxt + ' · ' + T(tk) + ' · ' + cancelShort + ' · ' + won(r.price) + ' ' + T('total');
+    return '<div class="hl-room" data-hl-room="1"' +
+      ' data-hl-board-ok="' + (boardOk(r) ? '1' : '0') + '"' +
+      ' data-hl-rfn-ok="' + (r && r.refundable === 'RFN' ? '1' : '0') + '"' +
+      ' data-hl-rname="' + esc(r.name || 'Room') + '"' +
+      ' data-hl-rprice="' + esc(won(r.price) + ' ' + T('total')) + '"' +
+      ' data-hl-rterm="' + esc(term) + '">' +
       '<div class="hl-room-l"><b>' + esc(r.name || 'Room') + '</b>' +
-      '<span>' + esc(meta.join(' · ')) + '</span>' +
-      '<em class="' + (r.refundable === 'RFN' ? 'ok' : 'no') + '">' + esc(cancelText(r)) + '</em></div>' +
-      '<div class="hl-room-r"><b>' + won(r.price) + '</b><small>' + esc(T('total')) + '</small>' +
-      '<button type="button" class="hl-ask" data-hl-ask="' + esc(id) + '" data-hl-offer="' + esc(r.offerId || '') + '">' +
-      esc(T('askThis')) + '</button></div></div>';
+      '<div class="hl-room-tags">' +
+      '<em class="hl-tag' + (boardOk(r) ? ' ok' : '') + '">' + esc(bTxt) + '</em>' +
+      '<em class="hl-tag' + (tk === 'taxEx' || tk === 'taxUnknown' ? ' warn' : ' ok') + '">' + esc(T(tk)) + '</em>' +
+      '<em class="hl-tag' + (r && r.refundable === 'RFN' ? ' ok' : ' no') + '">' + esc(cancelShort) + '</em>' +
+      '</div>' +
+      '<span class="hl-room-stay">' + esc(stay) + '</span>' +
+      (r.maxOccupancy ? '<span>' + esc(T('maxOcc', { n: r.maxOccupancy })) + '</span>' : '') +
+      (cancelDetail ? '<em class="hl-room-cd ' + (r.refundable === 'RFN' ? 'ok' : 'no') + '">' + esc(cancelDetail) + '</em>' : '') +
+      '</div>' +
+      '<div class="hl-room-r"><b>' + won(r.price) + '</b>' +
+      '<small>' + esc(T('total')) + ' · ' + esc(T('nights', { n: nights })) + '</small>' +
+      (r.taxesIncluded && r.taxAmount ? '<small class="hl-room-tax">' + esc(T('taxAmountIn', { a: won(r.taxAmount) })) + '</small>' : '') +
+      '<button type="button" class="hl-ask" data-hl-pick="1" data-hl-ask="' + esc(id) + '" data-hl-offer="' + esc(r.offerId || '') + '">' +
+      esc(T('pickThis')) + '</button></div></div>';
+  }
+
+  /* 객실 조건 필터 — 전체 / 조식 포함 / 무료 취소 (2026-12-11) */
+  function roomFilterHTML(rooms) {
+    var nBoard = 0, nRfn = 0;
+    for (var i = 0; i < rooms.length; i++) {
+      if (boardOk(rooms[i])) nBoard++;
+      if (rooms[i] && rooms[i].refundable === 'RFN') nRfn++;
+    }
+    function chip(k, label, n) {
+      return '<button type="button" class="hl-rf' + (k === 'all' ? ' on' : '') + '" data-hl-rf="' + k + '">' +
+        esc(label) + ' <small>' + n + '</small></button>';
+    }
+    return '<div class="hl-rfilter" data-hl-rfilter="1">' +
+      chip('all', T('fAll'), rooms.length) + chip('board', T('fBoard'), nBoard) + chip('rfn', T('fRfn'), nRfn) +
+      '</div>';
   }
 
   function modalHTML(item, detail) {
@@ -682,6 +877,10 @@
     var rating = item.rating ? Number(item.rating).toFixed(1) + (item.reviews ? ' (' + Number(item.reviews).toLocaleString('en-US') + ')' : '') : '';
     var rooms = detail && detail.rooms ? detail.rooms : (item.rooms || []);
     var nights = (detail && detail.nights) || (view.query && view.query.nights) || diffDays(state.cin, state.cout);
+    var ci = (view.query && view.query.checkin) || state.cin;
+    var co = (view.query && view.query.checkout) || state.cout;
+    var stay = stayRange(ci, co, nights);
+    var pax = T('paxLine', { a: state.adults, r: state.rooms });
     var gal = photos.length
       ? photos.map(function (p, i) {
         return '<img src="' + esc(p) + '" alt="" ' + (i === 0 ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async">';
@@ -691,13 +890,9 @@
     if (h && h.checkin) times.push(T('ciTime', { t: h.checkin }));
     if (h && h.checkout) times.push(T('coTime', { t: h.checkout }));
     var roomList = rooms.length
-      ? rooms.map(function (r) { return roomHTML(r, item.hotelId); }).join('')
+      ? rooms.map(function (r) { return roomHTML(r, item.hotelId, nights, ci, co); }).join('')
       : '<div class="hl-empty">' + esc(detail && detail.roomsError ? T('error') : T('loadingRooms')) + '</div>';
-    var msg = '[호텔 예약·견적 문의] ' + item.name + ' (' + item.hotelId + ')\n' +
-      T('checkin') + ' ' + dstr((view.query && view.query.checkin) || state.cin) + ' / ' +
-      T('checkout') + ' ' + dstr((view.query && view.query.checkout) || state.cout) + ' · ' +
-      T('nights', { n: nights }) + ' · ' + T('paxLine', { a: state.adults, r: state.rooms }) + '\n' +
-      (rooms[0] ? (rooms[0].name + ' · ' + won(rooms[0].price)) : '');
+    var msg = '[호텔 예약·견적 문의] ' + item.name + ' (' + item.hotelId + ')\n' + stay + ' · ' + pax;
     return '<div class="hl-m" data-hl-modal="1" role="dialog" aria-modal="true" aria-label="' + esc(item.name) + '">' +
       '<div class="hl-m-bg" data-hl-close="1"></div>' +
       '<div class="hl-m-card">' +
@@ -708,12 +903,17 @@
       '<h3>' + esc(item.name) + '</h3>' +
       '<div class="hl-m-sub">' + esc([stars, rating, item.address].filter(Boolean).join(' · ')) + '</div>' +
       (times.length ? '<div class="hl-m-times">' + times.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="hl-m-stay"><b>' + esc(stay) + '</b><span>' + esc(pax) + '</span></div>' +
       (desc ? '<div class="hl-m-sec"><h4>' + esc(T('about')) + '</h4><p class="hl-desc">' + esc(desc) + '</p></div>' : '') +
       (facilities.length ? '<div class="hl-m-sec"><h4>' + esc(T('facilities')) + '</h4><div class="hl-chips">' +
         facilities.slice(0, 12).map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div></div>' : '') +
       '<div class="hl-m-sec"><h4>' + esc(T('roomsTitle')) + ' <small>' + esc(T('nights', { n: nights })) + '</small></h4>' +
-      '<div class="hl-rooms" data-hl-rooms="1">' + roomList + '</div></div>' +
+      (rooms.length ? roomFilterHTML(rooms) : '') +
+      '<div class="hl-rooms" data-hl-rooms="1">' + roomList + '</div>' +
+      (rooms.length ? '<div class="hl-empty hl-rempty" data-hl-rempty="1" hidden>' + esc(T('rNone')) + '</div>' +
+        '<p class="hl-sel-note" data-hl-sel-hint="1">' + esc(T('selNote')) + '</p>' : '') + '</div>' +
       '<div class="hl-m-sec hl-inq"><h4>' + esc(T('inquiry')) + '</h4>' +
+      '<p class="hl-sel-note hl-sel-now" data-hl-sel-note="1"></p>' +
       '<form data-hl-inq="1" data-hl-hotel="' + esc(item.hotelId) + '">' +
       '<div class="hl-irow"><input name="name" placeholder="' + esc(T('name')) + '" required maxlength="40">' +
       '<input name="phone" placeholder="' + esc(T('phone')) + '" maxlength="30" inputmode="tel"></div>' +
@@ -766,20 +966,58 @@
   }
 
   function bindModal(node, id, item) {
+    var box = node.querySelector('[data-hl-rooms]');
+    var bar = node.querySelector('[data-hl-rfilter]');
+    var form = node.querySelector('[data-hl-inq]');
+    var ta = form ? form.querySelector('textarea') : null;
+    var base = ta ? ta.value : '';
+    var selNote = node.querySelector('[data-hl-sel-note]');
+    var rEmpty = node.querySelector('[data-hl-rempty]');
+
+    function rows() {
+      return box ? Array.prototype.slice.call(box.querySelectorAll('[data-hl-room]')) : [];
+    }
+    function shown() {
+      return rows().filter(function (r) { return !r.hidden; });
+    }
+    /* 객실(요금제) 하나를 고르면 그 조건이 아래 문의 내용에 그대로 담깁니다 */
+    function pick(row) {
+      var all = rows();
+      for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === row);
+      var nm = row ? row.getAttribute('data-hl-rname') : '';
+      var term = row ? row.getAttribute('data-hl-rterm') : '';
+      var pr = row ? row.getAttribute('data-hl-rprice') : '';
+      if (selNote) selNote.textContent = row ? (T('picked') + ': ' + nm + ' · ' + pr) : '';
+      if (ta) ta.value = row ? (base + '\n· ' + nm + ' · ' + term) : base;
+    }
+    function filter(kind) {
+      if (bar) Array.prototype.forEach.call(bar.querySelectorAll('[data-hl-rf]'), function (b) {
+        b.classList.toggle('on', b.getAttribute('data-hl-rf') === kind);
+      });
+      var all = rows();
+      for (var i = 0; i < all.length; i++) {
+        var r = all[i];
+        var ok = kind === 'all' ||
+          (kind === 'board' && r.getAttribute('data-hl-board-ok') === '1') ||
+          (kind === 'rfn' && r.getAttribute('data-hl-rfn-ok') === '1');
+        r.hidden = !ok;
+      }
+      if (rEmpty) rEmpty.hidden = shown().length > 0;
+      var cur = null;
+      for (var j = 0; j < all.length; j++) if (all[j].classList.contains('on')) { cur = all[j]; break; }
+      if (!cur || cur.hidden) pick(shown()[0] || null);
+    }
+
     node.addEventListener('click', function (e) {
       var t = e.target;
-      if (t.closest && t.closest('[data-hl-close]')) { closeModal(node); return; }
-      var ask = t.closest && t.closest('[data-hl-ask]');
-      if (ask) {
-        var form = node.querySelector('[data-hl-inq]');
-        if (form) {
-          var roomBox = ask.closest('.hl-room');
-          var nm = roomBox ? roomBox.querySelector('.hl-room-l b') : null;
-          var ta = form.querySelector('textarea');
-          if (ta && nm) {
-            if (form.__base == null) form.__base = ta.value;
-            ta.value = form.__base + '\n' + nm.textContent;
-          }
+      if (!t.closest) return;
+      if (t.closest('[data-hl-close]')) { closeModal(node); return; }
+      var rf = t.closest('[data-hl-rf]');
+      if (rf) { filter(rf.getAttribute('data-hl-rf')); return; }
+      var row = t.closest('[data-hl-room]');
+      if (row) {
+        pick(row);
+        if (t.closest('[data-hl-pick]') && form) {
           form.scrollIntoView({ behavior: 'smooth', block: 'center' });
           var first = form.querySelector('input[name="name"]');
           if (first) setTimeout(function () { first.focus(); }, 350);
@@ -797,8 +1035,9 @@
         }, { passive: true });
       }
     }
-    var form2 = node.querySelector('[data-hl-inq]');
-    if (form2) form2.addEventListener('submit', function (e) { e.preventDefault(); submitInquiry(form2, item); });
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); submitInquiry(form, item); });
+    /* 첫 객실(요금제)을 미리 골라 둡니다 — 문의 내용이 비어 있지 않게 */
+    if (rows().length) pick(shown()[0] || null);
   }
 
   function closeModal(node) {
@@ -947,6 +1186,7 @@
       '.hl-bd{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}',
       '.hl-nm{font-size:13.5px;font-weight:800;line-height:1.3;color:var(--hl-ink);letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
       '.hl-sub{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px;color:var(--hl-mut)}',
+      '.hl-stay{margin-top:1px;font-size:11px;font-weight:800;color:#0B6B62;letter-spacing:-.01em}',
       '.hl-stars{color:#E2A93B;font-size:10.5px;letter-spacing:-1px}',
       '.hl-score{background:#0E6E64;color:#fff;border-radius:5px;padding:1px 4px;font-weight:800;font-size:10.5px;font-variant-numeric:tabular-nums}',
       '.hl-rev{font-size:10.5px;color:#7C93A4}',
@@ -990,6 +1230,9 @@
       '.hl-m-sub{margin-top:4px;font-size:11.5px;line-height:1.5;color:var(--hl-mut)}',
       '.hl-m-times{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}',
       '.hl-m-times span{font-size:11px;font-weight:700;color:#0A6B4F;background:#EAF8F1;border:1px solid #C6E9D9;border-radius:8px;padding:3px 7px}',
+      '.hl-m-stay{margin-top:8px;padding:8px 10px;border-radius:10px;background:#F2FBF9;border:1px solid #CFE8E2;display:flex;flex-direction:column;gap:2px}',
+      '.hl-m-stay b{font-size:12.5px;font-weight:800;color:#0B6B62}',
+      '.hl-m-stay span{font-size:11px;color:#5C7089}',
       '.hl-m-sec{margin-top:14px;padding-top:12px;border-top:1px solid #EDF3F6}',
       '.hl-m-sec h4{margin:0 0 7px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#0E6E64;text-transform:uppercase}',
       '.hl-m-sec h4 small{font-weight:700;color:#8AA1AC;text-transform:none;letter-spacing:0;margin-left:4px}',
@@ -997,7 +1240,14 @@
       '.hl-chips{display:flex;gap:5px;flex-wrap:wrap}',
       '.hl-chips span{font-size:10.5px;font-weight:600;color:#41586A;background:#F3F8FA;border:1px solid #E3EDF2;border-radius:999px;padding:3px 8px}',
       '.hl-rooms{display:flex;flex-direction:column;gap:8px}',
-      '.hl-room{display:flex;gap:8px;justify-content:space-between;border:1px solid #E3EDF2;border-radius:12px;padding:9px 10px;background:#fff}',
+      '.hl-room{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;border:1px solid #E3EDF2;border-radius:12px;padding:9px 10px;background:#fff}',
+      '.hl-room[hidden]{display:none}',
+      '.hl-room.on{border-color:#0FA3A0;background:#F7FDFC;box-shadow:0 0 0 2px rgba(15,163,160,.16)}',
+      '.hl-room-tags{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0 1px}',
+      '.hl-room-tags .hl-tag{font-size:9.5px;padding:2px 6px;line-height:1.4}',
+      '.hl-room-stay{font-size:10.5px;font-weight:800;color:#0B6B62}',
+      '.hl-room-cd{font-style:normal;font-size:10px;font-weight:700;color:#7C93A4}',
+      '.hl-room-cd.no{color:#A6402F}',
       '.hl-room-l{min-width:0;display:flex;flex-direction:column;gap:2px}',
       '.hl-room-l b{font-size:12.5px;line-height:1.35;color:var(--hl-ink)}',
       '.hl-room-l span{font-size:10.5px;color:#7C93A4}',
@@ -1007,6 +1257,15 @@
       '.hl-room-r{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}',
       '.hl-room-r b{font-size:14px;font-weight:900;color:var(--hl-ink);font-variant-numeric:tabular-nums}',
       '.hl-room-r small{font-size:9.5px;color:#7C93A4}',
+      '.hl-room-r .hl-room-tax{font-size:9px;color:#7C93A4}',
+      '.hl-rfilter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}',
+      '.hl-rf{border:1px solid #D8E6EC;background:#fff;color:#44606F;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer}',
+      '.hl-rf small{font-weight:800;color:#0F8F86;margin-left:2px}',
+      '.hl-rf.on{background:#0E6E64;border-color:#0E6E64;color:#fff}',
+      '.hl-rf.on small{color:#CFF3EA}',
+      '.hl-sel-note{margin:0 0 7px;font-size:11px;line-height:1.5;color:#5C7089}',
+      '.hl-sel-note:empty{display:none}',
+      '.hl-sel-now{font-weight:700;color:#0B6B62}',
       '.hl-ask{margin-top:3px;border:0;border-radius:8px;background:#0E6E64;color:#fff;font-size:11px;font-weight:800;padding:6px 9px;cursor:pointer;font-family:inherit}',
       '.hl-inq form{display:flex;flex-direction:column;gap:7px}',
       '.hl-irow{display:flex;gap:7px}',
@@ -1073,10 +1332,18 @@
     if (hv && window.MutationObserver) {
       new MutationObserver(function () { mount(); }).observe(hv, { childList: true, subtree: true });
     }
-    /* 문서 언어가 바뀌면 우리 문구도 함께 바뀝니다 */
+    /* 문서 언어가 바뀌면 우리 문구도 함께 바뀝니다.
+       html[lang] 은 같은 값을 다시 써도 mutation 기록이 남기 때문에, 사이트 번역
+       스크립트(mm-i18n)가 그렇게 되풀이해 쓰는 것만으로는 다시 그리지 않고
+       언어 코드가 실제로 달라졌을 때만 render() 합니다 (2026-12-11 버그 수정). */
+    var lastLang = langCode();
     if (window.MutationObserver) {
-      new MutationObserver(function () { render(); })
-        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      new MutationObserver(function () {
+        var l = langCode();
+        if (l === lastLang) return;
+        lastLang = l;
+        render();
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     }
   }
 
