@@ -528,15 +528,13 @@
 
   function formHTML() {
     return '<form class="hl-form" data-hl-form="1">' +
-      '<div class="hl-row">' +
-      '<label class="hl-f hl-f-city"><span>' + esc(T('city')) + '</span>' +
+      '<div class="hl-fg">' +
+      '<label class="hl-f hl-c1"><span>' + esc(T('city')) + '</span>' +
       '<select data-hl="city">' + cityOptions() + '</select></label>' +
       '<label class="hl-f"><span>' + esc(T('checkin')) + '</span>' +
       '<input type="date" data-hl="cin" value="' + esc(state.cin) + '" min="' + iso(new Date()) + '"></label>' +
       '<label class="hl-f"><span>' + esc(T('checkout')) + '</span>' +
       '<input type="date" data-hl="cout" value="' + esc(state.cout) + '" min="' + esc(state.cin) + '"></label>' +
-      '</div>' +
-      '<div class="hl-row">' +
       '<label class="hl-f"><span>' + esc(T('adults')) + '</span><select data-hl="adults">' + numOpts(1, 8, state.adults) + '</select></label>' +
       '<label class="hl-f"><span>' + esc(T('rooms')) + '</span><select data-hl="rooms">' + numOpts(1, 4, state.rooms) + '</select></label>' +
       '<button type="submit" class="hl-go">' + esc(T('search')) + '</button>' +
@@ -616,9 +614,16 @@
         view.query.nights = data.nights || view.query.nights || diffDays(state.cin, state.cout);
         if (!view.query.checkin) view.query.checkin = state.cin;
         if (!view.query.checkout) view.query.checkout = state.cout;
-      } else {
+      } else if (SAMPLE || window.HOTELS_SAMPLE) {
         useSample();
-        ensureSample(function () { useSample(); if (!view.items.length) view.mode = 'error'; render(); });
+      } else {
+        /* 처음 한 번은 샘플 파일(약 100KB)을 받아 오는 동안 로딩으로 둡니다 */
+        view.mode = 'loading';
+        ensureSample(function () {
+          useSample();
+          if (!view.items.length) view.mode = 'error';
+          render();
+        });
       }
       render();
     };
@@ -907,16 +912,16 @@
       '.hl-bg.on{background:#E9F8F2;color:#0A6B4F;border-color:#BFE7D6}',
       '.hl-bg.on i{background:#12A36B;box-shadow:0 0 0 3px rgba(18,163,107,.16)}',
       '.hl-form{margin:0 0 10px}',
-      '.hl-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}',
-      '.hl-f{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}',
-      '.hl-f-city{flex:1.4 1 0}',
+      '.hl-fg{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+      '.hl-c1{grid-column:1/-1}',
+      '.hl-f{min-width:0;display:flex;flex-direction:column;gap:4px}',
       '.hl-f>span{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6B8794}',
       '.hl-f select,.hl-f input{width:100%;height:40px;padding:0 9px;border:1px solid #D8E6EC;border-radius:11px;',
       '  background:#fff;color:var(--hl-ink);font-size:13.5px;font-weight:600;font-family:inherit;-webkit-appearance:none;appearance:none}',
       '.hl-f select{background-image:linear-gradient(45deg,transparent 50%,#7C93A4 50%),linear-gradient(135deg,#7C93A4 50%,transparent 50%);',
       '  background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:26px}',
       '.hl-f input[type=date]{font-variant-numeric:tabular-nums}',
-      '.hl-go{flex:1 1 100%;height:44px;border:0;border-radius:12px;background:linear-gradient(135deg,#0FA3A0,#06807D);',
+      '.hl-go{grid-column:1/-1;height:44px;border:0;border-radius:12px;background:linear-gradient(135deg,#0FA3A0,#06807D);',
       '  color:#fff;font-size:14px;font-weight:800;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 20px -14px rgba(6,128,125,.95);font-family:inherit}',
       '.hl-go:active{transform:translateY(1px)}',
       '.hl-custom{display:none;width:100%;margin-top:2px;height:40px;padding:0 11px;border:1px solid #D8E6EC;border-radius:11px;',
@@ -954,7 +959,10 @@
       '.hl-loading{display:flex;align-items:center;justify-content:center;gap:8px}',
       '.hl-spin{width:14px;height:14px;border-radius:50%;border:2px solid #CFE3E8;border-top-color:#0FA3A0;display:inline-block;animation:hlspin .8s linear infinite}',
       '@keyframes hlspin{to{transform:rotate(360deg)}}',
-      '@media(min-width:680px){.hl-grid{grid-template-columns:1fr 1fr}.hl-go{flex:0 0 auto;padding:0 18px}}',
+      '@media(min-width:680px){.hl-grid{grid-template-columns:1fr 1fr}',
+      '  .hl-fg{grid-template-columns:1.5fr 1fr 1fr .72fr .72fr auto;align-items:end}',
+      '  .hl-c1{grid-column:auto}',
+      '  .hl-go{grid-column:auto;height:40px;padding:0 18px;margin-top:19px;white-space:nowrap}}',
       /* ---- 상세 모달 ---- */
       '.hl-m{position:fixed;inset:0;z-index:9400;display:flex;align-items:flex-end;justify-content:center}',
       '.hl-m-bg{position:absolute;inset:0;background:rgba(8,28,38,.55);backdrop-filter:blur(2px)}',
