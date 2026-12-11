@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v10';  /* 2026-12-11 #hotels LiteAPI 실시간 호텔 검색(hotels-live.js) 추가 */
+var CACHE = 'mta-pwa-v11';  /* 2026-12-11 #hotels 정적 데모 호텔·레지던스 블록 정리 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {

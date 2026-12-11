@@ -9668,40 +9668,15 @@ var GENIE_AI_CONFIG = {
       '</div>' + mpCta('hotel:' + h.id) + liveMini('hotels') + '</div></article>';
   }
   function viewHotels() {
-    var list = hotelsFor();
-    var cityOpts = ['city.seoul', 'city.busan', 'city.jeju', 'city.gyeongju'].map(function (c) {
-      return '<option value="' + c.replace('city.', '') + '"' + (state.h.city === c.replace('city.', '') ? ' selected' : '') + '>' + t(c) + '</option>';
-    }).join('');
-    var starChips = [{ v: 0, l: t('hotels.anyStars') }, { v: 3, l: '3★+' }, { v: 4, l: '4★+' }, { v: 5, l: '5★' }].map(function (s) {
-      return '<button type="button" class="chip' + (state.h.stars === s.v ? ' on' : '') + '" data-act="hotel-stars" data-stars="' + s.v + '">' + s.l + '</button>';
-    }).join('');
-    var n = diffDays(state.h.cin, state.h.cout);
+    /* 2026-12-11 — 정적 데모 호텔·레지던스 블록을 걷어냈습니다.
+       손님 화면에는 ① 실시간 호텔 검색(hotels-live.js · LiteAPI) ② 실제로 작동하는
+       제휴(Trip.com) ③ 공항 송영 연결만 남습니다. 데모 검색 폼·데모 배지·가짜 호텔
+       카드는 모두 제거 — 예약 문의는 실시간 블록의 객실 시트(Supabase inquiries)로 갑니다. */
     return '<div class="container">' +
       '<div class="section-head"><div><h2>' + t('hotels.title') + '</h2><p>' + t('hotels.subtitle') + '</p></div></div>' +
-      /* stay type one tap away, above the search panel (apartment · hanok · long stay) */
-      '<div class="stay-quick"><span class="stay-quick-l">' + t('mrt.ht.stay') + '</span>' +
-      '<div class="chip-row">' + stayChips('hotels') + '</div></div>' +
-      (state.h.stay === 'longstay' ? '<p class="form-note" style="margin:-2px 0 10px">' + t('mrt.ht.longNote') + '</p>' : '') +
-      '<form class="panel" data-form="hotel-search">' +
-      '<div class="field-grid">' +
-      '<div class="field full"><label for="hCity">' + t('hotels.destination') + '</label><select id="hCity" data-field="city">' + cityOpts + '</select></div>' +
-      '<div class="field"><label for="hIn">' + t('hotels.checkin') + '</label><input id="hIn" type="date" data-field="cin" min="' + iso(new Date()) + '" value="' + state.h.cin + '"></div>' +
-      '<div class="field"><label for="hOut">' + t('hotels.checkout') + '</label><input id="hOut" type="date" data-field="cout" min="' + state.h.cin + '" value="' + state.h.cout + '"></div>' +
-      '<div class="field"><label for="hG">' + t('hotels.guests') + '</label><select id="hG" data-field="guests">' + numOpts(1, 8, state.h.guests) + '</select></div>' +
-      '<div class="field"><label for="hR">' + t('hotels.rooms') + '</label><select id="hR" data-field="rooms">' + numOpts(1, 4, state.h.rooms) + '</select></div>' +
-      '<div class="field full"><button type="submit" class="btn btn-primary btn-block">' + t('hotels.search') + '</button></div>' +
-      '</div>' +
-      '<div style="margin-top:12px"><label style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#63728A">' + t('hotels.stars') + '</label>' +
-      '<div class="chip-row" style="padding:8px 0 0">' + starChips + '</div></div>' +
-      '<div class="demo-strip">' + ic.info + '<span>' + t('hotels.demoBadge') + '</span></div>' +
-      '</form>' +
+      /* 실시간 호텔 검색 블록은 hotels-live.js 가 이 .section-head 바로 뒤에 끼워 넣습니다 */
       liveCard('hotels') +
-      apartmentBlock() +
-      '<div class="results-head" id="hotelResults"><div><h3>' + t('hotels.results', { count: list.length, city: cityName('city.' + state.h.city) }) + '</h3>' +
-      '<div class="sub">' + fmtDate(state.h.cin) + ' – ' + fmtDate(state.h.cout) + ' · ' + nights(n) + ' · ' + guestsN(state.h.guests) + '</div></div>' +
-      '<span class="count-pill">' + t('hotels.taxesIncluded') + '</span></div>' +
-      (list.length ? '<div class="grid hotels">' + list.map(hotelCard).join('') + '</div>'
-        : '<div class="empty"><h3>' + t('hotels.empty') + '</h3><p>' + t('hotels.emptyHint') + '</p></div>') +
+      aptPartnerStrip() +
       transferStrip() +
       '</div>';
   }
@@ -9779,38 +9754,17 @@ var GENIE_AI_CONFIG = {
     pushModalStep(function () { hotelRoomsModal(id, true); }, html);
   }
 
-  /* --------------------------------- apartments · residences (group stays) */
-  /* Whole-apartment products for groups and big families — the Yanolja Go Global
-     “hotel · apartment(residence)” line, laid over the hotel section. The three
-     demo residences are ordinary DATA.hotels entries tagged "apartment" in
-     DATA.hotelStay, so they filter, book and print like any other hotel. */
-  function aptHotels() {
-    return DATA.hotels.filter(function (h) { return hotelStay(h).indexOf('apartment') >= 0; });
-  }
-  function apartmentBlock() {
-    var list = aptHotels();
-    if (!list.length) return '';
-    var feats = [['users', 'ap.f1', 'ap.f1d'], ['kitchen', 'ap.f2', 'ap.f2d'], ['wallet', 'ap.f3', 'ap.f3d']].map(function (f) {
-      return '<div class="ap-feat"><span class="tf-ico">' + ic[f[0]] + '</span><div><b>' + t(f[1]) +
-        '</b><span>' + t(f[2]) + '</span></div></div>';
-    }).join('');
-    var rows = list.map(function (h) {
-      return '<button type="button" class="ap-item" data-act="ap-open" data-id="' + h.id + '">' +
-        '<span class="ap-ph">' + (photo('hotel:' + h.id) || scene(h.theme)) + '</span>' +
-        '<span class="ap-mid"><b>' + esc(h.name) + '</b><span>' + esc(t('ap.' + h.city + '.d')) + '</span></span>' +
-        '<span class="ap-pr"><b>' + money(h.price) + '</b><small>' + t('ap.perResidence') + '</small></span></button>';
-    }).join('');
+  /* --------------------------------- apartments · residences (group stays)
+     예시(데모) 레지던스 객실 목록과 중복되는 Trip.com 제휴 링크는 2026-12-11 에
+     걷어냈습니다. 남은 것은 실제로 작동하는 한 길 — 단체 레지던스 견적 요청(견적 폼).
+     호텔 제휴(Trip.com)는 바로 위 live-card 가 이미 맡습니다. */
+  function aptPartnerStrip() {
     return '<div class="ap-block" id="apartments">' +
       '<h3>' + ic.building + t('ap.title') + '</h3>' +
       '<p class="ap-sub">' + t('ap.sub') + '</p>' +
-      '<div class="ap-feats">' + feats + '</div>' +
-      '<div class="ap-list">' + rows + '</div>' +
       '<div class="ap-actions">' +
-      '<button type="button" class="btn btn-primary btn-sm" data-act="hotel-stay" data-stay="apartment" data-scroll="1">' + ic.building + t('ap.cta') + '</button>' +
-      '<button type="button" class="btn btn-light btn-sm" data-act="ap-quote">' + ic.mail + t('ap.quote') + '</button>' +
-      '<a class="btn btn-light btn-sm" href="' + esc(tpUrl('hotels', hotelsTarget())) + '" target="_blank" rel="noopener sponsored">' + ic.sparkle + t('ap.partner') + '</a>' +
-      '</div>' +
-      '<p class="form-note">' + t('ap.note') + '</p></div>';
+      '<button type="button" class="btn btn-primary btn-sm" data-act="ap-quote">' + ic.mail + t('ap.quote') + '</button>' +
+      '</div></div>';
   }
   function transferStrip() {
     return '<div class="xlink" id="hotelTransfers">' +
