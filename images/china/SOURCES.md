@@ -1,0 +1,25 @@
+# images/china — 사진 출처 (2026-12-12)
+
+중국 장시성 3종(망선곡·삼청산 / 여산·난창 / 완전일주)에 쓰인 사진 8장은 모두 Wikimedia Commons에서 내려받았습니다.
+CC BY / CC BY-SA 사진이며, 두 사이트 `/credits.html`(푸터 「사진 출처」)에 원본 제목·저작자·라이선스·링크를 표기했습니다.
+상품 사진은 1200px WebP(품질 78)로 줄여 저장했습니다.
+
+- `cn01-a` 망선곡 절벽 잔도·망선폭포(해질녘) — WXG 상품 대표
+- `cn01-b` 망선곡 홍교·계곡 야경 — WXG 상세 갤러리
+- `cn01-c` 삼청산 봉우리와 잔도 — WXG 상세 갤러리
+- `cn02-a` 여산 미려별장(美庐) — LSN 상품 대표
+- `cn02-b` 여산 삼첩천 폭포 — LSN 상세 갤러리
+- `cn02-c` 백록동서원(白鹿洞书院) — LSN 상세 갤러리
+- `cn03-a` 우위안(婺源) 고촌 항공뷰 — JXC 완전일주 대표
+- `cn03-b` 경덕진 창장 동쪽 강변과 용주각 — JXC 상세 갤러리
+
+| 파일 | 원본 제목 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `china/cn01-a.webp` | Wangxiangu Scenic Area - 19 (July 19, 2025).jpg | 茅野ふたば | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wangxiangu_Scenic_Area_-_19_(July_19,_2025).jpg |
+| `china/cn01-b.webp` | Wangxiangu Scenic Area - 52 (July 19, 2025).jpg | 茅野ふたば | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Wangxiangu_Scenic_Area_-_52_(July_19,_2025).jpg |
+| `china/cn01-c.webp` | 19190-SanQingShan (45434925915).jpg | xiquinhosilva | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:19190-SanQingShan_(45434925915).jpg |
+| `china/cn02-a.webp` | 美庐别墅2019.jpg | ScareCriterion12 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E5%BA%90%E5%88%AB%E5%A2%852019.jpg |
+| `china/cn02-b.webp` | Sandiequan Waterfall, Lushan.jpg | 钉钉 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sandiequan_Waterfall,_Lushan.jpg |
+| `china/cn02-c.webp` | White Deer Grotto Academy in Jiujiang, Jiangxi province.jpg | Pauloleong2002 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:White_Deer_Grotto_Academy_in_Jiujiang,_Jiangxi_province.jpg |
+| `china/cn03-a.webp` | 1 jujing dashan wuyuan aerial 2025.jpg | Chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_jujing_dashan_wuyuan_aerial_2025.jpg |
+| `china/cn03-b.webp` | 景德镇市昌江东岸.JPG | JHH755 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E6%99%AF%E5%BE%B7%E9%95%87%E5%B8%82%E6%98%8C%E6%B1%9F%E4%B8%9C%E5%B2%B8.JPG |

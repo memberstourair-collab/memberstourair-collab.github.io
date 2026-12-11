@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v12';  /* 2026-12-11 v12 — #hotels 상세 모달 수정(hotels-live.js 무한 재렌더 방지) */
+var CACHE = 'mta-pwa-v13';  /* 2026-12-12 v13 — #outbound 중국 장시성 3종(망선곡·여산·완전일주) 추가 배포 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
