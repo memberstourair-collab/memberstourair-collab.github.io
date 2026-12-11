@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v15';  /* 2026-12-12 v15 — P0 이용약관(terms)·사업자/고객센터/SOS 푸터(모바일 칩 겹침 수정)·여권 OCR 동의·생활관 9번째(법률·세무) */
+var CACHE = 'mta-pwa-v16';  /* 2026-12-12 v16 — P0 이용약관·사업자/SOS 푸터·여권 OCR 동의(스타일)·생활관 9번째(법률·세무) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
