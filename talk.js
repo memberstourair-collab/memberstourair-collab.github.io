@@ -183,7 +183,7 @@
   /* 로컬 시험용: localhost 에서만 ?sb=http://127.0.0.1:PORT 로 REST 주소 변경 */
   try {
     var _sb = qsv('sb');
-    if (_sb && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) SB.url = _sb.replace(/\/+$/, '');
+    if (_sb && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { SB.url = _sb.replace(/\/+$/, ''); SB.mock = true; }
   } catch (e) { /* ignore */ }
 
   /* --------------------------------------------------------------- storage */
@@ -715,7 +715,6 @@
         done(room);
       });
     } else {
-      saveLocalRooms([room].concat(localRooms() || []));
       done(room);
     }
   }
@@ -807,7 +806,7 @@
   }
 
   function rtConnect() {
-    if (!S.db || S.rt) return;
+    if (!S.db || S.rt || SB.mock) { if (SB.mock) setMode('rest'); return; }
     var ref;
     try { ref = SB.url.replace(/^https?:\/\//, '').split('.')[0]; } catch (e) { return; }
     var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
