@@ -636,12 +636,13 @@
     var refund = it.refundable === 'RFN'
       ? '<span class="hl-tag ok">' + esc(T('freeCancel')) + '</span>'
       : (it.refundable ? '<span class="hl-tag no">' + esc(T('noRefund')) + '</span>' : '');
-    var tax = it.taxesIncluded === false
-      ? '<span class="hl-tag warn">' + esc(T('taxEx')) + '</span>'
-      : (it.taxesIncluded == null
-        ? '<span class="hl-tag warn">' + esc(T('taxUnknown')) + '</span>'
-        : '<span class="hl-tag ok">' + esc(T('taxIn')) + '</span>');
     var board = '<span class="hl-tag' + (boardOk(it) ? ' ok' : '') + '">' + esc(boardText(it)) + '</span>';
+    /* 세금·봉사료는 요금 바로 옆에 (2026-12-11) — 카드 폭이 좁아 배지보다 문장이 잘 읽힙니다 */
+    var taxLine = it.taxesIncluded === false
+      ? '<small class="hl-taxl ex">' + esc(T('taxEx')) + '</small>'
+      : (it.taxesIncluded == null
+        ? '<small class="hl-taxl ex">' + esc(T('taxUnknown')) + '</small>'
+        : '<small class="hl-taxl">' + esc(T('taxIn')) + '</small>');
     var nights = view.query && view.query.nights ? view.query.nights : diffDays(state.cin, state.cout);
     var ci = (view.query && view.query.checkin) || state.cin;
     var co = (view.query && view.query.checkout) || state.cout;
@@ -656,9 +657,9 @@
       '<div class="hl-nm">' + esc(it.name) + '</div>' +
       '<div class="hl-sub">' + stars + rating + (it.address ? '<span class="hl-addr">' + esc(it.address) + '</span>' : '') + '</div>' +
       '<div class="hl-stay">' + esc(stayRange(ci, co, nights)) + '</div>' +
-      '<div class="hl-tags">' + tax + board + refund + '</div>' +
+      '<div class="hl-tags">' + board + refund + '</div>' +
       '<div class="hl-ft">' +
-      '<div class="hl-pr"><b>' + won(it.price) + '</b><small>' + esc(T('total')) + ' · ' + esc(T('nights', { n: nights })) + '</small></div>' +
+      '<div class="hl-pr"><b>' + won(it.price) + '</b><small>' + esc(T('total')) + ' · ' + esc(T('nights', { n: nights })) + '</small>' + taxLine + '</div>' +
       '<button type="button" class="hl-more" data-hl-open="' + esc(it.hotelId) + '">' + esc(T('detail')) + '</button>' +
       '</div></div></article>';
   }
@@ -1192,7 +1193,8 @@
       '.hl-score{background:#0E6E64;color:#fff;border-radius:5px;padding:1px 4px;font-weight:800;font-size:10.5px;font-variant-numeric:tabular-nums}',
       '.hl-rev{font-size:10.5px;color:#7C93A4}',
       '.hl-addr{flex:1 1 100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7C93A4}',
-      '.hl-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:1px}',
+      '.hl-tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:1px}',
+      '.hl-card .hl-tag{font-size:9.5px;padding:2px 5.5px;letter-spacing:-.01em}',
       '.hl-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:#F1F6F8;color:#4C6474;border:1px solid #E1EBF0}',
       '.hl-tag.ok{background:#EAF8F1;color:#0A6B4F;border-color:#C6E9D9}',
       '.hl-tag.no{background:#FDF0EE;color:#A6402F;border-color:#F3D5CF}',
@@ -1201,6 +1203,8 @@
       '.hl-pr{display:flex;flex-direction:column;line-height:1.15}',
       '.hl-pr b{font-size:15px;font-weight:900;color:var(--hl-ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}',
       '.hl-pr small{font-size:9.5px;color:#7C93A4}',
+      '.hl-pr .hl-taxl{font-size:9.5px;font-weight:700;color:#0A6B4F;margin-top:1px}',
+      '.hl-pr .hl-taxl.ex{color:#8A5B10}',
       '.hl-more{flex:0 0 auto;border:1px solid #BFE2DC;background:#F2FBF9;color:#0A7F7D;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}',
       '.hl-b2b{margin:9px 2px 0;font-size:10.5px;line-height:1.5;color:#6B7F8C}',
       '.hl-empty{padding:18px 10px;text-align:center;font-size:12px;color:var(--hl-mut);background:var(--hl-soft);border-radius:12px}',
