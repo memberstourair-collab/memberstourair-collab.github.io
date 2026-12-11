@@ -826,6 +826,7 @@
       } catch (e) { /* ignore */ }
     }
     ws.onopen = function () { join('talk_messages'); join('talk_rooms'); };
+    setTimeout(function () { if (!rt.ok && S.db && S.rt === rt) setMode('rest'); }, 9000);
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.event === 'phx_reply' && m.payload) {
