@@ -303,6 +303,13 @@
       ar: 'أسعار LiteAPI وقت البحث وتُؤكَّد عند الحجز المسبق.',
       hi: 'LiteAPI दरें खोज के समय की; prebook पर अंतिम।'
     },
+    paxLine: {
+      ko: '{a}명 · 객실 {r}실', en: '{a} adults · {r} rooms', zh: '{a} 人 · 客房 {r} 间',
+      'zh-TW': '{a} 人 · 客房 {r} 間', ja: '{a}名 · 客室{r}室', ru: '{a} взрослых · {r} ном.',
+      es: '{a} adultos · {r} hab.', vi: '{a} người lớn · {r} phòng', th: 'ผู้ใหญ่ {a} · {r} ห้อง',
+      id: '{a} dewasa · {r} kamar', fr: '{a} adultes · {r} ch.', ar: '{a} بالغين · {r} غرف',
+      hi: '{a} वयस्क · {r} कमरे'
+    },
     perNight: {
       ko: '1박', en: 'per night', zh: '每晚', 'zh-TW': '每晚', ja: '1泊', ru: 'за ночь', es: 'por noche',
       vi: 'mỗi đêm', th: 'ต่อคืน', id: 'per malam', fr: 'par nuit', ar: 'لليلة', hi: 'प्रति रात'
@@ -689,7 +696,7 @@
     var msg = '[호텔 예약·견적 문의] ' + item.name + ' (' + item.hotelId + ')\n' +
       T('checkin') + ' ' + dstr((view.query && view.query.checkin) || state.cin) + ' / ' +
       T('checkout') + ' ' + dstr((view.query && view.query.checkout) || state.cout) + ' · ' +
-      T('nights', { n: nights }) + ' · ' + T('adults') + ' ' + state.adults + ' · ' + T('rooms') + ' ' + state.rooms + '\n' +
+      T('nights', { n: nights }) + ' · ' + T('paxLine', { a: state.adults, r: state.rooms }) + '\n' +
       (rooms[0] ? (rooms[0].name + ' · ' + won(rooms[0].price)) : '');
     return '<div class="hl-m" data-hl-modal="1" role="dialog" aria-modal="true" aria-label="' + esc(item.name) + '">' +
       '<div class="hl-m-bg" data-hl-close="1"></div>' +
@@ -959,6 +966,7 @@
       '.hl-loading{display:flex;align-items:center;justify-content:center;gap:8px}',
       '.hl-spin{width:14px;height:14px;border-radius:50%;border:2px solid #CFE3E8;border-top-color:#0FA3A0;display:inline-block;animation:hlspin .8s linear infinite}',
       '@keyframes hlspin{to{transform:rotate(360deg)}}',
+      '@media(max-width:520px){.hl-hd{flex-direction:column;align-items:flex-start;gap:6px}.hl-bg{max-width:100%}}',
       '@media(min-width:680px){.hl-grid{grid-template-columns:1fr 1fr}',
       '  .hl-fg{grid-template-columns:1.5fr 1fr 1fr .72fr .72fr auto;align-items:end}',
       '  .hl-c1{grid-column:auto}',
