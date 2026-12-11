@@ -835,19 +835,20 @@
       ' data-hl-rname="' + esc(r.name || 'Room') + '"' +
       ' data-hl-rprice="' + esc(won(r.price) + ' ' + T('total')) + '"' +
       ' data-hl-rterm="' + esc(term) + '">' +
-      '<div class="hl-room-l"><b>' + esc(r.name || 'Room') + '</b>' +
+      '<div class="hl-room-h"><b>' + esc(r.name || 'Room') + '</b>' +
+      '<span class="hl-room-p"><b>' + won(r.price) + '</b>' +
+      '<small>' + esc(T('total')) + ' · ' + esc(T('nights', { n: nights })) + '</small></span></div>' +
       '<div class="hl-room-tags">' +
       '<em class="hl-tag' + (boardOk(r) ? ' ok' : '') + '">' + esc(bTxt) + '</em>' +
       '<em class="hl-tag' + (tk === 'taxEx' || tk === 'taxUnknown' ? ' warn' : ' ok') + '">' + esc(T(tk)) + '</em>' +
       '<em class="hl-tag' + (r && r.refundable === 'RFN' ? ' ok' : ' no') + '">' + esc(cancelShort) + '</em>' +
       '</div>' +
-      '<span class="hl-room-stay">' + esc(stay) + '</span>' +
+      '<div class="hl-room-m"><span class="hl-room-stay">' + esc(stay) + '</span>' +
       (r.maxOccupancy ? '<span>' + esc(T('maxOcc', { n: r.maxOccupancy })) + '</span>' : '') +
       (cancelDetail ? '<em class="hl-room-cd ' + (r.refundable === 'RFN' ? 'ok' : 'no') + '">' + esc(cancelDetail) + '</em>' : '') +
       '</div>' +
-      '<div class="hl-room-r"><b>' + won(r.price) + '</b>' +
-      '<small>' + esc(T('total')) + ' · ' + esc(T('nights', { n: nights })) + '</small>' +
-      (r.taxesIncluded && r.taxAmount ? '<small class="hl-room-tax">' + esc(T('taxAmountIn', { a: won(r.taxAmount) })) + '</small>' : '') +
+      '<div class="hl-room-ft">' +
+      (r.taxesIncluded && r.taxAmount ? '<small class="hl-room-tax">' + esc(T('taxAmountIn', { a: won(r.taxAmount) })) + '</small>' : '<span></span>') +
       '<button type="button" class="hl-ask" data-hl-pick="1" data-hl-ask="' + esc(id) + '" data-hl-offer="' + esc(r.offerId || '') + '">' +
       esc(T('pickThis')) + '</button></div></div>';
   }
@@ -1240,12 +1241,21 @@
       '.hl-chips{display:flex;gap:5px;flex-wrap:wrap}',
       '.hl-chips span{font-size:10.5px;font-weight:600;color:#41586A;background:#F3F8FA;border:1px solid #E3EDF2;border-radius:999px;padding:3px 8px}',
       '.hl-rooms{display:flex;flex-direction:column;gap:8px}',
-      '.hl-room{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;border:1px solid #E3EDF2;border-radius:12px;padding:9px 10px;background:#fff}',
+      '.hl-room{display:flex;flex-direction:column;gap:4px;border:1px solid #E3EDF2;border-radius:12px;padding:9px 10px;background:#fff}',
       '.hl-room[hidden]{display:none}',
       '.hl-room.on{border-color:#0FA3A0;background:#F7FDFC;box-shadow:0 0 0 2px rgba(15,163,160,.16)}',
+      '.hl-room-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}',
+      '.hl-room-h>b{font-size:12.5px;line-height:1.35;color:var(--hl-ink);min-width:0;word-break:break-word}',
+      '.hl-room-p{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;text-align:right}',
+      '.hl-room-p b{font-size:14px;font-weight:900;color:var(--hl-ink);font-variant-numeric:tabular-nums}',
+      '.hl-room-p small{font-size:9.5px;color:#7C93A4;white-space:nowrap}',
+      '.hl-room-m{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}',
+      '.hl-room-m>span{font-size:10.5px;color:#7C93A4}',
+      '.hl-room-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}',
+      '.hl-room-tax{font-size:9.5px;color:#7C93A4}',
       '.hl-room-tags{display:flex;gap:4px;flex-wrap:wrap;margin:3px 0 1px}',
       '.hl-room-tags .hl-tag{font-size:9.5px;padding:2px 6px;line-height:1.4}',
-      '.hl-room-stay{font-size:10.5px;font-weight:800;color:#0B6B62}',
+      '.hl-room-m .hl-room-stay{font-size:10.5px;font-weight:800;color:#0B6B62}',
       '.hl-room-cd{font-style:normal;font-size:10px;font-weight:700;color:#7C93A4}',
       '.hl-room-cd.no{color:#A6402F}',
       '.hl-room-l{min-width:0;display:flex;flex-direction:column;gap:2px}',
