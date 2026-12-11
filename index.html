@@ -765,6 +765,17 @@ html[dir="rtl"] .cx-agree{text-align:right}
 .site-footer .partner-link{font-size:11px;color:#9AA8B8;font-weight:700;letter-spacing:.02em;text-decoration:none;border-bottom:1px dotted #C6D2DE;padding-bottom:1px}
 .site-footer .partner-link:hover{color:var(--navy);border-bottom-color:var(--navy)}
 .site-footer .legal{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;line-height:1.6}
+  /* 사업자·고객센터·긴급 SOS — 2026-12-12 신뢰 기본(P0) */
+  .site-footer .fbiz{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.75;color:#4E6675}
+  .site-footer .fbiz .fb-r{display:flex;flex-wrap:wrap;gap:2px 8px}
+  .site-footer .fbiz .fb-r b{color:var(--navy);font-weight:800;min-width:0}
+  .site-footer .fbiz .fb-sos{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 11px;border-radius:999px;background:#FCEBEA;border:1px solid #F2CBC6;color:#A8362D;font-weight:800;font-size:11.5px;text-decoration:none}
+  .site-footer .fbiz .fb-sos small{font-weight:700;color:#8A4A43}
+  .site-footer .fbiz a{color:#1F6B63}
+  @media (max-width:430px){
+    .site-footer .fbiz{font-size:11px;line-height:1.7}
+    .site-footer .fbiz .fb-r{flex-direction:column;gap:1px}
+  }
 .site-footer .fspec{margin-top:18px}
 .site-footer .spec-chips{display:flex;flex-wrap:wrap;gap:6px}
 .site-footer .spec-chips span{font-size:11px;font-weight:700;color:#1F6B63;background:#E8F4F1;border:1px solid #CDE6E1;border-radius:999px;padding:4px 10px}
@@ -6358,7 +6369,7 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
     <span class="lvh-promo-ic" aria-hidden="true">🏠</span>
     <span class="lvh-promo-tx">
       <b data-i18n="living.banner.title">외국인 생활관</b>
-      <small data-i18n="living.banner.sub">한국에 사는 외국인·다문화 가정을 위한 8가지 생활 서비스 · 주거·통신·교육·쇼핑·의료·문화·일자리·창업</small>
+      <small data-i18n="living.banner.sub">한국에 사는 외국인·다문화 가정을 위한 9가지 생활 서비스 · 주거·통신·교육·쇼핑·의료·문화·일자리·창업·법률·세무</small>
     </span>
     <span class="lvh-promo-go" data-i18n="living.banner.cta">생활관 열기</span>
   </a>
@@ -6508,7 +6519,7 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
     </div>
     <div class="mtmn-g">
       <h4>생활 · 정착</h4>
-      <a class="mtmn-i" href="#living" data-mtmn-go="#living"><span class="ic">🏠</span><span class="tx"><b>외국인 생활관</b><small>Korea Living Hub · 8가지 생활 서비스 · 13개 국어</small></span><span class="go">›</span></a>
+      <a class="mtmn-i" href="#living" data-mtmn-go="#living"><span class="ic">🏠</span><span class="tx"><b>외국인 생활관</b><small>Korea Living Hub · 생활 서비스 9가지 · 13개 국어</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#living" data-mtmn-go="#living"><span class="ic">🚀</span><span class="tx"><b>창업 · 비즈니스 교육</b><small>Start-ups · 사업자등록·세무·비자 기초</small></span><span class="go">›</span></a>
     </div>
     <div class="mtmn-g">
@@ -6551,6 +6562,7 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
       <a class="mtmn-i" href="#bohun" data-mtmn-go="#bohun"><span class="ic">🎖️</span><span class="tx"><b>국가유공자 · 보훈 우대</b><small>KTX·철도 · 고궁·입장권 우대 · 보훈단체 맞춤</small></span><span class="go">›</span></a>
       <button type="button" class="mtmn-i" data-mtmn-act="guide"><span class="ic">📖</span><span class="tx"><b>이용 가이드북</b><small>Guidebook · 사이트 사용법</small></span><span class="go">›</span></button>
       <button type="button" class="mtmn-i" data-mtmn-act="sos"><span class="ic">🆘</span><span class="tx"><b>SOS · 비상 연락처</b><small>Emergency contacts</small></span><span class="go">›</span></button>
+      <a class="mtmn-i" href="/terms.html" data-mtmn-go="/terms.html"><span class="ic">📄</span><span class="tx"><b>이용약관 · 여행약관 · 취소/환불</b><small>Terms · Travel terms · Refunds</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="/privacy.html" data-mtmn-go="/privacy.html"><span class="ic">🔒</span><span class="tx"><b>개인정보처리방침</b><small>Privacy policy</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="tel:+827075475947" data-mtmn-go="tel:+827075475947"><span class="ic">📞</span><span class="tx"><b>고객센터 전화</b><small>070-7547-5947</small></span><span class="go">›</span></a>
     </div>
@@ -6639,11 +6651,12 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
       </section>
       <section>
         <h5><i>10</i>도움이 필요할 때 <em>Help</em></h5>
-        <p>🆘 <b>SOS</b> — 여행 중 비상 연락처 · 📞 <b>070-7547-5947</b> · ✉️ <b>memberstour@kakao.com</b></p>
-        <p>상담 가능 시간: 평일 09:00–18:00 (KST). 급한 현장 문제는 SOS를 먼저 눌러 주세요.</p>
+        <p>🆘 <b>SOS</b> — 여행 중 비상 연락처 · 📞 고객센터 <b>070-7547-5947</b> · ✉️ <b>memberstour@kakao.com</b></p>
+        <p>고객센터는 <b>평일 09:00–18:00 (KST)</b>, 주말·공휴일은 휴무입니다. 운영시간 외 사고·결항·입국 문제는 <b>24시간 긴급 SOS 010-6321-5945</b>(문자·카카오톡·이메일)로 연락 주세요.</p>
       </section>
     </div>
     <footer>
+      <a href="/terms.html">이용약관 · 여행약관 · 취소/환불</a>
       <a href="/privacy.html">개인정보처리방침</a>
       <a href="/credits.html">사진 출처</a>
       <span>MEMBERS Tour · 멤버스 투어</span>
@@ -6795,6 +6808,10 @@ var GENIE_AI_CONFIG = {
    Morning Korea — inbound travel demo app
    Data injected above: I18N, BRAND, DATA  (see <head> script)
    ===================================================================== */
+
+/* 🛡️ 2026-12-12 P0/P2 — 사업자·고객센터·SOS·이용약관·여권 동의·생활관 9번째(법률·세무) 13개 국어 */
+Object.assign(I18N, {"living.banner.sub": {"ko": "한국에 사는 외국인·다문화 가정을 위한 9가지 생활 서비스 · 주거·통신·교육·쇼핑·의료·문화·일자리·창업·법률·세무","en": "Nine everyday services for foreigners and multicultural families in Korea — housing, mobile, education, shopping, medical, culture, jobs, start-up, legal & tax","zh": "为在韩外国人和多元文化家庭提供的9项生活服务 — 住房、通信、教育、购物、医疗、文化、就业、创业、法律·税务","zh-TW": "為在韓外國人及多元文化家庭提供的9項生活服務 — 住宿、通訊、教育、購物、醫療、文化、就業、創業、法律·稅務","ja": "韓国に住む外国人・多文化家族のための9つの生活サービス — 住まい・通信・教育・買い物・医療・文化・仕事・起業・法務·税務","ru": "9 повседневных услуг для иностранцев и мультикультурных семей в Корее — жильё, связь, образование, покупки, медицина, культура, работа, бизнес, право и налоги","es": "9 servicios de vida para extranjeros y familias multiculturales en Corea — vivienda, móvil, educación, compras, salud, cultura, empleo, emprendimiento, legal y fiscal","vi": "9 dịch vụ thiết yếu cho người nước ngoài và gia đình đa văn hóa tại Hàn Quốc — nhà ở, di động, giáo dục, mua sắm, y tế, văn hóa, việc làm, khởi nghiệp, pháp lý và thuế","th": "9 บริการชีวิตสำหรับชาวต่างชาติและครอบครัวหลากวัฒนธรรมในเกาหลี — ที่พัก สื่อสาร การศึกษา ช้อปปิ้ง สุขภาพ วัฒนธรรม งาน เริ่มต้นธุรกิจ กฎหมายและภาษี","id": "9 layanan hidup untuk orang asing dan keluarga multikultural di Korea — hunian, seluler, pendidikan, belanja, medis, budaya, kerja, wirausaha, hukum & pajak","fr": "9 services du quotidien pour les étrangers et familles multiculturelles en Corée — logement, mobile, éducation, achats, santé, culture, emploi, création d’entreprise, juridique et fiscal","ar": "9 خدمات حياتية للأجانب والأسر متعددة الثقافات في كوريا — السكن والهاتف والتعليم والتسوق والصحة والثقافة والعمل وريادة الأعمال والقانون والضرائب","hi": "कोरिया में विदेशियों और बहुसांस्कृतिक परिवारों के लिए 9 दैनिक सेवाएँ — आवास, मोबाइल, शिक्षा, खरीदारी, चिकित्सा, संस्कृति, काम, स्टार्ट-अप, कानून व कर"},"living.hero.sub": {"ko": "주거·통신·교육·쇼핑·의료·문화·일자리·창업, 그리고 법률·세무까지. 한국에 머무는 외국인과 다문화 가정을 위해 9가지 생활 서비스를 제휴 파트너와 함께 연결합니다.","en": "Housing, mobile, education, shopping, medical care, culture, jobs, start-ups — and legal & tax. Nine everyday services connected through our partner network for foreigners and multicultural families living in Korea.","zh": "住房、通信、教育、购物、医疗、文化、就业、创业，以及法律·税务。为在韩外国人与多元文化家庭，携手合作伙伴连接9项生活服务。","zh-TW": "住宿、通訊、教育、購物、醫療、文化、就業、創業，以及法律·稅務。為在韓外國人與多元文化家庭，與合作夥伴共同連結9項生活服務。","ja": "住まい・通信・教育・買い物・医療・文化・仕事・起業、そして法務・税務まで。韓国に暮らす外国人と多文化家族のために、9つの生活サービスをパートナーとつなぎます。","ru": "Жильё, связь, образование, покупки, медицина, культура, работа, бизнес, а также право и налоги. Девять услуг для иностранцев и мультикультурных семей в Корее — вместе с партнёрами.","es": "Vivienda, móvil, educación, compras, salud, cultura, empleo, emprendimiento y también legal y fiscal. Nueve servicios conectados con nuestros socios para extranjeros y familias multiculturales en Corea.","vi": "Nhà ở, di động, giáo dục, mua sắm, y tế, văn hóa, việc làm, khởi nghiệp, cả pháp lý và thuế. 9 dịch vụ thiết yếu được kết nối cùng đối tác cho người nước ngoài và gia đình đa văn hóa tại Hàn Quốc.","th": "ที่พัก สื่อสาร การศึกษา ช้อปปิ้ง สุขภาพ วัฒนธรรม งาน เริ่มต้นธุรกิจ รวมถึงกฎหมายและภาษี — 9 บริการชีวิตที่เชื่อมต่อกับพันธมิตรสำหรับชาวต่างชาติและครอบครัวหลากวัฒนธรรมในเกาหลี","id": "Hunian, seluler, pendidikan, belanja, medis, budaya, kerja, wirausaha, serta hukum & pajak. 9 layanan hidup yang terhubung dengan mitra untuk orang asing dan keluarga multikultural di Korea.","fr": "Logement, mobile, éducation, achats, santé, culture, emploi, création d’entreprise, et aussi juridique et fiscal. Neuf services du quotidien reliés à nos partenaires pour les étrangers et familles multiculturelles en Corée.","ar": "السكن والهاتف والتعليم والتسوق والصحة والثقافة والعمل وريادة الأعمال، إضافة إلى القانون والضرائب. تسع خدمات حياتية مرتبطة بشبكة شركائنا للأجانب والأسر متعددة الثقافات في كوريا.","hi": "आवास, मोबाइल, शिक्षा, खरीदारी, चिकित्सा, संस्कृति, काम, स्टार्ट-अप और कानून व कर। कोरिया में रहने वाले विदेशियों और बहुसांस्कृतिक परिवारों के लिए साझेदारों के साथ जुड़ी 9 दैनिक सेवाएँ।"},"living.sec.title": {"ko": "9가지 생활 서비스","en": "Nine living services","zh": "9项生活服务","zh-TW": "9項生活服務","ja": "9つの生活サービス","ru": "Девять услуг для жизни","es": "Nueve servicios de vida","vi": "9 dịch vụ thiết yếu","th": "9 บริการชีวิต","id": "9 layanan hidup","fr": "Neuf services du quotidien","ar": "تسع خدمات حياتية","hi": "9 दैनिक सेवाएँ"},"living.menuSub": {"ko": "주거·통신·교육·의료·일자리·창업·법률·세무 — 9가지 생활 서비스","en": "Housing · mobile · education · medical · jobs · start-ups · legal & tax — nine living services","zh": "住房 · 通信 · 教育 · 医疗 · 就业 · 创业 · 法律·税务 — 9项生活服务","zh-TW": "住宿 · 通訊 · 教育 · 醫療 · 就業 · 創業 · 法律·稅務 — 9項生活服務","ja": "住まい · 通信 · 教育 · 医療 · 仕事 · 起業 · 法務·税務 — 9つの生活サービス","ru": "Жильё · связь · образование · медицина · работа · бизнес · право и налоги — девять услуг","es": "Vivienda · móvil · educación · salud · empleo · emprendimiento · legal y fiscal — nueve servicios","vi": "Nhà ở · di động · giáo dục · y tế · việc làm · khởi nghiệp · pháp lý & thuế — 9 dịch vụ","th": "ที่พัก · สื่อสาร · การศึกษา · สุขภาพ · งาน · เริ่มต้นธุรกิจ · กฎหมายและภาษี — 9 บริการ","id": "Hunian · seluler · pendidikan · medis · kerja · wirausaha · hukum & pajak — 9 layanan","fr": "Logement · mobile · éducation · santé · emploi · création · juridique et fiscal — neuf services","ar": "السكن · الهاتف · التعليم · الصحة · العمل · ريادة الأعمال · القانون والضرائب — تسع خدمات","hi": "आवास · मोबाइल · शिक्षा · चिकित्सा · काम · स्टार्ट-अप · कानून व कर — 9 सेवाएँ"},"living.hero.cta1": {"ko": "9가지 생활 서비스","en": "Explore the nine services","zh": "探索9项服务","zh-TW": "探索9項服務","ja": "9つのサービスを見る","ru": "Смотреть девять услуг","es": "Ver los nueve servicios","vi": "Xem 9 dịch vụ","th": "ดูบริการทั้ง 9","id": "Lihat 9 layanan","fr": "Voir les neuf services","ar": "استكشف الخدمات التسع","hi": "9 सेवाएँ देखें"},"living.c9.name": {"ko": "법률 · 세무","en": "Legal & tax","zh": "法律 · 税务","zh-TW": "法律 · 稅務","ja": "法務 · 税務","ru": "Право и налоги","es": "Legal y fiscal","vi": "Pháp lý · Thuế","th": "กฎหมาย · ภาษี","id": "Hukum & pajak","fr": "Juridique & fiscal","ar": "القانون والضرائب","hi": "कानून · कर"},"living.c9.desc": {"ko": "비자·체류 자격 변경과 연장, 임대차·근로계약·생활 분쟁 상담, 종합소득세·부가세·연말정산 세무 안내, 외국인 사업자·법인 설립까지 법률·세무 전문 파트너와 연결합니다.","en": "Visa status changes and extensions, advice on tenancy, employment and everyday disputes, guidance on income tax, VAT and year-end settlement, and legal and tax support for setting up as a sole trader or a company in Korea — arranged with licensed partner firms.","zh": "签证与居留资格变更及延期、租赁·劳动合同·生活纠纷咨询、综合所得税·增值税·年末结算税务指引，以及外国人在韩设立个体户·法人的法律与税务对接。","zh-TW": "簽證與居留資格變更及延期、租賃·勞動契約·生活糾紛諮詢、綜合所得稅·營業稅·年末結算稅務指引，以及外國人在韓設立商號·法人的法律與稅務對接。","ja": "ビザ・在留資格の変更や延長、賃貸・雇用契約・生活トラブルの相談、所得税・付加価値税・年末精算の案内、外国人の個人事業主・法人設立までの法務・税務を専門パートナーとつなぎます。","ru": "Смена и продление визы и статуса пребывания, консультации по аренде, трудовым договорам и бытовым спорам, помощь с подоходным налогом, НДС и годовым расчётом, а также юридическое и налоговое сопровождение при открытии бизнеса иностранцем.","es": "Cambio y prórroga de visado y permiso de residencia, consultas sobre alquiler, contratos de trabajo y conflictos cotidianos, orientación sobre impuesto sobre la renta, IVA y liquidación anual, y apoyo legal y fiscal para abrir un negocio en Corea.","vi": "Thay đổi và gia hạn visa, tư vấn thuê nhà, hợp đồng lao động và tranh chấp sinh hoạt, hướng dẫn thuế thu nhập, VAT và quyết toán cuối năm, hỗ trợ pháp lý – thuế khi người nước ngoài thành lập hộ kinh doanh hoặc doanh nghiệp tại Hàn Quốc.","th": "เปลี่ยนและต่ออายุวีซ่าและสถานะพำนัก ให้คำปรึกษาสัญญาเช่า สัญญาจ้าง และข้อพิพาทในชีวิตประจำวัน แนะนำภาษีเงินได้ ภาษีมูลค่าเพิ่ม และการยื่นภาษีสิ้นปี พร้อมเชื่อมต่อที่ปรึกษากฎหมายและภาษีสำหรับการตั้งธุรกิจในเกาหลี","id": "Perubahan dan perpanjangan visa, konsultasi sewa, kontrak kerja dan sengketa sehari-hari, panduan PPh, PPN dan pelaporan akhir tahun, serta pendampingan hukum dan pajak untuk mendirikan usaha di Korea.","fr": "Changement et prolongation de visa, conseil en bail, contrat de travail et litiges du quotidien, orientation impôt sur le revenu, TVA et régularisation annuelle, et accompagnement juridique et fiscal pour créer une entreprise en Corée.","ar": "تغيير وتجديد التأشيرة وإقامة، استشارات الإيجار وعقود العمل والنزاعات اليومية، إرشاد ضريبة الدخل وضريبة القيمة المضافة والتسوية السنوية، ودعم قانوني وضريبي لتأسيس عمل في كوريا مع مكاتب شركاء مرخّصة.","hi": "वीज़ा और निवास स्थिति में बदलाव व विस्तार, किराया, रोज़गार अनुबंध और दैनिक विवादों पर सलाह, आयकर, वैट और वर्ष-अंत कर समाधान, और कोरिया में व्यवसाय शुरू करने के लिए कानूनी-कर सहायता।"},"living.c9.list": {"ko": "비자·체류 자격 변경·연장 · 임대차·근로계약·생활 분쟁 상담 · 종합소득세·부가세·연말정산 안내 · 외국인 사업자·법인 설립 세무·법률 연계","en": "Visa status change and extension · Tenancy, employment and everyday disputes · Income tax, VAT and year-end settlement · Company set-up, tax and legal liaison for foreign founders","zh": "签证·居留资格变更与延期 · 租赁·劳动合同·生活纠纷咨询 · 综合所得税·增值税·年末结算指引 · 外国人个体户·法人设立税务法律对接","zh-TW": "簽證·居留資格變更與延期 · 租賃·勞動契約·生活糾紛諮詢 · 綜合所得稅·營業稅·年末結算指引 · 外國人商號·法人設立稅務法律對接","ja": "ビザ・在留資格の変更・延長 · 賃貸・雇用契約・生活トラブル相談 · 所得税・付加価値税・年末精算の案内 · 外国人の個人事業主・法人設立の税務・法務連携","ru": "Смена и продление визы · Аренда, трудовые договоры, бытовые споры · Подоходный налог, НДС, годовой расчёт · Открытие бизнеса и налоги для иностранцев","es": "Cambio y prórroga de visado · Alquiler, contratos de trabajo y conflictos · Renta, IVA y liquidación anual · Apertura de negocio y fiscalidad para extranjeros","vi": "Thay đổi·gia hạn visa · Tư vấn thuê nhà, lao động, tranh chấp · Thuế thu nhập, VAT, quyết toán · Thành lập doanh nghiệp, pháp lý–thuế","th": "เปลี่ยน·ต่ออายุวีซ่า · คำปรึกษาเช่า ที่ทำงาน ข้อพิพาท · ภาษีเงินได้ VAT ยื่นสิ้นปี · ตั้งกิจการ ภาษีและกฎหมาย","id": "Perubahan·perpanjangan visa · Sewa, kerja, sengketa sehari-hari · PPh, PPN, lapor akhir tahun · Pendirian usaha, hukum & pajak","fr": "Changement·prolongation de visa · Bail, travail, litiges du quotidien · Impôt sur le revenu, TVA, régularisation · Création d’entreprise, juridique & fiscal","ar": "تغيير·تجديد التأشيرة · الإيجار والعمل والنزاعات · ضريبة الدخل والقيمة المضافة · تأسيس الشركات والضرائب","hi": "वीज़ा बदलाव·विस्तार · किराया, रोज़गार, विवाद सलाह · आयकर, वैट, वर्ष-अंत · व्यवसाय स्थापना, कानून-कर"},"footer.terms": {"ko": "이용약관 · 여행약관 · 취소/환불","en": "Terms · Travel terms · Refunds","zh": "利用条款 · 旅行条款 · 取消/退款","zh-TW": "利用條款 · 旅行條款 · 取消/退款","ja": "利用規約・旅行約款・取消/返金","ru": "Условия · Договор · Возврат","es": "Términos · Condiciones · Reembolsos","vi": "Điều khoản · Hủy & hoàn tiền","th": "ข้อกำหนด · การยกเลิก/คืนเงิน","id": "Ketentuan · Pembatalan/refund","fr": "Conditions · Annulation/remboursement","ar": "الشروط · الإلغاء والاسترداد","hi": "नियम · रद्द/रिफ़ंड"},"footer.biz.name": {"ko": "상호","en": "Company","zh": "商号","zh-TW": "商號","ja": "商号","ru": "Наименование","es": "Razón social","vi": "Tên công ty","th": "ชื่อบริษัท","id": "Nama perusahaan","fr": "Raison sociale","ar": "الاسم التجاري","hi": "कंपनी नाम"},"footer.biz.ceo": {"ko": "대표","en": "CEO","zh": "代表","zh-TW": "代表","ja": "代表","ru": "Генеральный директор","es": "Representante","vi": "Giám đốc","th": "ซีอีโอ","id": "Direktur","fr": "Dirigeant","ar": "المدير التنفيذي","hi": "प्रतिनिधि"},"footer.biz.reg": {"ko": "사업자등록번호","en": "Business registration no.","zh": "营业执照号","zh-TW": "營業執照號","ja": "事業者登録番号","ru": "Рег. номер","es": "N.º de registro","vi": "Mã số đăng ký","th": "เลขทะเบียนธุรกิจ","id": "No. registrasi usaha","fr": "N° d’immatriculation","ar": "رقم السجل التجاري","hi": "व्यवसाय पंजीकरण संख्या"},"footer.biz.tour": {"ko": "관광사업자","en": "Tourism business","zh": "旅游业登记","zh-TW": "觀光業登記","ja": "観光事業者","ru": "Тур. регистрация","es": "Registro turístico","vi": "Đăng ký du lịch","th": "ทะเบียนธุรกิจท่องเที่ยว","id": "Registrasi pariwisata","fr": "Enregistrement touristique","ar": "تسجيل السياحة","hi": "पर्यटन पंजीकरण"},"footer.biz.tourPending": {"ko": "등록번호 확인 중(추후 표기)","en": "registration no. being confirmed (to be published)","zh": "注册号确认中（后续标示）","zh-TW": "註冊號確認中（後續標示）","ja": "登録番号確認中（後日表記）","ru": "номер уточняется (будет опубликован)","es": "n.º en confirmación (se publicará)","vi": "đang xác nhận số đăng ký (sẽ công bố)","th": "กำลังตรวจสอบเลขทะเบียน (จะแจ้งภายหลัง)","id": "nomor registrasi dikonfirmasi (akan dicantumkan)","fr": "n° en cours de confirmation (à publier)","ar": "رقم التسجيل قيد التأكيد (سيُذكر لاحقاً)","hi": "पंजीकरण संख्या की पुष्टि जारी (बाद में प्रकाशित)"},"footer.biz.addr": {"ko": "주소","en": "Address","zh": "地址","zh-TW": "地址","ja": "住所","ru": "Адрес","es": "Dirección","vi": "Địa chỉ","th": "ที่อยู่","id": "Alamat","fr": "Adresse","ar": "العنوان","hi": "पता"},"footer.biz.hours": {"ko": "고객센터 운영시간","en": "Customer centre hours","zh": "客服时间","zh-TW": "客服時間","ja": "カスタマーセンター時間","ru": "Часы работы","es": "Horario de atención","vi": "Giờ hỗ trợ","th": "เวลาบริการ","id": "Jam layanan","fr": "Horaires du service","ar": "ساعات خدمة العملاء","hi": "ग्राहक सेवा समय"},"footer.hoursLine": {"ko": "평일 09:00–18:00 (KST) · 주말·공휴일 휴무","en": "Weekdays 09:00–18:00 (KST) · closed weekends and public holidays","zh": "平日 09:00–18:00 (KST) · 周末及公休日休息","zh-TW": "平日 09:00–18:00 (KST) · 週末及公休日休息","ja": "平日 09:00–18:00 (KST) · 土日祝休み","ru": "Будни 09:00–18:00 (KST) · выходные и праздники — закрыто","es": "Lunes a viernes 09:00–18:00 (KST) · cerrado fines de semana y festivos","vi": "Thứ 2–6 09:00–18:00 (KST) · nghỉ cuối tuần và ngày lễ","th": "จันทร์–ศุกร์ 09:00–18:00 (KST) · หยุดเสาร์–อาทิตย์และวันหยุดนักขัตฤกษ์","id": "Senin–Jumat 09:00–18:00 (KST) · tutup akhir pekan dan hari libur","fr": "Lun–ven 09:00–18:00 (KST) · fermé le week-end et les jours fériés","ar": "الاثنين–الجمعة 09:00–18:00 (KST) · مغلق في عطلة نهاية الأسبوع والعطل الرسمية","hi": "सोम–शुक्र 09:00–18:00 (KST) · सप्ताहांत और सार्वजनिक अवकाश बंद"},"footer.biz.sos": {"ko": "24시간 긴급 SOS","en": "24h emergency SOS","zh": "24小时紧急SOS","zh-TW": "24小時緊急SOS","ja": "24時間緊急SOS","ru": "Экстренная связь 24 ч","es": "SOS de emergencia 24 h","vi": "SOS khẩn cấp 24/7","th": "SOS ฉุกเฉิน 24 ชม.","id": "SOS darurat 24 jam","fr": "SOS urgence 24 h","ar": "SOS طارئ 24 ساعة","hi": "24 घंटे आपातकालीन SOS"},"footer.sosLine": {"ko": "문자·카카오톡·이메일","en": "text · KakaoTalk · email","zh": "短信 · KakaoTalk · 邮件","zh-TW": "簡訊 · KakaoTalk · 電子郵件","ja": "SMS・カカオトーク・メール","ru": "SMS · KakaoTalk · e-mail","es": "SMS · KakaoTalk · correo","vi": "SMS · KakaoTalk · email","th": "SMS · KakaoTalk · อีเมล","id": "SMS · KakaoTalk · email","fr": "SMS · KakaoTalk · e-mail","ar": "رسائل نصية · كاكاو توك · بريد","hi": "SMS · KakaoTalk · ईमेल"},"t3.sos.office": {"ko": "멤버스투어 24시간 긴급 · 010-6321-5945", "en": "MEMBERS Tour · 24h emergency · 010-6321-5945", "zh": "MEMBERS Tour 24小时紧急联系 · 010-6321-5945", "zh-TW": "MEMBERS Tour 24小時緊急聯絡 · 010-6321-5945", "ja": "MEMBERS Tour 24時間緊急 · 010-6321-5945", "ru": "MEMBERS Tour · экстренная связь 24 ч · 010-6321-5945", "es": "MEMBERS Tour · emergencia 24 h · 010-6321-5945", "vi": "MEMBERS Tour · khẩn cấp 24/7 · 010-6321-5945", "th": "MEMBERS Tour · ฉุกเฉิน 24 ชม. · 010-6321-5945", "id": "MEMBERS Tour · darurat 24 jam · 010-6321-5945", "fr": "MEMBERS Tour · urgence 24 h · 010-6321-5945", "ar": "MEMBERS Tour · طوارئ 24 ساعة · 010-6321-5945", "hi": "MEMBERS Tour · 24 घंटे आपातकाल · 010-6321-5945"},"t3.sos.office.n": {"ko": "운영시간 외 사고·결항·입국 문제 · 문자·카카오톡·이메일","en": "Outside office hours: accidents, cancellations, entry issues · text, KakaoTalk, email","zh": "营业时间外事故·航班取消·入境问题 · 短信·KakaoTalk·邮件","zh-TW": "營業時間外事故·航班取消·入境問題 · 簡訊·KakaoTalk·電子郵件","ja": "営業時間外の事故・欠航・入国トラブル · SMS・カカオトーク・メール","ru": "Вне office hours: авария, отмена рейса, проблемы с въездом · SMS, KakaoTalk, e-mail","es": "Fuera del horario: accidentes, cancelaciones, problemas de entrada · SMS, KakaoTalk, correo","vi": "Ngoài giờ: tai nạn, hủy chuyến, vấn đề nhập cảnh · SMS, KakaoTalk, email","th": "นอกเวลาทำการ: อุบัติเหตุ เที่ยวบินยกเลิก ปัญหาการเข้าเมือง · SMS, KakaoTalk, อีเมล","id": "Di luar jam kerja: kecelakaan, pembatalan, masalah masuk · SMS, KakaoTalk, surel","fr": "Hors horaires : accident, annulation, problème d’entrée · SMS, KakaoTalk, e-mail","ar": "خارج ساعات العمل: حادث، إلغاء رحلة، مشكلة دخول · رسائل، كاكاو توك، بريد","hi": "कार्य समय के बाद: दुर्घटना, उड़ान रद्द, प्रवेश समस्या · SMS, KakaoTalk, ईमेल"},"pp.consent": {"ko": "여권 사진은 서버에 저장하지 않고 인식 후 즉시 파기합니다. AI·OCR 처리 과정에서 국외 서버로 전송될 수 있음에 동의합니다. (필수)","en": "The passport photo is not stored on our servers and is deleted right after reading. I agree that it may be sent to overseas servers for AI/OCR processing. (required)","zh": "护照照片不会保存于服务器，识别后立即销毁。我同意在AI·OCR处理过程中可能传输至海外服务器。（必选）","zh-TW": "護照照片不會保存於伺服器，辨識後立即銷毀。我同意在AI·OCR處理過程中可能傳輸至海外伺服器。（必選）","ja": "パスポート写真はサーバーに保存せず、認識後すぐに破棄します。AI・OCR処理のため海外サーバーに送信される場合があることに同意します。（必須）","ru": "Фото паспорта не сохраняется на серверах и удаляется сразу после распознавания. Я согласен(-на) на передачу на зарубежные серверы для обработки AI/OCR. (обязательно)","es": "La foto del pasaporte no se guarda en nuestros servidores y se elimina justo después de leerla. Acepto que pueda enviarse a servidores extranjeros para su procesamiento con IA/OCR. (obligatorio)","vi": "Ảnh hộ chiếu không được lưu trên máy chủ và sẽ bị xóa ngay sau khi nhận dạng. Tôi đồng ý việc ảnh có thể được gửi đến máy chủ nước ngoài để xử lý AI/OCR. (bắt buộc)","th": "รูปหนังสือเดินทางจะไม่ถูกเก็บไว้บนเซิร์ฟเวอร์และจะถูกลบทันทีหลังการอ่าน ฉันยินยอมให้อาจส่งไปยังเซิร์ฟเวอร์ต่างประเทศเพื่อประมวลผลด้วย AI/OCR (จำเป็น)","id": "Foto paspor tidak disimpan di server kami dan dihapus tepat setelah dibaca. Saya setuju foto dapat dikirim ke server luar negeri untuk pemrosesan AI/OCR. (wajib)","fr": "La photo du passeport n’est pas conservée sur nos serveurs et est supprimée dès la lecture. J’accepte qu’elle puisse être transmise à des serveurs étrangers pour un traitement IA/OCR. (obligatoire)","ar": "لا تُخزَّن صورة جواز السفر على خوادمنا وتُحذف فور قراءتها. أوافق على إمكانية إرسالها إلى خوادم خارجية لمعالجتها بالذكاء الاصطناعي/OCR. (مطلوب)","hi": "पासपोर्ट फ़ोटो हमारे सर्वर पर संग्रहीत नहीं होती और पढ़ने के तुरंत बाद मिटा दी जाती है। मैं सहमत हूँ कि AI/OCR प्रोसेसिंग के लिए इसे विदेशी सर्वर पर भेजा जा सकता है। (आवश्यक)"},"pp.consent.req": {"ko": "여권 사진 인식에 먼저 동의해 주세요.","en": "Please agree to passport photo reading first.","zh": "请先同意护照照片识别。","zh-TW": "請先同意護照照片辨識。","ja": "先にパスポート写真の読み取りに同意してください。","ru": "Сначала согласитесь на распознавание фото паспорта.","es": "Primero acepta la lectura de la foto del pasaporte.","vi": "Vui lòng đồng ý nhận dạng ảnh hộ chiếu trước.","th": "กรุณายินยอมการอ่านรูปหนังสือเดินทางก่อน","id": "Mohon setujui pembacaan foto paspor terlebih dahulu.","fr": "Veuillez d’abord accepter la lecture de la photo.","ar": "يرجى الموافقة على قراءة صورة الجواز أولاً.","hi": "पहले पासपोर्ट फ़ोटो पढ़ने की सहमति दें।"},"pp.soon": {"ko": "사진을 고르면 자동으로 읽습니다","en": "Choose a photo to read it automatically","zh": "选择照片后自动识别","zh-TW": "選擇照片後自動辨識","ja": "写真を選ぶと自動で読み取ります","ru": "Выберите фото — распознаем автоматически","es": "Elige una foto y se lee automáticamente","vi": "Chọn ảnh để tự động nhận dạng","th": "เลือกรูปเพื่ออ่านอัตโนมัติ","id": "Pilih foto untuk membaca otomatis","fr": "Choisissez une photo pour la lire automatiquement","ar": "اختر صورة لقراءتها تلقائياً","hi": "फ़ोटो चुनें, अपने आप पढ़ ली जाएगी"}});
+
 (function () {
   'use strict';
 
@@ -8007,7 +8024,19 @@ var GENIE_AI_CONFIG = {
       '</div></div>' +
       '<div><h5>' + t('footer.office') + '</h5><p>' + esc(address || '') + '</p>' +
       (c.hours ? '<p style="margin-top:6px">' + esc(c.hours) + '</p>' : '') +
+      '<p style="margin-top:8px"><b style="color:var(--navy)">' + esc(t('footer.biz.hours')) + '</b><br>' + esc(t('footer.hoursLine')) + '</p>' +
+      '<a class="fb-sos" href="tel:+821063215945">🆘 <span>' + esc(t('footer.biz.sos')) + '</span> <small>010-6321-5945</small></a>' +
       '<button type="button" class="pinstall" id="installBtn" data-act="install">' + ic.download + t('pwa.install') + '</button></div>' +
+      '</div>' +
+      '<div class="fbiz">' +
+      '<div class="fb-r"><b>' + esc(t('footer.biz.name')) + '</b><span>MEMBERS Tour (멤버스투어)</span></div>' +
+      '<div class="fb-r"><b>' + esc(t('footer.biz.ceo')) + '</b><span>' + (state.lang === 'ko' ? '이승우 (LEE Seung-Woo)' : 'LEE Seung-Woo') + '</span></div>' +
+      '<div class="fb-r"><b>' + esc(t('footer.biz.reg')) + '</b><span>209-06-64087</span></div>' +
+      '<div class="fb-r"><b>' + esc(t('footer.biz.tour')) + '</b><span>여행알선업 · ' + esc(t('footer.biz.tourPending')) + '</span></div>' +
+      '<div class="fb-r"><b>' + esc(t('footer.biz.addr')) + '</b><span>' + esc(address || '') + '</span></div>' +
+      '<div class="fb-r"><b>' + esc(t('footer.biz.hours')) + '</b><span>' + esc(t('footer.hoursLine')) + '</span></div>' +
+      '<div class="fb-r"><b>' + esc(t('footer.biz.sos')) + '</b><span>010-6321-5945 · ' + esc(t('footer.sosLine')) + '</span></div>' +
+      '<div class="fb-r"><b>E-mail</b><span><a href="mailto:' + esc(c.email || 'memberstour@kakao.com') + '">' + esc(c.email || 'memberstour@kakao.com') + '</a></span></div>' +
       '</div>' +
       '<div class="legal">' +
       '<div class="cg-legal" data-cg="legal"><span class="cg-c">© 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.</span>' +
@@ -8016,6 +8045,7 @@ var GENIE_AI_CONFIG = {
       '<a class="partner-link" href="#partner" data-act="tab" data-tab="partner">B2B Partner</a>' +
       '<a class="partner-link" href="#about" data-act="tab" data-tab="about">' + t('footer.brandstory') + '</a>' +
       '<a class="partner-link" href="#bohun" data-act="tab" data-tab="bohun">' + t('footer.bohun') + '</a>' +
+      '<a class="partner-link" href="/terms.html">' + t('footer.terms') + '</a>' +
       '<a class="partner-link" href="/privacy.html">' + t('footer.privacy') + '</a>' +
       '<span>' + t('footer.photoNote') + '</span>' +
       '<span>' + esc(c.legalName || '') + '</span></div></div>';
@@ -15506,8 +15536,8 @@ var GENIE_AI_CONFIG = {
 
   /* -------------------------------------------------------------- actions */
   /* =====================================================================
-     🏠 외국인 생활관 · Korea Living Hub — 2026-12-09
-     8가지 생활 서비스 · 상담/제휴 접수(Supabase inquiries, kind='living_inquiry')
+     🏠 외국인 생활관 · Korea Living Hub — 2026-12-09 (2026-12-12 법률·세무 추가, 9가지)
+     9가지 생활 서비스 · 상담/제휴 접수(Supabase inquiries, kind='living_inquiry')
      값·표시는 모두 t('living.*') — 13개 국어 I18N 에 들어 있다.
      ===================================================================== */
   var LVH_CATS = [
@@ -15518,7 +15548,8 @@ var GENIE_AI_CONFIG = {
     { id: 'medical', icon: '🏥', k: 'c5', ko: '의료 · 보험' },
     { id: 'culture', icon: '🎭', k: 'c6', ko: '문화체험' },
     { id: 'jobs', icon: '💼', k: 'c7', ko: '일자리 · 다문화 취업' },
-    { id: 'startup', icon: '🚀', k: 'c8', ko: '창업 · 비즈니스 교육' }
+    { id: 'startup', icon: '🚀', k: 'c8', ko: '창업 · 비즈니스 교육' },
+    { id: 'legal', icon: '⚖️', k: 'c9', ko: '법률 · 세무' }
   ];
   var LVH_STAY = ['1m', '3m', '6m', '12m', '1y', 'living'];
   var LVH_STAY_KO = { '1m': '1개월 미만', '3m': '1~3개월', '6m': '3~6개월', '12m': '6~12개월', '1y': '1년 이상', 'living': '이미 거주 중' };
@@ -25552,6 +25583,7 @@ var GENIE_AI_CONFIG = {
   var BQ = null;
   var PP_PHOTO = '';
   var PP_OCR = '';            /* '' | 'busy' | 'ok' | 'fail' — passport photo reading status */
+  var PP_CONSENT = false;     /* 여권 사진 인식(고유식별정보·국외 이전) 동의 — 이 화면에서만 유지, 저장하지 않음 */
   var BQ_THEMES = ['golf', 'honeymoon', 'onsen', 'food', 'group', 'fit', 'other'];
   var BZ_SAMPLES = [
     { id: 's1', rg: 'rg.reg.haikou', theme: 'golf', flight: 'HU450 ICN–HAK', seats: 6, price: 390000, cond: 'bz.s.1.cond' },
@@ -25921,6 +25953,7 @@ var GENIE_AI_CONFIG = {
     if (d.open) {
       body = '<div class="pp-body">' +
         '<p class="pp-note">' + ic.info + '<span>' + esc(t('pp.note')) + '</span></p>' +
+        '<label class="pp-consent" for="ppConsent"><input id="ppConsent" type="checkbox"' + (PP_CONSENT ? ' checked' : '') + '><span>' + esc(t('pp.consent')) + '</span></label>' +
         '<div class="pp-photo">' +
         '<div class="pp-photo-l"><span class="pp-lab">' + esc(t('pp.photo')) + '</span>' +
         '<label class="pp-file"><input type="file" accept="image/*" data-pp-file="1">' +
@@ -26244,6 +26277,7 @@ var GENIE_AI_CONFIG = {
     if (el.getAttribute('data-pp-file') === null || el.type !== 'file') return;
     var file = el.files && el.files[0];
     if (!file || !/^image\//.test(file.type || '')) return;
+    if (!PP_CONSENT) { try { el.value = ''; } catch (e2) {} toast(t('pp.consent.req')); return; }
     var reader = new FileReader();
     reader.onload = function () {
       var data = String(reader.result || '');
@@ -26264,6 +26298,12 @@ var GENIE_AI_CONFIG = {
       img.src = data;
     };
     reader.readAsDataURL(file);
+  });
+
+  /* 동의 체크는 사진을 고르기 전에 유지되어야 하므로 따로 받는다 */
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el && el.id === 'ppConsent') PP_CONSENT = !!el.checked;
   });
 
   /* exposed for the smoke test */
@@ -29464,6 +29504,10 @@ var GENIE_AI_CONFIG = {
     return '<p class="t3-sub">' + t('t3.sos.sub') + '</p>' +
       '<div class="t3-cty">' + chips + '</div>' +
       '<div class="t3-tels">' + nums + '</div>' +
+      '<a class="t3-tel t3-tel-2" href="tel:+821063215945">' +
+      '<span class="t3-tel-i">' + ic.phone + '</span>' +
+      '<span class="t3-tel-t"><b>' + esc(t('t3.sos.office')) + '</b><small>' + esc(t('t3.sos.office.n')) + '</small></span>' +
+      '<span class="t3-tel-n">010-6321-5945</span></a>' +
       '<a class="t3-tel t3-tel-2" href="tel:+82232100404">' +
       '<span class="t3-tel-i">' + ic.globe + '</span>' +
       '<span class="t3-tel-t"><b>' + esc(t('t3.sos.consul')) + '</b><small>' + esc(t('t3.sos.consul.n')) + '</small></span></a>' +
