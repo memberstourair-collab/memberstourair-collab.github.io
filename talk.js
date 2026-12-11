@@ -834,7 +834,7 @@
           if (!hb) hb = setInterval(function () {
             try { ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++n) })); } catch (e) { /* ignore */ }
           }, 25000);
-          if (joined >= 2) { rt.ok = true; setMode('live'); stopPoll(); }
+          if (joined >= 2) { rt.ok = true; setMode('live'); }
         } else if (m.payload.status === 'error') {
           rt.ok = false; setMode('rest'); startPoll();
         }
@@ -898,7 +898,7 @@
             }
           }).catch(function () {});
       }
-    }, 6000);
+    }, 8000);
   }
   function stopPoll() { if (S.poll) { clearInterval(S.poll); S.poll = null; } }
 
