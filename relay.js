@@ -612,7 +612,7 @@
 
     return '' +
       '<div class="rl-wrap" data-rl-root>' +
-      '<a class="rl-banner" href="/talk.html" style="text-decoration:none;background:linear-gradient(96deg,#0F4C5C,#17697A);border-color:#17697A;color:#fff;margin-bottom:12px;font-size:12.5px;padding:10px 14px">' +
+      '<a class="rl-banner" href="/talk.html" style="text-decoration:none;background:linear-gradient(96deg,#0F4C5C,#17697A);border-color:#17697A;color:#fff;margin-bottom:12px;font-size:12.5px;padding:10px 14px;word-break:keep-all">' +
       '<span style="font-size:15px;flex:0 0 auto">🗨️</span><span style="flex:1;min-width:0">' + t('talk.promo') +
       ' <b style="white-space:nowrap;text-decoration:underline;text-underline-offset:2px">' + t('talk.open') + '</b></span></a>' +
 
