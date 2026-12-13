@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v17';  /* 2026-12-12 v17 — P0 이용약관·사업자/SOS 푸터·여권 OCR 동의·생활관 9번째(법률·세무)·가이드북 예약 안내 문구 정정 */
+var CACHE = 'mta-pwa-v18';  /* 2026-12-14 v18 — 미니 ERP 거래처·판매처·고객·정산 탭 (Supabase erp_* 실연동 + 로컬 폴백) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {

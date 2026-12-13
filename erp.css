@@ -391,3 +391,64 @@ body:has(#view-erp:not([hidden])) .x6-fab{display:none!important}
 .erp-dcard .money .comm{margin-left:auto;color:#0A7F7D;background:#EAF9F6;border-radius:8px;padding:3px 7px;white-space:nowrap}
 .erp-dcard .foot{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:2px}
 .erp-dcard .foot .erp-more{margin-left:auto}
+
+/* ==========================================================================
+   거래처(매입) · 판매처(매출) · 고객(CRM) · 미수/지급 정산 (v20261214a)
+   One row renderer for every screen width: a stacked card on a phone, the same
+   row laid out as ledger columns from 780px up (`.kvs` becomes display:contents,
+   so each key/value pair takes its own column).
+   ========================================================================== */
+.erp-tab.wide{grid-column:1/-1}
+@media(min-width:720px){
+  .erp-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .erp-tab.wide{grid-column:auto}
+}
+.erp-subnav.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:720px){.erp-subnav.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.erp-subnav.four .erp-subtab{padding:9px 6px;font-size:11.6px}
+.erp-subnav.four .erp-subtab .ic{display:none}
+@media(min-width:720px){.erp-subnav.four .erp-subtab .ic{display:inline}}
+
+.erp-rwlist{display:grid;gap:8px}
+.erp-rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;
+  background:#fff;border:1px solid #E1EFEC;border-radius:14px;padding:11px 12px;
+  box-shadow:0 10px 24px -30px rgba(6,60,70,.9)}
+.erp-rw .hd{grid-column:1;grid-row:1;min-width:0}
+.erp-rw .hd b{display:block;font-size:13.4px;font-weight:800;color:#0E3B4C;letter-spacing:-.02em;line-height:1.32;word-break:break-word}
+.erp-rw .hd small{display:block;margin-top:2px;font-size:10.6px;font-weight:600;color:#7C9AA5;line-height:1.45;word-break:break-word}
+.erp-rw .acts{grid-column:2;grid-row:1;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.erp-rw .acts .erp-btn{padding:6px 9px;font-size:10.8px}
+.erp-rw .acts .erp-btn.sq{padding:6px 7px;font-size:11px;color:#8C6A66}
+.erp-rw .kvs{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;
+  padding-top:7px;border-top:1px dashed #E4F1EE}
+.erp-rw .kv{min-width:0}
+.erp-rw .kv .lb{display:block;font-size:9.6px;font-weight:800;color:#8AA6AF;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erp-rw .kv b{display:block;margin-top:1px;font-size:12.2px;font-weight:800;color:#0E3B4C;letter-spacing:-.01em;line-height:1.3;word-break:break-word}
+.erp-rw .kv b .erp-pill,.erp-rw .kv b .erp-badge{margin-top:2px}
+@media(min-width:780px){
+  .erp-rw{grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.85fr) minmax(0,.85fr) auto;
+    align-items:center;gap:4px 12px;padding:10px 13px;border-radius:12px}
+  .erp-rw .hd{grid-column:auto;grid-row:auto}
+  .erp-rw .kvs{display:contents}
+  .erp-rw .acts{grid-column:auto;grid-row:auto}
+  .erp-rw.c{grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) auto}
+  .erp-rw.u{grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.85fr) auto}
+  .erp-rw.s{grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,.8fr) auto}
+  .erp-rw .kvs .kv{padding-top:0;border-top:0}
+}
+.erp-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#EEF5F3;
+  color:#7C9AA5;font-size:9.4px;font-weight:800;vertical-align:middle}
+.erp-badge.alert{background:#FDECEC;color:#B4413A;margin-left:4px}
+.erp-pill.due{background:#FDECEC;color:#B4413A}
+.erp-kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){.erp-kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){.erp-kpis.three{grid-template-columns:1fr}}
+.erp-kpis.three .erp-kpi b{font-size:14.5px}
+.erp-sech .right .erp-btn.solid{padding:8px 12px;font-size:11.6px;border-radius:10px}
+/* editor fields */
+.erp-fld select{width:100%;padding:9px 10px;border-radius:10px;border:1.5px solid #DCEBE7;
+  background:#fff;font-size:13px;font-weight:700;color:#0E3B4C;outline:none}
+.erp-fld select:focus{border-color:#12B7B0;box-shadow:0 0 0 3px rgba(18,183,176,.14)}
+.erp-fld.wide,.erp-toggle.full{grid-column:1/-1}
+.erp-fld input[type=date]{font-variant-numeric:tabular-nums}
+@media(max-width:430px){.erp-modal .erp-grid2{grid-template-columns:1fr}}

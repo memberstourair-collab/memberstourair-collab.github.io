@@ -6,21 +6,25 @@
   https://memberstourkorea.com/rights.html
 */
 /* ==========================================================================
-   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 (v20261207d)
+   📊 MTA MINI ERP — 여행 모객·정산 + MK 쇼핑 주문·정산 + 거래처·판매처·고객·정산
    Self-contained module for <section id="view-erp"> (hash #erp).
      · 여행 탭 : 행사별 목표/확정/대기/취소/잔여석 · 룸 배정 · 입출금 · 파트너 커미션 3~5%
      · MK 탭   : 상품별 주문 · 배송 상태 · 판매 수수료 6~8% · 구매확정 +3일 셀러 정산
+     · 거래처·정산 탭: 거래처(매입)·판매처(매출)·고객(CRM)·미수/지급 정산 (v20261214a)
      · 권한    : 본사 관리자(전체·원가·순이익·정산 승인) / 파트너·셀러(자기 것만)
    Every date, amount and name here is DEMO data kept in localStorage.
-   Nothing touches the existing Supabase tables; erp_events · erp_orders can be
-   attached later without changing this file's interface.
+   거래처·판매처·고객·정산 rows are local-first: they live in
+   localStorage('mta_erp_v2') and, when this session holds the HQ admin code
+   and the four erp_* tables exist, the very same rows are read from and
+   written to Supabase (see downloads/erp-upgrade-20261214/erp_tables_setup.sql).
    ========================================================================== */
 (function () {
   'use strict';
-  var V = '20261209a';
+  var V = '20261214a';
   if (window.ERP && window.ERP.v === V) return;
 
-  var K = 'mta_erp_v1';
+  var K = 'mta_erp_v2';
+  var K1 = 'mta_erp_v1';
   var SB = { url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co', key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT' };
   var LANGS = ['ko', 'en', 'zh', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'zh-TW', 'fr', 'ar', 'hi'];
   var LOC = { ko: 'ko-KR', en: 'en-US', zh: 'zh-CN', ja: 'ja-JP', ru: 'ru-RU', es: 'es-ES', vi: 'vi-VN', th: 'th-TH', id: 'id-ID', 'zh-TW': 'zh-TW', fr: 'fr-FR', ar: 'ar-SA', hi: 'hi-IN' };
@@ -343,7 +347,104 @@
 
     'erp.mk.catDomestic': ['국내유통', 'Korea retail', '国内流通', '国内流通', 'Ритейл Корея', 'Retail Corea', 'Bán lẻ Hàn', 'ค้าปลีกเกาหลี', 'Ritel Korea', '韓國零售', 'Vente au détail en Corée', 'تجزئة كوريا', 'कोरिया रिटेल'],
     'erp.mk.catDirect': ['해외직구', 'Direct import', '海外直购', '海外直購入', 'Прямой импорт', 'Compra directa', 'Mua trực tiếp', 'นำเข้าโดยตรง', 'Impor langsung', '直接進口', 'Importation directe', 'استيراد مباشر', 'प्रत्यक्ष आयात'],
-    'erp.mk.catTrade': ['수출입', 'Export/import', '进出口', '輸出入', 'Экспорт/импорт', 'Exportación', 'Xuất nhập khẩu', 'ส่งออก/นำเข้า', 'Ekspor/impor', '出口/進口', 'Exportation/importation', 'تصدير/استيراد', 'निर्यात/आयात']
+    'erp.mk.catTrade': ['수출입', 'Export/import', '进出口', '輸出入', 'Экспорт/импорт', 'Exportación', 'Xuất nhập khẩu', 'ส่งออก/นำเข้า', 'Ekspor/impor', '出口/進口', 'Exportation/importation', 'تصدير/استيراد', 'निर्यात/आयात'],
+
+    /* ---- 거래처·판매처·고객·정산 (v20261214a) — thirteen languages, filled ---- */
+    'erp.tab.crm': ['거래처·정산', 'Vendors & settlement', '客户与结算', '取引先・精算', 'Контрагенты и расчёты', 'Proveedores y liquidación', 'Nhà cung cấp & quyết toán', 'คู่ค้า & การชำระเงิน', 'Vendor & penyelesaian', '客戶與結算', 'Fournisseurs & règlements', 'الموردون والتسويات', 'विक्रेता और निपटान'],
+    'erp.tab.crmSub': ['거래처·판매처·고객·미수금', 'Vendors · channels · customers · dues', '供应商·渠道·客户·欠款', '取引先・販売先・顧客・未収', 'Поставщики · каналы · клиенты · долги', 'Proveedores · canales · clientes · pendientes', 'NCC · kênh bán · khách · công nợ', 'คู่ค้า · ช่องทางขาย · ลูกค้า · ค้างชำระ', 'Vendor · saluran · pelanggan · tagihan', '供應商·通路·客戶·欠款', 'Fournisseurs · canaux · clients · impayés', 'موردون · قنوات · عملاء · مستحقات', 'विक्रेता · चैनल · ग्राहक · बकाया'],
+    'erp.st.vendors': ['거래처(매입)', 'Vendors (buy)', '供应商（采购）', '取引先（仕入）', 'Поставщики (закупка)', 'Proveedores (compra)', 'Nhà cung cấp (mua)', 'คู่ค้า (จัดซื้อ)', 'Vendor (beli)', '供應商（採購）', 'Fournisseurs (achat)', 'الموردون (شراء)', 'विक्रेता (खरीद)'],
+    'erp.st.channels': ['판매처(매출)', 'Channels (sales)', '渠道（销售）', '販売先（売上）', 'Каналы (продажи)', 'Canales (venta)', 'Kênh bán (doanh thu)', 'ช่องทางขาย (รายได้)', 'Saluran (penjualan)', '通路（銷售）', 'Canaux (ventes)', 'القنوات (مبيعات)', 'चैनल (बिक्री)'],
+    'erp.st.customers': ['고객(CRM)', 'Customers (CRM)', '客户（CRM）', '顧客（CRM）', 'Клиенты (CRM)', 'Clientes (CRM)', 'Khách hàng (CRM)', 'ลูกค้า (CRM)', 'Pelanggan (CRM)', '客戶（CRM）', 'Clients (CRM)', 'العملاء (CRM)', 'ग्राहक (CRM)'],
+    'erp.st.settles': ['미수·지급', 'Receivables & payables', '应收与应付', '未収・支払', 'Дебиторка и кредиторка', 'Cobros y pagos', 'Phải thu & phải trả', 'ลูกหนี้ & เจ้าหนี้', 'Piutang & utang', '應收與應付', 'Créances & dettes', 'مستحقات ومدفوعات', 'प्राप्य और देय'],
+    'erp.st.vendorsSub': ['랜드사·항공·호텔·차량 · 지역·계좌·지급 주기·검증 상태', 'Land operators, airlines, hotels, transfers · region, account, cycle, verification', '地接社·航空·酒店·车辆 · 地区·账户·付款周期·审核状态', 'ランド社・航空・ホテル・車両 · 地域・口座・支払周期・検証状況', 'Ленд-операторы, авиакомпании, отели, транспорт · регион, счёт, цикл, проверка', 'Operadores, aerolíneas, hoteles, transporte · región, cuenta, ciclo, verificación', 'Land, hàng không, khách sạn, xe · khu vực, tài khoản, kỳ trả, xác minh', 'แลนด์ · สายการบิน · โรงแรม · รถ · ภูมิภาค บัญชี รอบจ่าย สถานะตรวจสอบ', 'Land, maskapai, hotel, transport · wilayah, rekening, siklus, verifikasi', '地接社·航空·酒店·車輛 · 地區·帳戶·付款週期·審核狀態', 'Opérateurs, compagnies, hôtels, transport · région, compte, cycle, vérification', 'مشغلون محليون وطيران وفنادق ونقل · المنطقة والحساب والدورة والتحقق', 'लैंड ऑपरेटर, एयरलाइन, होटल, वाहन · क्षेत्र, खाता, चक्र, सत्यापन'],
+    'erp.st.channelsSub': ['B2B 파트너·기업·인솔자·자사몰 · 커미션·미수금 요약', 'B2B partners, corporates, leaders, own shop · commission and receivables', 'B2B伙伴·企业·领队·自营 · 佣金与应收', 'B2Bパートナー・企業・添乗員・自社 · 報酬と未収', 'B2B-партнёры, компании, гиды, свой магазин · комиссия и дебиторка', 'Socios B2B, empresas, guías, tienda propia · comisión y pendientes', 'Đối tác B2B, doanh nghiệp, HDV, shop riêng · hoa hồng & phải thu', 'พาร์ทเนอร์ B2B · องค์กร · หัวหน้าทัวร์ · ร้านตัวเอง · คอมมิชชั่น & ลูกหนี้', 'Mitra B2B, korporat, tour leader, toko sendiri · komisi & piutang', 'B2B夥伴·企業·領隊·自營 · 佣金與應收', 'Partenaires B2B, entreprises, guides, boutique · commission et créances', 'شركاء B2B وشركات ومرشدون ومتجرنا · العمولة والمستحقات', 'B2B पार्टनर, कंपनी, टूर लीडर, अपना स्टोर · कमीशन और बकाया'],
+    'erp.st.customersSub': ['FIT·VIP·단체 대표 · 여권 만료 6개월 경고·선호·이용 이력', 'FIT, VIP, group leads · passport under 6 months, preferences, history', '自由行·VIP·团体代表 · 护照不足6个月提醒·偏好·记录', 'FIT・VIP・団体代表 · パスポート残6か月警告・好み・履歴', 'FIT, VIP, лидеры групп · паспорт менее 6 месяцев, предпочтения, история', 'FIT, VIP, jefes de grupo · pasaporte a menos de 6 meses, preferencias, historial', 'FIT, VIP, trưởng đoàn · cảnh báo hộ chiếu dưới 6 tháng, sở thích, lịch sử', 'FIT · VIP · หัวหน้าคณะ · เตือนพาสปอร์ตไม่ถึง 6 เดือน · ความชอบ · ประวัติ', 'FIT, VIP, ketua rombongan · paspor kurang 6 bulan, preferensi, riwayat', 'FIT·VIP·團體代表 · 護照不足6個月提醒·偏好·紀錄', 'FIT, VIP, chefs de groupe · passeport < 6 mois, préférences, historique', 'FIT وVIP وقادة المجموعات · تنبيه الجواز أقل من 6 أشهر والتفضيلات والسجل', 'FIT, VIP, ग्रुप लीडर · पासपोर्ट 6 माह से कम चेतावनी, पसंद, इतिहास'],
+    'erp.st.settlesSub': ['매출 미수·매입 지급예정 · 원클릭 완료 처리', 'Sales receivables and purchase payables · one-tap paid', '销售应收与采购应付 · 一键标记完成', '売上未収・仕入支払予定 · ワンタップ完了', 'Дебиторка по продажам и кредиторка по закупкам · оплата в один тап', 'Cobros de ventas y pagos de compras · marcar pagado con un toque', 'Phải thu bán ra và phải trả mua vào · một chạm xác nhận', 'ลูกหนี้ขาย & เจ้าหนี้ซื้อ · แตะเดียวจ่ายแล้ว', 'Piutang penjualan & utang pembelian · tandai lunas sekali tap', '銷售應收與採購應付 · 一鍵標記完成', 'Créances de vente et dettes d’achat · réglé en un geste', 'مستحقات البيع ومدفوعات الشراء · تعليم كمدفوع بنقرة', 'बिक्री प्राप्य और खरीद देय · एक टैप में भुगतान'],
+
+    'erp.vk.land': ['랜드사', 'Land operator', '地接社', 'ランド社', 'Ленд-оператор', 'Operador local', 'Nhà land', 'แลนด์', 'Land', '地接社', 'Opérateur local', 'مشغل محلي', 'लैंड ऑपरेटर'],
+    'erp.vk.air': ['항공·홀세일러', 'Airline & wholesaler', '航空·批发商', '航空・ホールセラー', 'Авиа и холсейлер', 'Aerolínea y mayorista', 'Hàng không & bán buôn', 'สายการบิน & ขายส่ง', 'Maskapai & grosir', '航空·批發商', 'Compagnie & grossiste', 'طيران وبيع بالجملة', 'एयरलाइन और थोक'],
+    'erp.vk.hotel': ['호텔', 'Hotel', '酒店', 'ホテル', 'Отель', 'Hotel', 'Khách sạn', 'โรงแรม', 'Hotel', '酒店', 'Hôtel', 'فندق', 'होटल'],
+    'erp.vk.move': ['차량·가이드', 'Transfer & guide', '车辆·导游', '車両・ガイド', 'Транспорт и гид', 'Transporte y guía', 'Xe & HDV', 'รถ & ไกด์', 'Transport & pemandu', '車輛·導遊', 'Transport & guide', 'نقل ومرشد', 'वाहन और गाइड'],
+
+    'erp.ck.b2b': ['B2B 파트너', 'B2B partner', 'B2B伙伴', 'B2Bパートナー', 'B2B-партнёр', 'Socio B2B', 'Đối tác B2B', 'พาร์ทเนอร์ B2B', 'Mitra B2B', 'B2B夥伴', 'Partenaire B2B', 'شريك B2B', 'B2B पार्टनर'],
+    'erp.ck.corp': ['기업·단체', 'Corporate & group', '企业·团体', '企業・団体', 'Корпорации и группы', 'Empresas y grupos', 'Doanh nghiệp & đoàn', 'องค์กร & คณะ', 'Korporat & grup', '企業·團體', 'Entreprises & groupes', 'شركات ومجموعات', 'कंपनी और समूह'],
+    'erp.ck.leader': ['인솔자·프리랜서', 'Tour leader & freelance', '领队·自由职业', '添乗員・フリー', 'Сопровождающий и фрилансер', 'Guía y freelance', 'HDV & tự do', 'หัวหน้าทัวร์ & ฟรีแลนซ์', 'Tour leader & freelance', '領隊·自由業', 'Accompagnateur & freelance', 'مرشد ومستقل', 'टूर लीडर और फ्रीलांस'],
+    'erp.ck.own': ['자사몰', 'Own shop', '自营店', '自社', 'Свой магазин', 'Tienda propia', 'Shop riêng', 'ร้านตัวเอง', 'Toko sendiri', '自營', 'Boutique propre', 'متجرنا', 'अपना स्टोर'],
+
+    'erp.cu.fit': ['FIT 개인', 'FIT individual', '自由行个人', 'FIT個人', 'FIT-клиент', 'Particular FIT', 'Khách FIT', 'FIT รายบุคคล', 'FIT perorangan', '自由行個人', 'Client FIT', 'فردي FIT', 'FIT व्यक्ति'],
+    'erp.cu.vip': ['VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP', 'VIP'],
+    'erp.cu.group': ['단체 대표', 'Group lead', '团体代表', '団体代表', 'Лидер группы', 'Jefe de grupo', 'Trưởng đoàn', 'หัวหน้าคณะ', 'Ketua rombongan', '團體代表', 'Chef de groupe', 'قائد المجموعة', 'ग्रुप लीडर'],
+
+    'erp.fd.name': ['이름·상호', 'Name', '名称', '名称', 'Название', 'Nombre', 'Tên', 'ชื่อ', 'Nama', '名稱', 'Nom', 'الاسم', 'नाम'],
+    'erp.fd.kind': ['구분', 'Type', '类型', '区分', 'Тип', 'Tipo', 'Loại', 'ประเภท', 'Jenis', '類型', 'Type', 'النوع', 'प्रकार'],
+    'erp.fd.region': ['지역', 'Region', '地区', '地域', 'Регион', 'Región', 'Khu vực', 'ภูมิภาค', 'Wilayah', '地區', 'Région', 'المنطقة', 'क्षेत्र'],
+    'erp.fd.contact': ['담당자', 'Contact person', '负责人', '担当者', 'Контактное лицо', 'Contacto', 'Người phụ trách', 'ผู้ติดต่อ', 'Kontak', '負責人', 'Contact', 'جهة الاتصال', 'संपर्क व्यक्ति'],
+    'erp.fd.phone': ['연락처', 'Phone', '电话', '電話', 'Телефон', 'Teléfono', 'Điện thoại', 'โทรศัพท์', 'Telepon', '電話', 'Téléphone', 'الهاتف', 'फ़ोन'],
+    'erp.fd.email': ['이메일', 'Email', '邮箱', 'メール', 'Эл. почта', 'Correo', 'Email', 'อีเมล', 'Email', '電子郵件', 'E-mail', 'البريد', 'ईमेल'],
+    'erp.fd.account': ['정산 계좌', 'Settlement account', '结算账户', '精算口座', 'Расчётный счёт', 'Cuenta de abono', 'Tài khoản thanh toán', 'บัญชีชำระเงิน', 'Rekening pembayaran', '結算帳戶', 'Compte de règlement', 'حساب التسوية', 'निपटान खाता'],
+    'erp.fd.cycle': ['지급 주기', 'Payment cycle', '付款周期', '支払周期', 'Цикл выплат', 'Ciclo de pago', 'Kỳ thanh toán', 'รอบจ่ายเงิน', 'Siklus bayar', '付款週期', 'Cycle de paiement', 'دورة الدفع', 'भुगतान चक्र'],
+    'erp.fd.memo': ['메모', 'Memo', '备注', 'メモ', 'Заметка', 'Nota', 'Ghi chú', 'บันทึก', 'Catatan', '備註', 'Mémo', 'ملاحظة', 'टिप्पणी'],
+    'erp.fd.commission': ['커미션율 %', 'Commission %', '佣金率 %', '報酬率 %', 'Комиссия %', 'Comisión %', 'Hoa hồng %', 'คอมมิชชั่น %', 'Komisi %', '佣金率 %', 'Commission %', 'العمولة %', 'कमीशन %'],
+    'erp.fd.passport': ['여권 만료일', 'Passport expiry', '护照有效期', 'パスポート期限', 'Срок паспорта', 'Caducidad del pasaporte', 'Hết hạn hộ chiếu', 'พาสปอร์ตหมดอายุ', 'Masa paspor', '護照效期', 'Expiration du passeport', 'انتهاء الجواز', 'पासपोर्ट समाप्ति'],
+    'erp.fd.seat': ['선호 좌석', 'Seat preference', '座位偏好', '座席希望', 'Место', 'Preferencia de asiento', 'Chỗ ngồi ưa thích', 'ที่นั่งที่ชอบ', 'Preferensi kursi', '座位偏好', 'Préférence de siège', 'تفضيل المقعد', 'सीट पसंद'],
+    'erp.fd.meal': ['식단', 'Meal', '餐食', '食事', 'Питание', 'Comida', 'Ăn uống', 'อาหาร', 'Makanan', '餐食', 'Repas', 'الطعام', 'भोजन'],
+    'erp.fd.trips': ['이용 이력', 'Trip history', '出行记录', '利用履歴', 'История поездок', 'Historial', 'Lịch sử đi', 'ประวัติการเดินทาง', 'Riwayat', '出行紀錄', 'Historique', 'سجل الرحلات', 'यात्रा इतिहास'],
+    'erp.fd.title': ['상품·행사명', 'Product', '商品·活动', '商品・行事', 'Продукт', 'Producto', 'Sản phẩm', 'สินค้า/งาน', 'Produk', '商品·活動', 'Produit', 'المنتج', 'उत्पाद'],
+    'erp.fd.amount': ['금액', 'Amount', '金额', '金額', 'Сумма', 'Importe', 'Số tiền', 'จำนวนเงิน', 'Jumlah', '金額', 'Montant', 'المبلغ', 'राशि'],
+    'erp.fd.due': ['정산예정일', 'Due date', '结算日', '精算予定日', 'Срок оплаты', 'Fecha de pago', 'Ngày quyết toán', 'กำหนดชำระ', 'Jatuh tempo', '結算日', 'Échéance', 'تاريخ الاستحقاق', 'देय तिथि'],
+    'erp.fd.status': ['상태', 'Status', '状态', '状態', 'Статус', 'Estado', 'Trạng thái', 'สถานะ', 'Status', '狀態', 'Statut', 'الحالة', 'स्थिति'],
+    'erp.fd.party': ['대상', 'Party', '对象', '対象', 'Контрагент', 'Contraparte', 'Đối tượng', 'คู่ค้า', 'Pihak', '對象', 'Contrepartie', 'الطرف', 'पक्ष'],
+
+    'erp.cy.pre': ['선불', 'Prepaid', '预付', '前払い', 'Предоплата', 'Prepago', 'Trả trước', 'จ่ายล่วงหน้า', 'Prabayar', '預付', 'Prépayé', 'دفع مسبق', 'पूर्वभुगतान'],
+    'erp.cy.week': ['주 1회', 'Weekly', '每周', '週1回', 'Раз в неделю', 'Semanal', 'Hàng tuần', 'รายสัปดาห์', 'Mingguan', '每週', 'Hebdomadaire', 'أسبوعي', 'साप्ताहिक'],
+    'erp.cy.month': ['월 1회', 'Monthly', '每月', '月1回', 'Раз в месяц', 'Mensual', 'Hàng tháng', 'รายเดือน', 'Bulanan', '每月', 'Mensuel', 'شهري', 'मासिक'],
+    'erp.cy.after': ['여행 후', 'After trip', '行程后', '旅行後', 'После тура', 'Tras el viaje', 'Sau tour', 'หลังทริป', 'Setelah trip', '行程後', 'Après le voyage', 'بعد الرحلة', 'यात्रा के बाद'],
+
+    'erp.vf.none': ['미검증', 'Not verified', '未审核', '未検証', 'Не проверен', 'Sin verificar', 'Chưa xác minh', 'ยังไม่ตรวจสอบ', 'Belum diverifikasi', '未審核', 'Non vérifié', 'غير محقق', 'असत्यापित'],
+    'erp.vf.ok': ['검증완료', 'Verified', '已审核', '検証済み', 'Проверен', 'Verificado', 'Đã xác minh', 'ตรวจสอบแล้ว', 'Terverifikasi', '已審核', 'Vérifié', 'محقق', 'सत्यापित'],
+
+    'erp.dr.in': ['매출(미수)', 'Sales (receivable)', '销售（应收）', '売上（未収）', 'Продажа (дебиторка)', 'Venta (por cobrar)', 'Bán (phải thu)', 'ขาย (ลูกหนี้)', 'Penjualan (piutang)', '銷售（應收）', 'Vente (créance)', 'بيع (مستحق)', 'बिक्री (प्राप्य)'],
+    'erp.dr.out': ['매입(지급)', 'Purchase (payable)', '采购（应付）', '仕入（支払）', 'Закупка (кредиторка)', 'Compra (por pagar)', 'Mua (phải trả)', 'ซื้อ (เจ้าหนี้)', 'Pembelian (utang)', '採購（應付）', 'Achat (dette)', 'شراء (مستحق عليه)', 'खरीद (देय)'],
+    'erp.ss.due': ['미수', 'Due in', '应收', '未収', 'К получению', 'Por cobrar', 'Chờ thu', 'ค้างรับ', 'Piutang', '應收', 'À recevoir', 'مستحق لنا', 'वसूली शेष'],
+    'erp.ss.wait': ['지급대기', 'To pay', '待付', '支払待ち', 'К оплате', 'Por pagar', 'Chờ trả', 'ค้างจ่าย', 'Utang', '待付', 'À payer', 'مستحق علينا', 'भुगतान शेष'],
+    'erp.ss.done': ['완료', 'Done', '已完成', '完了', 'Оплачено', 'Pagado', 'Xong', 'เสร็จแล้ว', 'Selesai', '完成', 'Réglé', 'مكتمل', 'पूर्ण'],
+    'erp.ss.doneBtn': ['완료 처리', 'Mark paid', '标记完成', '完了にする', 'Отметить оплату', 'Marcar pagado', 'Đánh dấu xong', 'ทำเครื่องหมายจ่ายแล้ว', 'Tandai lunas', '標記完成', 'Marquer réglé', 'تعليم كمدفوع', 'भुगतान दर्ज करें'],
+
+    'erp.sm.recv': ['총 미수금', 'Total receivables', '应收合计', '未収合計', 'Всего к получению', 'Total por cobrar', 'Tổng phải thu', 'ยอดค้างรับรวม', 'Total piutang', '應收合計', 'Total à recevoir', 'إجمالي المستحقات', 'कुल प्राप्य'],
+    'erp.sm.pay': ['총 지급예정금', 'Total payables', '应付合计', '支払予定合計', 'Всего к оплате', 'Total por pagar', 'Tổng phải trả', 'ยอดค้างจ่ายรวม', 'Total utang', '應付合計', 'Total à payer', 'إجمالي المدفوعات', 'कुल देय'],
+    'erp.sm.done': ['정산 완료 합계', 'Settled total', '已结清合计', '精算済み合計', 'Оплачено всего', 'Total liquidado', 'Đã quyết toán', 'ชำระแล้วรวม', 'Total lunas', '已結清合計', 'Total réglé', 'إجمالي المسدد', 'कुल निपटान'],
+    'erp.sm.overdue': ['연체 {n}건', '{n} overdue', '逾期 {n} 笔', '延滞 {n}件', 'Просрочено: {n}', '{n} vencidas', 'Quá hạn {n}', 'เกินกำหนด {n} รายการ', 'Terlambat {n}', '逾期 {n} 筆', '{n} en retard', 'متأخر {n}', '{n} अतिदेय'],
+
+    'erp.cr.add': ['+ 추가', '+ Add', '+ 新增', '+ 追加', '+ Добавить', '+ Añadir', '+ Thêm', '+ เพิ่ม', '+ Tambah', '+ 新增', '+ Ajouter', '+ إضافة', '+ जोड़ें'],
+    'erp.cr.newtitle': ['새 항목', 'New entry', '新项目', '新規', 'Новая запись', 'Nuevo registro', 'Mục mới', 'รายการใหม่', 'Entri baru', '新項目', 'Nouvelle fiche', 'سجل جديد', 'नई प्रविष्टि'],
+    'erp.cr.edittitle': ['항목 수정', 'Edit entry', '编辑项目', '項目を編集', 'Изменить запись', 'Editar registro', 'Sửa mục', 'แก้ไขรายการ', 'Ubah entri', '編輯項目', 'Modifier la fiche', 'تعديل السجل', 'प्रविष्टि संपादित करें'],
+    'erp.cr.edit': ['수정', 'Edit', '编辑', '編集', 'Изменить', 'Editar', 'Sửa', 'แก้ไข', 'Ubah', '編輯', 'Modifier', 'تعديل', 'संपादित'],
+    'erp.cr.del': ['삭제', 'Delete', '删除', '削除', 'Удалить', 'Eliminar', 'Xóa', 'ลบ', 'Hapus', '刪除', 'Supprimer', 'حذف', 'हटाएं'],
+    'erp.cr.delAsk': ['이 항목을 삭제할까요? 되돌릴 수 없습니다.', 'Delete this entry? This cannot be undone.', '要删除此项吗？无法恢复。', 'この項目を削除しますか？元に戻せません。', 'Удалить запись? Отменить не получится.', '¿Eliminar esta ficha? No se puede deshacer.', 'Xóa mục này? Không thể hoàn tác.', 'ลบรายการนี้หรือไม่? ย้อนกลับไม่ได้', 'Hapus entri ini? Tidak bisa dibatalkan.', '要刪除此項目嗎？無法復原。', 'Supprimer cette fiche ? Action irréversible.', 'حذف هذا السجل؟ لا يمكن التراجع.', 'यह प्रविष्टि हटाएं? पूर्ववत नहीं होगी।'],
+    'erp.cr.saved': ['저장했습니다.', 'Saved.', '已保存。', '保存しました。', 'Сохранено.', 'Guardado.', 'Đã lưu.', 'บันทึกแล้ว', 'Tersimpan.', '已儲存。', 'Enregistré.', 'تم الحفظ.', 'सहेजा गया।'],
+    'erp.cr.deleted': ['삭제했습니다.', 'Deleted.', '已删除。', '削除しました。', 'Удалено.', 'Eliminado.', 'Đã xóa.', 'ลบแล้ว', 'Dihapus.', '已刪除。', 'Supprimé.', 'تم الحذف.', 'हटा दिया गया।'],
+    'erp.cr.need': ['이름을 입력해 주세요.', 'Enter a name.', '请输入名称。', '名称を入力してください。', 'Введите название.', 'Escriba un nombre.', 'Nhập tên.', 'กรอกชื่อ', 'Masukkan nama.', '請輸入名稱。', 'Saisissez un nom.', 'أدخل الاسم.', 'नाम दर्ज करें।'],
+    'erp.cr.needAmt': ['금액을 입력해 주세요.', 'Enter an amount.', '请输入金额。', '金額を入力してください。', 'Введите сумму.', 'Escriba un importe.', 'Nhập số tiền.', 'กรอกจำนวนเงิน', 'Masukkan jumlah.', '請輸入金額。', 'Saisissez un montant.', 'أدخل المبلغ.', 'राशि दर्ज करें।'],
+    'erp.cr.empty': ['등록된 항목이 없습니다. 「+ 추가」로 시작하세요.', 'Nothing here yet — start with “+ Add”.', '暂无记录，点击「+ 新增」开始。', 'まだありません。「+ 追加」から始めましょう。', 'Пока пусто — начните с «+ Добавить».', 'Aún no hay nada: empiece con “+ Añadir”.', 'Chưa có mục nào — bắt đầu với “+ Thêm”.', 'ยังไม่มีรายการ เริ่มด้วย “+ เพิ่ม”', 'Belum ada — mulai dengan “+ Tambah”.', '尚無資料，點「+ 新增」開始。', 'Rien encore — commencez par « + Ajouter ».', 'لا يوجد شيء بعد — ابدأ بـ «+ إضافة».', 'अभी कुछ नहीं — “+ जोड़ें” से शुरू करें।'],
+    'erp.cr.sum': ['{n}건', '{n} items', '{n} 项', '{n}件', '{n} шт.', '{n} reg.', '{n} mục', '{n} รายการ', '{n} item', '{n} 項', '{n} fiches', '{n} عناصر', '{n} प्रविष्टियाँ'],
+    'erp.f.open': ['미완료', 'Open', '未完成', '未完了', 'К оплате', 'Pendientes', 'Chưa xong', 'ยังไม่ปิด', 'Belum lunas', '未完成', 'En cours', 'غير مكتمل', 'बाकी'],
+    'erp.cr.offline': ['서버에 저장하지 못해 이 기기에 저장했습니다.', 'Could not reach the server — kept on this device.', '未能保存到服务器，已保存在本机。', 'サーバーに保存できず、この端末に保存しました。', 'Сервер недоступен — сохранено на устройстве.', 'No se pudo guardar en el servidor: guardado en este dispositivo.', 'Không lưu được lên máy chủ — đã lưu trên thiết bị này.', 'บันทึกบนเซิร์ฟเวอร์ไม่ได้ — เก็บไว้ในเครื่องนี้', 'Gagal ke server — disimpan di perangkat ini.', '無法存到伺服器，已存於本機。', 'Serveur injoignable — conservé sur cet appareil.', 'تعذر الحفظ على الخادم — حُفظ على هذا الجهاز.', 'सर्वर तक नहीं पहुँचा — इस डिवाइस पर सहेजा गया।'],
+    'erp.cr.pick': ['고르기', 'Choose', '选择', '選択', 'Выбрать', 'Elegir', 'Chọn', 'เลือก', 'Pilih', '選擇', 'Choisir', 'اختر', 'चुनें'],
+    'erp.cr.noParty': ['등록된 거래처가 없습니다 — 먼저 해당 탭에서 추가하세요.', 'Nothing to pick yet — add one in that tab first.', '暂无对象，请先在对应页面添加。', '対象がありません。先にそのタブで追加してください。', 'Пока никого нет — сначала добавьте в той вкладке.', 'Aún no hay nada: añádalo primero en esa pestaña.', 'Chưa có đối tượng — thêm ở tab tương ứng trước.', 'ยังไม่มีคู่ค้า — เพิ่มในแท็บนั้นก่อน', 'Belum ada — tambahkan dulu di tab itu.', '尚無對象，請先在對應頁面新增。', 'Aucun élément — ajoutez-le dans cet onglet.', 'لا يوجد طرف بعد — أضفه في تبويبه أولاً.', 'अभी कोई नहीं — पहले उस टैब में जोड़ें।'],
+
+    'erp.pw.warn': ['여권 만료 6개월 미만', 'Passport under 6 months', '护照不足6个月', 'パスポート残6か月未満', 'Паспорт менее 6 месяцев', 'Pasaporte a menos de 6 meses', 'Hộ chiếu dưới 6 tháng', 'พาสปอร์ตไม่ถึง 6 เดือน', 'Paspor kurang 6 bulan', '護照不足6個月', 'Passeport < 6 mois', 'الجواز أقل من 6 أشهر', 'पासपोर्ट 6 माह से कम'],
+    'erp.pw.day': ['여권 D-{n}', 'Passport D-{n}', '护照 D-{n}', 'パスポート D-{n}', 'Паспорт D-{n}', 'Pasaporte D-{n}', 'Hộ chiếu D-{n}', 'พาสปอร์ต D-{n}', 'Paspor D-{n}', '護照 D-{n}', 'Passeport J-{n}', 'الجواز D-{n}', 'पासपोर्ट D-{n}'],
+    'erp.cu.trips': ['{n}회 이용', '{n} trips', '出行 {n} 次', '{n}回利用', 'Поездок: {n}', '{n} viajes', '{n} chuyến', 'เดินทาง {n} ครั้ง', '{n} perjalanan', '出行 {n} 次', '{n} voyages', '{n} رحلات', '{n} यात्राएं'],
+
+    'erp.bd.live': ['Supabase 실연동', 'Supabase live', 'Supabase 已连接', 'Supabase 実連携', 'Supabase подключён', 'Supabase conectado', 'Supabase đã kết nối', 'เชื่อมต่อ Supabase แล้ว', 'Supabase aktif', 'Supabase 已連線', 'Supabase connecté', 'متصل بـ Supabase', 'Supabase जुड़ा है'],
+    'erp.bd.local': ['로컬 임시 저장 모드', 'Local mode', '本地暂存模式', 'ローカル保存モード', 'Локальный режим', 'Modo local', 'Chế độ lưu tạm', 'โหมดบันทึกชั่วคราว', 'Mode lokal', '本機暫存模式', 'Mode local', 'وضع التخزين المحلي', 'स्थानीय मोड'],
+    'erp.bd.sql': ['SQL 실행 필요', 'SQL not run yet', '需执行 SQL', 'SQL 実行が必要', 'Нужно выполнить SQL', 'Falta ejecutar el SQL', 'Cần chạy SQL', 'ต้องรัน SQL', 'Perlu jalankan SQL', '需執行 SQL', 'SQL à exécuter', 'يجب تنفيذ SQL', 'SQL चलाना बाकी'],
+    'erp.bd.admin': ['관리자 코드 필요', 'Admin code needed', '需要管理员代码', '管理者コードが必要', 'Нужен код админа', 'Se necesita código admin', 'Cần mã quản trị', 'ต้องใช้รหัสผู้ดูแล', 'Perlu kode admin', '需要管理員代碼', 'Code admin requis', 'يلزم كود الإدارة', 'प्रशासक कोड चाहिए'],
+    'erp.bd.denied': ['권한 없음 · SQL 정책 확인', 'No permission · check SQL policy', '无权限 · 请检查 SQL 政策', '権限なし · SQL ポリシー確認', 'Нет прав · проверьте политику SQL', 'Sin permiso · revise la política SQL', 'Không có quyền · kiểm tra chính sách SQL', 'ไม่มีสิทธิ์ · ตรวจสอบนโยบาย SQL', 'Tanpa izin · periksa kebijakan SQL', '無權限 · 請檢查 SQL 政策', 'Accès refusé · vérifiez la politique SQL', 'لا صلاحية · تحقق من سياسة SQL', 'अनुमति नहीं · SQL नीति जांचें'],
+    'erp.bd.net': ['연결 실패', 'Offline', '连接失败', '接続失敗', 'Нет связи', 'Sin conexión', 'Mất kết nối', 'เชื่อมต่อไม่สำเร็จ', 'Gagal terhubung', '連線失敗', 'Hors ligne', 'فشل الاتصال', 'कनेक्शन विफल'],
+    'erp.bd.checking': ['연결 확인 중…', 'Checking…', '检查中…', '確認中…', 'Проверяем…', 'Comprobando…', 'Đang kiểm tra…', 'กำลังตรวจสอบ…', 'Memeriksa…', '檢查中…', 'Vérification…', 'جار التحقق…', 'जांच हो रही है…'],
+    'erp.bd.demo': ['샘플', 'Sample', '示例', 'サンプル', 'Пример', 'Muestra', 'Mẫu', 'ตัวอย่าง', 'Contoh', '範例', 'Exemple', 'نموذج', 'नमूना'],
+    'erp.footLive': ['실데이터는 서버(Supabase)에 저장됩니다. 이 기기 사본은 화면을 빠르게 열기 위한 것이고, 연결되면 서버 내용에 맞춰집니다.', 'Live rows are saved in Supabase. The copy on this device only makes the screen open fast and is matched to the server when connected.', '实数据保存在服务器(Supabase)。本机副本只用于快速打开页面，联网时会与服务器同步。', '実データはサーバー(Supabase)に保存されます。この端末のコピーは画面を速く開くためのもので、接続時にサーバー内容へ合わせます。', 'Рабочие данные хранятся в Supabase. Копия на устройстве нужна для быстрого открытия и сверяется с сервером.', 'Los datos reales se guardan en Supabase. La copia del dispositivo solo abre la pantalla más rápido y se ajusta al servidor.', 'Dữ liệu thật lưu trên Supabase. Bản trên thiết bị chỉ để mở nhanh và được khớp theo máy chủ.', 'ข้อมูลจริงเก็บใน Supabase สำเนาในเครื่องนี้เพื่อเปิดหน้าจอให้เร็ว และจะปรับตามเซิร์ฟเวอร์เมื่อเชื่อมต่อ', 'Data asli tersimpan di Supabase. Salinan di perangkat hanya mempercepat pembukaan dan disesuaikan dengan server.', '實資料保存在伺服器(Supabase)。本機副本僅用於快速開啟，連線時會與伺服器同步。', 'Les données réelles sont enregistrées dans Supabase. La copie sur cet appareil sert à ouvrir l’écran plus vite et s’aligne sur le serveur.', 'تُحفظ البيانات الحقيقية في Supabase. نسخة الجهاز لتسريع فتح الشاشة وتُطابق الخادم عند الاتصال.', 'वास्तविक डेटा Supabase में सहेजा जाता है। डिवाइस की प्रति केवल स्क्रीन जल्दी खोलने के लिए है और कनेक्ट होने पर सर्वर से मिलाई जाती है।']
   };
 
   var used = {};
@@ -456,12 +557,44 @@
       });
     }
     orders.sort(function (a, b) { return a.paidAt < b.paidAt ? 1 : (a.paidAt > b.paidAt ? -1 : 0); });
-    return { v: 2, seededAt: T, role: 'partner', partner: ev[0].partner, seller: '', events: ev, orders: orders };
+
+    /* ---- 거래처(매입) · 판매처(매출) · 고객(CRM) · 미수/지급 (v20261214a)
+       Same rows the setup SQL seeds into erp_* (is_demo = true), so the screen
+       looks the same before and after the tables are created. */
+    var vend = [
+      { id: 'v_kyushu', name: '규슈 랜드 (SJ Kyushu)', kind: 'land', region: 'erp.rg.fukuoka', contact: '다나카', phone: '+81-92-271-8844', email: 'op@sjk-kyushu.jp', account: '미쓰이스미토모 1234567 / SJ KYUSHU', cycle: 'month', verified: true, memo: '하카타·벳푸 버스·가이드 포함', isDemo: 1 },
+      { id: 'v_sapa', name: '사파노이 트래블', kind: 'land', region: 'erp.rg.sapa', contact: 'Ms. Hoa', phone: '+84-20-3871-2200', email: '', account: '', cycle: 'after', verified: false, memo: '랜드사 검증 미완료 — 보증보험 확인 필요', isDemo: 1 },
+      { id: 'v_kal', name: '대한항공 (KAL)', kind: 'air', region: 'erp.ct.kr', contact: '단체팀', phone: '02-6566-2001', email: '', account: '', cycle: 'week', verified: true, memo: '단체 10인 이상 그룹 요금', isDemo: 1 },
+      { id: 'v_hakata', name: '하카타 그랜드 호텔', kind: 'hotel', region: 'erp.rg.fukuoka', contact: '예약과', phone: '+81-92-000-0000', email: '', account: '', cycle: 'pre', verified: true, memo: '트윈 8실 · 조식 포함', isDemo: 1 },
+      { id: 'v_bus', name: '하카타 관광버스', kind: 'move', region: 'erp.rg.fukuoka', contact: 'Mr. Ito', phone: '', email: '', account: '', cycle: 'after', verified: false, memo: '45인승 1대 · 28인승 1대', isDemo: 1 }
+    ];
+    var chan = [
+      { id: 'c_hana', name: '하나투어 강남지점', kind: 'b2b', commission: 5, contact: '김지원 실장', phone: '02-0000-1111', email: '', memo: '규슈·홋카이도 도매', isDemo: 1 },
+      { id: 'c_kolon', name: '코오롱 그룹 총무팀', kind: 'corp', commission: 0, contact: '이 과장', phone: '02-0000-2222', email: '', memo: '기업 워크숍 · 40명', isDemo: 1 },
+      { id: 'c_park', name: '박인솔 (산악회)', kind: 'leader', commission: 4, contact: '박인솔', phone: '010-0000-3333', email: '', memo: '충북 산악회 인솔', isDemo: 1 },
+      { id: 'c_own', name: '자사몰 (memberstourkorea.com)', kind: 'own', commission: 0, contact: '', phone: '', email: '', memo: 'FIT 직판', isDemo: 1 }
+    ];
+    var cust = [
+      { id: 'u_kim', name: '김서연', kind: 'fit', phone: '010-1111-2222', email: 'sy.kim@example.com', passport: addDays(T, 118), seat: '창가', meal: '채식', memo: '규슈 골프 재방문', trips: 2, isDemo: 1 },
+      { id: 'u_junghun', name: '이정훈', kind: 'vip', phone: '010-2222-3333', email: '', passport: addDays(T, 830), seat: '앞좌석 2A', meal: '', memo: '연 3회 유럽 · 라운지 이용', trips: 7, isDemo: 1 },
+      { id: 'u_chungbuk', name: '충북 산악회 박 회장', kind: 'group', phone: '010-3333-4444', email: '', passport: addDays(T, 560), seat: '', meal: '단체 한식', memo: '37+2명 사파 인솔 (2026-11)', trips: 4, isDemo: 1 }
+    ];
+    var sett = [
+      { id: 's_hana_kyushu', dir: 'in', partyId: 'c_hana', partyName: '하나투어 강남지점', title: '규슈 3일 (스기노이) 24명', amount: 30960000, due: addDays(T, 7), status: 'due', doneAt: '', memo: '', isDemo: 1 },
+      { id: 's_kolon_ws', dir: 'in', partyId: 'c_kolon', partyName: '코오롱 그룹 총무팀', title: '기업 워크숍 서울 3코스 40명', amount: 9120000, due: addDays(T, -4), status: 'due', doneAt: '', memo: '세금계산서 발행 완료', isDemo: 1 },
+      { id: 's_kyushu_land', dir: 'out', partyId: 'v_kyushu', partyName: '규슈 랜드 (SJ Kyushu)', title: '하카타 4성 8실 · 버스 28인승', amount: 25200000, due: addDays(T, 10), status: 'wait', doneAt: '', memo: '', isDemo: 1 },
+      { id: 's_kal_seat', dir: 'out', partyId: 'v_kal', partyName: '대한항공 (KAL)', title: '인천–후쿠오카 단체 24석', amount: 18600000, due: addDays(T, 2), status: 'wait', doneAt: '', memo: '발권 완료', isDemo: 1 },
+      { id: 's_park_sapa', dir: 'in', partyId: 'c_park', partyName: '박인솔 (산악회)', title: '사파 3박 4일 인솔 커미션', amount: 3100000, due: addDays(T, -20), status: 'done', doneAt: addDays(T, -18), memo: '', isDemo: 1 },
+      { id: 's_hotel_hakata', dir: 'out', partyId: 'v_hakata', partyName: '하카타 그랜드 호텔', title: '트윈 8실 2박', amount: 6400000, due: addDays(T, -12), status: 'done', doneAt: addDays(T, -12), memo: '', isDemo: 1 }
+    ];
+    return { v: 3, seededAt: T, role: 'partner', partner: ev[0].partner, seller: '', events: ev, orders: orders,
+             vendors: vend, channels: chan, customers: cust, settles: sett };
   }
 
   /* --------------------------------------------------------------- store */
   var S = null;
-  var U = { tab: 'travel', tv: 'dash', mo: '', ct: 'all', drg: 'all', scope: 'all', region: 'all', partner: 'all', cat: 'all', seller: 'all', m: null, pin: null, pick: null, pinErr: '', hint: false, sb: '' };
+  var U = { tab: 'travel', tv: 'dash', mo: '', ct: 'all', drg: 'all', scope: 'all', region: 'all', partner: 'all', cat: 'all', seller: 'all', m: null, pin: null, pick: null, pinErr: '', hint: false, sb: '',
+            cv: 'vendors', sd: 'all', sst: 'all', c: null };
   var ROOT = null;
 
   /* ------------------------------------------------------- admin gate
@@ -469,9 +602,15 @@
      새 탭·새 창에서 #erp 를 처음 열면 본사(원가·마진) 화면은 잠기고 파트너 보기로 시작합니다.
      관리자 코드를 넣은 탭에서만 이번 세션(새로고침 포함) 동안 본사 화면을 유지합니다. */
   var ADMIN_SESS = 'mta_erp_admin_ok_v1';
+  var ADMIN_CODE = 'mta_erp_admin_code_v1';
   function adminOk(code) { return !!(window.MTA_AUTH && window.MTA_AUTH.adminOk(code)); }
   function adminSession() { try { return sessionStorage.getItem(ADMIN_SESS) === '1'; } catch (e) { return false; } }
   function markAdminSession() { try { sessionStorage.setItem(ADMIN_SESS, '1'); } catch (e) { /* private mode */ } }
+  /* The normalised admin code stays in sessionStorage only (this tab, this
+     session). It is the x-erp-pin header the erp_* RLS policies check as a
+     SHA-256 digest — the plain code is never written to a file or the site. */
+  function erpPin() { try { return sessionStorage.getItem(ADMIN_CODE) || ''; } catch (e) { return ''; } }
+  function setErpPin(code) { try { sessionStorage.setItem(ADMIN_CODE, code); } catch (e) { /* private mode */ } }
   function firstPartner(s) {
     var ev = (s && s.events) || [];
     for (var i = 0; i < ev.length; i++) if (ev[i] && ev[i].partner) return ev[i].partner;
@@ -493,20 +632,39 @@
       var raw = localStorage.getItem(K);
       if (raw) {
         var d = JSON.parse(raw);
+        if (d && d.events && d.orders && d.v === 3) return d;
+        /* v1/v2 → v3: keep the travel board and MK orders the browser already
+           had, add the classification ledgers from the demo seed. */
         if (d && d.events && d.orders) {
-          if (d.v === 2) return d;
-          /* v1 → v2: the demo set now spans four months and eight countries.
-             Rebuild the event ledger, keep the MK order progress the demo had. */
           var s = seed();
+          s.events = d.events;
           if (d.orders && d.orders.length) s.orders = d.orders;
-          if (d.role === 'partner' && d.partner) s.role = 'partner';
-          if (d.role === 'partner' && d.partner) s.partner = d.partner;
+          if (d.role === 'partner' && d.partner) { s.role = 'partner'; s.partner = d.partner; }
           if (d.role === 'seller' && d.seller) { s.role = 'seller'; s.seller = d.seller; }
+          if (d.vendors) s.vendors = d.vendors;
+          if (d.channels) s.channels = d.channels;
+          if (d.customers) s.customers = d.customers;
+          if (d.settles) s.settles = d.settles;
           try { localStorage.setItem(K, JSON.stringify(s)); } catch (e2) { /* private mode */ }
           return s;
         }
       }
     } catch (e) { /* private mode */ }
+    /* the pre-20261214 key: same steps, one generation older */
+    try {
+      var raw1 = localStorage.getItem(K1);
+      if (raw1) {
+        var o = JSON.parse(raw1);
+        if (o && o.events && o.orders) {
+          var s1 = seed();
+          s1.events = o.events;
+          if (o.orders && o.orders.length) s1.orders = o.orders;
+          if (o.role === 'partner' && o.partner) { s1.role = 'partner'; s1.partner = o.partner; }
+          if (o.role === 'seller' && o.seller) { s1.role = 'seller'; s1.seller = o.seller; }
+          return s1;
+        }
+      }
+    } catch (e3) { /* private mode */ }
     return seed();
   }
   function save() { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { /* private mode */ } }
@@ -566,18 +724,26 @@
   function uniq(arr) { var o = {}, out = []; for (var i = 0; i < arr.length; i++) if (!o[arr[i]]) { o[arr[i]] = 1; out.push(arr[i]); } return out; }
 
   /* --------------------------------------------------------------- render */
+  function sbChip() {
+    var live = SBX.mode === 'live';
+    var txt;
+    if (U.sb === 'checking') txt = t('erp.bd.checking');
+    else if (live) txt = t('erp.bd.live') + ' · ' + t('erp.cr.sum', { n: SBX.rows });
+    else {
+      var why = SBX.why === 'sql' ? 'erp.bd.sql' : (SBX.why === 'denied' ? 'erp.bd.denied' : (SBX.why === 'net' ? 'erp.bd.net' : 'erp.bd.admin'));
+      txt = t('erp.bd.local') + ' · ' + t(why);
+    }
+    return '<button type="button" class="erp-mchip sb" data-erp="sb"><span class="dot' + (live ? '' : ' wait') + '"></span>' + esc(txt) + '</button>';
+  }
+
   function hero() {
-    var sbTxt = U.sb === 'checking' ? t('erp.sb.checking') : t('erp.sb');
     return '<div class="erp-hero"><div class="container">' +
       '<span class="erp-eyebrow"><i></i>' + esc(t('erp.eyebrow')) + '</span>' +
       '<h1>' + esc(t('erp.title')) + '</h1>' +
       '<p>' + esc(t('erp.sub')) + '</p>' +
       '<div class="erp-metarow">' +
-        '<span class="erp-mchip"><span class="dot"></span>' + esc(t('erp.demo')) + '</span>' +
-        '<span class="erp-mchip">💾 ' + esc(t('erp.local')) + '</span>' +
-        '<button type="button" class="erp-mchip sb" data-erp="sb">' +
-          '<span class="dot' + (U.sb === 'fail' ? ' wait' : '') + '"></span>' + esc(sbTxt) +
-          (U.sb ? '' : ' · ' + esc(t('erp.sb.check'))) + '</button>' +
+        sbChip() +
+        '<span class="erp-mchip">🧪 ' + esc(t('erp.demo')) + '</span>' +
         '<span class="erp-mchip">📅 <b>' + esc(fdate(todayStr())) + '</b></span>' +
       '</div></div></div>';
   }
@@ -585,11 +751,14 @@
   function tabs() {
     var tr = S.events.filter(function (e) { return S.role !== 'partner' || e.partner === S.partner; }).length;
     var mk = S.role === 'partner' ? 0 : S.orders.filter(function (o) { return S.role !== 'seller' || o.seller === S.seller; }).length;
+    var crm = S.vendors.length + S.channels.length + S.customers.length;
     return '<div class="erp-tabs" role="tablist">' +
       '<button type="button" role="tab" aria-selected="' + (U.tab === 'travel') + '" class="erp-tab' + (U.tab === 'travel' ? ' on' : '') + '" data-erp="tab" data-v="travel">' +
         '<span class="ic">✈️</span><span class="tx"><b>' + esc(t('erp.tab.travel')) + '</b><small>' + esc(t('erp.tab.travelSub')) + '</small></span><span class="n">' + tr + '</span></button>' +
       '<button type="button" role="tab" aria-selected="' + (U.tab === 'mk') + '" class="erp-tab' + (U.tab === 'mk' ? ' on' : '') + '" data-erp="tab" data-v="mk">' +
         '<span class="ic">🛍️</span><span class="tx"><b>' + esc(t('erp.tab.mk')) + '</b><small>' + esc(t('erp.tab.mkSub')) + '</small></span><span class="n">' + mk + '</span></button>' +
+      '<button type="button" role="tab" aria-selected="' + (U.tab === 'crm') + '" class="erp-tab wide' + (U.tab === 'crm' ? ' on' : '') + '" data-erp="tab" data-v="crm">' +
+        '<span class="ic">🗂️</span><span class="tx"><b>' + esc(t('erp.tab.crm')) + '</b><small>' + esc(t('erp.tab.crmSub')) + '</small></span><span class="n">' + crm + '</span></button>' +
       '</div>';
   }
 
@@ -613,7 +782,8 @@
     var resetBtn = isAdmin()
       ? ' <button type="button" class="erp-mchip sb" style="margin-left:6px;background:#fff;color:#0A7F7D;border-color:#CDE9E3" data-erp="reset-demo">↺ ' + esc(t('erp.reset')) + '</button>'
       : '';
-    return '<div class="erp-note">ℹ️ <span>' + esc(t('erp.foot')) + resetBtn + '</span></div>';
+    var txt = SBX.mode === 'live' ? t('erp.footLive') : t('erp.foot');
+    return '<div class="erp-note">ℹ️ <span>' + esc(txt) + resetBtn + '</span></div>';
   }
 
   /* ---- travel ---- */
@@ -1200,12 +1370,475 @@
     return h + '</tbody></table></div></section>';
   }
 
+  /* ==========================================================================
+     🗂️ 거래처(매입) · 판매처(매출) · 고객(CRM) · 미수/지급 정산 (v20261214a)
+
+     Local-first. A row is in localStorage('mta_erp_v2') the moment it is saved.
+     When this tab's session also holds the HQ admin code AND the four erp_*
+     tables exist, the same rows are read from and written to Supabase and the
+     hero badge says 실연동. Anything else stays local and the badge says why
+     (관리자 코드 필요 / SQL 실행 필요 / 연결 실패).
+     ========================================================================== */
+  var TBL = { vendor: 'erp_vendors', channel: 'erp_channels', customer: 'erp_customers', settle: 'erp_settlements' };
+  var KIND = {
+    vendor: { arr: 'vendors', icon: '🏭', title: 'erp.st.vendors', sub: 'erp.st.vendorsSub', tkey: 'erp.vk.', types: ['land', 'air', 'hotel', 'move'] },
+    channel: { arr: 'channels', icon: '🤝', title: 'erp.st.channels', sub: 'erp.st.channelsSub', tkey: 'erp.ck.', types: ['b2b', 'corp', 'leader', 'own'] },
+    customer: { arr: 'customers', icon: '👤', title: 'erp.st.customers', sub: 'erp.st.customersSub', tkey: 'erp.cu.', types: ['fit', 'vip', 'group'] }
+  };
+  var LISTK = ['vendor', 'channel', 'customer', 'settle'];
+  var CYCLES = ['pre', 'week', 'month', 'after'];
+  var SBX = { mode: 'local', why: 'admin', rows: 0, tried: 0 };
+
+  function arrOf(kind) { return kind === 'settle' ? S.settles : S[KIND[kind].arr]; }
+  function findRow(kind, id) { var a = arrOf(kind); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+  function tx(k) { return k ? (I18[k] ? t(k) : String(k)) : ''; }
+  function newId(kind) {
+    var p = kind === 'vendor' ? 'v' : (kind === 'channel' ? 'c' : (kind === 'customer' ? 'u' : 's'));
+    return p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  }
+  function blankRow(kind) {
+    if (kind === 'vendor') return { id: '', name: '', kind: 'land', region: '', contact: '', phone: '', email: '', account: '', cycle: 'month', verified: false, memo: '' };
+    if (kind === 'channel') return { id: '', name: '', kind: 'b2b', commission: 4, contact: '', phone: '', email: '', memo: '' };
+    if (kind === 'customer') return { id: '', name: '', kind: 'fit', phone: '', email: '', passport: '', seat: '', meal: '', memo: '', trips: 0 };
+    return { id: '', dir: 'in', partyId: '', partyName: '', title: '', amount: 0, due: '', status: 'due', doneAt: '', memo: '' };
+  }
+
+  /* ---- settlement helpers ---- */
+  function sOpen(o) { return o.status !== 'done'; }
+  function sLate(o) { return o.status !== 'done' && !!o.due && d2(o.due) < d2(todayStr()); }
+  function recvOf(pid) {
+    var t2 = 0;
+    for (var i = 0; i < S.settles.length; i++) {
+      var o = S.settles[i];
+      if (o.dir === 'in' && o.status !== 'done' && o.partyId === pid) t2 += +o.amount || 0;
+    }
+    return t2;
+  }
+  function plus6m() { var d = new Date(); d.setMonth(d.getMonth() + 6); return ymd(d); }
+  function passWarn(p) { return !!p && d2(p) < d2(plus6m()); }
+
+  function demoTags(o) {
+    var h = '';
+    if (o.isDemo) h += ' <span class="erp-tag">' + esc(t('erp.bd.demo')) + '</span>';
+    return h;
+  }
+  function actsFor(kind, id) {
+    return '<button type="button" class="erp-btn" data-erp="cr-edit" data-kind="' + kind + '" data-id="' + esc(id) + '">' + esc(t('erp.cr.edit')) + '</button>' +
+      '<button type="button" class="erp-btn ghost sq" data-erp="cr-del" data-kind="' + kind + '" data-id="' + esc(id) + '" aria-label="' + esc(t('erp.cr.del')) + '">✕</button>';
+  }
+  function secHead(icon, title, sub, kind) {
+    return '<section class="erp-sec"><div class="erp-sech"><div><h2>' + icon + ' ' + esc(title) + '</h2><p>' + esc(sub) + '</p></div>' +
+      '<div class="right"><button type="button" class="erp-btn solid" data-erp="cr-add" data-kind="' + kind + '">' + esc(t('erp.cr.add')) + '</button></div></div>';
+  }
+  function rw(cls, title, sub, tags, kvs, acts) {
+    var h = '<article class="erp-rw ' + cls + '"><div class="hd"><b>' + title + tags + '</b><small>' + sub + '</small></div><div class="kvs">';
+    for (var i = 0; i < kvs.length; i++) {
+      h += '<div class="kv"><span class="lb">' + kvs[i][0] + '</span><b>' + kvs[i][1] + '</b></div>';
+    }
+    return h + '</div><div class="acts">' + acts + '</div></article>';
+  }
+
+  /* ---- the four views ---- */
+  function crmView() {
+    var h = crmSubNav();
+    if (U.cv === 'channels') h += channelSection();
+    else if (U.cv === 'customers') h += customerSection();
+    else if (U.cv === 'settles') h += settle2Section();
+    else h += vendorSection();
+    return h;
+  }
+
+  function crmSubNav() {
+    function b(v, ic, label, n) {
+      return '<button type="button" role="tab" aria-selected="' + (U.cv === v) + '" class="erp-subtab' + (U.cv === v ? ' on' : '') + '" data-erp="cv" data-v="' + v + '">' +
+        '<span class="ic">' + ic + '</span><b>' + esc(label) + '</b>' + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    }
+    var open = 0;
+    for (var i = 0; i < S.settles.length; i++) if (sOpen(S.settles[i])) open++;
+    return '<div class="erp-subnav four" role="tablist">' +
+      b('vendors', '🏭', t('erp.st.vendors'), S.vendors.length) +
+      b('channels', '🤝', t('erp.st.channels'), S.channels.length) +
+      b('customers', '👤', t('erp.st.customers'), S.customers.length) +
+      b('settles', '💰', t('erp.st.settles'), open) + '</div>';
+  }
+
+  function vendorSection() {
+    var list = S.vendors.slice().sort(function (a, b) {
+      if (!!a.verified !== !!b.verified) return a.verified ? 1 : -1;
+      return String(a.name).localeCompare(String(b.name));
+    });
+    var h = secHead('🏭', t(KIND.vendor.title), t(KIND.vendor.sub), 'vendor');
+    if (!list.length) return h + '<div class="erp-empty">' + esc(t('erp.cr.empty')) + '</div></section>';
+    h += '<div class="erp-rwlist">';
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i];
+      var meta = [t('erp.vk.' + v.kind), tx(v.region), v.contact, v.phone].filter(Boolean).join(' · ');
+      h += rw('v', esc(v.name), esc(meta), demoTags(v), [
+        [esc(t('erp.fd.account')), esc(v.account || '—')],
+        [esc(t('erp.fd.cycle')), esc(t('erp.cy.' + v.cycle))],
+        [esc(t('erp.fd.status')), v.verified ? '<span class="erp-pill conf">✓ ' + esc(t('erp.vf.ok')) + '</span>' : '<span class="erp-pill wait">' + esc(t('erp.vf.none')) + '</span>']
+      ], actsFor('vendor', v.id));
+    }
+    return h + '</div></section>';
+  }
+
+  function channelSection() {
+    var list = S.channels.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    var h = secHead('🤝', t(KIND.channel.title), t(KIND.channel.sub), 'channel');
+    if (!list.length) return h + '<div class="erp-empty">' + esc(t('erp.cr.empty')) + '</div></section>';
+    h += '<div class="erp-rwlist">';
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i], rc = recvOf(c.id);
+      var meta = [t('erp.ck.' + c.kind), c.contact, c.phone].filter(Boolean).join(' · ');
+      h += rw('c', esc(c.name), esc(meta), demoTags(c), [
+        [esc(t('erp.fd.commission')), (+c.commission || 0).toFixed(1) + '%'],
+        [esc(t('erp.sm.recv')), '<span' + (rc ? ' style="color:#B4720E"' : '') + '>' + won(rc) + '</span>'],
+        [esc(t('erp.fd.email')), esc(c.email || '—')]
+      ], actsFor('channel', c.id));
+    }
+    return h + '</div></section>';
+  }
+
+  function customerSection() {
+    var list = S.customers.slice().sort(function (a, b) {
+      var ap = passWarn(a.passport) ? 0 : 1, bp = passWarn(b.passport) ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      return String(a.name).localeCompare(String(b.name));
+    });
+    var h = secHead('👤', t(KIND.customer.title), t(KIND.customer.sub), 'customer');
+    if (!list.length) return h + '<div class="erp-empty">' + esc(t('erp.cr.empty')) + '</div></section>';
+    h += '<div class="erp-rwlist">';
+    for (var i = 0; i < list.length; i++) {
+      var u = list[i], pw = passWarn(u.passport);
+      var meta = [t('erp.cu.' + u.kind), u.phone, u.email].filter(Boolean).join(' · ');
+      var exp = u.passport ? esc(u.passport) : '—';
+      if (pw) exp += ' <span class="erp-badge alert">⚠ ' + esc(t('erp.pw.day', { n: diffDays(todayStr(), u.passport) })) + '</span>';
+      h += rw('u', esc(u.name), esc(meta), demoTags(u), [
+        [esc(t('erp.fd.passport')), exp],
+        [esc(t('erp.fd.seat') + ' · ' + t('erp.fd.meal')), esc([u.seat, u.meal].filter(Boolean).join(' · ') || '—')],
+        [esc(t('erp.fd.trips')), esc(t('erp.cu.trips', { n: +u.trips || 0 }))]
+      ], actsFor('customer', u.id));
+    }
+    return h + '</div></section>';
+  }
+
+  function settleList2() {
+    var out = S.settles.slice();
+    if (U.sd !== 'all') out = out.filter(function (o) { return o.dir === U.sd; });
+    if (U.sst === 'open') out = out.filter(sOpen);
+    else if (U.sst === 'done') out = out.filter(function (o) { return o.status === 'done'; });
+    out.sort(function (a, b) {
+      var ao = sOpen(a) ? 0 : 1, bo = sOpen(b) ? 0 : 1;
+      if (ao !== bo) return ao - bo;
+      return String(a.due || '9999-99-99') < String(b.due || '9999-99-99') ? -1 : 1;
+    });
+    return out;
+  }
+
+  function filters2(list) {
+    var ds = [['all', 'erp.f.all'], ['in', 'erp.dr.in'], ['out', 'erp.dr.out']];
+    var ss = [['all', 'erp.f.all'], ['open', 'erp.f.open'], ['done', 'erp.ss.done']];
+    var h = '<div class="erp-filters"><div class="erp-frow"><div class="erp-chips" role="group">';
+    for (var i = 0; i < ds.length; i++) h += '<button type="button" class="erp-chip' + (U.sd === ds[i][0] ? ' on' : '') + '" data-erp="sd" data-v="' + ds[i][0] + '">' + esc(t(ds[i][1])) + '</button>';
+    h += '</div><div class="erp-chips" role="group">';
+    for (var j = 0; j < ss.length; j++) h += '<button type="button" class="erp-chip' + (U.sst === ss[j][0] ? ' on' : '') + '" data-erp="sst" data-v="' + ss[j][0] + '">' + esc(t(ss[j][1])) + '</button>';
+    return h + '</div><span class="erp-count">' + esc(t('erp.cr.sum', { n: list.length })) + '</span></div></div>';
+  }
+
+  function settle2Section() {
+    var recv = 0, pay = 0, done = 0, late = 0;
+    for (var i = 0; i < S.settles.length; i++) {
+      var o = S.settles[i], amt = +o.amount || 0;
+      if (o.status === 'done') done += amt;
+      else if (o.dir === 'in') recv += amt;
+      else pay += amt;
+      if (sLate(o)) late++;
+    }
+    var list = settleList2();
+    var h = secHead('💰', t('erp.st.settles'), t('erp.st.settlesSub'), 'settle');
+    h += '<div class="erp-kpis three">' +
+      kpi('warn', t('erp.sm.recv'), won(recv), late ? esc(t('erp.sm.overdue', { n: late })) : '') +
+      kpi('', t('erp.sm.pay'), won(pay), '') +
+      kpi('ok', t('erp.sm.done'), won(done), '') + '</div>';
+    h += filters2(list);
+    if (!list.length) return h + '<div class="erp-empty">' + esc(t('erp.cr.empty')) + '</div></section>';
+    h += '<div class="erp-rwlist">';
+    for (var j = 0; j < list.length; j++) {
+      var s = list[j];
+      var st = s.status === 'done' ? '<span class="erp-pill settled">✓ ' + esc(t('erp.ss.done')) + '</span>'
+        : (s.dir === 'in' ? '<span class="erp-pill due">' + esc(t('erp.ss.due')) + '</span>'
+          : '<span class="erp-pill ship">' + esc(t('erp.ss.wait')) + '</span>');
+      var acts = (s.status !== 'done' ? '<button type="button" class="erp-btn solid" data-erp="settle-done" data-id="' + esc(s.id) + '">' + esc(t('erp.ss.doneBtn')) + '</button>' : '') + actsFor('settle', s.id);
+      var due = (s.due ? esc(fdateShort(s.due)) : '—') + (sLate(s) ? ' <span class="erp-badge alert">⚠</span>' : '');
+      h += rw('s', esc(s.title), esc((s.partyName || '—') + ' · ' + t('erp.dr.' + s.dir)), demoTags(s), [
+        [esc(t('erp.fd.amount')), won(s.amount)],
+        [esc(t('erp.fd.due')), due],
+        [esc(t('erp.fd.status')), st]
+      ], acts);
+    }
+    return h + '</div></section>';
+  }
+
+  /* ---- editor ---- */
+  function crField(f) {
+    var id = 'erpcf_' + f.k;
+    var cls = 'erp-fld' + (f.wide ? ' wide' : '');
+    if (f.type === 'check') {
+      return '<label class="erp-toggle full"><input type="checkbox" id="' + id + '" data-cf="' + f.k + '"' + (f.val ? ' checked' : '') + '> ' + esc(t(f.t)) + '</label>';
+    }
+    var lab = '<label for="' + id + '">' + esc(t(f.t)) + '</label>';
+    if (f.type === 'select') {
+      var o = '';
+      for (var i = 0; i < f.opts.length; i++) {
+        o += '<option value="' + esc(f.opts[i][0]) + '"' + (String(f.val) === String(f.opts[i][0]) ? ' selected' : '') + '>' + esc(f.opts[i][1]) + '</option>';
+      }
+      if (!f.opts.length) o = '<option value="">' + esc(t('erp.cr.pick')) + '</option>';
+      return '<div class="' + cls + '">' + lab + '<select id="' + id + '" data-cf="' + f.k + '">' + o + '</select></div>';
+    }
+    if (f.type === 'date') {
+      return '<div class="' + cls + '">' + lab + '<input type="date" id="' + id + '" data-cf="' + f.k + '" value="' + esc(f.val || '') + '"></div>';
+    }
+    if (f.type === 'area') {
+      return '<div class="' + cls + '">' + lab + '<textarea id="' + id + '" data-cf="' + f.k + '">' + esc(f.val || '') + '</textarea></div>';
+    }
+    var v = f.money ? (Number(f.val) ? num(f.val) : '') : (f.val == null ? '' : f.val);
+    return '<div class="' + cls + '">' + lab + '<input type="text" inputmode="' + (f.money ? 'numeric' : 'text') + '" id="' + id + '" data-cf="' + f.k + '" value="' + esc(v) + '"></div>';
+  }
+
+  function modalCrud() {
+    var c = U.c; if (!c) return '';
+    var kind = c.kind, row = c.id ? findRow(kind, c.id) : null;
+    var d = c.draft || row || blankRow(kind);
+    var head = (row ? t('erp.cr.edittitle') : t('erp.cr.newtitle')) + ' · ' + t(kind === 'settle' ? 'erp.st.settles' : KIND[kind].title);
+    var body = '';
+    if (kind === 'vendor') {
+      body = '<fieldset class="erp-fieldset"><div class="erp-grid2">' +
+        crField({ k: 'name', t: 'erp.fd.name', val: d.name }) +
+        crField({ k: 'kind', t: 'erp.fd.kind', type: 'select', val: d.kind, opts: KIND.vendor.types.map(function (x) { return [x, t('erp.vk.' + x)]; }) }) +
+        crField({ k: 'region', t: 'erp.fd.region', val: d.region }) +
+        crField({ k: 'contact', t: 'erp.fd.contact', val: d.contact }) +
+        crField({ k: 'phone', t: 'erp.fd.phone', val: d.phone }) +
+        crField({ k: 'email', t: 'erp.fd.email', val: d.email }) +
+        crField({ k: 'account', t: 'erp.fd.account', val: d.account, wide: 1 }) +
+        crField({ k: 'cycle', t: 'erp.fd.cycle', type: 'select', val: d.cycle, opts: CYCLES.map(function (x) { return [x, t('erp.cy.' + x)]; }) }) +
+        crField({ k: 'verified', t: 'erp.vf.ok', type: 'check', val: d.verified }) +
+        crField({ k: 'memo', t: 'erp.fd.memo', val: d.memo, type: 'area', wide: 1 }) +
+        '</div></fieldset>';
+    } else if (kind === 'channel') {
+      body = '<fieldset class="erp-fieldset"><div class="erp-grid2">' +
+        crField({ k: 'name', t: 'erp.fd.name', val: d.name }) +
+        crField({ k: 'kind', t: 'erp.fd.kind', type: 'select', val: d.kind, opts: KIND.channel.types.map(function (x) { return [x, t('erp.ck.' + x)]; }) }) +
+        crField({ k: 'commission', t: 'erp.fd.commission', val: d.commission, money: 0 }) +
+        crField({ k: 'contact', t: 'erp.fd.contact', val: d.contact }) +
+        crField({ k: 'phone', t: 'erp.fd.phone', val: d.phone }) +
+        crField({ k: 'email', t: 'erp.fd.email', val: d.email }) +
+        crField({ k: 'memo', t: 'erp.fd.memo', val: d.memo, type: 'area', wide: 1 }) +
+        '</div></fieldset>';
+    } else if (kind === 'customer') {
+      body = '<fieldset class="erp-fieldset"><div class="erp-grid2">' +
+        crField({ k: 'name', t: 'erp.fd.name', val: d.name }) +
+        crField({ k: 'kind', t: 'erp.fd.kind', type: 'select', val: d.kind, opts: KIND.customer.types.map(function (x) { return [x, t('erp.cu.' + x)]; }) }) +
+        crField({ k: 'phone', t: 'erp.fd.phone', val: d.phone }) +
+        crField({ k: 'email', t: 'erp.fd.email', val: d.email }) +
+        crField({ k: 'passport', t: 'erp.fd.passport', type: 'date', val: d.passport }) +
+        crField({ k: 'trips', t: 'erp.fd.trips', val: d.trips, money: 0 }) +
+        crField({ k: 'seat', t: 'erp.fd.seat', val: d.seat }) +
+        crField({ k: 'meal', t: 'erp.fd.meal', val: d.meal }) +
+        crField({ k: 'memo', t: 'erp.fd.memo', val: d.memo, type: 'area', wide: 1 }) +
+        '</div></fieldset>' +
+        (passWarn(d.passport) ? '<p class="erp-err">⚠ ' + esc(t('erp.pw.warn')) + '</p>' : '');
+    } else {
+      var partyKind = d.dir === 'out' ? 'vendor' : 'channel';
+      var plist = arrOf(partyKind).map(function (x) { return [x.id, x.name]; });
+      body = '<fieldset class="erp-fieldset"><div class="erp-grid2">' +
+        crField({ k: 'dir', t: 'erp.fd.kind', type: 'select', val: d.dir, opts: [['in', t('erp.dr.in')], ['out', t('erp.dr.out')]] }) +
+        crField({ k: 'partyId', t: 'erp.fd.party', type: 'select', val: d.partyId, opts: plist }) +
+        crField({ k: 'title', t: 'erp.fd.title', val: d.title, wide: 1 }) +
+        crField({ k: 'amount', t: 'erp.fd.amount', val: d.amount, money: 1 }) +
+        crField({ k: 'due', t: 'erp.fd.due', type: 'date', val: d.due }) +
+        crField({ k: 'status', t: 'erp.fd.status', type: 'select', val: d.status, opts: [['due', t('erp.ss.due')], ['wait', t('erp.ss.wait')], ['done', t('erp.ss.done')]] }) +
+        crField({ k: 'memo', t: 'erp.fd.memo', val: d.memo, type: 'area', wide: 1 }) +
+        '</div></fieldset>' +
+        (plist.length ? '' : '<p class="erp-hint">' + esc(t('erp.cr.noParty')) + '</p>');
+    }
+    return '<div class="erp-ov" data-erp="cr-bg"><div class="erp-modal" role="dialog" aria-modal="true" aria-label="' + esc(head) + '">' +
+      '<header><div><b>' + esc(head) + '</b><small>' + esc(t(kind === 'settle' ? 'erp.st.settlesSub' : KIND[kind].sub)) + '</small></div>' +
+      '<button type="button" class="erp-x" data-erp="cr-close" aria-label="' + esc(t('erp.md.cancel')) + '">✕</button></header>' +
+      '<div class="body">' + body + '</div>' +
+      '<footer><button type="button" class="erp-btn ghost" data-erp="cr-close">' + esc(t('erp.md.cancel')) + '</button>' +
+      '<button type="button" class="erp-btn solid" data-erp="cr-save" data-kind="' + kind + '">' + esc(t('erp.md.save')) + '</button></footer>' +
+      '</div></div>';
+  }
+
+  function crVal(k) { var el = document.getElementById('erpcf_' + k); return el ? String(el.value == null ? '' : el.value) : ''; }
+  function crChk(k) { var el = document.getElementById('erpcf_' + k); return !!(el && el.checked); }
+  function crMoney(k) { return clamp(String(crVal(k)).replace(/[^\d.-]/g, ''), -100000000000, 100000000000); }
+  function crRead(kind) {
+    if (kind === 'vendor') return {
+      name: crVal('name').trim(), kind: crVal('kind') || 'land', region: crVal('region').trim(), contact: crVal('contact').trim(),
+      phone: crVal('phone').trim(), email: crVal('email').trim(), account: crVal('account').trim(),
+      cycle: crVal('cycle') || 'month', verified: crChk('verified'), memo: crVal('memo').trim()
+    };
+    if (kind === 'channel') return {
+      name: crVal('name').trim(), kind: crVal('kind') || 'b2b', commission: clamp(crVal('commission'), 0, 100),
+      contact: crVal('contact').trim(), phone: crVal('phone').trim(), email: crVal('email').trim(), memo: crVal('memo').trim()
+    };
+    if (kind === 'customer') return {
+      name: crVal('name').trim(), kind: crVal('kind') || 'fit', phone: crVal('phone').trim(), email: crVal('email').trim(),
+      passport: crVal('passport'), seat: crVal('seat').trim(), meal: crVal('meal').trim(), memo: crVal('memo').trim(),
+      trips: clamp(crVal('trips'), 0, 9999)
+    };
+    return {
+      dir: crVal('dir') || 'in', partyId: crVal('partyId'), title: crVal('title').trim(), amount: crMoney('amount'),
+      due: crVal('due'), status: crVal('status') || 'due', memo: crVal('memo').trim()
+    };
+  }
+
+  function crSave(kind) {
+    var d = crRead(kind);
+    if (kind === 'settle') {
+      if (!d.title) { toast(t('erp.cr.need')); return; }
+      if (!d.amount) { toast(t('erp.cr.needAmt')); return; }
+    } else if (!d.name) { toast(t('erp.cr.need')); return; }
+    var row = (U.c && U.c.id) ? findRow(kind, U.c.id) : null;
+    var isNew = !row;
+    if (isNew) { row = blankRow(kind); row.id = newId(kind); arrOf(kind).push(row); }
+    for (var k in d) row[k] = d[k];
+    if (kind === 'settle') {
+      var p = findRow(row.dir === 'out' ? 'vendor' : 'channel', row.partyId);
+      row.partyName = p ? p.name : '';
+      if (row.status === 'done' && !row.doneAt) row.doneAt = todayStr();
+      if (row.status !== 'done') row.doneAt = '';
+    }
+    row.isDemo = 0;
+    U.c = null;
+    sbPush(kind, row, isNew, function () { save(); paint(); toast(t('erp.cr.saved')); });
+  }
+
+  function crDelete(kind, id) {
+    var row = findRow(kind, id); if (!row) return;
+    var a = arrOf(kind);
+    for (var i = 0; i < a.length; i++) if (a[i].id === id) { a.splice(i, 1); break; }
+    U.c = null;
+    sbDrop(kind, row);
+    commit();
+    toast(t('erp.cr.deleted'));
+  }
+
+  /* ---- Supabase (erp_* tables) ---- */
+  function sbHdr(prefer) {
+    var h = { 'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key, 'Content-Type': 'application/json' };
+    var p = erpPin();
+    if (p) h['x-erp-pin'] = p;
+    if (prefer) h['Prefer'] = prefer;
+    return h;
+  }
+  function sbCall(table, method, q, body, prefer) {
+    if (!window.fetch) return Promise.reject(new Error('no fetch'));
+    return fetch(SB.url + '/rest/v1/' + table + (q || ''), { method: method, headers: sbHdr(prefer), body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) {
+        if (!r.ok) {
+          return r.text().then(function (x) {
+            var e = new Error('supabase ' + r.status + ' ' + String(x).slice(0, 160));
+            e.status = r.status;
+            throw e;
+          });
+        }
+        if (r.status === 204) return null;
+        return r.text().then(function (x) { try { return x ? JSON.parse(x) : null; } catch (e2) { return null; } });
+      });
+  }
+  function toRow(kind, o) {
+    if (kind === 'vendor') return { id: o.id, name: o.name, vendor_kind: o.kind, region: o.region || '', contact: o.contact || '', phone: o.phone || '', email: o.email || '', account: o.account || '', pay_cycle: o.cycle || 'month', verified: !!o.verified, memo: o.memo || '', is_demo: !!o.isDemo };
+    if (kind === 'channel') return { id: o.id, name: o.name, channel_kind: o.kind, commission: +o.commission || 0, contact: o.contact || '', phone: o.phone || '', email: o.email || '', memo: o.memo || '', is_demo: !!o.isDemo };
+    if (kind === 'customer') return { id: o.id, name: o.name, customer_kind: o.kind, phone: o.phone || '', email: o.email || '', passport_exp: o.passport || null, seat: o.seat || '', meal: o.meal || '', memo: o.memo || '', trips: +o.trips || 0, is_demo: !!o.isDemo };
+    return { id: o.id, direction: o.dir || 'in', party_id: o.partyId || '', party_name: o.partyName || '', title: o.title || '', amount: Math.round(+o.amount || 0), due_date: o.due || null, status: o.status || 'due', done_at: o.doneAt || null, memo: o.memo || '', is_demo: !!o.isDemo };
+  }
+  function fromRow(kind, r) {
+    if (kind === 'vendor') return { id: r.id, name: r.name || '', kind: r.vendor_kind || 'land', region: r.region || '', contact: r.contact || '', phone: r.phone || '', email: r.email || '', account: r.account || '', cycle: r.pay_cycle || 'month', verified: !!r.verified, memo: r.memo || '', isDemo: !!r.is_demo };
+    if (kind === 'channel') return { id: r.id, name: r.name || '', kind: r.channel_kind || 'b2b', commission: +r.commission || 0, contact: r.contact || '', phone: r.phone || '', email: r.email || '', memo: r.memo || '', isDemo: !!r.is_demo };
+    if (kind === 'customer') return { id: r.id, name: r.name || '', kind: r.customer_kind || 'fit', phone: r.phone || '', email: r.email || '', passport: r.passport_exp || '', seat: r.seat || '', meal: r.meal || '', memo: r.memo || '', trips: +r.trips || 0, isDemo: !!r.is_demo };
+    return { id: r.id, dir: r.direction || 'in', partyId: r.party_id || '', partyName: r.party_name || '', title: r.title || '', amount: +r.amount || 0, due: r.due_date || '', status: r.status || 'due', doneAt: r.done_at || '', memo: r.memo || '', isDemo: !!r.is_demo };
+  }
+
+  function adoptRows(kind, rows) {
+    var mapped = rows.map(function (r) { return fromRow(kind, r); });
+    var have = {};
+    for (var i = 0; i < mapped.length; i++) have[mapped[i].id] = 1;
+    var local = arrOf(kind);
+    for (var j = 0; j < local.length; j++) {
+      if (local[j].dirty && !have[local[j].id]) { mapped.push(local[j]); have[local[j].id] = 1; }
+    }
+    if (kind === 'settle') S.settles = mapped; else S[KIND[kind].arr] = mapped;
+  }
+
+  function pushDirty() {
+    for (var i = 0; i < LISTK.length; i++) {
+      var kind = LISTK[i], a = arrOf(kind);
+      for (var j = 0; j < a.length; j++) {
+        if (!a[j].dirty) continue;
+        (function (k2, row) {
+          sbCall(TBL[k2], 'POST', '?on_conflict=id', toRow(k2, row), 'resolution=merge-duplicates,return=minimal')
+            .then(function () { row.dirty = 0; save(); })
+            ['catch'](function () { /* stays dirty: retried on the next check */ });
+        })(kind, a[j]);
+      }
+    }
+  }
+
+  function sbPut(kind, row, isNew, done) {
+    if (SBX.mode !== 'live') { row.dirty = 1; save(); if (done) done(); return; }
+    var req = isNew
+      ? sbCall(TBL[kind], 'POST', '?on_conflict=id', toRow(kind, row), 'resolution=merge-duplicates,return=minimal')
+      : sbCall(TBL[kind], 'PATCH', '?id=eq.' + encodeURIComponent(row.id), toRow(kind, row), 'return=minimal');
+    req.then(function () { row.dirty = 0; save(); if (done) done(); })
+      ['catch'](function () { row.dirty = 1; save(); if (done) done(); toast(t('erp.cr.offline')); });
+  }
+  function sbPush(kind, row, isNew, done) { sbPut(kind, row, isNew, done); }
+  function sbDrop(kind, row) {
+    if (SBX.mode !== 'live') return;
+    sbCall(TBL[kind], 'DELETE', '?id=eq.' + encodeURIComponent(row.id))['catch'](function () { /* local copy is already gone */ });
+  }
+
+  function repaintKeep() {
+    if (U.c) { try { U.c.draft = crRead(U.c.kind); } catch (e) { /* keep row */ } }
+    paint();
+  }
+
+  function sbInit() {
+    if (U.sb === 'checking') return;
+    if (!isAdmin() || !erpPin()) {
+      SBX.mode = 'local'; SBX.why = 'admin';
+      if (U.sb === 'checking') { U.sb = ''; repaintKeep(); }
+      else if (!SBX.tried) { SBX.tried = 1; repaintKeep(); }
+      return;
+    }
+    U.sb = 'checking'; SBX.tried = 1; repaintKeep();
+    Promise.all(LISTK.map(function (k) { return sbCall(TBL[k], 'GET', '?select=*&order=created_at.asc'); }))
+      .then(function (res) {
+        var total = 0;
+        for (var i = 0; i < LISTK.length; i++) {
+          var rows = res[i] || [];
+          adoptRows(LISTK[i], rows);
+          total += rows.length;
+        }
+        SBX.mode = 'live'; SBX.why = ''; SBX.rows = total; U.sb = '';
+        pushDirty(); save(); repaintKeep();
+      })['catch'](function (err) {
+        var st = err && err.status;
+        SBX.mode = 'local';
+        SBX.why = st === 404 ? 'sql' : ((st === 401 || st === 403) ? 'denied' : 'net');
+        U.sb = ''; repaintKeep();
+      });
+  }
+
   /* ---- overlays ---- */
   function overlays() {
     var h = '';
     if (U.m) h += modalEvent();
     if (U.pin) h += modalPin();
     if (U.pick) h += modalPick();
+    if (U.c) h += modalCrud();
     return h;
   }
 
@@ -1295,7 +1928,7 @@
     if (!ROOT) return;
     var y = window.pageYOffset || 0;
     ROOT.innerHTML = hero() + '<div class="container">' + tabs() + roleBar() +
-      '<div id="erpPane">' + (U.tab === 'travel' ? travelView() : mkView()) + '</div>' + foot() + '</div>' + overlays();
+      '<div id="erpPane">' + (U.tab === 'travel' ? travelView() : (U.tab === 'mk' ? mkView() : crmView())) + '</div>' + foot() + '</div>' + overlays();
     try { window.scrollTo(0, y); } catch (e) { /* ignore */ }
   }
 
@@ -1364,6 +1997,29 @@
       if (act === 'cat') { U.cat = v; paint(); return; }
       if (act === 'reset') { U.scope = 'all'; U.region = 'all'; U.partner = 'all'; U.cat = 'all'; U.seller = 'all'; U.mo = ''; U.ct = 'all'; U.drg = 'all'; paint(); return; }
 
+      /* ---- 거래처·판매처·고객·정산 ---- */
+      if (act === 'cv') { U.cv = v; paint(); return; }
+      if (act === 'sd') { U.sd = v; paint(); return; }
+      if (act === 'sst') { U.sst = v; paint(); return; }
+      if (act === 'cr-add') { U.c = { kind: el.getAttribute('data-kind'), id: null, draft: null }; paint(); return; }
+      if (act === 'cr-edit') { U.c = { kind: el.getAttribute('data-kind'), id: id, draft: null }; paint(); return; }
+      if (act === 'cr-close') { U.c = null; paint(); return; }
+      if (act === 'cr-bg') { if (ev.target === el) { U.c = null; paint(); } return; }
+      if (act === 'cr-save') { crSave(el.getAttribute('data-kind')); return; }
+      if (act === 'cr-del') {
+        var delOk = true;
+        try { delOk = window.confirm(t('erp.cr.delAsk')); } catch (e) { delOk = true; }
+        if (!delOk) return;
+        crDelete(el.getAttribute('data-kind'), id);
+        return;
+      }
+      if (act === 'settle-done') {
+        var s1 = findRow('settle', id); if (!s1) return;
+        s1.status = 'done'; s1.doneAt = todayStr(); s1.isDemo = 0;
+        sbPush('settle', s1, false, function () { save(); paint(); toast(t('erp.cr.saved')); });
+        return;
+      }
+
       if (act === 'role') {
         if (v === 'admin') {
           if (S.role === 'admin') return;
@@ -1377,7 +2033,8 @@
         var p = (document.getElementById('erpPin') || {}).value || '';
         p = String(p).trim().toUpperCase();
         if (adminOk(p)) {
-          S.role = 'admin'; U.pin = null; U.pinErr = ''; U.hint = false; markAdminSession(); commit(); toast(t('erp.toast.admin')); return;
+          S.role = 'admin'; U.pin = null; U.pinErr = ''; U.hint = false;
+          markAdminSession(); setErpPin(p); commit(); sbInit(); toast(t('erp.toast.admin')); return;
         }
         if (p === 'MTA2027') { U.pin = null; U.pinErr = ''; U.pick = 'partner'; U.tab = 'travel'; paint(); return; }
         U.pinErr = '1'; U.hint = false; paint(); return;
@@ -1392,6 +2049,7 @@
         var kind = el.getAttribute('data-kind');
         if (kind === 'partner') { S.role = 'partner'; S.partner = v; U.tab = 'travel'; }
         else { S.role = 'seller'; S.seller = v; U.tab = 'mk'; }
+        SBX.mode = 'local'; SBX.why = 'admin';
         U.pick = null; commit(); toast(t('erp.toast.partner')); return;
       }
 
@@ -1439,20 +2097,7 @@
         if (yes) { reset(); toast(t('erp.reset.done')); }
         return;
       }
-      if (act === 'sb') {
-        U.sb = 'checking'; paint();
-        var ctl = window.AbortController ? new AbortController() : null;
-        var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
-        var opts = { method: 'GET', headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key } };
-        if (ctl) opts.signal = ctl.signal;
-        fetch(SB.url + '/auth/v1/health', opts).then(function (r) {
-          clearTimeout(tm); U.sb = r && r.ok ? 'ok' : 'fail'; paint();
-          toast(t(U.sb === 'ok' ? 'erp.sb.ok' : 'erp.sb.fail'));
-        })['catch'](function () {
-          clearTimeout(tm); U.sb = 'fail'; paint(); toast(t('erp.sb.fail'));
-        });
-        return;
-      }
+      if (act === 'sb') { sbInit(); return; }
     });
 
     root.addEventListener('change', function (ev) {
@@ -1464,6 +2109,13 @@
         if (f === 'region') U.region = v;
         if (f === 'partner') U.partner = v;
         if (f === 'seller') U.seller = v;
+        paint(); return;
+      }
+      /* 매출/매입을 바꾸면 대상 목록(판매처↔거래처)이 달라집니다 — 입력중인
+         다른 칸은 보존하려고 먼저 초안을 읽어 둡니다. */
+      if (el.getAttribute('data-cf') === 'dir' && U.c && U.c.kind === 'settle') {
+        U.c.draft = crRead('settle');
+        U.c.draft.partyId = '';
         paint(); return;
       }
       if (el.getAttribute('data-mf')) modalPreview();
@@ -1493,6 +2145,7 @@
     if (!S) S = load();
     wire(el);
     paint();
+    sbInit();
   }
 
   function audit() {
@@ -1506,7 +2159,15 @@
     for (var k = 0; k < uk.length; k++) if (!I18[uk[k]]) miss.push(uk[k]);
     return { version: V, langs: LANGS.slice(), keys: keys.length, badRows: bad, usedKeys: uk.length, usedMissing: miss };
   }
-  function reset() { var adm = !!(S && S.role === 'admin'); try { localStorage.removeItem(K); } catch (e) { /* ignore */ } S = seed(); if (adm) S.role = 'admin'; U.m = null; U.pin = null; U.pick = null; paint(); }
+  function reset() {
+    var adm = !!(S && S.role === 'admin');
+    try { localStorage.removeItem(K); localStorage.removeItem(K1); } catch (e) { /* ignore */ }
+    S = seed();
+    if (adm) S.role = 'admin';
+    U.m = null; U.pin = null; U.pick = null; U.c = null; U.cv = 'vendors'; U.sd = 'all'; U.sst = 'all';
+    SBX.mode = 'local'; SBX.why = adm ? 'sql' : 'admin';
+    paint();
+  }
 
   window.ERP = {
     v: V,
