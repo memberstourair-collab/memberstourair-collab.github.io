@@ -661,6 +661,7 @@
           if (o.orders && o.orders.length) s1.orders = o.orders;
           if (o.role === 'partner' && o.partner) { s1.role = 'partner'; s1.partner = o.partner; }
           if (o.role === 'seller' && o.seller) { s1.role = 'seller'; s1.seller = o.seller; }
+          try { localStorage.setItem(K, JSON.stringify(s1)); } catch (e4) { /* private mode */ }
           return s1;
         }
       }
