@@ -438,6 +438,10 @@ body:has(#view-erp:not([hidden])) .x6-fab{display:none!important}
 }
 .erp-tag{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#EEF5F3;
   color:#7C9AA5;font-size:9.4px;font-weight:800;vertical-align:middle}
+/* 정산 행은 버튼이 셋(완료 처리·수정·✕)이라 폰에서는 제목 아래 줄에 둡니다 — 제목이 잘리지 않게 */
+@media(max-width:779px){
+  .erp-rw.s .acts{grid-column:1/-1;grid-row:3;justify-content:flex-end;padding-top:3px}
+}
 .erp-badge.alert{background:#FDECEC;color:#B4413A;margin-left:4px}
 .erp-pill.due{background:#FDECEC;color:#B4413A}
 .erp-kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
