@@ -1707,6 +1707,9 @@
     if (kind === 'settle') {
       var p = findRow(row.dir === 'out' ? 'vendor' : 'channel', row.partyId);
       row.partyName = p ? p.name : '';
+      /* 매입은 지급대기, 매출은 미수 — 방향과 상태가 엇갈리지 않게 맞춥니다. */
+      if (row.dir === 'out' && row.status === 'due') row.status = 'wait';
+      if (row.dir === 'in' && row.status === 'wait') row.status = 'due';
       if (row.status === 'done' && !row.doneAt) row.doneAt = todayStr();
       if (row.status !== 'done') row.doneAt = '';
     }
@@ -2116,6 +2119,7 @@
       if (el.getAttribute('data-cf') === 'dir' && U.c && U.c.kind === 'settle') {
         U.c.draft = crRead('settle');
         U.c.draft.partyId = '';
+        if (U.c.draft.status !== 'done') U.c.draft.status = U.c.draft.dir === 'out' ? 'wait' : 'due';
         paint(); return;
       }
       if (el.getAttribute('data-mf')) modalPreview();
