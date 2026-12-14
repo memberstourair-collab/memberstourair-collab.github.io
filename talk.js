@@ -132,7 +132,36 @@
     'maskOn': ['연락처 가리기', 'Hide contacts', '隐藏联系方式', '連絡先を伏せる', 'Скрывать контакты', 'Ocultar contactos', 'Ẩn liên hệ', 'ซ่อนข้อมูลติดต่อ', 'Sembunyikan kontak', '隱藏聯絡方式', 'Masquer les coordonnées', 'إخفاء جهات الاتصال', 'संपर्क छिपाएँ'],
     'maskOff': ['연락처 그대로', 'Contacts visible', '显示联系方式', '連絡先を表示', 'Показывать контакты', 'Contactos visibles', 'Hiện liên hệ', 'แสดงข้อมูลติดต่อ', 'Kontak terlihat', '顯示聯絡方式', 'Coordonnées visibles', 'إظهار جهات الاتصال', 'संपर्क दिखाएँ'],
     'you': ['나', 'Me', '我', '自分', 'Я', 'Yo', 'Tôi', 'ฉัน', 'Saya', '我', 'Moi', 'أنا', 'मैं'],
-    'roomNotFoundShort': ['코드를 확인해 주세요', 'Check the code', '请确认代码', 'コードを確認してください', 'Проверьте код', 'Revisa el código', 'Kiểm tra mã', 'ตรวจรหัส', 'Periksa kode', '請確認代碼', 'Vérifiez le code', 'تحقق من الرمز', 'कोड जाँचें']
+    'roomNotFoundShort': ['코드를 확인해 주세요', 'Check the code', '请确认代码', 'コードを確認してください', 'Проверьте код', 'Revisa el código', 'Kiểm tra mã', 'ตรวจรหัส', 'Periksa kode', '請確認代碼', 'Vérifiez le code', 'تحقق من الرمز', 'कोड जाँचें'],
+
+    /* --- 신고 · 차단 (안전 관리) --- */
+    'safe': ['안전', 'Safety', '安全', '安全', 'Защита', 'Seguridad', 'An toàn', 'ปลอดภัย', 'Aman', '安全', 'Sécurité', 'أمان', 'सुरक्षा'],
+    'safety': ['안전 관리', 'Safety', '安全管理', '安全', 'Безопасность', 'Seguridad', 'An toàn', 'ความปลอดภัย', 'Keamanan', '安全管理', 'Sécurité', 'الأمان', 'सुरक्षा'],
+    'safetySub': ['신고하면 운영팀이 확인하고, 차단하면 상대 메시지가 바로 가려집니다.', 'Reports go to our team; blocked messages are hidden right away.', '举报后运营团队会核实，屏蔽后对方消息立即隐藏。', '通報は運営が確認し、ブロックすると相手のメッセージはすぐ非表示になります。', 'Жалобы проверяет команда, заблокированные сообщения сразу скрываются.', 'Los informes llegan al equipo; los mensajes bloqueados se ocultan al instante.', 'Báo cáo được đội ngũ kiểm tra; tin nhắn bị chặn sẽ ẩn ngay.', 'รายงานจะถึงทีมงาน และข้อความที่บล็อกจะถูกซ่อนทันที', 'Laporan diterima tim; pesan yang diblokir langsung disembunyikan.', '檢舉後營運團隊會核實，封鎖後對方訊息立即隱藏。', 'Les signalements vont à notre équipe ; les messages bloqués sont masqués aussitôt.', 'تُراجع الفريق البلاغات، وتُخفى رسائل المحظورين فوراً.', 'रिपोर्ट टीम तक पहुँचती है और ब्लॉक किए गए संदेश तुरंत छिप जाते हैं।'],
+    'report': ['신고하기', 'Report', '举报', '通報', 'Пожаловаться', 'Denunciar', 'Báo cáo', 'รายงาน', 'Laporkan', '檢舉', 'Signaler', 'إبلاغ', 'रिपोर्ट करें'],
+    'reportRoom': ['이 대화방 신고', 'Report this room', '举报此房间', 'このルームを報告', 'Пожаловаться на комнату', 'Denunciar esta sala', 'Báo cáo phòng này', 'รายงานห้องนี้', 'Laporkan ruang ini', '檢舉此房間', 'Signaler cette salle', 'إبلاغ عن الغرفة', 'इस रूम की रिपोर्ट करें'],
+    'block': ['차단', 'Block', '屏蔽', 'ブロック', 'Заблокировать', 'Bloquear', 'Chặn', 'บล็อก', 'Blokir', '封鎖', 'Bloquer', 'حظر', 'ब्लॉक करें'],
+    'unblock': ['차단 해제', 'Unblock', '解除屏蔽', 'ブロック解除', 'Разблокировать', 'Desbloquear', 'Bỏ chặn', 'เลิกบล็อก', 'Buka blokir', '解除封鎖', 'Débloquer', 'إلغاء الحظر', 'ब्लॉक हटाएँ'],
+    'blockList': ['차단 목록', 'Blocked users', '屏蔽列表', 'ブロック一覧', 'Заблокированные', 'Usuarios bloqueados', 'Danh sách chặn', 'รายชื่อที่บล็อก', 'Daftar blokir', '封鎖清單', 'Utilisateurs bloqués', 'المحظورون', 'ब्लॉक की सूची'],
+    'blockListSub': ['차단한 사람의 메시지는 이 사이트의 모든 방에서 가려집니다.', 'A blocked person\u2019s messages are hidden in every room on this site.', '被屏蔽者的消息在此网站的所有房间中都会被隐藏。', 'ブロックした相手のメッセージはこのサイトの全ルームで非表示になります。', 'Сообщения заблокированного скрываются во всех комнатах сайта.', 'Los mensajes de un bloqueado se ocultan en todas las salas de este sitio.', 'Tin nhắn của người bị chặn bị ẩn ở mọi phòng trên trang này.', 'ข้อความของผู้ถูกบล็อกจะถูกซ่อนในทุกห้องของเว็บไซต์นี้', 'Pesan orang yang diblokir disembunyikan di semua ruang situs ini.', '被封鎖者的訊息在此網站的所有房間中都會被隱藏。', 'Les messages d’une personne bloquée sont masqués dans toutes les salles de ce site.', 'تُخفى رسائل المحظور في جميع غرف هذا الموقع.', 'ब्लॉक किए व्यक्ति के संदेश इस साइट के हर रूम में छिपे रहते हैं।'],
+    'noBlocked': ['차단한 사용자가 없습니다', 'No blocked users', '没有屏蔽的用户', 'ブロックした相手はいません', 'Нет заблокированных', 'No hay usuarios bloqueados', 'Chưa chặn ai', 'ยังไม่มีผู้ถูกบล็อก', 'Belum ada yang diblokir', '沒有封鎖的使用者', 'Aucun utilisateur bloqué', 'لا يوجد محظورون', 'कोई ब्लॉक नहीं'],
+    'noPeople': ['아직 대화 참여자가 없습니다', 'No participants yet', '还没有参与者', 'まだ参加者はいません', 'Участников пока нет', 'Aún no hay participantes', 'Chưa có người tham gia', 'ยังไม่มีผู้เข้าร่วม', 'Belum ada peserta', '還沒有參與者', 'Aucun participant', 'لا يوجد مشاركون بعد', 'अभी कोई सहभागी नहीं'],
+    'target': ['대상', 'Target', '对象', '対象', 'Объект', 'Objetivo', 'Đối tượng', 'เป้าหมาย', 'Sasaran', '對象', 'Cible', 'الهدف', 'लक्ष्य'],
+    'wholeRoom': ['대화방 전체', 'Whole room', '整个房间', 'ルーム全体', 'Вся комната', 'Toda la sala', 'Cả phòng', 'ทั้งห้อง', 'Seluruh ruang', '整個房間', 'Toute la salle', 'الغرفة كاملة', 'पूरा रूम'],
+    'reasonTitle': ['신고 사유를 선택해 주세요', 'Choose a reason', '请选择举报原因', '通報理由を選んでください', 'Выберите причину', 'Elige un motivo', 'Chọn lý do', 'เลือกเหตุผล', 'Pilih alasan', '請選擇檢舉原因', 'Choisissez un motif', 'اختر سبباً', 'कारण चुनें'],
+    'r.spam': ['스팸·광고', 'Spam or ads', '垃圾信息·广告', 'スパム・広告', 'Спам и реклама', 'Spam o publicidad', 'Spam hoặc quảng cáo', 'สแปมหรือโฆษณา', 'Spam atau iklan', '垃圾訊息·廣告', 'Spam ou publicité', 'بريد مزعج أو إعلانات', 'स्पैम या विज्ञापन'],
+    'r.abuse': ['욕설·비방', 'Abuse or insults', '辱骂·诋毁', '暴言・中傷', 'Оскорбления', 'Insultos o abuso', 'Xúc phạm, lăng mạ', 'คำหยาบหรือดูหมิ่น', 'Hinaan atau makian', '辱罵·詆毀', 'Insultes ou injures', 'إساءة أو شتائم', 'गाली या अपमान'],
+    'r.fraud': ['사기 의심', 'Suspected fraud', '疑似诈骗', '詐欺の疑い', 'Подозрение на мошенничество', 'Posible fraude', 'Nghi ngờ lừa đảo', 'สงสัยว่าฉ้อโกง', 'Dugaan penipuan', '疑似詐騙', 'Fraude suspectée', 'اشتباه احتيال', 'संदिग्ध धोखाधड़ी'],
+    'r.bad': ['부적절한 내용', 'Inappropriate content', '不当内容', '不適切な内容', 'Неприемлемый контент', 'Contenido inapropiado', 'Nội dung không phù hợp', 'เนื้อหาไม่เหมาะสม', 'Konten tidak pantas', '不當內容', 'Contenu inapproprié', 'محتوى غير لائق', 'अनुचित सामग्री'],
+    'r.other': ['기타', 'Other', '其他', 'その他', 'Другое', 'Otro', 'Khác', 'อื่น ๆ', 'Lainnya', '其他', 'Autre', 'أخرى', 'अन्य'],
+    'reportDetail': ['자세한 내용 (선택)', 'Details (optional)', '详细内容（选填）', '詳細（任意）', 'Подробности (необязательно)', 'Detalles (opcional)', 'Chi tiết (không bắt buộc)', 'รายละเอียด (ไม่บังคับ)', 'Detail (opsional)', '詳細內容（選填）', 'Détails (facultatif)', 'تفاصيل (اختياري)', 'विवरण (वैकल्पिक)'],
+    'detailPh': ['예: 출발 전날 결제를 요구했습니다', 'e.g. Asked for payment before departure', '例：出发前一天要求付款', '例：出発前日に支払いを要求された', 'Напр. требовал оплату до вылета', 'Ej. pidió pago antes de la salida', 'VD: yêu cầu thanh toán trước ngày đi', 'เช่น ขอชำระเงินก่อนวันเดินทาง', 'Mis. meminta pembayaran sebelum keberangkatan', '例：出發前一天要求付款', 'Ex. : a demandé un paiement avant le départ', 'مثال: طلب الدفع قبل المغادرة', 'जैसे: प्रस्थान से पहले भुगतान मांगा'],
+    'reportSend': ['신고 접수', 'Submit report', '提交举报', '通報する', 'Отправить жалобу', 'Enviar denuncia', 'Gửi báo cáo', 'ส่งรายงาน', 'Kirim laporan', '提交檢舉', 'Envoyer le signalement', 'إرسال البلاغ', 'रिपोर्ट भेजें'],
+    'reported': ['신고가 접수되었습니다. 운영팀이 확인 후 조치합니다.', 'Report received. Our team will review it.', '举报已受理，运营团队核实后处理。', '通報を受け付けました。運営が確認して対応します。', 'Жалоба принята. Команда её проверит.', 'Denuncia recibida. El equipo la revisará.', 'Đã nhận báo cáo. Đội ngũ sẽ kiểm tra.', 'ได้รับรายงานแล้ว ทีมงานจะตรวจสอบ', 'Laporan diterima. Tim akan meninjaunya.', '檢舉已受理，營運團隊核實後處理。', 'Signalement reçu. Notre équipe va l’examiner.', 'تم استلام البلاغ وسيراجعه الفريق.', 'रिपोर्ट प्राप्त हुई। टीम जाँच करेगी।'],
+    'reportFail': ['신고를 보내지 못했습니다. 기기에 저장해 두고 다시 시도합니다.', 'Could not send. Saved on this device and will retry.', '发送失败，已保存在本设备并将重试。', '送信できませんでした。端末に保存し再試行します。', 'Не удалось отправить. Сохранено на устройстве, повторим.', 'No se pudo enviar. Guardado en el dispositivo y se reintentará.', 'Không gửi được. Đã lưu trên thiết bị và sẽ thử lại.', 'ส่งไม่สำเร็จ บันทึกในเครื่องแล้วจะลองใหม่', 'Gagal mengirim. Disimpan di perangkat dan dicoba lagi.', '傳送失敗，已存在本機並將重試。', 'Envoi impossible. Enregistré sur l’appareil, nouvelle tentative.', 'تعذّر الإرسال. حُفظ على الجهاز وسيُعاد المحاولة.', 'भेज नहीं सका। डिवाइस में सहेजा, फिर कोशिश होगी।'],
+    'blocked': ['차단했습니다. 상대 메시지가 가려집니다.', 'Blocked. Their messages are hidden.', '已屏蔽，对方消息将被隐藏。', 'ブロックしました。相手のメッセージは非表示になります。', 'Заблокировано. Сообщения скрыты.', 'Bloqueado. Sus mensajes se ocultan.', 'Đã chặn. Tin nhắn của họ bị ẩn.', 'บล็อกแล้ว ข้อความของฝ่ายนั้นถูกซ่อน', 'Diblokir. Pesannya disembunyikan.', '已封鎖，對方訊息將被隱藏。', 'Bloqué. Ses messages sont masqués.', 'تم الحظر. تُخفى رسائله.', 'ब्लॉक हो गया। उनके संदेश छिप गए।'],
+    'unblocked': ['차단을 해제했습니다', 'Unblocked', '已解除屏蔽', 'ブロックを解除しました', 'Разблокировано', 'Desbloqueado', 'Đã bỏ chặn', 'เลิกบล็อกแล้ว', 'Blokir dibuka', '已解除封鎖', 'Débloqué', 'أُلغي الحظر', 'ब्लॉक हट गया'],
+    'blockedMsg': ['차단한 사용자의 메시지', 'Message from a blocked user', '已屏蔽用户的消息', 'ブロックした相手のメッセージ', 'Сообщение заблокированного', 'Mensaje de un usuario bloqueado', 'Tin nhắn của người bị chặn', 'ข้อความจากผู้ใช้ที่ถูกบล็อก', 'Pesan dari pengguna yang diblokir', '已封鎖使用者的訊息', 'Message d’un utilisateur bloqué', 'رسالة من مستخدم محظور', 'ब्लॉक किए गए उपयोगकर्ता का संदेश']
   };
   function t(k) {
     var a = D[k];
@@ -195,7 +224,9 @@
     tr: 'mta_talk_tr_v1',
     read: 'mta_talk_read_' + SITE + '_v1',
     auto: 'mta_talk_auto_' + SITE + '_v1',
-    last: 'mta_talk_last_' + SITE + '_v1'
+    last: 'mta_talk_last_' + SITE + '_v1',
+    block: 'mta_talk_block_' + SITE + '_v1',
+    report: 'mta_talk_report_' + SITE + '_v1'
   };
   function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
@@ -203,7 +234,7 @@
   var S = {
     lang: 'ko', me: null, rooms: [], room: null, msgs: [], type: 'all', q: '',
     db: false, mode: 'local', rt: null, autoTr: true, trCache: {}, unread: {},
-    lastAt: {}, busy: false, echo: [], typing: {}, poll: null
+    lastAt: {}, busy: false, echo: [], typing: {}, poll: null, blocks: {}
   };
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -467,12 +498,15 @@
     }
     box.innerHTML = list.map(function (r) {
       var un = unreadOf(r);
+      var pv = lastMsgOf(r);
+      var c = String(pv).indexOf(': ');
+      if (c > 0 && isBlocked(String(pv).slice(0, c))) pv = '🚫 ' + t('blockedMsg');
       return '<button type="button" class="tk-room' + (S.room && S.room.room_code === r.room_code ? ' on' : '') + '" data-code="' + esc(r.room_code) + '">' +
         roomAvatar(r) +
         '<span class="bd"><span class="r1"><b>' + esc(r.title) + '</b><time>' + esc(roomTime(r)) + '</time></span>' +
         '<span class="r2"><span class="tagx">' + esc(t('type.' + r.room_type)) + '</span>' +
         (r.mask_contact ? '<span class="maskx">🔒</span>' : '') +
-        '<p>' + esc(lastMsgOf(r)) + '</p>' + (un ? '<span class="unread">' + un + '</span>' : '') + '</span></span></button>';
+        '<p>' + esc(pv) + '</p>' + (un ? '<span class="unread">' + un + '</span>' : '') + '</span></span></button>';
     }).join('');
     $$('.tk-room', box).forEach(function (b) {
       b.addEventListener('click', function () {
@@ -513,14 +547,34 @@
     var box = $('#msgs');
     if (!box || !S.room) return;
     var list = S.msgs.slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+    /* 차단한 사람의 연속 메시지는 한 줄로 접는다 */
+    var items = [], lastBlk = null;
+    list.forEach(function (m) {
+      var mine = S.me && m.sender_name === S.me.name && String(m.sender_role) === String(S.me.role);
+      if (!mine && isBlocked(m.sender_name)) {
+        if (lastBlk && lastBlk.name === m.sender_name && dayKey(lastBlk.at) === dayKey(m.created_at)) { lastBlk.n++; return; }
+        lastBlk = { type: 'blk', name: m.sender_name, n: 1, at: m.created_at };
+        items.push(lastBlk);
+        return;
+      }
+      lastBlk = null;
+      items.push({ type: 'msg', m: m, mine: mine });
+    });
     var html = '', lastDay = '';
-    if (!list.length) {
+    if (!items.length) {
       html = '<div class="tk-empty-list" style="margin:auto"><b>' + esc(t('firstMsg')) + '</b></div>';
     }
-    list.forEach(function (m) {
-      var dk = dayKey(m.created_at);
-      if (dk !== lastDay) { lastDay = dk; html += '<div class="tk-day">' + esc(dayLabel(m.created_at)) + '</div>'; }
-      var mine = S.me && m.sender_name === S.me.name && String(m.sender_role) === String(S.me.role);
+    items.forEach(function (it) {
+      var iso = it.type === 'blk' ? it.at : it.m.created_at;
+      var dk = dayKey(iso);
+      if (dk !== lastDay) { lastDay = dk; html += '<div class="tk-day">' + esc(dayLabel(iso)) + '</div>'; }
+      if (it.type === 'blk') {
+        html += '<div class="tk-blkline"><span class="bi">🚫</span><span class="bt">' + esc(t('blockedMsg')) +
+          ' · <b>' + esc(it.name) + '</b>' + (it.n > 1 ? ' · ' + it.n : '') + '</span>' +
+          '<button type="button" class="tk-ublk" data-unblock="' + esc(it.name) + '">' + esc(t('unblock')) + '</button></div>';
+        return;
+      }
+      var m = it.m, mine = it.mine;
       var body = String(m.body == null ? '' : m.body);
       if (S.room.mask_contact) body = maskContact(body);
       var at = m.attachment_json;
@@ -537,6 +591,7 @@
         '<div class="trslot" data-lang="' + esc(m.sender_lang || '') + '"></div>' +
         '<div class="meta"><span>' + esc(fmtTime(m.created_at)) + '</span>' +
         (foreign ? '<button type="button" class="trbtn" data-id="' + esc(m.id) + '">🌐 ' + esc(t('translate')) + '</button>' : '') +
+        (mine ? '' : '<button type="button" class="safebtn" data-name="' + esc(m.sender_name || '') + '" data-role="' + esc(m.sender_role || '') + '" aria-label="' + esc(t('report')) + '" title="' + esc(t('report')) + '">⚠</button>') +
         '</div></div></div>';
     });
     box.innerHTML = html;
@@ -547,15 +602,227 @@
         if (m) doTranslate(m, true);
       });
     });
-    /* 자동 번역: 외국어 메시지 */
+    $$('.safebtn', box).forEach(function (b) {
+      b.addEventListener('click', function () { openUserActions(b.getAttribute('data-name'), b.getAttribute('data-role')); });
+    });
+    $$('.tk-ublk', box).forEach(function (b) {
+      b.addEventListener('click', function () { unblockUser(b.getAttribute('data-unblock')); });
+    });
+    /* 자동 번역: 외국어 메시지 (차단한 사람은 건너뛴다) */
     if (S.autoTr) {
       list.forEach(function (m) {
         var mine = S.me && m.sender_name === S.me.name && String(m.sender_role) === String(S.me.role);
-        if (mine) return;
+        if (mine || isBlocked(m.sender_name)) return;
         if (!m.sender_lang || m.sender_lang === S.lang) return;
         doTranslate(m, false);
       });
     }
+  }
+
+  function roleName(r) {
+    if (!r) return '';
+    var x = t('role.' + r);
+    return x === 'role.' + r ? String(r) : x;
+  }
+
+  /* ----------------------------------------------------------- safety · block */
+  function blocksLoad() {
+    var b = lsGet(K.block, null);
+    S.blocks = (b && typeof b === 'object' && !Array.isArray(b)) ? b : {};
+  }
+  function blocksSave() { lsSet(K.block, S.blocks); }
+  function isBlocked(name) { return !!(name && S.blocks[name]); }
+  function blockCount() { return Object.keys(S.blocks).length; }
+  function blockUser(name, role) {
+    if (!name) return;
+    S.blocks[name] = { role: role || '', room: S.room ? (S.room.title || S.room.room_code || '') : '', at: nowISO() };
+    blocksSave();
+    toast(t('blocked'));
+    renderMsgs(); renderRooms();
+  }
+  function unblockUser(name) {
+    if (!S.blocks[name]) return;
+    delete S.blocks[name];
+    blocksSave();
+    toast(t('unblocked'));
+    renderMsgs(); renderRooms();
+  }
+
+  function reportPayload(target, role, reasonKey, detail) {
+    var r = S.room || {};
+    var me = S.me || {};
+    var reasonKo = (D['r.' + reasonKey] || [reasonKey])[0];
+    var siteName = IS_MM ? '맨투맨코리아(mantomankorea.com)' : '멤버스투어(memberstourkorea.com)';
+    var lines = [
+      '[Mtalk 신고]',
+      '사이트 : ' + siteName,
+      '방 : ' + (r.title || '-') + ' (' + (r.room_code || '-') + ')',
+      '대상 : ' + (target ? target + (role ? ' (' + ((D['role.' + role] || [role])[0]) + ')' : '') : '대화방 전체'),
+      '사유 : ' + reasonKo,
+      '상세 : ' + (detail || '-'),
+      '신고자 : ' + (me.name || '익명') + (me.role ? ' · ' + ((D['role.' + me.role] || [me.role])[0]) : ''),
+      '언어 : ' + (S.lang || 'ko'),
+      '시각 : ' + nowISO()
+    ];
+    return {
+      kind: 'talk_report',
+      name: me.name || '익명',
+      phone: '', email: '',
+      message: lines.join('\n'),
+      lang: S.lang || 'ko',
+      status: 'new',
+      site: IS_MM ? 'mantomankorea' : 'memberstourkorea'
+    };
+  }
+
+  /* Prefer: return=minimal — anon 은 INSERT 만 열려 있어 representation 응답은 RLS 에 막힌다 */
+  function postReport(payload) {
+    return fetch(sbUrl('inquiries'), {
+      method: 'POST',
+      headers: {
+        'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key,
+        'Content-Type': 'application/json', 'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload),
+      cache: 'no-store'
+    }).then(function (res) {
+      if (!res.ok) { var e = new Error('report ' + res.status); e.status = res.status; throw e; }
+      return true;
+    });
+  }
+  function queueReport(p) {
+    var a = lsGet(K.report, []);
+    if (!Array.isArray(a)) a = [];
+    a.unshift(p);
+    lsSet(K.report, a.slice(0, 20));
+  }
+  function flushReports() {
+    var a = lsGet(K.report, []);
+    if (!Array.isArray(a) || !a.length) return;
+    var rest = a.slice();
+    (function next() {
+      if (!rest.length) { lsSet(K.report, []); return; }
+      postReport(rest[0]).then(function () {
+        rest.shift(); lsSet(K.report, rest.slice());
+        next();
+      }).catch(function () { /* 다음 기회에 */ });
+    })();
+  }
+
+  function openUserActions(name, role) {
+    var blk = isBlocked(name);
+    openSheet('<h3>' + esc(name || '·') + '</h3><p class="sub">' +
+      esc([roleName(role), S.room ? S.room.title : ''].filter(Boolean).join(' · ')) + '</p>' +
+      '<button type="button" class="tk-go" id="uaRep">⚠️ ' + esc(t('report')) + '</button>' +
+      '<button type="button" class="tk-go ghost" id="uaBlk">' + (blk ? '✓ ' + esc(t('unblock')) : '🚫 ' + esc(t('block'))) + '</button>');
+    $('#uaRep').addEventListener('click', function () { openReport(name, role); });
+    $('#uaBlk').addEventListener('click', function () {
+      if (blk) { unblockUser(name); closeModal(); }
+      else { blockUser(name, role); openSafety(); }
+    });
+  }
+
+  function openSafety() {
+    var r = S.room;
+    if (!r) return;
+    var me = S.me || {};
+    var seen = {}, people = [];
+    S.msgs.forEach(function (m) {
+      var n = m.sender_name;
+      if (!n) return;
+      if (me.name && n === me.name) return;
+      if (!seen[n]) { seen[n] = { name: n, role: m.sender_role || '', n: 0 }; people.push(seen[n]); }
+      seen[n].n++;
+    });
+    var rows = people.map(function (p) {
+      var blk = isBlocked(p.name);
+      return '<div class="tk-person">' +
+        '<span class="pv" style="background:' + pal(p.name) + '">' + esc(initial(p.name)) + '</span>' +
+        '<span class="pn"><b>' + esc(p.name) + '</b><small>' + esc(roleName(p.role)) + (p.n ? ' · ' + p.n : '') + '</small></span>' +
+        '<button type="button" class="tk-pb" data-rep="' + esc(p.name) + '" data-role="' + esc(p.role) + '">⚠ ' + esc(t('report')) + '</button>' +
+        '<button type="button" class="tk-pb' + (blk ? ' on' : ' dgr') + '" data-blk="' + esc(p.name) + '" data-role="' + esc(p.role) + '">' +
+          (blk ? '✓ ' + esc(t('unblock')) : '🚫 ' + esc(t('block'))) + '</button></div>';
+    }).join('');
+    openSheet('<h3>🛡️ ' + esc(t('safety')) + '</h3><p class="sub">' + esc(t('safetySub')) + '</p>' +
+      (rows
+        ? '<div class="tk-sechd">' + esc(t('participants')) + '</div><div class="tk-people">' + rows + '</div>'
+        : '<div class="tk-blank">' + esc(t('noPeople')) + '</div>') +
+      '<div class="tk-secbtns">' +
+        '<button type="button" class="tk-go ghost" id="roomRep">⚠ ' + esc(t('reportRoom')) + '</button>' +
+        '<button type="button" class="tk-go ghost" id="blkList">🚫 ' + esc(t('blockList')) + ' (' + blockCount() + ')</button>' +
+      '</div>');
+    $$('#modal .tk-pb').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var bn = b.getAttribute('data-blk');
+        if (bn) {
+          if (isBlocked(bn)) unblockUser(bn); else blockUser(bn, b.getAttribute('data-role'));
+          openSafety();
+          return;
+        }
+        var rp = b.getAttribute('data-rep');
+        if (rp) openReport(rp, b.getAttribute('data-role'));
+      });
+    });
+    $('#roomRep').addEventListener('click', function () { openReport('', ''); });
+    $('#blkList').addEventListener('click', openBlockList);
+  }
+
+  function openBlockList() {
+    var ks = Object.keys(S.blocks);
+    openSheet('<h3>🚫 ' + esc(t('blockList')) + '</h3><p class="sub">' + esc(t('blockListSub')) + '</p>' +
+      (ks.length
+        ? '<div class="tk-people">' + ks.map(function (n) {
+            var b = S.blocks[n] || {};
+            return '<div class="tk-person"><span class="pv" style="background:' + pal(n) + '">' + esc(initial(n)) + '</span>' +
+              '<span class="pn"><b>' + esc(n) + '</b><small>' + esc(b.room || '') + '</small></span>' +
+              '<button type="button" class="tk-pb on" data-unblk="' + esc(n) + '">✓ ' + esc(t('unblock')) + '</button></div>';
+          }).join('') + '</div>'
+        : '<div class="tk-blank">' + esc(t('noBlocked')) + '</div>'));
+    $$('#modal .tk-pb').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = b.getAttribute('data-unblk');
+        if (n) { unblockUser(n); openBlockList(); }
+      });
+    });
+  }
+
+  function openReport(target, role) {
+    if (!S.room) return;
+    var reasons = ['spam', 'abuse', 'fraud', 'bad', 'other'];
+    openSheet('<h3>⚠️ ' + esc(t('report')) + '</h3><p class="sub">' +
+      esc(t('target')) + ': <b>' + esc(target || t('wholeRoom')) + '</b> · ' + esc(S.room.title || '') + '</p>' +
+      '<div class="tk-sechd">' + esc(t('reasonTitle')) + '</div>' +
+      '<div class="tk-radios" id="rRadios">' + reasons.map(function (k) {
+        return '<button type="button" class="tk-radio" data-r="' + k + '" aria-pressed="false"><i></i>' + esc(t('r.' + k)) + '</button>';
+      }).join('') + '</div>' +
+      '<label class="tk-f"><span>' + esc(t('reportDetail')) + '</span><textarea id="rDetail" maxlength="300" placeholder="' + esc(t('detailPh')) + '"></textarea></label>' +
+      '<div class="tk-err" id="rErr"></div>' +
+      '<button type="button" class="tk-go" id="rGo">⚠️ ' + esc(t('reportSend')) + '</button>');
+    var reason = '';
+    $$('#rRadios .tk-radio').forEach(function (b) {
+      b.addEventListener('click', function () {
+        reason = b.getAttribute('data-r');
+        $$('#rRadios .tk-radio').forEach(function (o) {
+          var on = (o === b);
+          o.classList.toggle('on', on);
+          o.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        $('#rErr').classList.remove('on');
+      });
+    });
+    $('#rGo').addEventListener('click', function () {
+      var err = $('#rErr');
+      if (!reason) { err.textContent = t('reasonTitle'); err.classList.add('on'); return; }
+      var payload = reportPayload(target, role, reason, $('#rDetail').value.trim());
+      var btn = this;
+      btn.disabled = true;
+      btn.style.opacity = '.6';
+      postReport(payload).then(function () {
+        closeModal(); toast(t('reported'));
+      }).catch(function () {
+        queueReport(payload); closeModal(); toast(t('reportFail'));
+      });
+    });
   }
 
   function findMsg(id) { for (var i = 0; i < S.msgs.length; i++) if (S.msgs[i].id === id) return S.msgs[i]; return null; }
@@ -1113,6 +1380,7 @@
     $('#newRoomBtn').addEventListener('click', openNewRoom);
     $('#joinBtn').addEventListener('click', function () { openJoin(''); });
     $('#inviteBtn').addEventListener('click', function () { if (S.room) showInvite(S.room); else openNewRoom(); });
+    $('#safeBtn').addEventListener('click', function () { if (S.room) openSafety(); else openNewRoom(); });
     $('#backList').addEventListener('click', closeRoom);
     $('#autoBtn').addEventListener('click', function () {
       S.autoTr = !S.autoTr; lsSet(K.auto, S.autoTr); this.classList.toggle('on', S.autoTr);
@@ -1198,6 +1466,7 @@
     st('#localNote', t('localNote'));
     if ($('#homeLink')) $('#homeLink').href = CFG.home;
     st('#inviteLbl', t('invite'));
+    st('#safeLbl', t('safe'));
     var ab = $('#autoBtn'); if (ab) ab.classList.toggle('on', !!S.autoTr);
     setMode(S.mode);
   }
@@ -1205,6 +1474,7 @@
   /* ------------------------------------------------------------------ boot */
   function boot() {
     S.trCache = lsGet(K.tr, {}) || {};
+    blocksLoad();
     var saved = lsGet(K.lang, null);
     var nav = (navigator.language || 'ko').toLowerCase();
     var guess = 'ko';
@@ -1224,6 +1494,7 @@
     renderRooms();
 
     probe().then(function (db) {
+      flushReports();
       if (db) {
         var last = lsGet(K.last, null);
         if (last) { var r = roomByCode(last); if (r) openRoom(r); }
@@ -1245,7 +1516,7 @@
     }, 4000);
   }
 
-  window.TALK = { v: V, t: t, state: S, openRoom: openRoom, openJoin: openJoin };
+  window.TALK = { v: V, t: t, state: S, openRoom: openRoom, openJoin: openJoin, openSafety: openSafety };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

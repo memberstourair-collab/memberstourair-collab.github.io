@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v21';  /* 2026-12-14 v21 — 항공 채널 4탭(전세기·블록 항공료 · 항공·비자·유류 실무 소식) · 가격 숨김 브로셔 모드 */
+var CACHE = 'mta-pwa-v22';  /* 2026-12-14 v22 — Mtalk 신고·차단(안전 관리) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
