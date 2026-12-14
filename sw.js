@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v23';  /* 2026-12-14 v23 — Mtalk 신고·차단(안전 관리) */
+var CACHE = 'mta-pwa-v24';  /* 2026-12-15 v24 — 외국인 생활관 12대 서비스(뷰티·교통·면세) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
