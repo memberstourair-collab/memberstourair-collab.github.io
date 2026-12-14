@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v19';  /* 2026-12-14 v19 — 무이산 전세기 특가(MTA-OB-WYS4) 상품·사진·13개 국어 문구 추가 */
+var CACHE = 'mta-pwa-v20';  /* 2026-12-14 v20 — 전용 메신저 표기를 Mtalk (엠톡)로 통일 · 브랜드 그룹 6번째 카드 · about 정의 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {

@@ -4,7 +4,7 @@
   Unauthorized reproduction, distribution or automated collection is prohibited.
   https://memberstourkorea.com/rights.html · https://mantomankorea.com/rights.html
 
-  멤버스 톡 (B2B) · 맨투맨 톡 (B2C) — 전용 메신저
+  Mtalk — 멤버스투어 B2B · 맨투맨 B2C 전용 메신저
   · 방 코드 초대 / 로그인 없는 입장 / 13개 국어 UI + 지니 워커 번역
   · Supabase(talk_rooms·talk_messages) 실시간, SQL 전에는 로컬 체험 모드
     (localStorage + BroadcastChannel 로 같은 브라우저 탭끼리 즉시 동기화)
@@ -143,7 +143,7 @@
 
   /* ---------------------------------------------------------------- sites */
   var CFG = IS_MM ? {
-    site: 'mm', mark: 'MM', name: '맨투맨 톡', en: 'MAN TO MAN Talk',
+    site: 'mm', mark: 'MM', name: 'Mtalk', en: 'Mtalk',
     home: 'https://mantomankorea.com/', homeLabel: '맨투맨코리아',
     tagKey: 'tag.mm', heroKey: 'hero.mm.title', heroSubKey: 'hero.mm.sub',
     feat: [['🧭', 'feat.code'], ['🌐', 'feat.tr'], ['📍', 'feat.card']],
@@ -153,7 +153,7 @@
     quick: [['📍', 'a.meet', 'meet'], ['🗓', 'a.plan', 'plan'], ['🧭', 'a.map', 'map']],
     heroIcon: '💬'
   } : {
-    site: 'mt', mark: 'MT', name: '멤버스 톡', en: 'MEMBERS Talk',
+    site: 'mt', mark: 'MT', name: 'Mtalk', en: 'Mtalk',
     home: 'https://memberstourkorea.com/', homeLabel: '멤버스투어',
     tagKey: 'tag.mt', heroKey: 'hero.mt.title', heroSubKey: 'hero.mt.sub',
     feat: [['🔑', 'feat.code'], ['🌐', 'feat.tr'], ['🛡️', 'feat.safe']],
@@ -1170,7 +1170,7 @@
     document.documentElement.lang = l;
     document.body.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
     $('#langSel').value = l;
-    document.title = CFG.name + ' · ' + (IS_MM ? 'MAN TO MAN Talk' : 'MEMBERS Talk');
+    document.title = CFG.name + ' · ' + (IS_MM ? 'MAN TO MAN' : 'MEMBERS Tour');
     renderStatic();
     renderTabs(); renderRooms();
     if (S.room) { renderChatHead(); renderMsgs(); }
@@ -1179,7 +1179,7 @@
 
   function st(sel, txt) { var el = $(sel); if (el) el.textContent = txt; }
   function renderStatic() {
-    $('#brandTag').textContent = t(CFG.tagKey);
+    $('#brandTag').textContent = (S.lang === 'ko' ? '엠톡 · ' : '') + t(CFG.tagKey);
     st('#introStrong', t('intro'));
     st('#langName', LNAME[S.lang] || '한국어');
     $('#heroTitle').textContent = t(CFG.heroKey);
