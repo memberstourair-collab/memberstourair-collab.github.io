@@ -9412,7 +9412,7 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
     };
     var incNote = I18N['tour.' + x.id + '.incNote'] ? t('tour.' + x.id + '.incNote') : '';
     var infoHtml = '<div class="obdt-cmp">' + col('inc', ic.check, t('ob.cmp.inc'), inc) + col('exc', ic.close, t('ob.cmp.exc'), exc) + '</div>' +
-      (incNote ? '<p class="obdt-note obdt-lcc">' + ic.info + '<span>' + esc(incNote) + '</span></p>' : '') +
+      (incNote ? '<p class="obdt-note obdt-lcc">' + esc(incNote) + '</p>' : '') +
       '<p class="obdt-note">' + esc(t('ob.cmp.note')) + '</p>';
 
     var all = brochureOn() ? ' obdt-all' : '';
