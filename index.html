@@ -9287,7 +9287,11 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
   function obdtHotelOf(t) {
     var str = String(t || ''), m = null, last = null;
     OBDT_HOTEL.lastIndex = 0;
-    while ((m = OBDT_HOTEL.exec(str)) !== null) last = m[1].trim();
+    while ((m = OBDT_HOTEL.exec(str)) !== null) {
+      var cand = m[1].trim();
+      if (/(으로|에서|까지|부터)\s/.test(cand) || /(이동|체크인|도착)\s*$/.test(cand)) continue;
+      last = cand;
+    }
     if (!last) return '';
     var parts = last.split(/\s*[·,]\s*/);
     var hit = parts.filter(function (v) { return /(호텔|리조트|콘도|료칸|캠프|숙소|게하|한옥)/.test(v); });
