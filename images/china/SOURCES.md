@@ -33,3 +33,24 @@ CC BY / CC BY-SA 사진이며, 두 사이트 `/credits.html`(푸터 「사진 �
 - `wys01-b` 영산(링산) 8.5km 공중 원형 데크와 봉우리 — 상세 갤러리
 - `wys01-c` 상요 지게노가(地溪老街) 수향 풍경 — 상세 갤러리
 - `wys01-d` 무이산 구곡계 대나무 뗏목 — 상세 갤러리
+
+## 양저우 2종 (2026-12-15 추가)
+
+`yz01-*` 6장은 Wikimedia Commons에서 내려받아 1200px WebP(품질 78)로 줄였습니다.
+두 사이트 `/credits.html` 사진 출처에 원본 제목·저작자·라이선스·링크를 표기했습니다.
+
+- `yz01-a` 수서호 오정교와 백탑(대표) — YZ3 상품 대표
+- `yz01-b` 수서호 유람선과 호수 풍경 — YZ4 상품 대표
+- `yz01-c` 대명사 산문 — 양저우 상세 갤러리
+- `yz01-d` 개원 죽림과 화창 — 양저우 상세 갤러리
+- `yz01-e` 하원 회랑 당 — 양저우 상세 갤러리
+- `yz01-f` 동관가 옛 거리 — 양저우 상세 갤러리
+
+| 파일 | 원본 제목 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `china/yz01-a.webp` | Five Pavilion Bridge and White Pagoda 2017.jpg | Amarespeco | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Five_Pavilion_Bridge_and_White_Pagoda_2017.jpg |
+| `china/yz01-b.webp` | Slender West Lake 瘦西湖 (5811982300).jpg | Caitriana Nicholson | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Slender_West_Lake_%E7%98%A6%E8%A5%BF%E6%B9%96_(5811982300).jpg |
+| `china/yz01-c.webp` | Archway, Daming Temple, Yangzhou.jpg | Huangchenhai | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Archway,_Daming_Temple,_Yangzhou.jpg |
+| `china/yz01-d.webp` | Ge Yuan 个园 (5811435027).jpg | Caitriana Nicholson | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Ge_Yuan_%E4%B8%AA%E5%9B%AD_(5811435027).jpg |
+| `china/yz01-e.webp` | 何园煦春堂2019.jpg | ScareCriterion12 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E4%BD%95%E5%9B%AD%E7%85%A6%E6%98%A5%E5%A0%822019.jpg |
+| `china/yz01-f.webp` | 扬州东关街 - Dongguan Street of Yangzhou - 2015.04 - panoramio.jpg | rheins | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:%E6%89%AC%E5%B7%9E%E4%B8%9C%E5%85%B3%E8%A1%97_-_Dongguan_Street_of_Yangzhou_-_2015.04_-_panoramio.jpg |
