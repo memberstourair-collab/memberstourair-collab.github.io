@@ -319,7 +319,7 @@ html .tk-sheet .tk-go.ghost:hover{background:var(--soft);border-color:var(--ring
 .tk-blkline b{color:var(--ink2);font-weight:800}
 .tk-ublk{flex:0 0 auto;margin-left:auto;font-size:10.5px;font-weight:900;color:var(--brand2);background:#fff;
   border:1px solid var(--ring);border-radius:8px;padding:4px 8px}
-.tk-m .meta .safebtn{font-size:11.5px;line-height:1;opacity:.6;padding:2px 3px;border-radius:6px}
+.tk-m .meta .safebtn{font-size:12px;line-height:1;opacity:.75;padding:2px 3px;border-radius:6px}
 .tk-m .meta .safebtn:hover,.tk-m .meta .safebtn:active{opacity:1;background:var(--chip)}
 @media(max-width:420px){
   .tk-person{padding:7px 8px;gap:7px}

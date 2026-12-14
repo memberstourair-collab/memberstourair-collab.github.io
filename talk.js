@@ -591,7 +591,7 @@
         '<div class="trslot" data-lang="' + esc(m.sender_lang || '') + '"></div>' +
         '<div class="meta"><span>' + esc(fmtTime(m.created_at)) + '</span>' +
         (foreign ? '<button type="button" class="trbtn" data-id="' + esc(m.id) + '">🌐 ' + esc(t('translate')) + '</button>' : '') +
-        (mine ? '' : '<button type="button" class="safebtn" data-name="' + esc(m.sender_name || '') + '" data-role="' + esc(m.sender_role || '') + '" aria-label="' + esc(t('report')) + '" title="' + esc(t('report')) + '">⚠</button>') +
+        (mine ? '' : '<button type="button" class="safebtn" data-name="' + esc(m.sender_name || '') + '" data-role="' + esc(m.sender_role || '') + '" aria-label="' + esc(t('report')) + '" title="' + esc(t('report')) + '">⚠️</button>') +
         '</div></div></div>';
     });
     box.innerHTML = html;
