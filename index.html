@@ -35,6 +35,8 @@
 <meta name="twitter:description" content="Korea tours, flights and hotels for inbound travelers — 13 languages.">
 <meta name="twitter:image" content="https://memberstourkorea.com/images/og-cover.jpg">
 <link rel="canonical" href="https://memberstourkorea.com/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6359,8 +6361,137 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
   .obdt-day,.obdt-hcard,.obdt-col{break-inside:avoid}
 }
 </style>
+<!-- ===== 🔒 사전 오픈 입장 잠금 — 정식 오픈 전 관계자 전용 게이트 (2026-12-15) =====
+     · 입장 코드는 SHA-256 해시(GATE_HASH)로만 비교합니다. 평문은 소스·저장소 어디에도 두지 않습니다.
+     · html.mt-gate-held 가 붙으면 본문은 보이지도 눌리지도 않고, 게이트 카드만 화면을 채웁니다. -->
+<style id="mt-gate-css">
+html.mt-gate-held,html.mt-gate-held body{overflow:hidden!important;height:100%!important;overscroll-behavior:none}
+html.mt-gate-held body>*:not(#mtGate){visibility:hidden!important}
+html.mt-gate-held #mtGate{display:flex}
+#mtGate{
+  display:none;position:fixed;inset:0;z-index:2147483000;
+  align-items:center;justify-content:center;padding:20px;
+  background:
+    radial-gradient(900px 520px at 50% -14%,rgba(56,163,157,.50) 0%,rgba(56,163,157,0) 62%),
+    radial-gradient(700px 480px at 88% 108%,rgba(42,140,130,.38) 0%,rgba(42,140,130,0) 60%),
+    linear-gradient(168deg,#164E63 0%,#123F50 54%,#0B2A36 100%);
+  overflow:auto;-webkit-overflow-scrolling:touch}
+#mtGate::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.45}
+.mtg-card{
+  position:relative;width:100%;max-width:430px;margin:auto;text-align:center;
+  background:#fff;border-radius:24px;padding:30px 26px 20px;
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 40px 90px -34px rgba(3,20,28,.78),0 2px 0 rgba(255,255,255,.7) inset;
+  animation:mtgIn .32s cubic-bezier(.2,.8,.3,1) both}
+@keyframes mtgIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mtg-card{animation:none}}
+.mtg-card.is-shake{animation:mtgShake .38s ease}
+@keyframes mtgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.mtg-logo{
+  width:74px;height:74px;margin:0 auto 12px;border-radius:50%;background:#fff;
+  display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(22,78,99,.10),0 14px 26px -16px rgba(22,78,99,.75)}
+.mtg-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.mtg-eyebrow{margin:0 0 7px;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#2A8C82}
+.mtg-title{margin:0;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.035em;color:#164E63}
+.mtg-title-en{margin:3px 0 0;font-size:12px;font-weight:600;color:#7A8CA0;letter-spacing:.01em}
+.mtg-chip{
+  display:inline-flex;align-items:center;gap:6px;margin:14px 0 22px;
+  padding:6px 13px;border-radius:999px;border:1px solid #CFE8E3;
+  background:#EAF6F4;color:#164E63;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+.mtg-form{margin:0}
+.mtg-label{display:block;text-align:left;margin:0 0 7px;font-size:12px;font-weight:800;color:#164E63;letter-spacing:-.01em}
+.mtg-label span{margin-left:5px;font-size:11px;font-weight:600;color:#8AA0B0;letter-spacing:0}
+.mtg-field{position:relative;display:flex;align-items:center}
+.mtg-input{
+  width:100%;height:50px;padding:0 62px 0 14px;
+  border:1.5px solid #D7E3E8;border-radius:13px;background:#F7FAFB;
+  font:inherit;font-size:16px;font-weight:700;letter-spacing:.14em;color:#164E63;
+  transition:border-color .15s,background .15s,box-shadow .15s}
+.mtg-input::placeholder{font-size:13px;font-weight:600;letter-spacing:0;color:#9AAEBB}
+.mtg-input:focus{outline:none;border-color:#2A8C82;background:#fff;box-shadow:0 0 0 3px rgba(42,140,130,.16)}
+.mtg-input.is-bad{border-color:#D9534F;background:#FFF7F7;box-shadow:0 0 0 3px rgba(217,83,79,.12)}
+.mtg-eye{
+  position:absolute;right:7px;height:36px;padding:0 10px;border:0;border-radius:9px;
+  background:transparent;color:#5C7C8A;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.mtg-eye:hover{background:#EDF4F6;color:#164E63}
+.mtg-err{
+  margin:9px 0 0;text-align:left;font-size:12px;line-height:1.55;font-weight:700;color:#C0392B}
+.mtg-err .en{display:block;font-size:11px;font-weight:600;color:#CB6A5D;margin-top:2px}
+.mtg-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;height:50px;margin-top:12px;border:0;border-radius:13px;cursor:pointer;
+  background:linear-gradient(180deg,#2A8C82 0%,#1F7A71 100%);color:#fff;
+  font:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 14px 26px -16px rgba(31,122,113,.95);transition:transform .12s,filter .15s}
+.mtg-btn span{font-size:11px;font-weight:700;opacity:.82;letter-spacing:.04em}
+.mtg-btn:hover{filter:brightness(1.04)}
+.mtg-btn:active{transform:translateY(1px)}
+.mtg-btn[disabled]{opacity:.65;cursor:default}
+.mtg-note{margin:16px 0 0;font-size:11px;line-height:1.65;color:#7A8CA0}
+.mtg-note .en{display:block;margin-top:2px;font-size:10.5px;color:#93A6B5}
+.mtg-foot{margin:16px 0 0;padding-top:13px;border-top:1px solid #EDF2F4;font-size:10px;font-weight:700;letter-spacing:.02em;color:#9AADBA}
+.mtg-foot .dot{margin:0 6px;color:#C9D6DD}
+.mtg-foot .tel{white-space:nowrap}
+@media (min-width:900px){
+  .mtg-card{max-width:456px;padding:36px 34px 24px;border-radius:26px}
+  .mtg-logo{width:80px;height:80px;margin-bottom:14px}
+  .mtg-title{font-size:25px}
+  .mtg-chip{margin:16px 0 24px}
+}
+@media (max-width:380px){
+  #mtGate{padding:14px}
+  .mtg-card{padding:24px 18px 16px;border-radius:20px}
+  .mtg-title{font-size:20px}
+  .mtg-logo{width:64px;height:64px}
+}
+/* 「🔒 화면 다시 잠그기」 — 넓은 화면은 헤더(아이콘+「잠금」), 좁은 화면은 전체 메뉴 안 항목 */
+.mt-lock-btn{display:none;gap:5px;color:#164E63}
+.mt-lock-btn .mtl-t{font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+@media (min-width:760px){.mt-lock-btn{display:inline-flex}}
+</style>
+<script id="mt-gate-early">
+/* 잠금 여부는 첫 페인트 전에 정합니다 — 본문이 잠깐이라도 보이는 일이 없도록. */
+(function () {
+  var HASH = 'd4533b7422f79e230f1d30d1b6a16f3c8de7a8bcb43b8e0e35903278072b0d50';
+  var open = false;
+  try {
+    var v = JSON.parse(localStorage.getItem('mta_site_gate_v1') || 'null');
+    open = !!(v && v.ok === true && v.h === HASH);
+  } catch (e) { open = false; }
+  if (!open) document.documentElement.className += ' mt-gate-held';
+})();
+</script>
 </head>
 <body>
+<!-- ===== 🔒 사전 오픈 입장 잠금 카드 — 본문보다 먼저 그려집니다 (2026-12-15) ===== -->
+<div id="mtGate" role="dialog" aria-modal="true" aria-labelledby="mtgTitle">
+  <div class="mtg-card" id="mtgCard">
+    <div class="mtg-logo"><img src="icons/icon-192.png" alt="MEMBERS Tour · 멤버스 투어" width="74" height="74"></div>
+    <p class="mtg-eyebrow">MEMBERS TOUR · MTA</p>
+    <div class="mtg-title" id="mtgTitle">정식 오픈 준비 중</div>
+    <p class="mtg-title-en">Official launch in preparation</p>
+    <p class="mtg-chip"><span aria-hidden="true">🔒</span>관계자 전용 입장 · Authorized access only</p>
+    <form class="mtg-form" id="mtgForm" autocomplete="off" novalidate>
+      <label class="mtg-label" for="mtgCode">입장 코드 <span>Access code</span></label>
+      <div class="mtg-field">
+        <input id="mtgCode" class="mtg-input" type="password" name="mtg-code" inputmode="text"
+               autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+               maxlength="64" placeholder="입장 코드 입력 · Enter code"
+               aria-describedby="mtgErr mtgNote">
+        <button type="button" class="mtg-eye" id="mtgEye" aria-label="입장 코드 보기 · Show code">보기</button>
+      </div>
+      <p class="mtg-err" id="mtgErr" role="alert" hidden></p>
+      <button type="submit" class="mtg-btn" id="mtgBtn">입장하기<span>ENTER</span></button>
+    </form>
+    <p class="mtg-note" id="mtgNote">정식 오픈 전 미리보기 화면입니다. 입장 코드는 담당자에게 문의해 주세요.<span class="en">Preview before the official launch — ask your MEMBERS Tour contact for the access code.</span></p>
+    <p class="mtg-foot">© 2026 MAN TO MAN Korea · MEMBERS Tour<span class="dot">·</span><span class="tel">070-7547-5947</span></p>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <header class="app-header">
@@ -6373,6 +6504,10 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
       </span>
     </a>
     <div class="header-tools">
+      <!-- 🔒 화면 다시 잠그기 — 사전 오픈 게이트 (2026-12-15) -->
+      <button type="button" class="icon-btn mt-lock-btn" id="mtLockBtn" title="화면 다시 잠그기 · Lock screen" aria-label="화면 다시 잠그기 · Lock screen">
+        <span aria-hidden="true">🔒</span><span class="mtl-t">잠금</span>
+      </button>
       <!-- 🆘 one tap to the SOS sheet from any page (see travel3.js · #sos) -->
       <button type="button" class="sos-btn" id="sosBtn" data-act="t3-sos" aria-label="SOS · emergency contacts">
         <span class="sos-em" aria-hidden="true">🆘</span><span class="sos-t">SOS</span>
@@ -6735,6 +6870,10 @@ html[dir="rtl"] .wfx-c-wx, html[dir="rtl"] .wfx-c-fx { text-align: right; }
       <a class="mtmn-i" href="/terms.html" data-mtmn-go="/terms.html"><span class="ic">📄</span><span class="tx"><b>이용약관 · 여행약관 · 취소/환불</b><small>Terms · Travel terms · Refunds</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="/privacy.html" data-mtmn-go="/privacy.html"><span class="ic">🔒</span><span class="tx"><b>개인정보처리방침</b><small>Privacy policy</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="tel:+827075475947" data-mtmn-go="tel:+827075475947"><span class="ic">📞</span><span class="tx"><b>고객센터 전화</b><small>070-7547-5947</small></span><span class="go">›</span></a>
+    </div>
+    <div class="mtmn-g">
+      <h4>사전 오픈 · 보안</h4>
+      <button type="button" class="mtmn-i" data-mt-lock="1"><span class="ic">🔒</span><span class="tx"><b>화면 다시 잠그기</b><small>Lock screen · 입장 코드를 다시 묻습니다</small></span><span class="go">›</span></button>
     </div>
   </div>
 </aside>
@@ -33625,6 +33764,162 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
 
 </script>
 <!-- ===== /WFX ===== -->
+<!-- ===== 🔒 사전 오픈 입장 잠금 — 동작 (2026-12-15) =====
+     · 사용자가 넣은 코드는 이 브라우저에서 SHA-256으로 해시해 GATE_HASH와 비교만 합니다.
+     · 통과하면 localStorage('mta_site_gate_v1')에 해시 토큰을 남겨, 새로고침·화면 이동에서
+       다시 묻지 않습니다. 「🔒 화면 다시 잠그기」는 그 토큰을 지우고 즉시 다시 잠급니다.
+     · 정적 사이트의 화면 잠금입니다(서버 인증 아님). 정식 오픈 때 이 블록만 지우면 됩니다. -->
+<script id="mt-gate-js">
+(function () {
+  var GATE_HASH = 'd4533b7422f79e230f1d30d1b6a16f3c8de7a8bcb43b8e0e35903278072b0d50'; /* SHA-256('관계자 코드') */
+  var STORE = 'mta_site_gate_v1';
+  var root = document.documentElement;
+  var gate = document.getElementById('mtGate');
+  if (!gate) return;
+
+  var card = document.getElementById('mtgCard');
+  var form = document.getElementById('mtgForm');
+  var input = document.getElementById('mtgCode');
+  var btn = document.getElementById('mtgBtn');
+  var err = document.getElementById('mtgErr');
+  var eye = document.getElementById('mtgEye');
+  var busy = false;
+  var held = [];   /* [element, 잠금 전 aria-hidden 값] */
+
+  function readToken() {
+    try {
+      var v = JSON.parse(localStorage.getItem(STORE) || 'null');
+      return !!(v && v.ok === true && v.h === GATE_HASH);
+    } catch (e) { return false; }
+  }
+  function writeToken() {
+    try { localStorage.setItem(STORE, JSON.stringify({ ok: true, h: GATE_HASH, at: Date.now() })); }
+    catch (e) { /* 사생활 보호 모드 — 이번 방문에서만 열립니다 */ }
+  }
+  function clearToken() { try { localStorage.removeItem(STORE); } catch (e) {} }
+
+  function setErr(html) {
+    if (!html) { err.hidden = true; err.innerHTML = ''; input.classList.remove('is-bad'); return; }
+    err.innerHTML = html;
+    err.hidden = false;
+    input.classList.add('is-bad');
+  }
+  function shake() {
+    if (!card) return;
+    card.classList.remove('is-shake');
+    void card.offsetWidth;
+    card.classList.add('is-shake');
+    setTimeout(function () { card.classList.remove('is-shake'); }, 420);
+  }
+
+  /* 잠금: 본문은 inert(클릭·포커스 차단) + CSS로 숨김 + 스크롤 정지 */
+  function lock(focusNow) {
+    root.classList.add('mt-gate-held');
+    try {
+      var kids = document.body.children;
+      for (var i = 0; i < kids.length; i++) {
+        var el = kids[i];
+        if (el === gate || el.id === 'toast') continue;
+        if (el.hasAttribute('inert')) continue;
+        held.push([el, el.getAttribute('aria-hidden')]);
+        el.setAttribute('inert', '');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    } catch (e) { /* inert 미지원 브라우저: 오버레이가 클릭을 막습니다 */ }
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (focusNow && input) setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 80);
+  }
+  function unlock() {
+    root.classList.remove('mt-gate-held');
+    for (var i = 0; i < held.length; i++) {
+      var el = held[i][0], prev = held[i][1];
+      el.removeAttribute('inert');
+      if (prev === null) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', prev);
+    }
+    held = [];
+    if (input) { input.value = ''; input.type = 'password'; input.blur(); }
+    if (eye) { eye.textContent = '보기'; eye.setAttribute('aria-label', '입장 코드 보기 · Show code'); }
+    setErr('');
+  }
+
+  function sha256(text) {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+        var b = new Uint8Array(buf), hex = '';
+        for (var i = 0; i < b.length; i++) hex += ('0' + b[i].toString(16)).slice(-2);
+        return hex;
+      });
+    }
+    return Promise.reject(new Error('subtle-unavailable'));
+  }
+
+  function done() { busy = false; btn.disabled = false; }
+
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var raw = (input && input.value ? input.value : '').replace(/\s+/g, '');
+    if (!raw) { setErr('입장 코드를 입력해 주세요.<span class="en">Please enter the access code.</span>'); shake(); if (input) input.focus(); return; }
+    busy = true; btn.disabled = true; setErr('');
+    sha256(raw).then(function (h) {
+      if (h === GATE_HASH) return true;
+      return sha256(raw.toUpperCase()).then(function (h2) { return h2 === GATE_HASH; });
+    }).then(function (ok) {
+      if (ok) { writeToken(); unlock(); if (btn) btn.blur(); }
+      else {
+        setErr('입장 코드가 올바르지 않습니다. 다시 확인해 주세요.<span class="en">Incorrect access code. Please check and try again.</span>');
+        shake();
+        if (input) { input.select(); }
+      }
+      done();
+    }).catch(function () {
+      setErr('보안 연결(https://)에서만 코드를 확인할 수 있습니다. 주소를 확인해 주세요.<span class="en">The code can be checked over HTTPS only — please check the address.</span>');
+      done();
+    });
+  });
+
+  /* 코드 보기/가리기 */
+  if (eye) eye.addEventListener('click', function () {
+    if (!input) return;
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    eye.textContent = show ? '가리기' : '보기';
+    eye.setAttribute('aria-label', show ? '입장 코드 가리기 · Hide code' : '입장 코드 보기 · Show code');
+    input.focus();
+  });
+
+  /* 🔒 화면 다시 잠그기 — 헤더 버튼(넓은 화면) + 전체 메뉴 항목(모든 화면).
+     저장된 통과 토큰을 지우고 즉시 잠급니다. */
+  function relockNow() {
+    clearToken();
+    if (input) input.value = '';
+    setErr('');
+    var drawer = document.getElementById('mtMenuDrawer');
+    var closeBtn = document.getElementById('mtMenuClose');
+    if (drawer && closeBtn && drawer.classList.contains('on')) { try { closeBtn.click(); } catch (e) {} }
+    lock(true);
+  }
+  function bindLockBtn() {
+    var list = document.querySelectorAll('#mtLockBtn,[data-mt-lock]');
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      if (b.getAttribute('data-mt-bound') === '1') continue;
+      b.setAttribute('data-mt-bound', '1');
+      b.addEventListener('click', relockNow);
+    }
+  }
+  bindLockBtn();
+  document.addEventListener('DOMContentLoaded', bindLockBtn);
+  /* 헤더·메뉴가 다시 그려지는 화면을 대비해 가끔 한 번 더 확인 */
+  setTimeout(bindLockBtn, 1200);
+  setTimeout(bindLockBtn, 3000);
+
+  /* 이 자리(본문 끝)에서 잠금 상태를 확정합니다 — 헤드의 조기 판정과 같은 결과입니다. */
+  if (readToken()) root.classList.remove('mt-gate-held');
+  else lock(true);
+})();
+</script>
+
 <div data-mt-origin="MTA-ORIGIN-20261209-62B21139" hidden aria-hidden="true"></div>
 </body>
 </html>
