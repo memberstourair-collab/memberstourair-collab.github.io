@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v18c';  /* 2026-12-14 v18c — 관광사업자(국내외여행업) 등록번호 제2019-000075호 반영 (푸터·약관·개인정보·저작권·크레딧·쥬얼리) */
+var CACHE = 'mta-pwa-v19';  /* 2026-12-14 v19 — 무이산 전세기 특가(MTA-OB-WYS4) 상품·사진·13개 국어 문구 추가 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {

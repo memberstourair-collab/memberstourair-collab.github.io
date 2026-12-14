@@ -23,3 +23,13 @@ CC BY / CC BY-SA 사진이며, 두 사이트 `/credits.html`(푸터 「사진 �
 | `china/cn02-c.webp` | White Deer Grotto Academy in Jiujiang, Jiangxi province.jpg | Pauloleong2002 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:White_Deer_Grotto_Academy_in_Jiujiang,_Jiangxi_province.jpg |
 | `china/cn03-a.webp` | 1 jujing dashan wuyuan aerial 2025.jpg | Chensiyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1_jujing_dashan_wuyuan_aerial_2025.jpg |
 | `china/cn03-b.webp` | 景德镇市昌江东岸.JPG | JHH755 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E6%99%AF%E5%BE%B7%E9%95%87%E5%B8%82%E6%98%8C%E6%B1%9F%E4%B8%9C%E5%B2%B8.JPG |
+
+## 무이산 전세기 (2026-12-14 추가)
+
+`wys01-*` 4장은 산동항공 무이산 직항 전세기 상품 자료(지상사 제공 홍보물·소개 영상)에서 잘라 만든 자사 상품 사진입니다.
+외부 라이선스가 없어 `/credits.html` 사진 출처 표기 대상이 아닙니다.
+
+- `wys01-a` 무이산 구곡계 계곡과 봉우리(항공뷰) — WYS4 상품 대표
+- `wys01-b` 영산(링산) 8.5km 공중 원형 데크와 봉우리 — 상세 갤러리
+- `wys01-c` 상요 지게노가(地溪老街) 수향 풍경 — 상세 갤러리
+- `wys01-d` 무이산 구곡계 대나무 뗏목 — 상세 갤러리
