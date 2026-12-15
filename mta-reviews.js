@@ -138,10 +138,14 @@
 
   function load() {
     var c = lsGet(K.cache, null);
+    var offAt = 0;
+    try { offAt = Number(localStorage.getItem('mta_rev_off_at_v1') || 0) || 0; } catch (e) { offAt = 0; }
+    var skipFetch = offAt && (Date.now() - offAt) < 300000;
     if (c && c.rows) { S.rows = index(c.rows); S.at = Number(c.at) || 0; }
     S.pending = lsGet(K.pend, []) || [];
     S.mine = lsGet(K.mine, []) || [];
     S.pending.forEach(function (p) { if (!p.pending) p.pending = true; });
+    if (skipFetch) { paint(); return Promise.resolve(false); }
     return fetch(SB.url + '/rest/v1/product_reviews?select=id,product_code,site,rating,title,body,author_name,travel_period,receipt_tail,created_at,lang&hidden=eq.false&order=created_at.desc&limit=300', {
       headers: { 'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key }, cache: 'no-store'
     }).then(function (res) {
@@ -157,6 +161,7 @@
       paintSoon(600);
     }).catch(function () {
       S.live = false;
+      try { localStorage.setItem('mta_rev_off_at_v1', String(Date.now())); } catch (e) { /* ignore */ }
       paint();
     });
   }
@@ -213,6 +218,7 @@
     if (!title && !body) return Promise.resolve(false);
     return post(row).then(function () {
       S.live = true;
+      try { localStorage.removeItem('mta_rev_off_at_v1'); } catch (e) { /* ignore */ }
       S.rows[code] = (S.rows[code] || []).concat([row]);
       S.mine = S.mine.concat([{ code: code, at: row.created_at, body: body }]);
       lsSet(K.mine, S.mine.slice(-50));
@@ -363,7 +369,8 @@
       var el = document.createElement('span');
       el.setAttribute('data-mta-rev-chip', '1');
       el.className = 'mtaR-chip';
-      el.innerHTML = '★ <b>' + st.avg.toFixed(1) + '</b> (' + st.n + ')</span>';
+      el.style.cssText = 'align-self:flex-start;width:auto;margin:6px 0 0';
+      el.innerHTML = '★ <b>' + st.avg.toFixed(1) + '</b> (' + st.n + ')';
       var rg = bd.querySelector('.rg');
       if (rg && rg.nextSibling) bd.insertBefore(el, rg.nextSibling);
       else bd.insertBefore(el, bd.firstChild);
@@ -425,9 +432,17 @@
       var el = document.createElement('span');
       el.setAttribute('data-mta-rev-chip', '1');
       el.className = 'mtaR-chip';
-      el.style.margin = '4px 0 0';
-      el.innerHTML = '★ <b>' + st.avg.toFixed(1) + '</b> (' + st.n + ')</span>';
-      body.insertBefore(el, body.firstChild);
+      el.style.cssText = 'align-self:flex-start;margin:3px 0 0;width:auto';
+      el.innerHTML = '★ <b>' + st.avg.toFixed(1) + '</b> (' + st.n + ')';
+      /* 카드에 이미 예시 별점이 있으면 그 자리를 실제 후기 별점으로 바꿔 하나만 보이게 */
+      var rating = body.querySelector('.rating');
+      if (rating && rating.parentNode) {
+        rating.setAttribute('data-mta-real', '1');
+        rating.style.display = 'none';
+        rating.parentNode.insertBefore(el, rating);
+      } else {
+        body.insertBefore(el, body.firstChild);
+      }
     });
   }
 

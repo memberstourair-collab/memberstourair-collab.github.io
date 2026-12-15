@@ -737,6 +737,16 @@
     return '<button type="button" class="erp-mchip sb" data-erp="sb"><span class="dot' + (live ? '' : ' wait') + '"></span>' + esc(txt) + '</button>';
   }
 
+  /* 🔗 판매사(AGT-) 코드 — 이 기기로 들어온 예약에 자동으로 붙는 코드 (2026-12-16) */
+  function agentChip() {
+    var code = '';
+    try {
+      var v = JSON.parse(localStorage.getItem('mta_agent_v1') || 'null');
+      if (v && /^AGT-[A-Z0-9]{4,10}$/.test(String(v.code || ''))) code = String(v.code);
+    } catch (e) { code = ''; }
+    if (!code) return '';
+    return '<span class="erp-mchip" title="이 기기로 들어온 예약·문의에 자동으로 붙습니다">🔗 판매사 <b>' + esc(code) + '</b></span>';
+  }
   function hero() {
     return '<div class="erp-hero"><div class="container">' +
       '<span class="erp-eyebrow"><i></i>' + esc(t('erp.eyebrow')) + '</span>' +
@@ -746,6 +756,7 @@
         sbChip() +
         '<span class="erp-mchip">🧪 ' + esc(t('erp.demo')) + '</span>' +
         '<span class="erp-mchip">📅 <b>' + esc(fdate(todayStr())) + '</b></span>' +
+        agentChip() +
       '</div></div></div>';
   }
 

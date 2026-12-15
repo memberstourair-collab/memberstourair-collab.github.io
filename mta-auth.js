@@ -428,7 +428,7 @@
     '#mtaABar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147481900;background:#0B2239;color:#fff;border-radius:999px;padding:9px 15px;font-size:11.5px;font-weight:700;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 26px rgba(8,26,40,.3);display:none}' +
     '#mtaABar.on{display:block}' +
     '#mtaABar b{color:#7FE3DB}' +
-    '@media(max-width:430px){#mtaAModal .mtaA-card{padding:16px 14px 14px;border-radius:18px}}';
+    '@media(max-width:430px){#mtaAModal .mtaA-card{padding:16px 14px 14px;border-radius:18px}#mtaLoginBtn .ab-txt{display:none}#mtaLoginBtn{min-width:0;width:30px;height:30px;padding:0;justify-content:center;border-radius:50%}.top-actions>.ghost[data-act=mybookings]{display:none}#mtaLoginBtn .ab-ico{font-size:15px}}';
 
   function css() {
     if (document.getElementById('mtaAuthCss')) return;
