@@ -167,3 +167,11 @@
 html[dir="rtl"] .pp-tip ul,html[dir="rtl"] .pp-sheet ul{padding-left:0;padding-right:17px}
 html[dir="rtl"] .pp-spot{text-align:right}
 @media print{.pp-mod{display:none}}
+
+/* 2026-12-16 — 좁은 화면(390px)에서 나라 칩·스팟 레일이 문서 폭을 밀어내지 않도록.
+   일본어(?lang=ja)에서 문서 폭이 510px 로 벌어지던 넘침을 여기서 한 번 더 막습니다. */
+.pp-wrap{max-width:100%}
+.pp-chips,.pp-rail{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pp-chips>*,.pp-rail>*{min-width:0;max-width:100%}
+.pp-spot{max-width:100%}
+.pp-sec,.pp-tip,.pp-grid{max-width:100%;min-width:0}

@@ -54,3 +54,22 @@ CC BY / CC BY-SA 사진이며, 두 사이트 `/credits.html`(푸터 「사진 �
 | `china/yz01-d.webp` | Ge Yuan 个园 (5811435027).jpg | Caitriana Nicholson | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Ge_Yuan_%E4%B8%AA%E5%9B%AD_(5811435027).jpg |
 | `china/yz01-e.webp` | 何园煦春堂2019.jpg | ScareCriterion12 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E4%BD%95%E5%9B%AD%E7%85%A6%E6%98%A5%E5%A0%822019.jpg |
 | `china/yz01-f.webp` | 扬州东关街 - Dongguan Street of Yangzhou - 2015.04 - panoramio.jpg | rheins | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:%E6%89%AC%E5%B7%9E%E4%B8%9C%E5%85%B3%E8%A1%97_-_Dongguan_Street_of_Yangzhou_-_2015.04_-_panoramio.jpg |
+
+## 광저우 2종 (2026-12-16 추가)
+
+`can01-*` 6장은 ['대한항공] 광저우 핵심 2박 3일'(MTA-OB-CAN3), `can02-*` 5장은
+'[대한항공] 광저우 명품 3박 4일'(MTA-OB-CAN4)에 씁니다. 모두 Wikimedia Commons에서
+내려받아 1200px WebP(품질 78)로 줄였고, 두 사이트 `/credits.html`(푸터 「사진 출처」)에
+원본 제목·저작자·라이선스·링크를 표기했습니다.
+
+- `can01-a` 광저우타워 야경과 주강(대표) — CAN3 상품 대표
+- `can01-b` 사면도 조계지 거리 — CAN3·CAN4 상세 갤러리
+- `can01-c` 진가사(진씨서원) 정면 — CAN3 상세 갤러리
+- `can01-d` 영경방 옛 거리 — CAN3 상세 갤러리
+- `can01-e` 베이징루 보행가 — CAN3 상세 갤러리
+- `can01-f` 주강 야유 유람선 — CAN3 상세 갤러리
+- `can02-a` 화성광장에서 본 광저우타워(대표) — CAN4 상품 대표
+- `can02-b` 광저우 딤섬 상차림 — CAN4 상세 갤러리
+- `can02-c` 백운산에서 내려다본 광저우 시내 — CAN4 상세 갤러리
+- `can02-d` 영남인상원 입구 — CAN4 상세 갤러리
+- `can02-e` 톈허 스카이라인 — CAN4 상세 갤러리

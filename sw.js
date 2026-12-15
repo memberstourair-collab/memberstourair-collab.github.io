@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v31';  /* 2026-12-16 v31 — 회원가입·소셜 로그인 · 상품 후기/별점 · 판매사 전용 칸·커미션 */
+var CACHE = 'mta-pwa-v32';  /* 2026-12-16 v32 — 대한항공 광저우 2박3일·3박4일 상품 · 일본어 가로 넘침 수정 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './pass.css', './pass.js', './pass-data.js', './mta-auth.js', './mta-reviews.js', './mta-seller.js'];
 
