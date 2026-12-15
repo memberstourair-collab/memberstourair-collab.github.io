@@ -657,11 +657,8 @@
 
   function openTile(k) {
     var b = TILE_B[k];
-    var links = {
-      ai: SITE === 'mm' ? '/talk.html' : '#talk',
-      dlv: SITE === 'mm' ? '/talk.html' : '#delivery',
-      tm: '', lens: '', esim: '', tax: '', ktx: '', sos: ''
-    };
+    /* Mtalk 는 두 사이트 모두 /talk.html 로 열립니다 */
+    var links = { ai: '/talk.html', dlv: '/talk.html', tm: '', lens: '', esim: '', tax: '', ktx: '', sos: '' };
     S.open = {
       emo: { ai: '🗣', lens: '📷', esim: '📶', tm: '🚌', dlv: '🛵', tax: '🧾', ktx: '🚄', sos: '☎️' }[k] || '✦',
       title: TL(TILE_L[k]),
