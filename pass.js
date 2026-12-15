@@ -101,7 +101,8 @@
       { ph: 'images/dom-busan.webp', n: { ko: '부산', en: 'Busan' }, tag: { ko: '해변 · KTX 2시간 40분', en: 'Beaches · 2 h 40 by KTX' } },
       { ph: '', n: { ko: '성수동', en: 'Seongsu-dong' }, tag: { ko: '공장을 고친 카페 거리', en: 'Cafés in old shoe factories' } },
       { ph: '', n: { ko: '북촌한옥마을', en: 'Bukchon Hanok Village' }, tag: { ko: '600년 한옥 골목', en: '600-year-old hanok alleys' } },
-      { ph: '', n: { ko: '명동', en: 'Myeongdong' }, tag: { ko: '쇼핑 · 즉시 세금환급', en: 'Shopping · instant tax refund' } }
+      { ph: '', n: { ko: '명동', en: 'Myeongdong' }, tag: { ko: '쇼핑 · 즉시 세금환급', en: 'Shopping · instant tax refund' } },
+      { ph: '', n: { ko: '홍대', en: 'Hongdae' }, tag: { ko: '공연 · 야시장 · 심야 카페', en: 'Busking, night market, late cafés' } }
     ],
     zh: [
       { ph: '', n: { ko: '명동', en: 'Myeongdong' }, tag: { ko: '면세점 · 화장품 · 환전', en: 'Duty free · beauty · money change' } },
