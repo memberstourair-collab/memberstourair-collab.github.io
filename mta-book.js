@@ -542,6 +542,7 @@
   }
   function open() {
     load();
+    cacheCatalog();
     var w = document.getElementById('mbkWrap');
     if (!w) return;
     if (S.view === 'done') S.view = 'cart';
@@ -738,11 +739,29 @@
     return html;
   }
 
+  /* --------------------------------------------- 상품 목록 캐시 (Mtalk AI 용)
+     talk.html 의 지니 AI 가 「우리 상품」을 알고 답하도록, 상품 목록 한 줄씩을
+     localStorage 에 남깁니다 (다른 페이지에서 읽습니다). */
+  var CATK = 'mta_cat_v1';
+  function cacheCatalog() {
+    try {
+      var list = (typeof window.MTA_BOOK_CATALOG === 'function') ? window.MTA_BOOK_CATALOG() : [];
+      if (!list || !list.length) return;
+      var rows = list.slice(0, 80).map(function (p) {
+        var pr = Number(p.price) > 0 ? money(p.price) + '원~' : '가격 미정';
+        return (p.code || p.id) + ' | ' + p.title + ' | ' + (p.region || '') + ' | ' + (p.sub || '') + ' | ' + pr;
+      });
+      lsSet(CATK, rows.join('\n'));
+    } catch (e) { /* ignore */ }
+  }
+
   /* ------------------------------------------------------------------ init */
   function init() {
     load();
     mount();
     hookDoc();
+    cacheCatalog();
+    setTimeout(cacheCatalog, 1200);
     var l = document.getElementById('mbkLang');
     if (l) l.value = LANG;
   }

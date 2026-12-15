@@ -1149,12 +1149,18 @@
     });
     if (!hist.length) hist = [{ role: 'user', content: '(고객이 방에 들어왔습니다)' }];
     var scope = 'Mtalk(엠톡) 고객 상담 창구입니다. 고객의 질문에 고객이 쓴 언어로 짧고 친절하게 답하세요. ' +
-      '예약·일정·요금·취소는 담당자 확인이 필요하다고 안내하고, 확인되지 않은 가격이나 확정 내용을 지어내지 마세요. ' +
-      '예약 내역이 카드로 전달되어 있으면 접수번호와 항목을 요약해 확인해 주세요. ' +
+      '고객이 지역·테마·기간으로 추천을 물으면 catalogSummary 의 [상품 목록]에서 실제 상품 2~3개를 골라 ' +
+      '상품명 · 기간 · 가격(미정이면 「상담 후 안내」)을 짧게 정리해 안내하세요. ' +
+      '예약 카드가 이미 전달되어 있으면 접수번호만 한 줄로 확인하고, 같은 내용을 길게 반복하지 마세요. ' +
+      '확인되지 않은 가격이나 확정 내용을 지어내지 마세요. ' +
       '마지막에 담당자에게도 바로 전달해 두었다는 말과 070-7547-5947, 긴급 SOS 010-6321-5945 를 안내하세요.';
-    var summary = (S.room.title || '') + '\n' + list.slice(-4).map(function (m) {
-      return String(m.body || '').slice(0, 160);
-    }).join('\n');
+    var cat = '';
+    try { cat = JSON.parse(localStorage.getItem('mta_cat_v1') || '""') || ''; } catch (e) { cat = ''; }
+    var summary = '[방] ' + (S.room.title || '') +
+      (cat ? '\n[상품 목록]\n' + String(cat).slice(0, 3200) : '') +
+      '\n[최근 메시지]\n' + list.slice(-4).map(function (m) {
+        return (m.sender_name || '') + ': ' + String(m.body || '').slice(0, 160);
+      }).join('\n');
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
     var opt = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
