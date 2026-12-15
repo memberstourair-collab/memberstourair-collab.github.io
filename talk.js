@@ -163,6 +163,15 @@
     'unblocked': ['차단을 해제했습니다', 'Unblocked', '已解除屏蔽', 'ブロックを解除しました', 'Разблокировано', 'Desbloqueado', 'Đã bỏ chặn', 'เลิกบล็อกแล้ว', 'Blokir dibuka', '已解除封鎖', 'Débloqué', 'أُلغي الحظر', 'ब्लॉक हट गया'],
     'blockedMsg': ['차단한 사용자의 메시지', 'Message from a blocked user', '已屏蔽用户的消息', 'ブロックした相手のメッセージ', 'Сообщение заблокированного', 'Mensaje de un usuario bloqueado', 'Tin nhắn của người bị chặn', 'ข้อความจากผู้ใช้ที่ถูกบล็อก', 'Pesan dari pengguna yang diblokir', '已封鎖使用者的訊息', 'Message d’un utilisateur bloqué', 'رسالة من مستخدم محظور', 'ब्लॉक किए गए उपयोगकर्ता का संदेश']
   };
+  /* 2026-12-16 — Mtalk 지니 AI 자동 응대 */
+  Object.assign(D, {
+    'role.ai': ['지니 AI', 'Genie AI', '지니 AI', 'ジニAI', 'Джини AI', 'Genie AI', 'Genie AI', 'Genie AI', 'Genie AI', '지니 AI', 'Genie AI', 'جيني AI', 'जिनी AI'],
+    'aiOn': ['지니 AI 자동 응대 켜짐', 'Genie AI auto-reply on', '지니 AI 自动回复已开启', 'ジニAI自動応答オン', 'Автоответ Джини AI включён', 'Respuesta automática de Genie AI activada', 'Genie AI tự động trả lời: bật', 'Genie AI ตอบอัตโนมัติ: เปิด', 'Balasan otomatis Genie AI aktif', '지니 AI 自動回覆已開啟', 'Réponse auto de Genie AI activée', 'رد جيني AI التلقائي مفعّل', 'जिनी AI स्वतः उत्तर चालू'],
+    'aiOff': ['지니 AI 자동 응대 꺼짐', 'Genie AI auto-reply off', '지니 AI 自动回复已关闭', 'ジニAI自動応答オフ', 'Автоответ Джини AI выключен', 'Respuesta automática desactivada', 'Genie AI tự động trả lời: tắt', 'Genie AI ตอบอัตโนมัติ: ปิด', 'Balasan otomatis nonaktif', '지니 AI 自動回覆已關閉', 'Réponse auto désactivée', 'رد جيني AI التلقائي معطّل', 'जिनी AI स्वतः उत्तर बंद'],
+    'aiAsk': ['🤖 지니 AI에게 묻기', '🤖 Ask Genie AI', '🤖 问지니 AI', '🤖 ジニAIに聞く', '🤖 Спросить Джини AI', '🤖 Preguntar a Genie AI', '🤖 Hỏi Genie AI', '🤖 ถาม Genie AI', '🤖 Tanya Genie AI', '🤖 問지니 AI', '🤖 Demander à Genie AI', '🤖 اسأل جيني AI', '🤖 जिनी AI से पूछें'],
+    'aiTyping': ['지니 AI가 답변을 준비하고 있어요…', 'Genie AI is preparing a reply…', '지니 AI 正在准备回复…', 'ジニAIが返信を準備中…', 'Джини AI готовит ответ…', 'Genie AI está preparando la respuesta…', 'Genie AI đang soạn trả lời…', 'Genie AI กำลังเตรียมคำตอบ…', 'Genie AI menyiapkan balasan…', '지니 AI 正在準備回覆…', 'Genie AI prépare une réponse…', 'جيني AI يحضّر الرد…', 'जिनी AI उत्तर तैयार कर रहा है…'],
+    'aiContact': ['담당자에게도 바로 전달해 두었습니다. 급하시면 070-7547-5947 · 긴급 SOS 010-6321-5945로 연락 주세요.', 'Your message has also reached our team. If it is urgent, call 070-7547-5947 · emergency SOS 010-6321-5945.', '已同步转达给负责人。若紧急，请拨打 070-7547-5947 · 紧急 SOS 010-6321-5945。', '担当者にもすぐ共有しました。お急ぎなら 070-7547-5947 · 緊急SOS 010-6321-5945 へ。', 'Сообщение передано менеджеру. Срочно: 070-7547-5947 · SOS 010-6321-5945.', 'También se ha enviado a nuestro equipo. Si es urgente, llama al 070-7547-5947 · SOS 010-6321-5945.', 'Đã chuyển cho phụ trách. Nếu gấp, gọi 070-7547-5947 · SOS 010-6321-5945.', 'ส่งต่อให้เจ้าหน้าที่แล้ว หากเร่งด่วนโทร 070-7547-5947 · SOS 010-6321-5945', 'Sudah diteruskan ke tim. Jika mendesak, hubungi 070-7547-5947 · SOS 010-6321-5945.', '已同步轉達給負責人。若緊急，請撥 070-7547-5947 · 緊急 SOS 010-6321-5945。', 'Transmis à notre équipe. Si urgent : 070-7547-5947 · SOS 010-6321-5945.', 'أُرسلت رسالتك إلى فريقنا. للعاجل: 070-7547-5947 · SOS 010-6321-5945.', 'आपका संदेश टीम तक भी पहुँच गया। ज़रूरी हो तो 070-7547-5947 · SOS 010-6321-5945 पर कॉल करें।']
+  });
   function t(k) {
     var a = D[k];
     if (!a) return k;
@@ -186,7 +195,7 @@
     home: 'https://memberstourkorea.com/', homeLabel: '멤버스투어',
     tagKey: 'tag.mt', heroKey: 'hero.mt.title', heroSubKey: 'hero.mt.sub',
     feat: [['🔑', 'feat.code'], ['🌐', 'feat.tr'], ['🛡️', 'feat.safe']],
-    types: ['partner', 'land', 'relay', 'notice'],
+    types: ['partner', 'land', 'relay', 'notice', 'oneone'],
     roles: ['partner', 'land', 'host', 'staff'],
     defRole: 'partner', codePrefix: 'MT',
     quick: [['🗓', 'a.itin', 'itin'], ['🧾', 'a.quote', 'quote'], ['🏷', 'a.product', 'product']],
@@ -580,7 +589,8 @@
       var at = m.attachment_json;
       if (typeof at === 'string') { try { at = JSON.parse(at); } catch (e) { at = null; } }
       var foreign = m.sender_lang && m.sender_lang !== S.lang;
-      html += '<div class="tk-m' + (mine ? ' mine' : '') + '" data-id="' + esc(m.id) + '">' +
+      var isAi = String(m.sender_role) === 'ai';
+      html += '<div class="tk-m' + (mine ? ' mine' : '') + (isAi ? ' ai' : '') + '" data-id="' + esc(m.id) + '">' +
         (mine ? '' : '<span class="mav" style="background:' + pal(m.sender_name) + '">' + esc(initial(m.sender_name)) + '</span>') +
         '<div class="body">' +
         (mine ? '' : '<div class="who"><b>' + esc(m.sender_name || '·') + '</b>' +
@@ -594,6 +604,11 @@
         (mine ? '' : '<button type="button" class="safebtn" data-name="' + esc(m.sender_name || '') + '" data-role="' + esc(m.sender_role || '') + '" aria-label="' + esc(t('report')) + '" title="' + esc(t('report')) + '">⚠️</button>') +
         '</div></div></div>';
     });
+    if (AI.typing && S.room) {
+      html += '<div class="tk-m ai tk-ai-typing"><span class="mav" style="background:#0FA3A0">🤖</span>' +
+        '<div class="body"><div class="who"><b>지니 AI</b><span class="role">AI</span></div>' +
+        '<div class="tk-bubble ai-dots"><i></i><i></i><i></i></div></div></div>';
+    }
     box.innerHTML = html;
     box.scrollTop = box.scrollHeight;
     $$('.trbtn', box).forEach(function (b) {
@@ -915,7 +930,7 @@
     renderRooms();
     S.msgs = [];
     renderMsgs();
-    loadMessages(r).then(function () { renderMsgs(); renderChatHead(); });
+    loadMessages(r).then(function () { renderMsgs(); renderChatHead(); aiSchedule(700); });
   }
 
   function closeRoom() {
@@ -1044,6 +1059,7 @@
           if (m) { m.id = saved.id; m.created_at = saved.created_at || m.created_at; }
           saveLocalMsgs(S.room.room_code, S.msgs.filter(function (x) { return String(x.id).indexOf('tmp-') !== 0; }));
         }
+        aiSchedule(900);
       }).catch(function () {
         toast(t('local'));
         var all = localMsgs(S.room.room_code); all.push(row); saveLocalMsgs(S.room.room_code, all);
@@ -1051,6 +1067,131 @@
     } else {
       var all = localMsgs(S.room.room_code); all.push(row); saveLocalMsgs(S.room.room_code, all);
     }
+  }
+
+  /* ------------------------------------------------------- 지니 AI 자동 응대
+     2026-12-16 — 담당자가 아직 답하지 않은 고객 메시지에 지니 AI가 먼저 답합니다.
+     · 답변은 talk_messages(sender_role='ai')에 실제로 남아 다른 기기·담당자 화면에도 보입니다.
+     · 담당자(host·staff·partner·land)가 답한 뒤에는 끼어들지 않습니다.
+     · 고객이 🤖 버튼을 누르면 그때는 항상 답합니다.
+     · 모든 답변 끝에 대표번호·긴급 SOS 안내를 붙입니다. */
+  var AIK = 'mta_talk_ai_' + SITE + '_v1';
+  var AID = 'mta_talk_aidone_' + SITE + '_v1';
+  var AI = { on: true, busy: false, typing: false, done: {}, timer: null };
+
+  function aiLoad() {
+    AI.on = lsGet(AIK, true) !== false;
+    var d = lsGet(AID, {});
+    AI.done = (d && typeof d === 'object') ? d : {};
+  }
+  function aiPaint() {
+    var b = $('#aiBtn');
+    if (b) {
+      b.classList.toggle('on', !!AI.on);
+      b.setAttribute('aria-pressed', AI.on ? 'true' : 'false');
+      b.setAttribute('title', t(AI.on ? 'aiOn' : 'aiOff'));
+    }
+  }
+  function aiAllowRoles() { return ['host', 'staff', 'admin', 'partner', 'land', 'guide', 'manager']; }
+  function aiSorted() {
+    return S.msgs.slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+  }
+  function aiShouldReply(force) {
+    if (!S.db || !S.room) return false;
+    if (String(S.room.id).indexOf('local-') === 0 || String(S.room.id).indexOf('seed-') === 0) return false;
+    if (!AI.on && !force) return false;
+    var list = aiSorted();
+    if (!list.length) return false;
+    var last = list[list.length - 1];
+    if (String(last.sender_role) === 'ai') return false;
+    if (AI.done[String(last.id)]) return false;
+    var guestIdx = -1, i, j;
+    for (i = list.length - 1; i >= 0; i--) { if (String(list[i].sender_role) === 'guest') { guestIdx = i; break; } }
+    if (guestIdx < 0 && !force) return false;
+    for (j = guestIdx + 1; j < list.length; j++) {
+      var r = String(list[j].sender_role || '');
+      if (r === 'ai') return false;                       /* 이미 답했다 */
+      if (aiAllowRoles().indexOf(r) >= 0) return false;    /* 담당자가 답했다 */
+    }
+    return true;
+  }
+  function aiLocalReply() {
+    var L = S.lang;
+    var body = {
+      ko: '문의 주신 내용 확인했습니다. 담당자가 확인해서 바로 안내드리겠습니다.',
+      en: 'Thanks for your message — our team will check and get back to you shortly.',
+      zh: '已收到您的咨询，负责人确认后会马上回复您。',
+      'zh-TW': '已收到您的詢問，負責人確認後會馬上回覆您。',
+      ja: 'お問い合わせありがとうございます。担当が確認してすぐにご案内します。',
+      ru: 'Спасибо за сообщение — менеджер проверит и ответит в ближайшее время.',
+      es: 'Gracias por escribirnos; nuestro equipo lo revisará y le responderá en breve.',
+      vi: 'Cảm ơn bạn đã nhắn. Bộ phận phụ trách sẽ kiểm tra và phản hồi ngay.',
+      th: 'ขอบคุณสำหรับข้อความ เจ้าหน้าที่จะตรวจสอบและตอบกลับโดยเร็ว',
+      id: 'Terima kasih atas pesannya. Tim kami akan mengecek dan segera membalas.',
+      fr: 'Merci pour votre message ; notre équipe vérifie et vous répond très vite.',
+      ar: 'شكراً لرسالتك، سيتحقق فريقنا من الأمر ويرد عليك قريباً.',
+      hi: 'संदेश के लिए धन्यवाद। हमारी टीम जाँच करके जल्द उत्तर देगी।'
+    };
+    return body[L] || body.en;
+  }
+  function aiReply(force) {
+    if (AI.busy || !aiShouldReply(force)) return;
+    var room = S.room;
+    var list = aiSorted();
+    var last = list[list.length - 1];
+    if (!room || !last) return;
+    AI.busy = true; AI.typing = true; renderMsgs();
+    var hist = list.slice(-8).map(function (m) {
+      return {
+        role: String(m.sender_role) === 'ai' ? 'assistant' : 'user',
+        content: (m.sender_name ? m.sender_name + ': ' : '') + String(m.body || '').slice(0, 700)
+      };
+    });
+    if (!hist.length) hist = [{ role: 'user', content: '(고객이 방에 들어왔습니다)' }];
+    var scope = 'Mtalk(엠톡) 고객 상담 창구입니다. 고객의 질문에 고객이 쓴 언어로 짧고 친절하게 답하세요. ' +
+      '예약·일정·요금·취소는 담당자 확인이 필요하다고 안내하고, 확인되지 않은 가격이나 확정 내용을 지어내지 마세요. ' +
+      '예약 내역이 카드로 전달되어 있으면 접수번호와 항목을 요약해 확인해 주세요. ' +
+      '마지막에 담당자에게도 바로 전달해 두었다는 말과 070-7547-5947, 긴급 SOS 010-6321-5945 를 안내하세요.';
+    var summary = (S.room.title || '') + '\n' + list.slice(-4).map(function (m) {
+      return String(m.body || '').slice(0, 160);
+    }).join('\n');
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+    var opt = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+      messages: hist, lang: S.lang, site: IS_MM ? 'MAN TO MAN' : 'MEMBERS Tour',
+      scope: scope, catalogSummary: summary
+    }) };
+    if (ctrl) opt.signal = ctrl.signal;
+    fetch(WORKER + '/api/chat', opt)
+      .then(function (r) { if (timer) clearTimeout(timer); return r.json(); })
+      .then(function (d) {
+        var text = (d && (d.reply || d.text)) || '';
+        if (!String(text).trim()) throw new Error('empty');
+        return String(text).trim();
+      })
+      .catch(function () { if (timer) clearTimeout(timer); return aiLocalReply(); })
+      .then(function (text) {
+        if (!/070-7547-5947/.test(text)) text = text + '\n\n' + t('aiContact');
+        AI.done[String(last.id)] = Date.now();
+        try {
+          var keys = Object.keys(AI.done);
+          if (keys.length > 200) { var cut = {}; keys.slice(-120).forEach(function (k) { cut[k] = 1; }); AI.done = cut; }
+          lsSet(AID, AI.done);
+        } catch (e) { /* ignore */ }
+        return sbReq('POST', 'talk_messages', {
+          room_id: room.id, sender_name: '지니 AI', sender_role: 'ai', sender_lang: 'ko',
+          body: text, body_translated: null, attachment_json: null
+        }).then(function (rows) {
+          var saved = Array.isArray(rows) && rows[0] ? rows[0] : null;
+          if (saved && S.room && S.room.room_code === room.room_code && !findMsg(saved.id)) S.msgs.push(saved);
+        });
+      })
+      .catch(function () { /* 네트워크 실패 — 화면은 그대로 */ })
+      .then(function () { AI.busy = false; AI.typing = false; if (S.room === room) renderMsgs(); });
+  }
+  function aiSchedule(ms) {
+    if (AI.timer) clearTimeout(AI.timer);
+    AI.timer = setTimeout(function () { AI.timer = null; aiReply(false); }, ms || 1100);
   }
 
   /* --------------------------------------------------------------- realtime */
@@ -1138,6 +1279,7 @@
           if (tmp) { tmp.id = rec.id; tmp.created_at = rec.created_at; } else S.msgs.push(rec);
         } else S.msgs.push(rec);
         renderMsgs();
+        if (String(rec.sender_role) === 'guest' && !mineEcho) aiSchedule(1200);
       }
     } else if (room) {
       room.unread = (room.unread || 0) + 1;
@@ -1215,8 +1357,9 @@
 
   function meDefaults() {
     var m = S.me || {};
+    var book = lsGet('mta_mybook_who_v1', null) || {};
     return {
-      name: m.name || '',
+      name: m.name || (book && book.name) || '',
       role: m.role || CFG.defRole,
       lang: m.lang || S.lang
     };
@@ -1377,6 +1520,14 @@
 
   /* ---------------------------------------------------------------- events */
   function bind() {
+    var ab = $('#aiBtn');
+    if (ab) ab.addEventListener('click', function () {
+      AI.on = !AI.on; lsSet(AIK, AI.on); aiPaint();
+      toast(t(AI.on ? 'aiOn' : 'aiOff'));
+      if (AI.on) aiSchedule(300);
+    });
+    var aq = document.getElementById('aiAskBtn');
+    if (aq) aq.addEventListener('click', function () { aiReply(true); });
     $('#newRoomBtn').addEventListener('click', openNewRoom);
     $('#joinBtn').addEventListener('click', function () { openJoin(''); });
     $('#inviteBtn').addEventListener('click', function () { if (S.room) showInvite(S.room); else openNewRoom(); });
@@ -1488,10 +1639,12 @@
     }).join('');
     S.me = lsGet(K.me, null);
     S.autoTr = lsGet(K.auto, true) !== false;
+    aiLoad();
     bind();
     setLang(S.lang, true);
     setMode('connecting');
     renderRooms();
+    aiPaint();
 
     probe().then(function (db) {
       flushReports();
@@ -1503,7 +1656,16 @@
         if (lr) { var rr = roomByCode(lr); if (rr) openRoom(rr); }
       }
       var deep = qsv('room');
-      if (deep) setTimeout(function () { openJoin(deep); }, 260);
+      if (deep) setTimeout(function () {
+        var code = String(deep || '').toUpperCase();
+        var hit = roomByCode(code);
+        if (S.me && S.me.name && hit) { openRoom(hit); return; }
+        if (S.me && S.me.name) {
+          joinRoom(code, S.me, function (ok) { if (!ok) openJoin(deep); });
+          return;
+        }
+        openJoin(deep);
+      }, 260);
     });
 
     /* 폴백: 4초 안에 DB 응답이 없으면 로컬로 시작 */
@@ -1516,7 +1678,8 @@
     }, 4000);
   }
 
-  window.TALK = { v: V, t: t, state: S, openRoom: openRoom, openJoin: openJoin, openSafety: openSafety };
+  window.TALK = { v: V, t: t, state: S, openRoom: openRoom, openJoin: openJoin, openSafety: openSafety,
+    aiReply: aiReply, aiOn: function () { return AI.on; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

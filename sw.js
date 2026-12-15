@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v29';  /* 2026-12-16 v29 — 국내 Korea Pass · 해외 World Pass 대시보드 + 인바운드 5종 · 해외 8종 */
+var CACHE = 'mta-pwa-v30';  /* 2026-12-16 v30 — 「내 예약」 통합 장바구니 · Mtalk 지니 AI 자동 응대 · 지니 AI 추천 카드 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './pass.css', './pass.js', './pass-data.js'];
 

@@ -858,8 +858,11 @@
       '</div>' +
       '<div class="hl-room-ft">' +
       (r.taxesIncluded && r.taxAmount ? '<small class="hl-room-tax">' + esc(T('taxAmountIn', { a: won(r.taxAmount) })) + '</small>' : '<span></span>') +
+      '<span class="hl-ft2">' +
+      '<button type="button" class="hl-add" data-hl-add="1" title="' + esc((window.MTA_BOOK ? window.MTA_BOOK.t('addShort') : 'Add')) + '">🛒 ' +
+      esc((window.MTA_BOOK ? window.MTA_BOOK.t('addShort') : 'Add')) + '</button>' +
       '<button type="button" class="hl-ask" data-hl-pick="1" data-hl-ask="' + esc(id) + '" data-hl-offer="' + esc(r.offerId || '') + '">' +
-      esc(T('pickThis')) + '</button></div></div>';
+      esc(T('pickThis')) + '</button></span></div></div>';
   }
 
   /* 객실 조건 필터 — 전체 / 조식 포함 / 무료 취소 (2026-12-11) */
@@ -1024,6 +1027,8 @@
       if (t.closest('[data-hl-close]')) { closeModal(node); return; }
       var rf = t.closest('[data-hl-rf]');
       if (rf) { filter(rf.getAttribute('data-hl-rf')); return; }
+      var addB = t.closest('[data-hl-add]');
+      if (addB) { addRoomToBook(addB, node, item); return; }
       var row = t.closest('[data-hl-room]');
       if (row) {
         pick(row);
@@ -1048,6 +1053,33 @@
     if (form) form.addEventListener('submit', function (e) { e.preventDefault(); submitInquiry(form, item); });
     /* 첫 객실(요금제)을 미리 골라 둡니다 — 문의 내용이 비어 있지 않게 */
     if (rows().length) pick(shown()[0] || null);
+  }
+
+  /* 2026-12-16 — 「🛒 담기」: 이 객실을 통합 「내 예약」 장바구니에 담습니다 */
+  function addRoomToBook(btn, node, item) {
+    if (!window.MTA_BOOK) return;
+    var row = btn.closest('[data-hl-room]');
+    if (!row) return;
+    var card = node.querySelector('.hl-m-card');
+    var hotel = card ? ((card.querySelector('h3') || {}).textContent || '') : '';
+    var room = row.getAttribute('data-hl-rname') || '';
+    var priceTxt = row.getAttribute('data-hl-rprice') || '';
+    var price = parseInt(String(priceTxt).replace(/[^0-9]/g, ''), 10) || 0;
+    var stayEl = row.querySelector('.hl-room-stay');
+    var stay = stayEl ? stayEl.textContent : '';
+    var nights = (view.query && view.query.nights) || 1;
+    window.MTA_BOOK.add({
+      cat: 'hotel',
+      code: (item && item.hotelId) || '',
+      title: hotel || room,
+      sub: [room, stay].filter(Boolean).join(' · '),
+      price: price > 0 ? price : null,
+      pax: state.adults || 2,
+      qty: 1,
+      date: state.cin || ''
+    });
+    btn.classList.add('on');
+    btn.textContent = '✓ ' + (window.MTA_BOOK.t('addedYes').replace('✓ ', ''));
   }
 
   function closeModal(node) {
@@ -1289,6 +1321,10 @@
       '.hl-sel-note:empty{display:none}',
       '.hl-sel-now{font-weight:700;color:#0B6B62}',
       '.hl-ask{margin-top:3px;border:0;border-radius:8px;background:#0E6E64;color:#fff;font-size:11px;font-weight:800;padding:6px 9px;cursor:pointer;font-family:inherit}',
+      '.hl-ft2{display:inline-flex;gap:5px;align-items:center;margin-left:auto}',
+      '.hl-add{margin-top:3px;border:1px solid #BFE7E1;border-radius:8px;background:#F1FBFA;color:#077C79;font-size:11px;font-weight:800;padding:6px 8px;cursor:pointer;font-family:inherit;white-space:nowrap}',
+      '.hl-add.on{background:#E1F6F2;border-color:#8FD3CA}',
+      '.hl-room-ft{gap:6px;flex-wrap:wrap}',
       '.hl-inq form{display:flex;flex-direction:column;gap:7px}',
       '.hl-irow{display:flex;gap:7px}',
       '.hl-irow input{flex:1 1 0;min-width:0}',

@@ -19,7 +19,7 @@
 <meta property="og:description" content="멤버스투어 본사·파트너 여행사·해외 랜드사 전용 메신저. 방 코드로 초대하고 13개 국어로 번역해 대화합니다. 안심 중계 모드에서는 연락처가 자동으로 가려집니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://bbrdnbmhdpkxvzoqtbjs.supabase.co" crossorigin>
-<link rel="stylesheet" href="talk.css?v=20261214c">
+<link rel="stylesheet" href="talk.css?v=20261216a">
 </head>
 <body>
 <div class="tk-app" id="app">
@@ -92,6 +92,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-3z"/><path d="M12 9.2v4M12 16.3v.1"/></svg>
               <span class="lbl" id="safeLbl">안전</span>
             </button>
+            <button type="button" class="tk-hbtn on" id="aiBtn" aria-pressed="true" title="지니 AI 자동 응대">
+              <span class="ai-ico">🤖</span>
+              <span class="lbl">지니 AI</span>
+            </button>
             <button type="button" class="tk-hbtn on" id="autoBtn" aria-pressed="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
               <span class="lbl" id="autoLbl">자동 번역</span>
@@ -103,6 +107,7 @@
           <span id="chatBanTx"></span>
         </div>
         <div class="tk-msgs" id="msgs"></div>
+        <div class="tk-airow"><button type="button" class="tk-aibtn" id="aiAskBtn">🤖 지니 AI에게 묻기</button></div>
         <div class="tk-quick" id="quickBar"></div>
         <form class="tk-composer" id="composer" autocomplete="off">
           <button type="button" class="plus" id="plusBtn" aria-label="빠른 첨부">＋</button>
@@ -119,6 +124,6 @@
 <div class="tk-modal" id="modal" role="dialog" aria-modal="true"></div>
 <div class="tk-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="talk.js?v=20261214c" defer></script>
+<script src="talk.js?v=20261216a" defer></script>
 </body>
 </html>

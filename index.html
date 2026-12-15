@@ -16237,6 +16237,7 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
         '<p>' + esc(t('living.' + c.k + '.desc')) + '</p>' +
         '<ul>' + li + '</ul>' +
         '<div class="lvh-acts">' +
+        (window.MTA_BOOK ? MTA_BOOK.addBtn({ cat: 'living', code: c.id, title: t('living.' + c.k + '.name'), sub: '', price: null, pax: 1, qty: 1 }) : '') +
         '<button type="button" class="lvh-ask" data-lvh="apply" data-cat="' + c.id + '">' + esc(t('living.ask')) + '</button>' +
         (c.mk ? '<a class="lvh-ask lvh-ask-2" href="#mkmart" data-act="tab" data-tab="mkmart">' + esc(t('living.shop.cta')) + '</a>' : '') +
         '</div></article>';
@@ -31037,6 +31038,17 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
       back: function () { history.back(); },
       route: function () { return { tab: state.tab, hash: hashNow(), modal: openKey, trail: modalTrail.length, depth: pushCount }; },
       tours: function () { return DATA.tours.length; },
+      /* 2026-12-16 — 지니 AI 추천 카드·통합 장바구니가 쓰는 상품 목록 */
+      catalog: function () {
+        var out = [];
+        (DATA.tours || []).concat(DATA.outbound || []).forEach(function (x) {
+          if (!x || !x.id) return;
+          out.push({ id: x.id, code: x.code || '', title: tourTitle(x), region: x.region || '',
+            days: x.days || 0, nights: x.nights || 0, cat: x.cat || '',
+            price: (Number(x.price) > 0 ? Number(x.price) : null) });
+        });
+        return out;
+      },
       quoteSummary: function () { return qSummary(); },
       quoteTotal: function () { return qCalc().total; },
       quoteLines: function () { return qCalc().lines.length; },
@@ -33056,11 +33068,11 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
 </script>
 <script defer src="keyring/pass.js?v=20261204c"></script>
 <script src="relay.js?v=20261214c"></script>
-<script src="mkmart.js?v=20261206b"></script>
+<script src="mkmart.js?v=20261216a"></script>
 <script src="erp.js?v=20261214b"></script>
 <script src="delivery.js?v=20261206f"></script>
 <!-- 🏨 LiteAPI 실시간 호텔 검색 — #hotels 맨 위에 붙습니다 (워커 없으면 실측 샘플) -->
-<script defer src="hotels-live.js?v=20261211i"></script>
+<script defer src="hotels-live.js?v=20261216a"></script>
 <script id="mt-menu-script">
 /* ---- ☰ 메뉴 — drawer, guidebook, keyboard & focus handling ---- */
 (function () {
@@ -33969,5 +33981,9 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
 </script>
 
 <div data-mt-origin="MTA-ORIGIN-20261209-62B21139" hidden aria-hidden="true"></div>
+<!-- 🧺 「내 예약」 통합 장바구니 · 지니 AI 추천 카드 (2026-12-16) -->
+<script>window.MTA_BOOK_SITE = 'mt';</script>
+<script src="mta-book.js?v=20261216a" defer></script>
+<script src="mt-book-hooks.js?v=20261216a" defer></script>
 </body>
 </html>
