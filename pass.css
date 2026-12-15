@@ -23,7 +23,7 @@
 .pp-wrap+.pp-wrap{margin-top:0}
 
 /* ---- 머리 ---- */
-.pp-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px}
+.pp-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;flex-wrap:wrap}
 .pp-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .pp-mark{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;
   background:linear-gradient(150deg,#12A89B 0%,#0A6B69 100%);
@@ -33,7 +33,7 @@
 .pp-tt b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.02em;color:var(--pp-navy);line-height:1.2}
 .pp-tt span{display:-webkit-box;font-size:11.5px;font-weight:600;color:var(--pp-mut);margin-top:3px;line-height:1.35;
   word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pp-badges{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;flex:none;max-width:44%}
+.pp-badges{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-start;flex:1 0 100%;margin-top:9px}
 .pp-bd{font-size:10px;font-weight:800;letter-spacing:-.01em;border-radius:999px;padding:4px 8px;white-space:nowrap;
   background:var(--pp-teal-l);color:var(--pp-teal-d);border:1px solid var(--pp-teal-line)}
 .pp-bd.gold{background:var(--pp-gold-l);color:#7E5F0F;border-color:var(--pp-gold-line)}
