@@ -101,6 +101,9 @@
   };
   var LANG = 'ko';
   function pickLang() {
+    var own = '';
+    try { own = localStorage.getItem('mta_mybook_lang_v1') || ''; } catch (e) { own = ''; }
+    if (own && LANGS.indexOf(own) >= 0) return own;
     var l = '';
     try { l = localStorage.getItem(IS_MM ? 'mm_lang' : 'mta_lang') || ''; } catch (e) { /* private */ }
     if (!l) l = document.documentElement.getAttribute('lang') || 'ko';
@@ -120,6 +123,7 @@
   function setLang(l) {
     if (LANGS.indexOf(l) < 0) return;
     LANG = l;
+    try { localStorage.setItem('mta_mybook_lang_v1', l); } catch (e) { /* ignore */ }
     render();
   }
 
@@ -537,11 +541,13 @@
   function render() {
     var sheet = document.getElementById('mbkSheet');
     if (!sheet) return;
+    sheet.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
     sheet.innerHTML = panelHTML();
     badge();
   }
   function open() {
     load();
+    LANG = pickLang();
     cacheCatalog();
     var w = document.getElementById('mbkWrap');
     if (!w) return;
