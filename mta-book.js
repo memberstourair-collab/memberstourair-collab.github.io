@@ -445,6 +445,7 @@
       LANGS.map(function (l) { return '<option value="' + l + '"' + (l === LANG ? ' selected' : '') + '>' + esc(LNAME[l]) + '</option>'; }).join('') +
       '</select>' +
       '<button type="button" class="mbk-x" data-mbk-close aria-label="' + esc(T('close')) + '">✕</button></div>';
+    h += agentLine();
 
     if (!S.cart.length) {
       h += '<div class="mbk-empty"><span>🧺</span><b>' + esc(T('cartEmpty')) + '</b><p>' + esc(T('cartEmptySub')) + '</p></div>';
@@ -459,7 +460,6 @@
       }).join('') + '</div>';
       var sum = total();
       h += '<div class="mbk-tot"><span>' + esc(T('total')) + '</span><b>' + (sum > 0 ? money(sum) + '원' : esc(T('priceTbd'))) + '</b></div>';
-      h += agentLine();
       h += '<form class="mbk-form" id="mbkForm" autocomplete="on">' +
         '<div class="mbk-two"><label><span>' + esc(T('name')) + '</span><input id="mbkName" name="name" maxlength="40" required value="' + esc(S.who.name || '') + '"></label>' +
         '<label><span>' + esc(T('phone')) + '</span><input id="mbkPhone" name="phone" inputmode="tel" maxlength="30" required value="' + esc(S.who.phone || '') + '"></label></div>' +
