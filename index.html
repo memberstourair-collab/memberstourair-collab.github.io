@@ -25722,6 +25722,17 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
     if (hit) hit.q += (it.q || 1);
     else X6.cart.push({ k: it.k, i: it.i, t: it.t, s: it.s || '', p: Math.round(it.p || 0), q: it.q || 1 });
     x6Write(X6K.cart, X6.cart);
+    /* 2026-12-16 — 여행 장바구니에 담긴 항공·숙소·투어·eSIM·철도·라운지를
+       「내 예약」 통합 장바구니에도 함께 담습니다 (두 곳이 같이 늘어납니다) */
+    try {
+      if (window.MTA_BOOK) {
+        var cmap = { flight: 'flight', hotel: 'hotel', tour: 'tour', esim: 'living', rail: 'ground', lounge: 'living' };
+        window.MTA_BOOK.add({
+          cat: cmap[it.k] || 'tour', code: it.i, title: it.t, sub: it.s || '',
+          price: (Number(it.p) > 0 ? Number(it.p) : null), pax: 1, qty: it.q || 1
+        }, true);
+      }
+    } catch (e) { /* ignore */ }
     x6Badge();
     x6CartRender();
     toast(t('x6.cart.added'));
