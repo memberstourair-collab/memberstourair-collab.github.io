@@ -14,7 +14,7 @@
 */
 (function () {
   'use strict';
-  var V = '20261216a';
+  var V = '20261216b';
   if (window.MTA_BOOK && window.MTA_BOOK.v === V) return;
 
   var DS = document.documentElement.getAttribute('data-site') ||
@@ -236,6 +236,18 @@
       if (p && !p.value && S.who.phone) p.value = S.who.phone;
     } catch (e) { /* ignore */ }
   }
+  /* 회원 탈퇴 — 계정이 지워지면 예약서에 남은 이름·연락처도 같이 지웁니다 (2026-12-16, Apple 5.1.1(v)) */
+  function clearWho() {
+    S.who = {};
+    try { localStorage.removeItem(K.who); } catch (e) { /* ignore */ }
+    var n = document.getElementById('mbkName'), p = document.getElementById('mbkPhone');
+    if (n) n.value = '';
+    if (p) p.value = '';
+  }
+  document.addEventListener('mta:account', function (e) {
+    var d = e && e.detail;
+    if (d && d.deleted) clearWho();
+  });
   function saveCart() { lsSet(K.cart, S.cart); }
   function saveHist() { lsSet(K.hist, S.hist.slice(0, 40)); }
   function saveWho() { lsSet(K.who, S.who); }

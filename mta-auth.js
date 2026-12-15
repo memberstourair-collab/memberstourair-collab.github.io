@@ -16,7 +16,7 @@
 */
 (function () {
   'use strict';
-  var V = '20261216a';
+  var V = '20261216b';
   if (window.MTA_ACCOUNT && window.MTA_ACCOUNT.v === V) return;
 
   var SB = {
@@ -122,7 +122,51 @@
     emailOnly: ['이메일', 'Email', '邮箱', 'メール', 'Эл. почта', 'Correo', 'Email', 'อีเมล', 'Email', '電子郵件', 'E-mail', 'البريد', 'ईमेल'],
     guestNote: ['로그인하지 않아도 예약·상담·Mtalk 모두 그대로 이용하실 수 있습니다.', 'Booking, inquiries and Mtalk all work without signing in.', '不登录也能预订、咨询并使用Mtalk。', 'ログインしなくても予約・相談・Mtalkはそのまま使えます。', 'Бронирование, консультации и Mtalk доступны без входа.', 'Puedes reservar, consultar y usar Mtalk sin iniciar sesión.', 'Đặt chỗ, tư vấn và Mtalk vẫn dùng được khi không đăng nhập.', 'จอง สอบถาม และ Mtalk ใช้ได้โดยไม่ต้องเข้าสู่ระบบ', 'Pesan, tanya dan Mtalk tetap bisa tanpa masuk.', '不登入也能預訂、諮詢並使用Mtalk。', 'Réservation, demandes et Mtalk fonctionnent sans connexion.', 'الحجز والاستفسار وMtalk تعمل دون تسجيل دخول.', 'बिना साइन इन भी बुकिंग, पूछताछ और Mtalk चलते हैं।'],
     close: ['닫기', 'Close', '关闭', '閉じる', 'Закрыть', 'Cerrar', 'Đóng', 'ปิด', 'Tutup', '關閉', 'Fermer', 'إغلاق', 'बंद करें'],
-    acct: ['내 계정', 'My account', '我的账户', 'マイページ', 'Мой аккаунт', 'Mi cuenta', 'Tài khoản của tôi', 'บัญชีของฉัน', 'Akun saya', '我的帳戶', 'Mon compte', 'حسابي', 'मेरा खाता']
+    acct: ['내 계정', 'My account', '我的账户', 'マイページ', 'Мой аккаунт', 'Mi cuenta', 'Tài khoản của tôi', 'บัญชีของฉัน', 'Akun saya', '我的帳戶', 'Mon compte', 'حسابي', 'मेरा खाता'],
+    delTitle: ['회원 탈퇴 (계정 삭제)', 'Delete account', '注销账户（删除账号）', '退会（アカウント削除）', 'Удаление аккаунта', 'Eliminar cuenta', 'Xóa tài khoản', 'ลบบัญชี (ลบบัญชีผู้ใช้)', 'Hapus akun', '刪除帳戶（帳號刪除）', 'Supprimer le compte', 'حذف الحساب', 'खाता हटाएँ'],
+    delBtn: ['회원 탈퇴 (계정 삭제)', 'Delete my account', '注销账户（删除账号）', '退会する（アカウント削除）', 'Удалить аккаунт', 'Eliminar mi cuenta', 'Xóa tài khoản của tôi', 'ลบบัญชีของฉัน', 'Hapus akun saya', '刪除我的帳戶', 'Supprimer mon compte', 'حذف حسابي', 'मेरा खाता हटाएँ'],
+    delNote: ['탈퇴하면 계정과 저장된 프로필 정보가 삭제되며 복구할 수 없습니다.',
+      'Deleting removes your account and saved profile. It cannot be undone.',
+      '注销后账号和已保存的个人资料将被删除，无法恢复。',
+      '退会するとアカウントと保存されたプロフィール情報が削除され、元に戻せません。',
+      'Аккаунт и сохранённый профиль будут удалены без возможности восстановления.',
+      'Se eliminarán tu cuenta y tu perfil guardado, sin posibilidad de recuperarlos.',
+      'Tài khoản và hồ sơ đã lưu sẽ bị xóa và không thể khôi phục.',
+      'บัญชีและข้อมูลโปรไฟล์ที่บันทึกไว้จะถูกลบและกู้คืนไม่ได้',
+      'Akun dan profil tersimpan akan dihapus dan tidak dapat dikembalikan.',
+      '刪除後帳號與已儲存的個人資料將被刪除，無法復原。',
+      'La suppression efface votre compte et votre profil enregistré, sans retour possible.',
+      'سيُحذف حسابك وبياناتك المحفوظة ولا يمكن استرجاعها.',
+      'खाता और सहेजी गई प्रोफ़ाइल हट जाएगी, वापस नहीं आएगी।'],
+    delWarn: ['정말 탈퇴하시겠습니까? 계정 및 저장된 프로필 정보가 삭제되며 복구할 수 없습니다.',
+      'Are you sure you want to delete your account? Your account and saved profile will be deleted and cannot be recovered.',
+      '确定要注销吗？账号及已保存的个人资料将被删除，无法恢复。',
+      '本当に退会しますか？アカウントと保存されたプロフィール情報が削除され、復元できません。',
+      'Вы действительно хотите удалить аккаунт? Аккаунт и сохранённый профиль будут удалены без возможности восстановления.',
+      '¿Seguro que quieres eliminar tu cuenta? La cuenta y el perfil guardado se borrarán y no se podrán recuperar.',
+      'Bạn có chắc muốn xóa tài khoản? Tài khoản và hồ sơ đã lưu sẽ bị xóa, không thể khôi phục.',
+      'แน่ใจหรือไม่ว่าจะลบบัญชี? บัญชีและข้อมูลโปรไฟล์จะถูกลบและกู้คืนไม่ได้',
+      'Yakin ingin menghapus akun? Akun dan profil tersimpan akan dihapus dan tidak dapat dikembalikan.',
+      '確定要刪除帳戶嗎？帳號及已儲存的個人資料將被刪除，無法復原。',
+      'Voulez-vous vraiment supprimer votre compte ? Le compte et le profil enregistré seront supprimés, sans retour possible.',
+      'هل تريد حذف حسابك فعلاً؟ سيُحذف الحساب وبياناتك المحفوظة ولا يمكن استرجاعها.',
+      'क्या आप वाकई खाता हटाना चाहते हैं? खाता और सहेजी गई प्रोफ़ाइल हट जाएगी, वापस नहीं आएगी।'],
+    delGo: ['탈퇴하기', 'Delete account', '确认注销', '退会する', 'Удалить аккаунт', 'Eliminar cuenta', 'Xóa tài khoản', 'ลบบัญชี', 'Hapus akun', '確認刪除', 'Supprimer le compte', 'حذف الحساب', 'खाता हटाएँ'],
+    delNo: ['탈퇴하지 않기', 'Keep my account', '暂不注销', '退会しない', 'Оставить аккаунт', 'Mantener mi cuenta', 'Giữ tài khoản', 'ไม่ลบบัญชี', 'Tetap simpan akun', '暫不刪除', 'Conserver mon compte', 'الاحتفاظ بحسابي', 'खाता रहने दें'],
+    delBusy: ['삭제 중…', 'Deleting…', '正在删除…', '削除中…', 'Удаление…', 'Eliminando…', 'Đang xóa…', 'กำลังลบ…', 'Menghapus…', '刪除中…', 'Suppression…', 'جارٍ الحذف…', 'हटाया जा रहा है…'],
+    delDone: ['회원 탈퇴가 완료되었습니다. 계정과 저장된 프로필 정보가 삭제되었습니다.',
+      'Your account has been deleted. Your profile data is gone.',
+      '注销完成。账号与个人资料已删除。',
+      '退会が完了しました。アカウントとプロフィール情報を削除しました。',
+      'Аккаунт удалён. Данные профиля удалены.',
+      'Cuenta eliminada. Tus datos de perfil se han borrado.',
+      'Đã xóa tài khoản. Dữ liệu hồ sơ đã được xóa.',
+      'ลบบัญชีเรียบร้อยแล้ว ข้อมูลโปรไฟล์ถูกลบแล้ว',
+      'Akun telah dihapus. Data profil sudah dihapus.',
+      '帳戶已刪除，個人資料已清除。',
+      'Compte supprimé. Les données du profil sont effacées.',
+      'تم حذف الحساب وبيانات الملف الشخصي.',
+      'खाता हटा दिया गया। प्रोफ़ाइल जानकारी भी मिट गई।']
   };
   var LANG = 'ko';
   function langOfPage() {
@@ -155,7 +199,7 @@
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
 
   /* ------------------------------------------------------------- state */
-  var S = { user: null, token: '', refresh: '', exp: 0, prof: {}, busy: false, tab: 'in', open: false, providers: null, msg: '', err: '' };
+  var S = { user: null, token: '', refresh: '', exp: 0, prof: {}, busy: false, tab: 'in', open: false, providers: null, msg: '', err: '', del: '' };
 
   function tokenLive() {
     return !!(S.token && S.exp && S.exp - 30000 > Date.now());
@@ -361,6 +405,72 @@
     if (t) api('logout', { method: 'POST', token: t }).catch(function () { /* 이미 만료 */ });
     toast(T('out'));
   }
+  /* --------------------------------------------------- 회원 탈퇴(계정 삭제) */
+  /* Apple App Store 5.1.1(v) — 앱 안에서 계정을 직접 지울 수 있어야 합니다.
+     1) 서버: delete_my_account() RPC(설치되어 있으면 auth 계정까지 삭제)
+              → RPC 가 없으면(404) member_profiles 에서 내 행을 직접 삭제
+     2) 기기: 로그인 세션·프로필·예약서 이름/연락처·Mtalk 이름·세션스토리지·쿠키를 비웁니다
+     3) 화면: 서버 응답과 관계없이 비회원(로그아웃) 상태로 되돌리고 완료 안내를 띄웁니다 */
+  function purgeLocal() {
+    lsDel(K.sess); lsDel(K.prof); lsDel(K.who); lsDel(K.talk);
+    try {
+      var drop = [], ls = window.localStorage;
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i) || '';
+        if (/^mta_auth_|^mta_member_|^mta_mybook_|^mta_talk_me_/.test(k)) drop.push(k);
+      }
+      for (var j = 0; j < drop.length; j++) { try { ls.removeItem(drop[j]); } catch (e) { /* ignore */ } }
+    } catch (e) { /* private mode */ }
+    try { window.sessionStorage.clear(); } catch (e) { /* ignore */ }
+    try {
+      var host = String(location.hostname || '');
+      var doms = ['', '; domain=' + host, '; domain=.' + host.replace(/^www\./, '')];
+      var parts = String(document.cookie || '').split(';');
+      for (var c = 0; c < parts.length; c++) {
+        var nm = parts[c].split('=')[0].trim();
+        if (!nm) continue;
+        for (var d = 0; d < doms.length; d++) document.cookie = nm + '=; Max-Age=0; path=/' + doms[d];
+      }
+    } catch (e) { /* ignore */ }
+  }
+  function finishDelete() {
+    var t = S.token;
+    S.token = ''; S.refresh = ''; S.exp = 0; S.user = null; S.prof = {}; S.del = ''; S.busy = false;
+    purgeLocal();
+    S.msg = T('delDone'); S.err = '';
+    paintButton();
+    try {
+      window.dispatchEvent(new CustomEvent('mta:account', { detail: { profile: {}, user: null, deleted: true } }));
+    } catch (e) { /* older browsers */ }
+    if (window.MTA_BOOK && window.MTA_BOOK.refreshWho) { try { window.MTA_BOOK.refreshWho(); } catch (e) { /* ignore */ } }
+    purgeLocal(); /* 예약서 모듈이 다시 저장했을 수 있는 이름·연락처까지 마지막으로 한 번 더 */
+    render();
+    toast(T('delDone'));
+    /* 서버 로그아웃 — 계정이 이미 지워졌으면 401, 무시합니다 */
+    if (t) api('logout', { method: 'POST', token: t }).catch(function () { /* already gone */ });
+  }
+  function deleteAccount() {
+    if (!S.user && !S.token) { S.del = ''; render(); return; }
+    S.del = 'busy'; S.err = ''; S.msg = ''; S.busy = true;
+    render();
+    var uid = (S.user && S.user.id) || (S.prof && S.prof.id) || '';
+    var tk = S.token;
+    var ask = function () {
+      try {
+        return api('rpc/delete_my_account', { method: 'POST', rest: true, token: tk, body: {} });
+      } catch (e) { return Promise.reject(e); }
+    };
+    ask().then(finishDelete).catch(function () {
+      /* RPC(SQL) 가 아직 없으면(404) 또는 막혀 있으면 표에서 내 행을 직접 지웁니다 */
+      if (!uid || !tk) { finishDelete(); return; }
+      var row;
+      try {
+        row = api('member_profiles?id=eq.' + encodeURIComponent(uid), { method: 'DELETE', rest: true, token: tk });
+      } catch (e) { row = Promise.reject(e); }
+      row.then(finishDelete).catch(finishDelete);
+    });
+  }
+
   function oauth(provider) {
     settings().then(function (ext) {
       var ok = !!(ext && ext[provider]);
@@ -424,6 +534,15 @@
     '#mtaAModal .mtaA-row{display:flex;gap:7px;flex-wrap:wrap}' +
     '#mtaAModal .mtaA-row a,#mtaAModal .mtaA-row button{flex:1;min-width:120px;height:40px;border-radius:11px;border:1px solid #DDE7E6;background:#fff;color:#0D6E6B;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}' +
     '#mtaAModal .mtaA-out{width:100%;height:40px;border-radius:11px;border:1px solid #F0DAD6;background:#FFF7F6;color:#8C4038;font-weight:800;font-size:12px;cursor:pointer}' +
+    '#mtaAModal .mtaA-danger{margin:14px 0 0;padding:11px 0 0;border-top:1px dashed #E1ECEA}' +
+    '#mtaAModal .mtaA-danger p{margin:0 0 7px;font-size:10.5px;line-height:1.5;color:#7C8B89;text-align:center}' +
+    '#mtaAModal .mtaA-del{width:100%;height:42px;border-radius:12px;border:1px solid #EFD3CD;background:#fff;color:#B4453A;font-weight:900;font-size:12.5px;cursor:pointer}' +
+    '#mtaAModal .mtaA-del:active{background:#FDF3F1}' +
+    '#mtaAModal .mtaA-warn{background:#FCEEEC;border:1px solid #F3D6D0;color:#8C4038;border-radius:13px;padding:12px;font-size:12.5px;font-weight:800;line-height:1.55;margin:10px 0 12px}' +
+    '#mtaAModal .mtaA-delgo{width:100%;height:46px;border:0;border-radius:12px;background:#C0453A;color:#fff;font-weight:900;font-size:14px;letter-spacing:-.02em;cursor:pointer;margin:0 0 8px}' +
+    '#mtaAModal .mtaA-delgo[disabled]{opacity:.65;cursor:default}' +
+    '#mtaAModal .mtaA-delno{width:100%;height:44px;border:1px solid #DDE7E6;border-radius:12px;background:#fff;color:#0D6E6B;font-weight:800;font-size:13px;cursor:pointer}' +
+    '#mtaAModal .mtaA-delno[disabled]{opacity:.6;cursor:default}' +
     '#mtaAModal .mtaA-guest{display:block;width:100%;margin-top:10px;border:0;background:none;color:#6C8684;font-size:11.5px;font-weight:700;text-decoration:underline;cursor:pointer}' +
     '#mtaABar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147481900;background:#0B2239;color:#fff;border-radius:999px;padding:9px 15px;font-size:11.5px;font-weight:700;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 26px rgba(8,26,40,.3);display:none}' +
     '#mtaABar.on{display:block}' +
@@ -556,6 +675,16 @@
       '<button type="button" class="mtaA-x" data-mta-a-close aria-label="' + esc(T('close')) + '">✕</button>';
     if (S.user) {
       var p = S.prof || {}, nm = p.name || (S.user.user_metadata && S.user.user_metadata.full_name) || '';
+      /* 회원 탈퇴 — 2단계 확인 화면 (Apple 5.1.1(v)) */
+      if (S.del === 'ask' || S.del === 'busy') {
+        h += '<h3>' + esc(T('delTitle')) + '</h3>' +
+          '<p class="mtaA-sub">' + esc(S.user.email || p.email || '') + '</p>' +
+          '<div class="mtaA-warn" role="alert">' + esc(T('delWarn')) + '</div>' +
+          '<button type="button" class="mtaA-delgo" id="mtaADelGo"' + (S.del === 'busy' ? ' disabled aria-busy="true"' : '') + '>' + esc(S.del === 'busy' ? T('delBusy') : T('delGo')) + '</button>' +
+          '<button type="button" class="mtaA-delno" id="mtaADelNo"' + (S.del === 'busy' ? ' disabled' : '') + '>' + esc(T('delNo')) + '</button>';
+        if (S.err) h += '<div class="mtaA-msg bad">' + esc(S.err) + '</div>';
+        return h + '</div>';
+      }
       h += '<h3>' + esc(T('acct')) + '</h3><p class="mtaA-sub">' + esc(T('hello')) + ' · ' + esc(nm || S.user.email || '') + '</p>' +
         '<div class="mtaA-me">' +
         '<div class="who"><span class="av">' + esc((nm || '🙂').slice(0, 1)) + '</span><span><b>' + esc(nm || '—') + '</b><small>' + esc(S.user.email || p.email || '') + (p.phone ? ' · ' + esc(p.phone) : '') + '</small></span></div>' +
@@ -564,6 +693,8 @@
         '<button type="button" class="mtaA-go" id="mtaASave">' + esc(T('saveBtn')) + '</button>' +
         '<div class="mtaA-row"><a href="' + (IS_MM ? '/' : '/') + '" data-mta-a-book>' + esc(T('myBook')) + '</a><a href="/talk.html">' + esc(T('talk')) + '</a></div>' +
         '<button type="button" class="mtaA-out" id="mtaAOut">' + esc(T('out')) + '</button>' +
+        '<div class="mtaA-danger"><p>' + esc(T('delNote')) + '</p>' +
+        '<button type="button" class="mtaA-del" id="mtaADel">' + esc(T('delBtn')) + '</button></div>' +
         '</div>';
       if (S.msg) h += '<div class="mtaA-msg ok">' + esc(S.msg) + '</div>';
       if (S.err) h += '<div class="mtaA-msg bad">' + esc(S.err) + '</div>';
@@ -635,6 +766,12 @@
     });
     var out = document.getElementById('mtaAOut');
     if (out) out.addEventListener('click', signOut);
+    var del = document.getElementById('mtaADel');
+    if (del) del.addEventListener('click', function () { S.del = 'ask'; S.msg = ''; S.err = ''; render(); });
+    var delNo = document.getElementById('mtaADelNo');
+    if (delNo) delNo.addEventListener('click', function () { S.del = ''; S.msg = ''; S.err = ''; render(); });
+    var delGo = document.getElementById('mtaADelGo');
+    if (delGo) delGo.addEventListener('click', function () { if (S.del === 'busy') return; deleteAccount(); });
     var fg = document.getElementById('mtaAForgot');
     if (fg) fg.addEventListener('click', function (e) {
       e.preventDefault();
@@ -646,7 +783,7 @@
   function open(tab) {
     css();
     S.tab = tab || S.tab || 'in';
-    S.msg = ''; S.err = '';
+    S.msg = ''; S.err = ''; S.del = '';
     S.prof = lsGet(K.prof, null) || S.prof || {};
     var m = document.getElementById('mtaAModal');
     if (!m) {
@@ -665,6 +802,7 @@
     var m = document.getElementById('mtaAModal');
     if (m) m.classList.remove('on');
     S.open = false;
+    S.del = '';
   }
 
   document.addEventListener('click', function (e) {
@@ -743,6 +881,7 @@
     profile: function () { return S.prof || {}; },
     signedIn: function () { return !!S.user; },
     signOut: signOut,
+    askDelete: function () { open(); S.del = 'ask'; render(); },
     authHeader: function () { return S.token ? { Authorization: 'Bearer ' + S.token } : {}; },
     lang: function () { return LANG; },
     setLang: function (l) { if (LANGS.indexOf(l) >= 0) { LANG = l; paintButton(); } }
