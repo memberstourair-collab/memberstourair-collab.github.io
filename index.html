@@ -9708,7 +9708,7 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
       guideCard(x) +
       flightHtml +
       (hls ? '<div class="m-sec"><h4>' + t('detail.highlights') + '</h4><ul class="hl-list">' + hls + '</ul></div>' : '') +
-      ((x.scope === 'outbound' && !x.partner) ? obdtHtml(x) : (itinHtml + stayHtml + obCompareBlock(x))) +
+      ((((x.scope === 'outbound') || x.cat === 'inbound') && !x.partner) ? obdtHtml(x) : (itinHtml + stayHtml + obCompareBlock(x))) +
       obShareRow(x) +
       afRespBlock(x) +
       (brochureOn() ? '' : obB2BHtml) +
