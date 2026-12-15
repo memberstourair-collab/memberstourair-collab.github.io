@@ -212,6 +212,29 @@
     var h = lsGet(K.hist, []);
     S.hist = Array.isArray(h) ? h : [];
     S.who = lsGet(K.who, {}) || {};
+    /* 로그인한 회원이면 이름·연락처가 비어 있을 때만 자동으로 채웁니다 (2026-12-16) */
+    try {
+      var ap = (window.MTA_ACCOUNT && window.MTA_ACCOUNT.profile) ? window.MTA_ACCOUNT.profile() : null;
+      if (ap) {
+        if (!S.who.name && ap.name) S.who.name = ap.name;
+        if (!S.who.phone && ap.phone) S.who.phone = ap.phone;
+        if (!S.who.email && ap.email) S.who.email = ap.email;
+      }
+    } catch (e) { /* ignore */ }
+  }
+  /* 로그인·회원 정보가 바뀌면 예약서 칸을 다시 채웁니다 */
+  function refreshWho() {
+    try {
+      var ap = (window.MTA_ACCOUNT && window.MTA_ACCOUNT.profile) ? window.MTA_ACCOUNT.profile() : null;
+      if (ap) {
+        if (!S.who.name && ap.name) S.who.name = ap.name;
+        if (!S.who.phone && ap.phone) S.who.phone = ap.phone;
+      }
+      saveWho();
+      var n = document.getElementById('mbkName'), p = document.getElementById('mbkPhone');
+      if (n && !n.value && S.who.name) n.value = S.who.name;
+      if (p && !p.value && S.who.phone) p.value = S.who.phone;
+    } catch (e) { /* ignore */ }
   }
   function saveCart() { lsSet(K.cart, S.cart); }
   function saveHist() { lsSet(K.hist, S.hist.slice(0, 40)); }
@@ -273,6 +296,13 @@
     if (it.date) parts.push(it.date);
     return parts.join(' · ');
   }
+  /* ?agent=AGT-XXXXXX 로 들어온 손님 — 이 기기에 저장된 판매사 코드 (2026-12-16) */
+  function agentCode() {
+    try {
+      var v = JSON.parse(localStorage.getItem('mta_agent_v1') || 'null');
+      return (v && /^AGT-[A-Z0-9]{4,10}$/.test(String(v.code || ''))) ? String(v.code) : '';
+    } catch (e) { return ''; }
+  }
   function summaryText(code, who) {
     var lines = [];
     lines.push('[' + (IS_MM ? '맨투맨코리아' : '멤버스투어') + ' · ' + T('myBook') + '] ' + code);
@@ -290,6 +320,8 @@
     var sum = total();
     if (sum > 0) lines.push('', T('total') + ': ' + money(sum) + '원');
     if (who.memo) lines.push('', T('memo') + ': ' + who.memo);
+    var ag = agentCode();
+    if (ag) lines.push('', '판매사 코드: ' + ag + ' https://mantomankorea.com/?agent=' + ag);
     lines.push('', TEL + ' · ' + MAIL + ' · SOS ' + SOS);
     return lines.join('\n');
   }
@@ -364,9 +396,18 @@
       kind: 'cart_booking', name: who.name, phone: who.phone, email: '',
       message: text, lang: LANG, status: 'new', site: IS_MM ? 'mantoman' : 'memberstour'
     };
+    var ag = agentCode();
+    if (ag) payload.agent_code = ag;
     sbReq('POST', 'inquiries', payload, 'return=minimal')
       .then(function () { return true; })
-      .catch(function () { return false; })
+      .catch(function () {
+        /* agent_code 열이 아직 없으면(SQL 전) 코드 없이 다시 — 예약은 절대 막지지 않습니다 */
+        if (!payload.agent_code) return false;
+        delete payload.agent_code;
+        return sbReq('POST', 'inquiries', payload, 'return=minimal')
+          .then(function () { return true; })
+          .catch(function () { return false; });
+      })
       .then(function (saved) {
         return deliverToTalk(code, who, text).then(function () { return saved; })
           .catch(function () { return saved; });
@@ -390,6 +431,12 @@
   }
 
   /* ----------------------------------------------------------------- render */
+  function agentLine() {
+    var ag = agentCode();
+    if (!ag) return '';
+    return '<div class="mbk-agent" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#F5FAF9;border:1px solid #DDF0EC;border-radius:11px;padding:8px 10px;margin:0 0 8px;font-size:11.5px;font-weight:800;color:#0D6E6B">🔗 ' +
+      (LANG === 'ko' ? '판매사 코드' : 'Seller code') + ' <b style="color:#0B8F8C">' + esc(ag) + '</b></div>';
+  }
   function panelHTML() {
     if (S.view === 'done') return doneHTML();
     var h = '<div class="mbk-head"><div class="mbk-h-tx"><b>🧺 ' + esc(T('myBook')) +
@@ -412,6 +459,7 @@
       }).join('') + '</div>';
       var sum = total();
       h += '<div class="mbk-tot"><span>' + esc(T('total')) + '</span><b>' + (sum > 0 ? money(sum) + '원' : esc(T('priceTbd'))) + '</b></div>';
+      h += agentLine();
       h += '<form class="mbk-form" id="mbkForm" autocomplete="on">' +
         '<div class="mbk-two"><label><span>' + esc(T('name')) + '</span><input id="mbkName" name="name" maxlength="40" required value="' + esc(S.who.name || '') + '"></label>' +
         '<label><span>' + esc(T('phone')) + '</span><input id="mbkPhone" name="phone" inputmode="tel" maxlength="30" required value="' + esc(S.who.phone || '') + '"></label></div>' +
@@ -783,6 +831,8 @@
         esc(encodeURIComponent(JSON.stringify(it))) + '">' + esc(T('addCart')) + '</button>';
     },
     lang: function () { return LANG; },
+    refreshWho: refreshWho,
+    agent: agentCode,
     t: T,
     sb: SB,
     worker: WORKER

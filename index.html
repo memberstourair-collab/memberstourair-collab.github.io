@@ -6734,6 +6734,7 @@ html.mt-gate-held #mtGate{display:flex}
   <section class="view" id="view-account" hidden></section>
   <section class="view" id="view-insurance" hidden></section>
   <section class="view" id="view-partner" hidden></section>
+  <section class="view" id="view-sellers" hidden></section>
   <section class="view" id="view-mkmart" hidden></section>
   <section class="view" id="view-delivery" hidden></section>
   <section class="view" id="view-ai" hidden></section>
@@ -6858,6 +6859,7 @@ html.mt-gate-held #mtGate{display:flex}
       <a class="mtmn-i" href="#flights/news" data-mtmn-go="#flights/news"><span class="ic">📰</span><span class="tx"><b>항공 · 비자 · 유류 실무 소식</b><small>Airline · visa · fuel briefings</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="/talk.html"><span class="ic">🗨️</span><span class="tx"><b>Mtalk (엠톡)</b><small>본사·파트너·랜드사 전용 메신저 · 13개 국어 · 안심 중계</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#relay" data-mtmn-go="#relay"><span class="ic">💬</span><span class="tx"><b>안심 중계 채팅</b><small>번호 비공개 고객·파트너 채팅</small></span><span class="go">›</span></a>
+      <a class="mtmn-i" href="#sellers" data-mtmn-go="#sellers"><span class="ic">🏷️</span><span class="tx"><b>국내·해외 판매사</b><small>가입비 0원 · 커미션 정산 · 판매사 코드</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#partner" data-mtmn-go="#partner"><span class="ic">🤝</span><span class="tx"><b>B2B 파트너 (코드 필요)</b><small>Partner · 상품 마스터</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#docs" data-mtmn-go="#docs"><span class="ic">📄</span><span class="tx"><b>문서 스튜디오</b><small>견적서 · 일정표 · 인보이스</small></span><span class="go">›</span></a>
       <a class="mtmn-i" href="#studio" data-mtmn-go="#studio"><span class="ic">🎬</span><span class="tx"><b>비디오 스튜디오</b><small>Video studio</small></span><span class="go">›</span></a>
@@ -9625,6 +9627,8 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
   function tourModal(id, fromRoute) {
     var x = findTour(id);
     if (!x) return;
+    /* ⭐ 후기 모듈에 지금 상품(코드)을 알려 줍니다 — Supabase product_reviews 와 연결 (2026-12-16) */
+    if (window.MTA_REVIEWS) { try { window.MTA_REVIEWS.setCurrent(x.id, x.code || x.id); } catch (e) { } }
     if (!x.partner) prefetchPhoto(x.id);
     var badges = '';
     if (x.partner) badges += '<span class="badge partner">' + ic.star + t('badge.partner') + '</span>';
@@ -9697,9 +9701,13 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
       ? '<a class="ob-link" style="color:#176B62;border-color:rgba(23,107,98,.4);margin-top:14px" href="' + esc(x.link) + '">' +
         t(x.linkKey || 'ob.kuching.link') + ic.arrow + '</a>'
       : '';
-    var ratingHtml = (!x.partner && x.rating)
-      ? '<span class="rating">' + ic.star + Number(x.rating).toFixed(1) + '<span>(' + x.reviews + ' ' + t('tours.reviewsShort') + ')</span></span>'
-      : '';
+    /* 실제 후기(product_reviews)가 있으면 그 평균을 먼저 — 없으면 기존 예시 별점 (2026-12-16) */
+    var revSt = (window.MTA_REVIEWS && window.MTA_REVIEWS.stats) ? window.MTA_REVIEWS.stats(x.code || x.id) : null;
+    var ratingHtml = (revSt && revSt.n)
+      ? '<span class="rating">' + ic.star + Number(revSt.avg).toFixed(1) + '<span>(' + revSt.n + ' ' + t('tours.reviewsShort') + ')</span></span>'
+      : ((!x.partner && x.rating)
+        ? '<span class="rating">' + ic.star + Number(x.rating).toFixed(1) + '<span>(' + x.reviews + ' ' + t('tours.reviewsShort') + ')</span></span>'
+        : '');
     var html =
       '<div class="m-hd"><div class="cover">' + (photo('tour:' + x.id) || scene(x.theme)) +
       '<button type="button" class="m-back m-back-float" data-act="modal-back" aria-label="' + t('common.back') + '">' +
@@ -15760,6 +15768,19 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
   function revStore() { var v = readStore(KEY_REVIEWS, {}); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
   function revMine(id) { var v = revStore()[id]; return Array.isArray(v) ? v : []; }
   function revList(id) {
+    /* Supabase product_reviews 에 쌓인 진짜 후기가 있으면 그것을 먼저 보여 줍니다 */
+    var srv = (window.MTA_REVIEWS && window.MTA_REVIEWS.rowsFor) ? window.MTA_REVIEWS.rowsFor(id) : [];
+    if (srv && srv.length) {
+      return srv.map(function (r) {
+        return {
+          author: r.author_name || '—', country: '',
+          stars: Number(r.rating) || 5,
+          date: r.created_at,
+          text: (r.title ? r.title + (r.body ? ' — ' + r.body : '') : (r.body || '')),
+          verified: !!r.receipt_tail, mine: !!r.mine
+        };
+      });
+    }
     var out = revMine(id).slice();
     ((DATA.reviews && DATA.reviews[id]) || []).forEach(function (r) {
       out.push({ author: r[0], country: r[1], stars: r[2], date: r[3], text: r[4], verified: true });
@@ -15773,7 +15794,7 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
     l.forEach(function (r) { s += Number(r.stars) || 0; });
     return Math.round(s / l.length * 10) / 10;
   }
-  function addReview(id, name, stars, text) {
+  function addReview(id, name, stars, text, extra) {
     var store = revStore();
     var row = { id: 'rv' + Date.now(), author: name, stars: stars, text: text,
                 date: iso(new Date()), mine: true };
@@ -15781,6 +15802,15 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
     if (!Array.isArray(list)) list = store[id] = [];
     list.unshift(row);
     writeStore(KEY_REVIEWS, store);
+    /* 서버(product_reviews)에도 남깁니다 — 표가 없으면 이 기기에만 (모듈이 안내) */
+    if (window.MTA_REVIEWS && window.MTA_REVIEWS.add) {
+      var code = (window.MTA_REVIEWS.currentCode && window.MTA_REVIEWS.currentCode()) || id;
+      window.MTA_REVIEWS.add({
+        code: code, name: name, stars: stars, body: text,
+        title: (extra && extra.one) || '', when: (extra && extra.when) || '',
+        receipt: (extra && extra.rc) || ''
+      });
+    }
     renderView('tours');
     renderView('outbound');
     return row;
@@ -15819,8 +15849,15 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
       '<div class="field"><label>' + t('mrt.rev.stars') + '</label>' +
       '<div class="rev-stars-in" id="revStarsIn">' + stars + '</div>' +
       '<input type="hidden" name="stars" id="revStars" value="' + state.revStars + '"></div>' +
+      '<div class="field"><label for="revOne">' + (window.MTA_REVIEWS ? window.MTA_REVIEWS.T('one') : '한줄평') + '</label>' +
+      '<input id="revOne" name="revOne" type="text" maxlength="90" placeholder="' + (window.MTA_REVIEWS ? window.MTA_REVIEWS.T('onePh') : '') + '"></div>' +
       '<div class="field"><label for="revText">' + t('mrt.rev.text') + '</label>' +
       '<textarea id="revText" name="revText" placeholder="' + t('mrt.rev.textPh') + '"></textarea></div>' +
+      '<div class="field-grid">' +
+      '<div class="field"><label for="revWhen">' + (window.MTA_REVIEWS ? window.MTA_REVIEWS.T('when') : '여행 시기') + '</label>' +
+      '<input id="revWhen" name="revWhen" type="month"></div>' +
+      '<div class="field"><label for="revRc">' + (window.MTA_REVIEWS ? window.MTA_REVIEWS.T('rc') : '접수번호') + '</label>' +
+      '<input id="revRc" name="revRc" type="text" maxlength="24" placeholder="MTA-000000-0000"></div></div>' +
       '<div id="revErr" style="display:none;color:#B4413A;font-size:12px;margin-bottom:8px"></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       '<button type="submit" class="btn btn-primary" style="flex:1;min-width:150px">' + t('mrt.rev.submit') + '</button>' +
@@ -17258,7 +17295,7 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
   /* Every channel tab and every detail sheet is a real history entry, so the
      browser Back button (and the iPhone swipe-back gesture) returns to the
      previous tab or closes the open sheet instead of leaving the site. */
-  var TAB_LIST = ['tours', 'outbound', 'bohun', 'mkmart', 'delivery', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'partner', 'account', 'ai', 'relay', 'erp', 'living', 'about'];
+  var TAB_LIST = ['tours', 'outbound', 'bohun', 'mkmart', 'delivery', 'live', 'flights', 'hotels', 'transfers', 'map', 'trekking', 'cruise', 'golf', 'pilgrimage', 'school', 'docs', 'studio', 'regions', 'quote', 'bookings', 'insurance', 'sellers', 'partner', 'account', 'ai', 'relay', 'erp', 'living', 'about'];
   var modalTrail = [];
   var openKey = '';
   var appliedHash = '';
@@ -19207,7 +19244,14 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
         if (errBox) { errBox.style.display = 'block'; errBox.textContent = t('mrt.rev.errText'); }
         return;
       }
-      addReview(rid, nm, st, tx);
+      var exOne = form.querySelector('[name=revOne]');
+      var exWhen = form.querySelector('[name=revWhen]');
+      var exRc = form.querySelector('[name=revRc]');
+      addReview(rid, nm, st, tx, {
+        one: exOne ? String(exOne.value || '').trim() : '',
+        when: exWhen ? String(exWhen.value || '').trim() : '',
+        rc: exRc ? String(exRc.value || '').trim() : ''
+      });
       refreshTourModal(rid);
       toast(t('mrt.rev.done'));
       return;
@@ -33994,6 +34038,10 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
 <div data-mt-origin="MTA-ORIGIN-20261209-62B21139" hidden aria-hidden="true"></div>
 <!-- 🧺 「내 예약」 통합 장바구니 · 지니 AI 추천 카드 (2026-12-16) -->
 <script>window.MTA_BOOK_SITE = 'mt';</script>
+<!-- 👤 회원가입·소셜 로그인 · ⭐ 상품 후기/별점 · 🤝 판매사 전용 칸·커미션 (2026-12-16) -->
+<script src="mta-auth.js?v=20261216a" defer></script>
+<script src="mta-reviews.js?v=20261216a" defer></script>
+<script src="mta-seller.js?v=20261216a" defer></script>
 <script src="mta-book.js?v=20261216a" defer></script>
 <script src="mt-book-hooks.js?v=20261216a" defer></script>
 </body>
