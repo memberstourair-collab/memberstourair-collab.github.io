@@ -464,7 +464,11 @@
 
   function paintButton() {
     var btn = document.getElementById('mtaLoginBtn');
-    if (btn) btn.innerHTML = buttonHTML();
+    if (btn) {
+      btn.innerHTML = buttonHTML();
+      btn.setAttribute('aria-label', S.user ? T('acct') : T('btnJoin'));
+      btn.setAttribute('title', S.user ? T('acct') : T('btnJoin'));
+    }
     var ab = document.getElementById('authBtn');
     if (ab) {
       var lab = document.getElementById('authLabel');
