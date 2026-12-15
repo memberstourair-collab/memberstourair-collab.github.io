@@ -8,8 +8,9 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v28';  /* 2026-12-15 v28 — 신규 인바운드 18종 · 해외 8종 · 구이저우 2종 + 방한 시장 권역 필터 */
-var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+var CACHE = 'mta-pwa-v29';  /* 2026-12-16 v29 — 국내 Korea Pass · 해외 World Pass 대시보드 + 인바운드 5종 · 해외 8종 */
+var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+  './pass.css', './pass.js', './pass-data.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
