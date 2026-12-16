@@ -418,6 +418,8 @@
     open: null,
     lang: 'ko'
   };
+  /* 2026-12-16 — 국가×세부지역 2단계 분류 라벨 */
+  Object.assign(L, {"w.sea": {"ko": "동남아", "en": "Southeast Asia", "zh": "东南亚", "zh-TW": "東南亞", "ja": "東南アジア", "ru": "Юго-Восточная Азия", "es": "Sudeste asiático", "vi": "Đông Nam Á", "th": "เอเชียตะวันออกเฉียงใต้", "id": "Asia Tenggara", "fr": "Asie du Sud-Est", "ar": "جنوب شرق آسيا", "hi": "दक्षिण-पूर्व एशिया"}, "w.russia_ca": {"ko": "러시아·중앙아", "en": "Russia & Central Asia", "zh": "俄罗斯·中亚", "zh-TW": "俄羅斯·中亞", "ja": "ロシア・中央アジア", "ru": "Россия и Центральная Азия", "es": "Rusia y Asia Central", "vi": "Nga·Trung Á", "th": "รัสเซีย·เอเชียกลาง", "id": "Rusia & Asia Tengah", "fr": "Russie et Asie centrale", "ar": "روسيا وآسيا الوسطى", "hi": "रूस और मध्य एशिया"}});
   /* 참고 환율(1단위 = ?원) — 실시간 환율이 없을 때만 씁니다 */
   var REF = { USD: 1380, JPY: 9.2, CNY: 190, EUR: 1500, GBP: 1760, CHF: 1600, RUB: 17.4, TWD: 43, THB: 38.5,
     VND: 0.054, KZT: 2.75, UZS: 0.11, KGS: 16.5, AUD: 920, NZD: 840, CAD: 1010, GEL: 500, AMD: 3.5, AZN: 810,
@@ -602,8 +604,9 @@
   }
 
   /* ---- World Pass (해외·아웃바운드) ------------------------------------ */
-  var WCHIP = [['all', 'w.all'], ['china', 'w.cn'], ['japan', 'w.jp'], ['vietnam', 'w.vn'], ['thailand', 'w.th'],
-    ['taiwan', 'w.tw'], ['europe', 'w.eu'], ['caucasus', 'w.cau'], ['centralasia', 'w.ca'], ['america', 'w.us'],
+  /* 2026-12-16 — 사이트 필터와 같은 1차 대권역 칩(동남아·러시아·중앙아)으로 맞춥니다 */
+  var WCHIP = [['all', 'w.all'], ['china', 'w.cn'], ['japan', 'w.jp'], ['sea', 'w.sea'],
+    ['taiwan', 'w.tw'], ['europe', 'w.eu'], ['russia_ca', 'w.russia_ca'], ['america', 'w.us'],
     ['oceania', 'w.oce'], ['africa', 'w.afr']];
 
   /* 2026-12-16 — 국가×세부지역 2단계 분류: 대권역 키(sea·russia_ca)를 월드패스 키로 이어 줍니다 */
