@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.PP && window.PP.v === '20261216b') return;
+  if (window.PP && window.PP.v === '20261216f') return;
 
   var SITE = window.PP_SITE || (/mantomankorea/.test(location.hostname) ? 'mm' : 'mt');
   var LANG_CODES = ['ko', 'en', 'zh', 'zh-TW', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'fr', 'ar', 'hi'];
@@ -651,7 +651,8 @@
       ? ['ai', 'lens', 'esim', 'tm', 'dlv', 'tax', 'ktx', 'sos']
       : [];
     if (!list.length) return '';
-    var t = tilesHTML.korea || (tilesHTML.korea = list.map(function (k) {
+    var memoKey = 'korea_' + S.lang;
+    var t = tilesHTML[memoKey] || (tilesHTML[memoKey] = list.map(function (k) {
       var emo = { ai: '🗣', lens: '📷', esim: '📶', tm: '🚌', dlv: '🛵', tax: '🧾', ktx: '🚄', sos: '☎️' }[k];
       return '<button type="button" class="pp-tile" data-pp-act="tile" data-pp-t="' + k + '">' +
         '<i aria-hidden="true">' + emo + '</i><b>' + esc(TL(TILE_L[k])) + '</b></button>';
@@ -980,7 +981,7 @@
   } catch (e) { }
 
   window.PP = {
-    v: '20261216b',
+    v: '20261216f',
     korea: korea,
     world: world,
     draw: draw,
