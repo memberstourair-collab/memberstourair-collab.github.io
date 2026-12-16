@@ -454,14 +454,19 @@
         var arrive = mode === 'out'
           ? { t: '13:00', n: { ko: '공항 도착 · 입국', en: 'Airport arrival' }, k: 'flight' }
           : { t: '14:00', n: { ko: '인천공항 도착 · 입국', en: 'Arrive Incheon Airport' }, k: 'flight' };
-        block = { th: { ko: '도착', en: 'Arrival' }, it: [
+        var d1 = [
           arrive,
           { t: mode === 'out' ? '15:30' : '16:00', n: mode === 'out'
-              ? { ko: '호텔 이동 · 체크인', en: 'Transfer and check-in' }
+              ? { ko: '공항 → 호텔 이동', en: 'Airport to hotel transfer' }
               : { ko: '공항철도·리무진으로 서울', en: 'AREX or limousine to Seoul' }, k: 'move' },
-          { t: '18:00', n: { ko: '호텔 체크인 · 짐 정리', en: 'Hotel check-in' }, k: 'stay' },
-          { t: '19:30', n: { ko: '첫 저녁 · 주변 산책', en: 'First dinner and a walk nearby' }, k: 'meal' }
-        ] };
+          { t: '18:00', n: { ko: '호텔 체크인 · 짐 정리', en: 'Hotel check-in' }, k: 'stay' }
+        ];
+        /* 1박2일처럼 짧으면 스타일 하루를 첫날 저녁에 넣습니다(둘째 날은 출발뿐) */
+        if (days === 2 && st && st.add && st.add[0]) {
+          d1.push({ t: '18:40', n: st.add[0].n, k: st.add[0].k });
+        }
+        d1.push({ t: '19:40', n: { ko: '첫 저녁 · 주변 산책', en: 'First dinner and a walk nearby' }, k: 'meal' });
+        block = { th: { ko: '도착', en: 'Arrival' }, it: d1 };
       } else if (d === days && nights > 0) {
         block = { th: { ko: '출발', en: 'Departure' }, it: [
           { t: '08:30', n: { ko: '조식 · 체크아웃', en: 'Breakfast and check-out' }, k: 'meal' },
@@ -470,7 +475,10 @@
           { t: mode === 'out' ? '15:30' : '16:00', n: { ko: '출발', en: 'Departure' }, k: 'flight' }
         ] };
       } else {
-        var tpl = tmpl[(d - 2) % Math.max(1, tmpl.length)] || tmpl[0];
+        /* 해외 템플릿의 첫 장은 「도착일」이라 중간 날은 한 칸 뒤부터 씁니다 */
+        var span = Math.max(1, tmpl.length);
+        var tplIdx = (mode === 'out' && tmpl.length > 1) ? ((d - 1) % span) : ((d - 2) % span);
+        var tpl = tmpl[tplIdx] || tmpl[0];
         block = { th: tpl.th, it: tpl.it.slice() };
         if (d === 2 && st && st.add && st.add.length) {
           /* 스타일 하루는 첫 자유일(둘째 날) 일정에 끼워 넣습니다 */
