@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEMBERS TOUR · B2B 시스템 포털 (견본)</title>
+<meta name="description" content="멤버스투어 B2B 시스템 포털 개편 방향 미리보기 견본 — 상품 등록·제작, 파트너 ERP, 판매사 관리, 전세기·블록 / Mtalk">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2E44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* ==========================================================================
+   MEMBERS TOUR — B2B System Portal · PREVIEW SAMPLE (견본)
+   Standalone prototype page. Existing memberstourkorea.com pages are untouched.
+   Palette: navy #164E63 · teal #2A8C82 · gold #C39B3C
+   ========================================================================== */
+:root{
+  --navy:#164E63; --navy-d:#0F2E44; --teal:#2A8C82; --teal-2:#38A39D;
+  --gold:#C39B3C; --gold-d:#7E6119; --gold-bg:#FBF3DD;
+  --ink:#16202C; --muted:#63728A; --line:#E1EAEE; --line-2:#D3E0E6;
+  --bg:#F2F6F8; --card:#FFFFFF;
+  --ok:#0E7C5B; --ok-bg:#E4F4EE;
+  --warn:#7E6119; --warn-bg:#FBF3DD;
+  --danger:#B4413A; --danger-bg:#FBEAE7;
+  --info:#1B5E96; --info-bg:#E8F1FA;
+  --accent:#E8826B;
+  --r:16px; --r-sm:12px;
+  --sh:0 8px 24px rgba(11,34,57,.06); --sh-sm:0 2px 8px rgba(11,34,57,.05);
+  --hd-h:56px; --maxw:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+input,select,textarea{font:inherit;color:inherit}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+
+/* ---------- preview notice ---------- */
+.pv-bar{background:var(--gold-bg);border-bottom:1px solid #EBD79E;color:var(--gold-d);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:7px 14px;text-align:center;line-height:1.35}
+.pv-bar .pv-tag{background:var(--gold);color:#fff;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.hd-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:10px;height:var(--hd-h);padding:0 14px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.logo{width:34px;height:34px;flex:0 0 34px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(22,78,99,.12);display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand-tx{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.09em;color:var(--teal);white-space:nowrap}
+.brand-tx strong{display:flex;align-items:center;gap:4px;font-size:15.5px;color:var(--navy-d);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-tx em{font-style:normal;font-size:9px;font-weight:800;color:var(--gold-d);background:var(--gold-bg);border:1px solid #E8D49E;border-radius:999px;padding:1px 5px;letter-spacing:0}
+.hd-act{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.who{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+@media(max-width:900px){.who{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent;transition:transform .1s,box-shadow .15s;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn-out{background:#fff;border-color:var(--line-2);color:var(--navy);box-shadow:var(--sh-sm)}
+.btn-out:hover{border-color:var(--teal)}
+.btn-primary{background:linear-gradient(135deg,var(--teal) 0%,var(--navy) 100%);color:#fff;box-shadow:0 6px 16px rgba(22,78,99,.22)}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--muted)}
+.btn-teal{background:#EAF5F3;border-color:#CDE6E1;color:#0A6A5F}
+.btn-sm{height:32px;padding:0 10px;font-size:11.5px;border-radius:9px}
+.btn-block{width:100%}
+.btn-auto{height:38px}
+@media(max-width:640px){
+  .hd .btn-out{font-size:11px;height:32px;padding:0 8px;border-radius:9px}
+  .phead .btn{height:36px}
+}
+
+/* ---------- module tabs ---------- */
+.tabs{position:sticky;top:var(--hd-h);z-index:35;background:rgba(242,246,248,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 12px}
+.tab{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:8px 6px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;transition:background .15s,color .15s,box-shadow .15s}
+.tab:hover{border-color:var(--line-2)}
+.tab-ic{font-size:16px;line-height:1;flex:0 0 auto}
+.tab-tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0}
+.tab-tx b{font-size:12.5px;color:inherit;white-space:nowrap;letter-spacing:-.02em}
+.tab-tx small{font-size:9px;font-weight:700;letter-spacing:.04em;opacity:.72;white-space:nowrap}
+.tab.on{background:linear-gradient(135deg,var(--navy) 0%,#1B5E7E 100%);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(22,78,99,.22)}
+.tab-badge{position:absolute;top:3px;right:4px;min-width:16px;height:16px;border-radius:999px;background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center;padding:0 4px;line-height:1}
+.t-short{display:none}
+@media(max-width:760px){
+  .tabs-in{gap:5px;padding:7px 10px}
+  .tab{flex-direction:column;gap:2px;padding:6px 3px}
+  .tab-ic{font-size:15px}
+  .tab-tx{align-items:center}
+  .tab-tx b{font-size:11.5px;letter-spacing:-.03em}
+  .tab-tx small{display:none}
+  .t-long{display:none}
+  .t-short{display:inline}
+}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:16px 14px 34px}
+.panel{display:block}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--teal)}
+.phead h1{font-size:22px;line-height:1.25;letter-spacing:-.035em;color:var(--navy-d);margin-top:2px}
+.phead p{font-size:12.5px;color:var(--muted);margin-top:4px;max-width:640px;line-height:1.5}
+.phead p b{color:var(--navy)}
+.sample-tag{display:inline-block;font-size:9.5px;font-weight:800;color:var(--warn);background:var(--warn-bg);border-radius:5px;padding:1px 5px;margin-left:2px;vertical-align:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm)}
+.h2s{font-size:14.5px;color:var(--navy-d);letter-spacing:-.02em}
+.cnt{font-size:11px;font-weight:700;color:var(--muted)}
+.empty{padding:18px 8px;text-align:center;color:var(--muted);font-size:12px}
+
+/* ---------- product builder ---------- */
+.builder{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}}
+.pb-card{padding:2px 16px 14px;scroll-margin-top:132px}
+.fsec{padding:14px 0;border-bottom:1px solid var(--line)}
+.fsec:last-of-type{border-bottom:0;padding-bottom:4px}
+.fsec-h{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.step{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.fsec-h h2{font-size:13.5px;letter-spacing:-.02em;color:var(--navy-d)}
+.fsec-h em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted)}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld + .fld{margin-top:0}
+.fl{font-size:11px;font-weight:700;color:var(--muted);display:flex;gap:4px;align-items:baseline;flex-wrap:wrap}
+.fl em{font-style:normal;font-weight:600;font-size:10px;color:#8B9AAC}
+.inp{width:100%;min-width:0;height:40px;border:1px solid var(--line-2);border-radius:10px;padding:0 10px;font-size:14px;background:#FBFDFE;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.15);background:#fff}
+.inp[readonly]{background:#F0F5F7;color:var(--navy);font-weight:800}
+.inp.err{border-color:var(--danger);box-shadow:0 0 0 3px rgba(180,65,58,.12)}
+textarea.inp{height:auto;padding:8px 10px;resize:vertical;line-height:1.45;font-size:13.5px}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2363728A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 10px center}
+.inp-sm{height:34px;font-size:12.5px;width:auto;min-width:118px;padding-left:9px}
+@media(max-width:760px){.inp{font-size:16px}.inp-sm{font-size:13px}textarea.inp{font-size:14px}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.two + .fld,.two + .three,.fld + .two,.fld + .three,.two + .two{margin-top:10px}
+.fld + .fld{margin-top:10px}
+.three + .hint,.two + .hint{margin-top:8px}
+.hint{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.shot{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#E7EEF2}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .main{position:absolute;left:4px;bottom:4px;background:rgba(15,46,68,.8);color:#fff;font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px}
+.shot .rm{position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;background:rgba(15,46,68,.74);color:#fff;font-size:12px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.drop{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px dashed #B6C8D2;border-radius:12px;background:#F8FBFC;cursor:pointer}
+.drop:active{background:#EFF6F7}
+.drop-ico{width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700;line-height:1}
+.drop b{display:block;font-size:12.5px;color:var(--navy-d)}
+.drop small{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+
+.itabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#EDF3F5;border-radius:10px;padding:3px;margin-bottom:10px}
+.itab{height:32px;border-radius:8px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.itab.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(11,34,57,.13)}
+.day{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}
+.dayl{font-size:10.5px;font-weight:800;color:var(--teal);letter-spacing:.02em}
+
+.swrow{position:relative;display:flex;align-items:center;gap:10px;cursor:pointer;padding:0 0 12px}
+.swrow input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{position:relative;width:44px;height:26px;flex:0 0 44px;border-radius:999px;background:#C6D3DA;transition:background .18s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .18s}
+.swrow input:checked + .sw{background:var(--teal)}
+.swrow input:checked + .sw::after{transform:translateX(18px)}
+.swrow input:focus-visible + .sw{box-shadow:0 0 0 3px rgba(42,140,130,.28)}
+.swtx b{display:block;font-size:13px;color:var(--navy-d);letter-spacing:-.01em}
+.swtx small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.factions{display:flex;gap:8px;flex-wrap:wrap}
+.factions .btn-primary{flex:1 1 200px;height:46px;font-size:13.5px;border-radius:12px}
+.factions .btn-ghost{flex:0 0 auto;height:46px;border-radius:12px;font-size:12.5px;padding:0 14px}
+
+/* preview card */
+.pv-card{padding:14px;background:linear-gradient(180deg,#fff 0%,#F7FBFC 100%)}
+.pv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+.pv-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--teal)}
+.pv-head h2{font-size:14px;color:var(--navy-d);letter-spacing:-.02em;margin-top:1px}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap;flex:0 0 auto}
+.chip-on{background:var(--ok-bg);color:var(--ok)}
+.chip-on.off{background:#EDF1F4;color:var(--muted)}
+.chip-dom{background:var(--info-bg);color:var(--info);height:19px;font-size:10px;padding:0 6px}
+.chip-intl{background:var(--gold-bg);color:var(--gold-d);height:19px;font-size:10px;padding:0 6px}
+.pv-phone{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--sh-sm)}
+.pv-hero{position:relative;aspect-ratio:16/9;background:#E7EEF2}
+.pv-hero img{width:100%;height:100%;object-fit:cover}
+.pv-cat{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.95);color:var(--navy);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-off{position:absolute;inset:0;background:rgba(15,46,68,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:8px}
+.pv-off b{font-size:14px}
+.pv-off span{font-size:10.5px;opacity:.92}
+.pv-body{padding:10px 12px 12px}
+.pv-body h3{font-size:15px;color:var(--navy-d);letter-spacing:-.02em;overflow-wrap:anywhere;line-height:1.3}
+.pv-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.pv-meta span{font-size:10.5px;color:var(--muted);background:#F0F4F7;border-radius:6px;padding:2px 6px;font-weight:700}
+.pv-price{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.pv-price b{font-size:21px;color:var(--navy);letter-spacing:-.03em}
+.pv-price span{font-size:10.5px;color:var(--muted)}
+.pv-day{margin-top:8px;background:#F6FAFB;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;gap:8px}
+.pv-day span{font-size:10px;font-weight:800;color:var(--teal);flex:0 0 auto;padding-top:1px}
+.pv-day p{font-size:11.5px;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.pv-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.pv-chips i{font-style:normal;font-size:10px;font-weight:800;color:var(--navy);background:#EAF3F5;border-radius:6px;padding:3px 7px}
+.pv-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.pv-note div{background:#F0F5F7;border-radius:10px;padding:8px 10px;min-width:0}
+.pv-note span{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.pv-note b{display:block;font-size:14px;color:var(--navy);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-tip{font-size:10.5px;color:var(--muted);margin:8px 0 10px;line-height:1.45}
+
+/* product list */
+.list-card{margin-top:14px;padding:14px;scroll-margin-top:132px}
+.lc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.lc-head h2{font-size:15px;color:var(--navy-d);letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-size:11px;font-weight:800}
+.lc-head p{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+.plist{display:flex;flex-direction:column}
+.prow{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,2.1fr) auto;gap:10px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.plist .prow:first-child{border-top:0}
+.prow.is-off .pmain,.prow.is-off .pstats{opacity:.6}
+.pmain{display:flex;gap:10px;align-items:center;min-width:0}
+.pthumb{width:54px;height:42px;flex:0 0 54px;border-radius:9px;object-fit:cover;background:#E7EEF2}
+.ptx{min-width:0}
+.pname{display:block;font-size:13.5px;color:var(--navy-d);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.pcat{font-size:10.5px;font-weight:700;color:#0A6A5F;background:#EAF5F3;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.pmeta code{font-size:10px;color:var(--muted);font-weight:700}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;align-items:center}
+.pst{min-width:0}
+.pst>span{display:block;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pst>b{display:block;font-size:12.5px;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+.pacts{display:flex;gap:4px;justify-content:flex-end}
+.mini-btn{height:30px;padding:0 8px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap}
+.mini-btn[data-act="del"]{color:var(--danger)}
+.mini-btn.arm{background:var(--danger);border-color:var(--danger);color:#fff}
+.mini-sw{position:relative;display:inline-flex;cursor:pointer;vertical-align:middle}
+.mini-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.mini-sw span{display:block;width:34px;height:20px;border-radius:999px;background:#C6D3DA;position:relative;transition:background .18s}
+.mini-sw span::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .18s}
+.mini-sw input:checked + span{background:var(--teal)}
+.mini-sw input:checked + span::after{transform:translateX(14px)}
+@media(max-width:820px){
+  .prow{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}
+  .pstats{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;gap:8px 16px}
+  .pacts{grid-column:2;grid-row:1}
+}
+
+/* ---------- KPIs ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--sh-sm);min-width:0}
+.kpi span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b{display:block;font-size:19px;color:var(--navy-d);letter-spacing:-.03em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi small{display:block;font-size:10px;color:var(--teal);font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.alert b,.kpi.alert small{color:var(--danger)}
+
+/* ---------- ERP ---------- */
+.fbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;margin-bottom:12px}
+.fbar .fl{font-size:10px}
+@media(max-width:540px){.fbar{grid-template-columns:repeat(2,minmax(0,1fr))}.fbar .fld:last-child{grid-column:1/-1}}
+.ecard{padding:10px 12px 4px}
+.ec-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 2px 6px}
+.erow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0}
+.erow + .erow{border-top:1px solid var(--line)}
+.edate{background:#F0F5F7;border-radius:10px;text-align:center;padding:5px 0;line-height:1.1}
+.edate b{display:block;font-size:13px;color:var(--navy);letter-spacing:-.02em}
+.edate span{display:block;font-size:9px;color:var(--muted);font-weight:700;margin-top:1px}
+.emain{min-width:0}
+.etop{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ename{font-size:13px;color:var(--navy-d);letter-spacing:-.02em}
+.emeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:10.5px;color:var(--muted);font-weight:600}
+.emeta .cat{color:#0A6A5F;font-weight:800}
+.eright{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.eamt{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-warn{background:var(--warn-bg);color:var(--warn)}
+.b-info{background:var(--info-bg);color:var(--info)}
+.b-muted{background:#EDF1F4;color:var(--muted)}
+.b-danger{background:var(--danger-bg);color:var(--danger)}
+@media(max-width:400px){
+  .erow{grid-template-columns:40px minmax(0,1fr);}
+  .eright{grid-column:2;flex-direction:row;align-items:center;gap:6px;text-align:left}
+}
+.e2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+@media(max-width:860px){.e2{grid-template-columns:minmax(0,1fr)}}
+.subcard{padding:12px}
+.subcard h2{font-size:14px;color:var(--navy-d);letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.subcard h2 small{font-size:10px;color:var(--muted);font-weight:700}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0}
+.srow + .srow{border-top:1px solid var(--line)}
+.srow-main{display:flex;gap:8px;align-items:center;min-width:0}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:0 0 8px}
+.sdot.w{background:var(--gold)}
+.srow b{display:block;font-size:12.5px;color:var(--navy-d)}
+.srow small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.stl-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0}
+.stl-row + .stl-row{border-top:1px solid var(--line)}
+.stl-row b{display:block;font-size:12.5px;color:var(--navy-d)}
+.stl-row small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.stl-right{text-align:right;flex:0 0 auto}
+.stl-amt{font-size:12px;font-weight:800;white-space:nowrap;margin-bottom:2px}
+
+/* ---------- sellers ---------- */
+.perks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.perk{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;color:var(--navy);box-shadow:var(--sh-sm)}
+.perk i{font-style:normal;color:var(--teal)}
+.stools{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.segs{display:inline-flex;background:#E7EEF1;border-radius:10px;padding:3px;gap:2px}
+.segs button{height:30px;padding:0 12px;border-radius:8px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.segs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(11,34,57,.13)}
+.mtdot{min-width:16px;height:16px;border-radius:999px;background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;display:inline-grid;place-items:center;padding:0 4px;line-height:1}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--sh-sm)}
+.sc-top{display:flex;align-items:center;gap:9px}
+.sc-av{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:linear-gradient(135deg,var(--teal-2),var(--teal));color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.sc-id{min-width:0;flex:1 1 auto}
+.sc-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sc-name b{font-size:13.5px;color:var(--navy-d);letter-spacing:-.02em}
+.sc-sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px;font-size:10.5px;color:var(--muted)}
+.sc-sub code{font-size:10px;font-weight:700;color:var(--navy);background:#EDF3F6;border-radius:5px;padding:1px 5px}
+.sc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;background:#F7FAFB;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sc-stats span{display:block;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-stats b{display:block;font-size:12.5px;color:var(--navy-d);margin-top:1px;white-space:nowrap;letter-spacing:-.02em}
+
+/* ---------- charter / mtalk ---------- */
+.segs-mt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;box-shadow:var(--sh-sm)}
+.segs-ch{margin-bottom:10px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--sh-sm);display:flex;flex-direction:column;gap:7px}
+.cc-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kind{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:10.5px;font-weight:800}
+.kind-ch{background:var(--navy);color:#fff}
+.kind-bl{background:var(--gold-bg);color:var(--gold-d)}
+.cc-date{font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap}
+.ccard h3{font-size:14px;color:var(--navy-d);letter-spacing:-.02em;line-height:1.3}
+.cc-route{font-size:11px;color:var(--muted);line-height:1.4}
+.cc-seats .bar{height:6px;border-radius:999px;background:#E4EDF0;overflow:hidden}
+.cc-seats .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal-2),var(--teal))}
+.cc-seats span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:4px}
+.cc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:auto;padding-top:2px}
+.cc-foot span{display:block;font-size:9.5px;color:var(--muted);font-weight:700}
+.cc-foot b{display:block;font-size:15px;color:var(--navy);letter-spacing:-.02em;margin-top:1px}
+.mt-wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:820px){.mt-wrap{grid-template-columns:minmax(0,1fr)}}
+.mt-threads{display:flex;flex-direction:column;gap:6px}
+@media(max-width:820px){.mt-threads{flex-direction:row;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}.mt-th{flex:0 0 205px}}
+.mt-th{display:flex;gap:8px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;min-width:0}
+.mt-th.on{border-color:var(--teal);background:#F1F9F8;box-shadow:0 0 0 2px rgba(42,140,130,.14)}
+.mt-av{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#EAF0F3;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--navy)}
+.mt-thx{min-width:0;flex:1 1 auto}
+.mt-thx b{display:block;font-size:12px;color:var(--navy-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-thx small{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mt-un{min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 5px;flex:0 0 auto}
+.mt-chat{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-height:400px;max-height:540px;box-shadow:var(--sh-sm)}
+.mt-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:#FAFCFD}
+.mt-head b{font-size:13px;color:var(--navy-d)}
+.mt-head small{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.mt-msgs{flex:1 1 auto;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#F7FAFB}
+.msg{max-width:84%;padding:8px 11px;border-radius:14px;font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.msg.them{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;color:var(--ink)}
+.msg.me{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.mt-form{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);background:#fff}
+.mt-form input{flex:1 1 auto;min-width:0;height:40px;border:1px solid var(--line-2);border-radius:10px;padding:0 10px;font-size:14px;background:#FBFDFE;outline:none}
+.mt-form input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.15)}
+.mt-form button{flex:0 0 auto;height:40px;padding:0 14px;border-radius:10px;background:var(--teal);color:#fff;font-weight:800;font-size:12.5px}
+@media(max-width:760px){.mt-form input{font-size:16px}}
+
+/* ---------- modals ---------- */
+.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.modal-bg{position:absolute;inset:0;background:rgba(10,26,40,.52)}
+.sheet{position:relative;background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sheet-hd h2{font-size:17px;color:var(--navy-d);letter-spacing:-.02em}
+.sheet-hd p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.x{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#EEF3F6;color:var(--navy);font-size:18px;line-height:1;display:grid;place-items:center}
+.dt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.dt{border:1px solid var(--line-2);border-radius:12px;padding:10px;text-align:left;background:#fff}
+.dt.on{border-color:var(--teal);background:#EFF8F7;box-shadow:0 0 0 2px rgba(42,140,130,.18)}
+.dt b{display:block;font-size:12px;color:var(--navy-d)}
+.dt small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.sheet .fld + .fld{margin-top:10px}
+.sheet .two + .fld{margin-top:10px}
+.code-preview{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#F2F7F9;border:1px dashed #B9CBD5;border-radius:10px;padding:9px 11px;margin-top:10px;font-size:11px;color:var(--muted);font-weight:700}
+.code-preview code{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.02em}
+.sheet-ft{display:flex;gap:8px;margin-top:14px}
+.sheet-ft .btn{flex:1 1 auto;height:44px;border-radius:12px;font-size:13px}
+
+/* ---------- toast / footer ---------- */
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#0F2E44;color:#fff;font-size:12px;font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:calc(100% - 28px);text-align:center;line-height:1.4}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ft{margin-top:24px;padding:16px 14px 26px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
+.ft b{color:var(--navy)}
+.ft a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.ft-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:5px 0}
+.ft-biz{font-size:10.5px;opacity:.92;margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- ===== 견본 안내 ===== -->
+<div class="pv-bar" role="note">
+  <span class="pv-tag">미리보기 견본</span>
+  <span>기존 사이트(memberstourkorea.com)는 그대로 유지 중입니다. 새 B2B 시스템 포털을 아래에서 눌러 보세요.</span>
+</div>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="#product" aria-label="MEMBERS TOUR B2B 시스템 포털 견본">
+      <span class="logo"><img src="icons/icon-192.png" alt="" width="34" height="34"></span>
+      <span class="brand-tx">
+        <span class="brand-eyebrow">MEMBERS TOUR · B2B</span>
+        <strong>B2B 시스템 포털 <em>견본</em></strong>
+      </span>
+    </a>
+    <div class="hd-act">
+      <span class="who">MTA2027 · 파트너</span>
+      <a class="btn btn-out" href="https://mantomankorea.com" target="_blank" rel="noopener" aria-label="맨투맨 B2C 상품창 보기">맨투맨(B2C) 상품창 보기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 모듈 전환 ===== -->
+<nav class="tabs" aria-label="B2B 시스템 모듈">
+  <div class="tabs-in" role="tablist">
+    <button type="button" role="tab" class="tab on" id="tab-product" aria-controls="panel-product" aria-selected="true" data-tab="product">
+      <span class="tab-ic" aria-hidden="true">📦</span>
+      <span class="tab-tx"><b><span class="t-long">상품 등록·제작</span><span class="t-short">상품 등록</span></b><small>Product Builder</small></span>
+    </button>
+    <button type="button" role="tab" class="tab" id="tab-erp" aria-controls="panel-erp" aria-selected="false" data-tab="erp">
+      <span class="tab-ic" aria-hidden="true">📊</span>
+      <span class="tab-tx"><b>파트너 ERP</b><small>Events · Settle</small></span>
+    </button>
+    <button type="button" role="tab" class="tab" id="tab-sellers" aria-controls="panel-sellers" aria-selected="false" data-tab="sellers">
+      <span class="tab-ic" aria-hidden="true">🤝</span>
+      <span class="tab-tx"><b>판매사 관리</b><small>Sellers · AGT</small></span>
+    </button>
+    <button type="button" role="tab" class="tab" id="tab-mtalk" aria-controls="panel-mtalk" aria-selected="false" data-tab="mtalk">
+      <span class="tab-ic" aria-hidden="true">✈️</span>
+      <span class="tab-tx"><b><span class="t-long">전세기·블록 / Mtalk</span><span class="t-short">전세기·Mtalk</span></b><small>Charter · Chat</small></span>
+      <span class="tab-badge" id="tabBadge" hidden>0</span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- =====================================================================
+       모듈 1 · 📦 상품 등록·제작
+       ===================================================================== -->
+  <section class="panel" id="panel-product" role="tabpanel" aria-labelledby="tab-product" data-panel="product">
+
+    <div class="phead">
+      <div>
+        <div class="eyebrow">PRODUCT BUILDER</div>
+        <h1>상품 등록·제작</h1>
+        <p>국가 › 세부지역 2단계 분류로 상품을 만들면 <b>맨투맨(B2C)</b> 상품창에 그대로 노출됩니다. B2B 입금가·커미션은 파트너에게만 보입니다.</p>
+      </div>
+      <button type="button" class="btn btn-out" id="studioOpen">🗂 일정표·문서 스튜디오</button>
+    </div>
+
+    <div class="builder">
+
+      <!-- ---------- 상품 빌더 폼 ---------- -->
+      <form class="card pb-card" id="pbForm" novalidate autocomplete="off">
+
+        <div class="fsec">
+          <div class="fsec-h"><span class="step">1</span><h2>분류 — 국가 › 세부지역</h2></div>
+          <div class="two">
+            <label class="fld"><span class="fl">① 국가 · 권역</span>
+              <select id="fGroup" class="inp" aria-label="국가 권역"></select>
+            </label>
+            <label class="fld"><span class="fl">② 세부지역</span>
+              <select id="fSub" class="inp" aria-label="세부지역"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="fsec">
+          <div class="fsec-h"><span class="step">2</span><h2>상품 정보</h2></div>
+          <label class="fld"><span class="fl">상품명</span>
+            <input id="fTitle" class="inp" type="text" maxlength="60" value="교토·오사카 3박 4일 프리미엄" placeholder="예: 교토·오사카 3박 4일">
+          </label>
+          <div class="two">
+            <label class="fld"><span class="fl">상품 코드 <em>자동 생성</em></span>
+              <input id="fCode" class="inp" type="text" readonly value="MTA-OB-KIX" aria-label="상품 코드">
+            </label>
+            <label class="fld"><span class="fl">여행 기간</span>
+              <select id="fNights" class="inp" aria-label="여행 기간">
+                <option>당일</option><option>1박 2일</option><option>2박 3일</option><option selected>3박 4일</option><option>4박 5일</option><option>5박 6일</option><option>6박 7일</option><option>7박 8일</option><option>9박 11일</option>
+              </select>
+            </label>
+          </div>
+          <div class="three">
+            <label class="fld"><span class="fl">B2B 입금가 <em>원</em></span>
+              <input id="fB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="620000" aria-label="B2B 입금가">
+            </label>
+            <label class="fld"><span class="fl">B2C 판매가 <em>원</em></span>
+              <input id="fB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="790000" aria-label="B2C 판매가">
+            </label>
+            <label class="fld"><span class="fl">파트너 커미션 <em>%</em></span>
+              <input id="fComm" class="inp" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="5" aria-label="파트너 커미션">
+            </label>
+          </div>
+          <div class="hint">B2B 입금가·커미션은 승인된 파트너(여행사)에게만 보이고, 맨투맨(B2C)에는 판매가만 노출됩니다.</div>
+        </div>
+
+        <div class="fsec">
+          <div class="fsec-h"><span class="step">3</span><h2>사진</h2><em id="photoN">2장</em></div>
+          <div class="shots" id="shots"></div>
+          <label class="drop" for="fPhotos">
+            <span class="drop-ico" aria-hidden="true">＋</span>
+            <span><b>사진 추가</b><small>여러 장 선택 가능 · 첫 번째 사진이 대표 사진</small></span>
+          </label>
+          <input id="fPhotos" type="file" accept="image/*" multiple hidden>
+        </div>
+
+        <div class="fsec">
+          <div class="fsec-h"><span class="step">4</span><h2>일정 4탭</h2><em>맨투맨 상세일정과 같은 구성</em></div>
+          <div class="itabs" role="tablist" aria-label="일정 4탭">
+            <button type="button" role="tab" class="itab on" data-it="itin" aria-selected="true">상세일정</button>
+            <button type="button" role="tab" class="itab" data-it="hotel" aria-selected="false">호텔</button>
+            <button type="button" role="tab" class="itab" data-it="meal" aria-selected="false">식사</button>
+            <button type="button" role="tab" class="itab" data-it="io" aria-selected="false">포함·불포함</button>
+          </div>
+
+          <div class="itp" data-itp="itin">
+            <div id="days">
+              <div class="day"><span class="dayl">Day 1</span><input class="inp day-input" type="text" value="인천 → 간사이공항 · 호텔 체크인 · 도톤보리 야경" placeholder="Day 1 일정" aria-label="Day 1 일정"></div>
+              <div class="day"><span class="dayl">Day 2</span><input class="inp day-input" type="text" value="교토 아라시야마 · 기요미즈데라 · 니시키시장" placeholder="Day 2 일정" aria-label="Day 2 일정"></div>
+              <div class="day"><span class="dayl">Day 3</span><input class="inp day-input" type="text" value="유니버설 스튜디오 재팬 (종일 자유)" placeholder="Day 3 일정" aria-label="Day 3 일정"></div>
+              <div class="day"><span class="dayl">Day 4</span><input class="inp day-input" type="text" value="오사카성 · 쇼핑 후 인천으로 귀국" placeholder="Day 4 일정" aria-label="Day 4 일정"></div>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="addDay">＋ 일정 추가</button>
+          </div>
+
+          <div class="itp" data-itp="hotel" hidden>
+            <label class="fld"><span class="fl">호텔명</span><input class="inp" type="text" value="오사카 난바 호텔 (4성)" aria-label="호텔명"></label>
+            <label class="fld"><span class="fl">객실</span>
+              <select class="inp" aria-label="객실">
+                <option>2인 1실 · 트윈</option><option>2인 1실 · 더블</option><option>3인 1실 · 트리플</option><option>싱글 (추가 요금)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="itp" data-itp="meal" hidden>
+            <div class="three">
+              <label class="fld"><span class="fl">조식</span><input class="inp" type="text" value="호텔식 3회" aria-label="조식"></label>
+              <label class="fld"><span class="fl">중식</span><input class="inp" type="text" value="현지식 2회" aria-label="중식"></label>
+              <label class="fld"><span class="fl">석식</span><input class="inp" type="text" value="현지식 2회" aria-label="석식"></label>
+            </div>
+          </div>
+
+          <div class="itp" data-itp="io" hidden>
+            <label class="fld"><span class="fl">포함</span><textarea class="inp" rows="2" aria-label="포함 사항">왕복 항공, 3박 숙박, 일정 차량, 가이드, 여행자보험</textarea></label>
+            <label class="fld"><span class="fl">불포함</span><textarea class="inp" rows="2" aria-label="불포함 사항">개인 경비, 싱글차지, 선택 관광</textarea></label>
+          </div>
+        </div>
+
+        <div class="fsec">
+          <label class="swrow" for="fSync">
+            <input type="checkbox" id="fSync" checked>
+            <span class="sw" aria-hidden="true"></span>
+            <span class="swtx"><b>맨투맨(B2C)에 바로 반영</b><small>켜면 맨투맨 상품창에 즉시 노출 · 끄면 B2B 전용(비공개)</small></span>
+          </label>
+          <div class="factions">
+            <button type="submit" class="btn btn-primary" id="pbSubmit">📦 상품 등록 → 맨투맨에 반영</button>
+            <button type="button" class="btn btn-ghost" id="pbReset">초기화</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- ---------- 맨투맨 B2C 미리보기 ---------- -->
+      <aside class="card pv-card" aria-label="맨투맨 B2C 노출 미리보기">
+        <div class="pv-head">
+          <div>
+            <div class="pv-eyebrow">B2C PREVIEW</div>
+            <h2>맨투맨 상품창 미리보기</h2>
+          </div>
+          <span class="chip chip-on" id="pvOnChip">B2C 노출 ON</span>
+        </div>
+        <div class="pv-phone">
+          <div class="pv-hero">
+            <img id="pvImg" src="images/outbound-osaka.webp" alt="상품 대표 사진">
+            <span class="pv-cat" id="pvCat">일본 › 오사카/간사이</span>
+            <div class="pv-off" id="pvOff" hidden><b>비공개</b><span>맨투맨(B2C)에 노출되지 않습니다</span></div>
+          </div>
+          <div class="pv-body">
+            <h3 id="pvTitle">교토·오사카 3박 4일 프리미엄</h3>
+            <div class="pv-meta"><span id="pvNights">3박 4일</span><span>최소 2인</span><span>맨투맨 B2C</span></div>
+            <div class="pv-price"><b id="pvPrice">₩790,000</b><span>1인 기준</span></div>
+            <div class="pv-day"><span>Day 1</span><p id="pvDay1">인천 → 간사이공항 · 호텔 체크인 · 도톤보리 야경</p></div>
+            <div class="pv-chips"><i>상세일정</i><i>호텔</i><i>식사</i><i>포함·불포함</i></div>
+          </div>
+        </div>
+        <div class="pv-note">
+          <div><span>B2B 입금가</span><b id="pvB2b">₩620,000</b></div>
+          <div><span>파트너 커미션</span><b id="pvComm">5%</b></div>
+        </div>
+        <p class="pv-tip">B2B 입금가와 커미션은 맨투맨(B2C) 화면에 표시되지 않습니다.</p>
+        <a class="btn btn-out btn-block" href="https://mantomankorea.com" target="_blank" rel="noopener">맨투맨(B2C)에서 상품 보기 ↗</a>
+      </aside>
+    </div>
+
+    <!-- ---------- 등록된 상품 ---------- -->
+    <section class="card list-card" id="prodListCard" aria-labelledby="prodListTitle">
+      <div class="lc-head">
+        <div>
+          <h2 id="prodListTitle">등록된 상품 <span class="count" id="prodCount">0</span></h2>
+          <p>여기서 등록·수정한 상품은 맨투맨(B2C) 상품창과 같은 상품 마스터에 반영됩니다.</p>
+        </div>
+        <select id="prodFilter" class="inp inp-sm" aria-label="국가 필터"></select>
+      </div>
+      <div class="plist" id="prodList"></div>
+    </section>
+  </section>
+
+  <!-- =====================================================================
+       모듈 2 · 📊 파트너 ERP
+       ===================================================================== -->
+  <section class="panel" id="panel-erp" role="tabpanel" aria-labelledby="tab-erp" data-panel="erp" hidden>
+
+    <div class="phead">
+      <div>
+        <div class="eyebrow">PARTNER ERP</div>
+        <h1>파트너 ERP</h1>
+        <p>행사·거래처(랜드사)·정산을 한 화면에서. 국가 › 세부지역 2단계로 거릅니다. <span class="sample-tag">견본 데이터</span></p>
+      </div>
+      <button type="button" class="btn btn-out" id="erpExport">⬇ 정산 내역 내보내기</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>진행 예정 행사</span><b id="kEv">0</b><small id="kEvSub">—</small></div>
+      <div class="kpi"><span>거래처 · 랜드사</span><b id="kSup">0</b><small id="kSupSub">—</small></div>
+      <div class="kpi"><span>정산 예정</span><b id="kPlan">₩0</b><small id="kPlanSub">—</small></div>
+      <div class="kpi alert"><span>미수금</span><b id="kDue">₩0</b><small id="kDueSub">—</small></div>
+    </div>
+
+    <div class="card fbar">
+      <label class="fld"><span class="fl">① 국가 · 권역</span><select id="erpGroup" class="inp" aria-label="국가 권역 필터"></select></label>
+      <label class="fld"><span class="fl">② 세부지역</span><select id="erpSub" class="inp" aria-label="세부지역 필터"><option value="all">전체 세부지역</option></select></label>
+      <label class="fld"><span class="fl">상태</span>
+        <select id="erpStatus" class="inp" aria-label="상태 필터">
+          <option value="all">전체 상태</option>
+          <option value="확정">확정</option>
+          <option value="모객중">모객중</option>
+          <option value="정산예정">정산예정</option>
+          <option value="미수">미수</option>
+          <option value="정산완료">정산완료</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="card ecard" aria-labelledby="erpEvTitle">
+      <div class="ec-top">
+        <h2 class="h2s" id="erpEvTitle">다가오는 행사 · 출발 일정</h2>
+        <span class="cnt" id="erpCount"></span>
+      </div>
+      <div id="erpEvents"></div>
+    </section>
+
+    <div class="e2">
+      <section class="card subcard" aria-labelledby="erpSupTitle">
+        <h2 id="erpSupTitle">거래처 · 랜드사 <small id="erpSupCount"></small></h2>
+        <div id="erpSup"></div>
+      </section>
+      <section class="card subcard" aria-labelledby="erpStlTitle">
+        <h2 id="erpStlTitle">정산 현황 <small>행사 종료 후 정산</small></h2>
+        <div id="erpStl"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       모듈 3 · 🤝 판매사 관리
+       ===================================================================== -->
+  <section class="panel" id="panel-sellers" role="tabpanel" aria-labelledby="tab-sellers" data-panel="sellers" hidden>
+
+    <div class="phead">
+      <div>
+        <div class="eyebrow">SELLERS · AGENCY</div>
+        <h1>판매사 관리</h1>
+        <p>국내·해외 판매사(에이전시)를 등록하고 <b>AGT-</b> 코드로 모객·정산을 추적합니다. <span class="sample-tag">견본 데이터</span></p>
+      </div>
+      <button type="button" class="btn btn-primary btn-auto" id="sellerAdd">＋ 판매사 등록 · AGT 발급</button>
+    </div>
+
+    <div class="perks">
+      <span class="perk"><i>✓</i> 가입비 0원</span>
+      <span class="perk"><i>✓</i> 행사 종료 후 정산</span>
+      <span class="perk"><i>✓</i> AGT- 코드 자동 발급</span>
+      <span class="perk"><i>✓</i> 국가 › 세부지역별 모객 추적</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>등록 판매사</span><b id="skN">0팀</b><small id="skNSub">—</small></div>
+      <div class="kpi"><span>이번 달 모객</span><b id="skPax">0명</b><small>이번 달 누적</small></div>
+      <div class="kpi"><span>정산 예정 커미션</span><b id="skPlan">₩0</b><small>행사 종료 후 정산</small></div>
+      <div class="kpi"><span>정산 완료</span><b id="skDone">₩0</b><small>누적</small></div>
+    </div>
+
+    <div class="stools">
+      <div class="segs" role="tablist" aria-label="판매사 구분">
+        <button type="button" class="on" data-sf="all" role="tab" aria-selected="true">전체</button>
+        <button type="button" data-sf="dom" role="tab" aria-selected="false">국내</button>
+        <button type="button" data-sf="intl" role="tab" aria-selected="false">해외</button>
+      </div>
+      <span class="cnt" id="sCount"></span>
+    </div>
+    <div class="sgrid" id="sGrid"></div>
+  </section>
+
+  <!-- =====================================================================
+       모듈 4 · ✈️ 전세기·블록 / 💬 Mtalk
+       ===================================================================== -->
+  <section class="panel" id="panel-mtalk" role="tabpanel" aria-labelledby="tab-mtalk" data-panel="mtalk" hidden>
+
+    <div class="phead">
+      <div>
+        <div class="eyebrow">CHARTER · BLOCK · MTALK</div>
+        <h1>전세기·블록 · Mtalk</h1>
+        <p>B2B 전세기·블록 좌석 현황과 파트너·판매사 문의를 한 곳에서 처리합니다. <span class="sample-tag">견본 데이터</span></p>
+      </div>
+      <div class="segs segs-mt" role="tablist" aria-label="전세기·블록 / Mtalk">
+        <button type="button" class="on" data-mt="board" role="tab" aria-selected="true">✈️ 전세기·블록</button>
+        <button type="button" data-mt="chat" role="tab" aria-selected="false">💬 Mtalk <span class="mtdot" id="mtBadge2">3</span></button>
+      </div>
+    </div>
+
+    <div id="mtBoard">
+      <div class="segs segs-ch" role="tablist" aria-label="전세기·블록 필터">
+        <button type="button" class="on" data-ch="all" role="tab" aria-selected="true">전체</button>
+        <button type="button" data-ch="전세기" role="tab" aria-selected="false">전세기</button>
+        <button type="button" data-ch="블록" role="tab" aria-selected="false">블록</button>
+      </div>
+      <div class="cgrid" id="chGrid"></div>
+    </div>
+
+    <div id="mtChat" hidden>
+      <div class="mt-wrap">
+        <div class="mt-threads" id="mtThreads" role="list" aria-label="Mtalk 대화 목록"></div>
+        <section class="mt-chat" aria-label="Mtalk 대화">
+          <div class="mt-head">
+            <div><b id="mtWho">한빛여행사</b><small id="mtTag">AGT-KR-001 · 국내 판매사</small></div>
+            <span class="chip chip-on">B2B</span>
+          </div>
+          <div class="mt-msgs" id="mtMsgs" aria-live="polite"></div>
+          <form class="mt-form" id="mtForm" autocomplete="off">
+            <input id="mtInput" type="text" placeholder="메시지 입력…" aria-label="메시지 입력">
+            <button type="submit" id="mtSend">보내기</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div><b>MEMBERS TOUR · B2B 시스템 포털 (견본)</b> — 새 방향 미리보기용 견본 페이지입니다. 기존 <a href="/">memberstourkorea.com</a>은 변경되지 않았습니다.</div>
+  <div class="ft-links">
+    <a href="/rights.html">권리 표시</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="https://mantomankorea.com" target="_blank" rel="noopener">맨투맨(B2C) ↗</a>
+  </div>
+  <div class="ft-biz">멤버스투어 (이승우 · 관광사업자 등록번호 제2019-000075호) · 주식회사 에이맨컴퍼니 (관광사업자 등록번호 제2024-000075호) · Tel 070-7547-5947</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== 일정표·문서 스튜디오 모달 ===== -->
+<div class="modal" id="studioModal" hidden>
+  <div class="modal-bg" data-close="studioModal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="studioTitle">🗂 일정표·문서 스튜디오</h2>
+        <p>상품 재료로 일정표·견적서를 바로 만듭니다. <span class="sample-tag">견본</span></p>
+      </div>
+      <button type="button" class="x" data-close="studioModal" aria-label="닫기">×</button>
+    </div>
+    <div class="dt-grid" id="dtGrid">
+      <button type="button" class="dt on" data-dt="상품 상세 일정표 (PDF)"><b>📄 상품 상세 일정표</b><small>4탭 일정 → PDF</small></button>
+      <button type="button" class="dt" data-dt="고객용 큐시트"><b>🗒 고객용 큐시트</b><small>집결·탑승·연락처</small></button>
+      <button type="button" class="dt" data-dt="단체 견적서"><b>🧾 단체 견적서</b><small>인원·차량 자동 계산</small></button>
+      <button type="button" class="dt" data-dt="사업 제안서"><b>📑 사업 제안서</b><small>B2B 입점·제휴용</small></button>
+    </div>
+    <label class="fld"><span class="fl">상품 선택</span>
+      <select id="studioProd" class="inp" aria-label="상품 선택"></select>
+    </label>
+    <div class="sheet-ft">
+      <button type="button" class="btn btn-primary" id="studioGo">문서 만들기 (견본)</button>
+      <button type="button" class="btn btn-ghost" data-close="studioModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 판매사 등록 모달 ===== -->
+<div class="modal" id="sellerModal" hidden>
+  <div class="modal-bg" data-close="sellerModal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sellerModalTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="sellerModalTitle">🤝 판매사 등록 · AGT 코드 발급</h2>
+        <p>가입비 0원 · 행사 종료 후 정산 · 코드 자동 발급 <span class="sample-tag">견본</span></p>
+      </div>
+      <button type="button" class="x" data-close="sellerModal" aria-label="닫기">×</button>
+    </div>
+    <form id="nsForm" novalidate autocomplete="off">
+      <label class="fld"><span class="fl">판매사명</span>
+        <input id="nsName" class="inp" type="text" maxlength="40" placeholder="예: 한빛여행사" aria-label="판매사명">
+      </label>
+      <div class="two">
+        <label class="fld"><span class="fl">구분</span>
+          <select id="nsType" class="inp" aria-label="구분"><option value="dom">국내</option><option value="intl">해외</option></select>
+        </label>
+        <label class="fld"><span class="fl">지역</span>
+          <select id="nsRegion" class="inp" aria-label="지역"></select>
+        </label>
+      </div>
+      <div class="two">
+        <label class="fld"><span class="fl">담당자</span><input id="nsMgr" class="inp" type="text" maxlength="20" placeholder="예: 김민수" aria-label="담당자"></label>
+        <label class="fld"><span class="fl">커미션 <em>%</em></span><input id="nsComm" class="inp" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="5" aria-label="커미션"></label>
+      </div>
+      <div class="code-preview"><span>발급될 AGT 코드</span><code id="nsCode">AGT-KR-003</code></div>
+      <div class="sheet-ft">
+        <button type="submit" class="btn btn-primary" id="nsSubmit">발급하고 판매사 등록</button>
+        <button type="button" class="btn btn-ghost" data-close="sellerModal">취소</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- helpers ---------------- */
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var krw = function(n){ n = Number(n) || 0; return '₩' + n.toLocaleString('ko-KR'); };
+var won = function(n){ n = Number(n) || 0; return n > 0 ? '₩' + n.toLocaleString('ko-KR') : '미정'; };
+var toastTimer = null;
+function toast(msg){
+  var el = $('toast'); if(!el) return;
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2800);
+}
+
+/* ---------------- taxonomy (same 2-step structure as mta-taxonomy.js) ---------------- */
+var GROUPS = [
+  {key:'korea', label:'국내(인바운드)', subs:[['all','전체 시장'],['zh','중화권'],['sea','동남아권'],['jp','일본'],['eu','미주·유럽'],['ru','러시아·CIS'],['latam','중남미·중동']]},
+  {key:'japan', label:'일본', subs:[['tokyo','도쿄/관동'],['kansai','오사카/간사이'],['kyushu','큐슈(후쿠오카·대마도)'],['hokkaido','북해도'],['okinawa','오키나와'],['other','기타 일본']]},
+  {key:'china', label:'중국', subs:[['zhangjiajie','장가계'],['huangshan','황산'],['shanghai','상해'],['beijing','북경'],['yangzhou','양저우'],['guangzhou','광저우'],['guizhou','구이저우'],['haikou','해구(하이난)'],['wuyishan','무이산'],['jiangxi','장시성'],['hongkong','홍콩·마카오'],['other','기타 중국']]},
+  {key:'sea', label:'동남아', subs:[['danang','다낭'],['hanoi_sapa','하노이/사파'],['nhatrang_phuquoc','나트랑/푸꾸옥'],['thailand','방콕/태국'],['bali_sg','발리/싱가포르'],['malaysia','말레이시아'],['philippines','필리핀'],['other','기타 동남아']]},
+  {key:'europe', label:'유럽', subs:[['west','서유럽'],['east','동유럽'],['north','북유럽'],['caucasus_med','코카서스/지중해'],['other','기타 유럽']]},
+  {key:'america', label:'미주', subs:[['useast','미동부'],['uswest','미서부'],['north_canada','미북부/캐나다'],['hawaii','하와이'],['other','기타 미주']]},
+  {key:'oceania', label:'대양주', subs:[['sydney','시드니'],['goldcoast','골드코스트'],['newzealand','뉴질랜드'],['guam','괌/남태평양'],['other','기타 대양주']]},
+  {key:'russia_ca', label:'러시아·중앙아', subs:[['moscow','모스크바/상트'],['vladivostok','블라디보스토크'],['almaty','알마티'],['uzbekistan','우즈베키스탄'],['caucasus','코카서스'],['other','기타 러시아·중앙아']]},
+  {key:'taiwan', label:'대만·홍콩', subs:[['taipei','타이베이'],['hongkong','홍콩·마카오'],['kaohsiung','가오슝'],['other','기타 대만']]},
+  {key:'africa', label:'아프리카', subs:[['southafrica','남아공'],['kenya_tanzania','케냐·탄자니아'],['namibia_zimbabwe','나미비아·짐바브웨'],['madagascar','마다가스카르'],['other','기타 아프리카']]},
+  {key:'golf', label:'골프', subs:[['korea','국내'],['japan','일본'],['sea','동남아'],['china','중국'],['other','기타']]}
+];
+function groupByKey(k){ for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i].key === k) return GROUPS[i]; } return GROUPS[0]; }
+function subLabel(g, k){ for(var i=0;i<g.subs.length;i++){ if(g.subs[i][0] === k) return g.subs[i][1]; } return g.subs[0] ? g.subs[0][1] : ''; }
+function fillGroupOptions(sel, allLabel){
+  var h = allLabel ? '<option value="all">' + esc(allLabel) + '</option>' : '';
+  h += GROUPS.map(function(g){ return '<option value="' + g.key + '">' + esc(g.label) + '</option>'; }).join('');
+  sel.innerHTML = h;
+}
+function fillSubOptions(sel, gKey, keep, allLabel){
+  var g = groupByKey(gKey);
+  var h = allLabel ? '<option value="all">' + esc(allLabel) + '</option>' : '';
+  h += g.subs.map(function(s){ return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('');
+  sel.innerHTML = h;
+  if(keep && Array.prototype.some.call(sel.options, function(o){ return o.value === keep; })) sel.value = keep;
+}
+var SUB_CODE = { kansai:'KIX', tokyo:'TYO', kyushu:'KYU', hokkaido:'HKD', okinawa:'OKA', zhangjiajie:'ZJJ', huangshan:'HS', shanghai:'SHA', beijing:'PEK', yangzhou:'YZ', guangzhou:'CAN', guizhou:'GZ', haikou:'HAK', wuyishan:'WYS', jiangxi:'JXC', hongkong:'HKG', danang:'DAD', hanoi_sapa:'SAP', nhatrang_phuquoc:'PQC', thailand:'BKK', bali_sg:'DPS', malaysia:'KUL', philippines:'MNL', sydney:'SYD', goldcoast:'OOL', newzealand:'AKL', guam:'GUM', hawaii:'HNL', useast:'NYC', uswest:'LAX', north_canada:'YVR', west:'PAR', east:'PRG', north:'CPH', caucasus_med:'IST', moscow:'SVO', vladivostok:'VVO', almaty:'ALA', uzbekistan:'UZB', taipei:'TPE', kaohsiung:'KHH', southafrica:'CPT', kenya_tanzania:'NBO', namibia_zimbabwe:'WDH', madagascar:'TNR', zh:'CN', sea:'SEA', jp:'JP', eu:'EU', ru:'RU', latam:'LATAM', korea:'KR', japan:'JP', china:'CN', other:'ETC' };
+function codeFor(g, s){
+  if(g === 'korea') return 'MTA-IN-' + (SUB_CODE[s] || 'KR');
+  if(g === 'golf') return 'MTA-GF-' + (SUB_CODE[s] || 'ETC');
+  return 'MTA-OB-' + (SUB_CODE[s] || String(s || 'ETC').slice(0,3).toUpperCase());
+}
+
+/* =====================================================================
+   TABS
+   ===================================================================== */
+var TABS = ['product', 'erp', 'sellers', 'mtalk'];
+function setTab(t, updateHash){
+  if(TABS.indexOf(t) < 0) t = 'product';
+  TABS.forEach(function(k){
+    var b = $('tab-' + k), p = $('panel-' + k);
+    if(!b || !p) return;
+    var on = (k === t);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+    p.hidden = !on;
+  });
+  if(updateHash !== false){
+    try{ history.replaceState(null, '', '#' + t); }catch(e){}
+  }
+  window.scrollTo(0, 0);
+}
+
+/* =====================================================================
+   MODULE 1 · PRODUCT BUILDER
+   ===================================================================== */
+var products = [
+  {id:'p1', name:'무이산 전세기 3박 4일', g:'china', s:'wuyishan', code:'MTA-OB-WYS4', b2b:889000, b2c:1090000, comm:5, sync:true, img:'images/outbound-guizhou.webp'},
+  {id:'p2', name:'양저우 3박 4일', g:'china', s:'yangzhou', code:'MTA-OB-YZ3', b2b:0, b2c:0, comm:5, sync:true, img:'images/outbound-haikou.webp'},
+  {id:'p3', name:'장시성 완전일주 5박 6일', g:'china', s:'jiangxi', code:'MTA-OB-JXC6', b2b:1180000, b2c:1390000, comm:5, sync:true, img:'images/outbound-guizhou.webp'},
+  {id:'p4', name:'하노이·사파 4박 5일', g:'sea', s:'hanoi_sapa', code:'MTA-OB-SAP3', b2b:720000, b2c:890000, comm:5, sync:true, img:'images/outbound-danang.webp'},
+  {id:'p5', name:'오사카·교토 3박 4일', g:'japan', s:'kansai', code:'MTA-OB-KIX4', b2b:620000, b2c:790000, comm:5, sync:true, img:'images/outbound-osaka.webp'},
+  {id:'p6', name:'시드니 5박 6일', g:'oceania', s:'sydney', code:'MTA-OB-SYD6', b2b:1850000, b2c:2190000, comm:3, sync:false, img:'images/outbound-sydney.webp'}
+];
+var DEFAULT_PHOTOS = ['images/outbound-osaka.webp', 'images/outbound-hokkaido.webp'];
+var photos = DEFAULT_PHOTOS.slice();
+var editingId = null;
+var delArm = null;
+
+function renderShots(){
+  var box = $('shots');
+  if(!photos.length){
+    box.innerHTML = '<div class="shot" style="grid-column:1/-1;display:grid;place-items:center;font-size:11px;color:#63728A">사진 없음 — 사진을 추가해 주세요</div>';
+  } else {
+    box.innerHTML = photos.map(function(src, i){
+      return '<div class="shot"><img src="' + esc(src) + '" alt="상품 사진 ' + (i+1) + '">' +
+        (i === 0 ? '<span class="main">대표</span>' : '') +
+        '<button type="button" class="rm" data-act="rm-photo" data-i="' + i + '" aria-label="사진 ' + (i+1) + ' 삭제">×</button></div>';
+    }).join('');
+  }
+  $('photoN').textContent = photos.length + '장';
+}
+
+function syncPreview(){
+  var gk = $('fGroup').value, sk = $('fSub').value;
+  var g = groupByKey(gk);
+  $('pvCat').textContent = g.label + ' › ' + subLabel(g, sk);
+  var t = $('fTitle').value.trim();
+  $('pvTitle').textContent = t || '상품명을 입력하세요';
+  $('pvNights').textContent = $('fNights').value;
+  $('pvPrice').textContent = won($('fB2c').value);
+  $('pvB2b').textContent = won($('fB2b').value);
+  var cm = $('fComm').value;
+  $('pvComm').textContent = (cm === '' ? '0' : cm) + '%';
+  var d1 = document.querySelector('#days .day-input');
+  $('pvDay1').textContent = (d1 && d1.value.trim()) ? d1.value.trim() : 'Day 1 일정을 입력하세요';
+  $('pvImg').src = photos[0] || 'images/outbound-osaka.webp';
+  var on = $('fSync').checked;
+  $('pvOff').hidden = on;
+  var chip = $('pvOnChip');
+  chip.textContent = on ? 'B2C 노출 ON' : 'B2B 전용';
+  chip.classList.toggle('off', !on);
+}
+
+function productRow(p){
+  var g = groupByKey(p.g);
+  return '<div class="prow' + (p.sync ? '' : ' is-off') + '" data-id="' + esc(p.id) + '">' +
+    '<div class="pmain">' +
+      '<img class="pthumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
+      '<div class="ptx">' +
+        '<b class="pname">' + esc(p.name) + '</b>' +
+        '<div class="pmeta"><span class="pcat">' + esc(g.label) + ' › ' + esc(subLabel(g, p.s)) + '</span><code>' + esc(p.code) + '</code></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="pstats">' +
+      '<div class="pst"><span>B2B 입금가</span><b>' + won(p.b2b) + '</b></div>' +
+      '<div class="pst"><span>B2C 판매가</span><b>' + won(p.b2c) + '</b></div>' +
+      '<div class="pst"><span>커미션</span><b>' + (Number(p.comm) || 0) + '%</b></div>' +
+      '<div class="pst"><span>B2C 노출</span><label class="mini-sw"><input type="checkbox" data-act="sync" aria-label="맨투맨 B2C 노출"' + (p.sync ? ' checked' : '') + '><span></span></label></div>' +
+    '</div>' +
+    '<div class="pacts">' +
+      '<button type="button" class="mini-btn" data-act="edit">수정</button>' +
+      '<button type="button" class="mini-btn" data-act="del">삭제</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderProducts(){
+  var fl = $('prodFilter').value || 'all';
+  var list = products.filter(function(p){ return fl === 'all' || p.g === fl; });
+  $('prodCount').textContent = String(products.length);
+  var el = $('prodList');
+  if(!list.length){ el.innerHTML = '<div class="empty">이 국가에 등록된 상품이 없습니다.</div>'; return; }
+  el.innerHTML = list.map(productRow).join('');
+}
+
+function resetForm(){
+  editingId = null; delArm = null;
+  $('pbSubmit').textContent = '📦 상품 등록 → 맨투맨에 반영';
+  $('fGroup').value = 'japan';
+  fillSubOptions($('fSub'), 'japan', 'kansai');
+  $('fCode').value = codeFor('japan', 'kansai');
+  $('fTitle').value = '';
+  $('fTitle').classList.remove('err');
+  $('fNights').value = '3박 4일';
+  $('fB2b').value = ''; $('fB2c').value = ''; $('fComm').value = '5';
+  $('fSync').checked = true;
+  photos = DEFAULT_PHOTOS.slice();
+  renderShots(); syncPreview();
+}
+
+function editProduct(id){
+  var p = null;
+  for(var i=0;i<products.length;i++){ if(products[i].id === id) p = products[i]; }
+  if(!p) return;
+  editingId = id;
+  $('fGroup').value = p.g;
+  fillSubOptions($('fSub'), p.g, p.s);
+  $('fCode').value = p.code;
+  $('fTitle').value = p.name;
+  $('fNights').value = '3박 4일';
+  $('fB2b').value = p.b2b ? p.b2b : '';
+  $('fB2c').value = p.b2c ? p.b2c : '';
+  $('fComm').value = p.comm;
+  $('fSync').checked = !!p.sync;
+  photos = [p.img];
+  renderShots(); syncPreview();
+  $('pbSubmit').textContent = '✏️ 수정 저장 → 맨투맨에 반영';
+  $('pbForm').scrollIntoView({ behavior:'smooth', block:'start' });
+  toast('‘' + p.name + '’ 불러왔어요 — 수정 후 저장해 주세요');
+}
+
+function initBuilder(){
+  fillGroupOptions($('fGroup'));
+  $('fGroup').value = 'japan';
+  fillSubOptions($('fSub'), 'japan', 'kansai');
+  $('fCode').value = codeFor('japan', 'kansai');
+
+  fillGroupOptions($('prodFilter'), '전체 국가');
+  $('prodFilter').value = 'all';
+
+  $('fGroup').addEventListener('change', function(){
+    fillSubOptions($('fSub'), this.value, null);
+    $('fCode').value = codeFor(this.value, $('fSub').value);
+    syncPreview();
+  });
+  $('fSub').addEventListener('change', function(){
+    $('fCode').value = codeFor($('fGroup').value, this.value);
+    syncPreview();
+  });
+  ['fTitle','fB2b','fB2c','fComm'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      if(id === 'fTitle') $('fTitle').classList.remove('err');
+      syncPreview();
+    });
+  });
+  $('fNights').addEventListener('change', syncPreview);
+  $('fSync').addEventListener('change', function(){
+    syncPreview();
+    toast(this.checked ? '맨투맨(B2C)에 바로 반영 — 상품창에 노출됩니다' : 'B2B 전용(비공개) — 맨투맨에 노출되지 않습니다');
+  });
+
+  /* photo thumbnails */
+  $('shots').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act="rm-photo"]');
+    if(!btn) return;
+    var i = Number(btn.getAttribute('data-i'));
+    if(isNaN(i) || i < 0 || i >= photos.length) return;
+    photos.splice(i, 1);
+    renderShots(); syncPreview();
+    toast('사진을 뺐어요 (' + photos.length + '장 남음)');
+  });
+  $('fPhotos').addEventListener('change', function(e){
+    var files = Array.prototype.slice.call(e.target.files || [], 0, 8);
+    files.forEach(function(f){
+      if(!f.type || f.type.indexOf('image/') !== 0) return;
+      var r = new FileReader();
+      r.onload = function(){
+        if(photos.length >= 8){ return; }
+        photos.push(String(r.result));
+        renderShots(); syncPreview();
+        toast('사진이 추가됐어요 (' + photos.length + '장)');
+      };
+      r.readAsDataURL(f);
+    });
+    e.target.value = '';
+  });
+
+  /* itinerary 4-tab */
+  var itabs = document.querySelectorAll('.itab');
+  var itps = document.querySelectorAll('.itp');
+  Array.prototype.forEach.call(itabs, function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.getAttribute('data-it');
+      Array.prototype.forEach.call(itabs, function(b){
+        var on = (b === btn);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(itps, function(p){ p.hidden = (p.getAttribute('data-itp') !== k); });
+    });
+  });
+  $('addDay').addEventListener('click', function(){
+    var rows = document.querySelectorAll('#days .day');
+    if(rows.length >= 8){ toast('일정은 최대 8일까지 추가할 수 있어요'); return; }
+    var n = rows.length + 1;
+    var row = document.createElement('div');
+    row.className = 'day';
+    row.innerHTML = '<span class="dayl">Day ' + n + '</span><input class="inp day-input" type="text" placeholder="Day ' + n + ' 일정" aria-label="Day ' + n + ' 일정">';
+    $('days').appendChild(row);
+    row.querySelector('input').focus();
+  });
+  $('days').addEventListener('input', syncPreview);
+
+  /* submit */
+  $('pbForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var titleEl = $('fTitle');
+    var name = titleEl.value.trim();
+    if(!name){ titleEl.classList.add('err'); titleEl.focus(); toast('상품명을 입력해 주세요'); return; }
+    var gk = $('fGroup').value, sk = $('fSub').value;
+    var data = {
+      name: name, g: gk, s: sk,
+      code: $('fCode').value || codeFor(gk, sk),
+      b2b: Number($('fB2b').value) || 0,
+      b2c: Number($('fB2c').value) || 0,
+      comm: Number($('fComm').value) || 0,
+      sync: $('fSync').checked,
+      img: photos[0] || 'images/outbound-osaka.webp'
+    };
+    if(editingId){
+      for(var i=0;i<products.length;i++){
+        if(products[i].id === editingId){ Object.assign(products[i], data); }
+      }
+      editingId = null;
+      $('pbSubmit').textContent = '📦 상품 등록 → 맨투맨에 반영';
+      toast('‘' + name + '’ 상품을 수정했어요' + (data.sync ? ' · 맨투맨(B2C)에 반영됐어요' : ' · B2B 전용(비공개)'));
+    } else {
+      data.id = 'p' + Date.now();
+      products.unshift(data);
+      toast('‘' + name + '’ 등록 완료' + (data.sync ? ' · 맨투맨(B2C)에 바로 반영됐어요' : ' · B2B 전용(비공개)으로 저장했어요'));
+    }
+    renderProducts();
+    setTimeout(function(){
+      var lc = $('prodListCard');
+      if(lc) lc.scrollIntoView({ behavior:'smooth', block:'start' });
+    }, 260);
+  });
+  $('pbReset').addEventListener('click', function(){
+    resetForm();
+    toast('입력 칸을 초기화했어요');
+  });
+  $('prodFilter').addEventListener('change', renderProducts);
+
+  /* product list actions */
+  $('prodList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    var row = btn.closest('.prow'); if(!row) return;
+    var id = row.getAttribute('data-id');
+    var act = btn.getAttribute('data-act');
+    if(act === 'edit'){
+      editProduct(id);
+    } else if(act === 'del'){
+      if(delArm === id){
+        products = products.filter(function(p){ return p.id !== id; });
+        if(editingId === id){ editingId = null; $('pbSubmit').textContent = '📦 상품 등록 → 맨투맨에 반영'; }
+        delArm = null;
+        renderProducts();
+        toast('상품이 삭제됐어요');
+      } else {
+        delArm = id;
+        btn.classList.add('arm');
+        btn.textContent = '삭제 확인';
+        setTimeout(function(){
+          if(delArm === id){ delArm = null; renderProducts(); }
+        }, 2600);
+      }
+    }
+  });
+  $('prodList').addEventListener('change', function(e){
+    var cb = e.target.closest('input[data-act="sync"]');
+    if(!cb) return;
+    var row = cb.closest('.prow'); if(!row) return;
+    var p = null;
+    for(var i=0;i<products.length;i++){ if(products[i].id === row.getAttribute('data-id')) p = products[i]; }
+    if(!p) return;
+    p.sync = cb.checked;
+    row.classList.toggle('is-off', !p.sync);
+    toast(cb.checked ? '맨투맨(B2C) 노출을 켰어요' : '맨투맨(B2C) 노출을 껐어요 (B2B 전용)');
+  });
+
+  renderShots();
+  syncPreview();
+  renderProducts();
+}
+
+/* ---------------- studio modal ---------------- */
+function openStudio(){
+  var sel = $('studioProd');
+  sel.innerHTML = products.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('');
+  openModal('studioModal');
+}
+function initStudio(){
+  $('studioOpen').addEventListener('click', openStudio);
+  $('dtGrid').addEventListener('click', function(e){
+    var b = e.target.closest('.dt'); if(!b) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.dt'), function(x){ x.classList.toggle('on', x === b); });
+  });
+  $('studioGo').addEventListener('click', function(){
+    var docEl = document.querySelector('.dt.on');
+    var docName = docEl ? docEl.getAttribute('data-dt') : '문서';
+    var ps = $('studioProd');
+    var pname = ps.options[ps.selectedIndex] ? ps.options[ps.selectedIndex].textContent : '';
+    var btn = this;
+    btn.disabled = true; btn.textContent = '만드는 중…';
+    setTimeout(function(){
+      btn.disabled = false; btn.textContent = '문서 만들기 (견본)';
+      closeModal('studioModal');
+      toast('‘' + pname + '’ ' + docName + ' 견본 완성 — 실제 발급은 본 사이트 스튜디오에서');
+    }, 650);
+  });
+}
+
+/* =====================================================================
+   MODULE 2 · PARTNER ERP
+   ===================================================================== */
+var EVENTS = [
+  {name:'무이산 전세기 3박 4일', g:'china', s:'wuyishan', date:'2027-01-15', pax:28, sup:'WUYI LAND', status:'확정', settle:'정산예정', amount:24920000},
+  {name:'오사카·교토 3박 4일', g:'japan', s:'kansai', date:'2027-01-22', pax:16, sup:'KANSAI DMC', status:'모객중', settle:'—', amount:9920000},
+  {name:'장가계 전세기 3박 4일', g:'china', s:'zhangjiajie', date:'2027-01-29', pax:22, sup:'ZHANGJIAJIE LAND', status:'확정', settle:'정산예정', amount:21780000},
+  {name:'하노이·사파 4박 5일', g:'sea', s:'hanoi_sapa', date:'2027-02-05', pax:24, sup:'HANOI SUN TRAVEL', status:'모객중', settle:'—', amount:17280000},
+  {name:'장시성 완전일주 5박 6일', g:'china', s:'jiangxi', date:'2027-02-19', pax:18, sup:'JIANGXI LAND', status:'정산대기', settle:'미수', amount:21240000},
+  {name:'시드니 5박 6일', g:'oceania', s:'sydney', date:'2027-03-06', pax:12, sup:'SYDNEY BLUE TOURS', status:'확정', settle:'정산완료', amount:22200000},
+  {name:'서유럽 9박 11일', g:'europe', s:'west', date:'2027-03-20', pax:14, sup:'PARIS ÉTOILE DMC', status:'모객중', settle:'—', amount:29400000},
+  {name:'상하이 2박 3일 (중화권 인바운드)', g:'korea', s:'zh', date:'2027-01-18', pax:20, sup:'GYEONGJU DMC', status:'확정', settle:'정산예정', amount:6400000}
+];
+var SUPPLIERS = [
+  {name:'KANSAI DMC', g:'japan', s:'kansai', person:'사토', status:'검증완료'},
+  {name:'WUYI LAND', g:'china', s:'wuyishan', person:'첸', status:'검증완료'},
+  {name:'ZHANGJIAJIE LAND', g:'china', s:'zhangjiajie', person:'왕', status:'검증완료'},
+  {name:'HANOI SUN TRAVEL', g:'sea', s:'hanoi_sapa', person:'응우옌', status:'검증완료'},
+  {name:'JIANGXI LAND', g:'china', s:'jiangxi', person:'리우', status:'검증중'},
+  {name:'SYDNEY BLUE TOURS', g:'oceania', s:'sydney', person:'잭', status:'검증완료'},
+  {name:'PARIS ÉTOILE DMC', g:'europe', s:'west', person:'마리', status:'검증중'},
+  {name:'GYEONGJU DMC', g:'korea', s:'zh', person:'김', status:'검증완료'}
+];
+var BADGE = { '확정':'b-ok', '모객중':'b-info', '정산대기':'b-warn', '정산예정':'b-warn', '정산완료':'b-ok', '미수':'b-danger', '검증완료':'b-ok', '검증중':'b-warn' };
+function badge(txt){ return '<span class="badge ' + (BADGE[txt] || 'b-muted') + '">' + esc(txt) + '</span>'; }
+function dateParts(d){ var p = String(d).split('-'); return { m: p[1] || '--', d: p[2] || '--', y: p[0] || '' }; }
+
+function eventRow(e){
+  var g = groupByKey(e.g); var dp = dateParts(e.date);
+  return '<div class="erow">' +
+    '<div class="edate"><b>' + dp.m + '.' + dp.d + '</b><span>' + dp.y + '</span></div>' +
+    '<div class="emain">' +
+      '<div class="etop"><b class="ename">' + esc(e.name) + '</b>' + badge(e.status) + '</div>' +
+      '<div class="emeta"><span class="cat">' + esc(g.label) + ' › ' + esc(subLabel(g, e.s)) + '</span><span>' + e.pax + '명</span><span>' + esc(e.sup) + '</span></div>' +
+    '</div>' +
+    '<div class="eright"><span class="eamt">' + krw(e.amount) + '</span>' + (e.settle !== '—' ? badge(e.settle) : '') + '</div>' +
+  '</div>';
+}
+function supRow(s){
+  var g = groupByKey(s.g);
+  return '<div class="srow">' +
+    '<div class="srow-main"><span class="sdot' + (s.status === '검증중' ? ' w' : '') + '"></span>' +
+      '<div><b>' + esc(s.name) + '</b><small>' + esc(g.label) + ' › ' + esc(subLabel(g, s.s)) + ' · 담당 ' + esc(s.person) + '</small></div>' +
+    '</div>' + badge(s.status) + '</div>';
+}
+function stlRow(e){
+  return '<div class="stl-row">' +
+    '<div><b>' + esc(e.name) + '</b><small>' + esc(e.sup) + ' · ' + e.pax + '명</small></div>' +
+    '<div class="stl-right"><div class="stl-amt">' + krw(e.amount) + '</div>' + badge(e.settle) + '</div>' +
+  '</div>';
+}
+
+function renderErp(){
+  var g = $('erpGroup').value || 'all';
+  var s = $('erpSub').value || 'all';
+  var st = $('erpStatus').value || 'all';
+
+  /* KPIs — whole dataset */
+  var plan = EVENTS.filter(function(e){ return e.settle === '정산예정'; });
+  var due = EVENTS.filter(function(e){ return e.settle === '미수'; });
+  var okc = SUPPLIERS.filter(function(x){ return x.status === '검증완료'; }).length;
+  var cf = EVENTS.filter(function(e){ return e.status === '확정'; }).length;
+  var ing = EVENTS.filter(function(e){ return e.status === '모객중'; }).length;
+  $('kEv').textContent = EVENTS.length + '건';
+  $('kEvSub').textContent = '확정 ' + cf + ' · 모객중 ' + ing;
+  $('kSup').textContent = SUPPLIERS.length + '곳';
+  $('kSupSub').textContent = '검증완료 ' + okc;
+  $('kPlan').textContent = krw(plan.reduce(function(a,b){ return a + b.amount; }, 0));
+  $('kPlanSub').textContent = plan.length + '건';
+  $('kDue').textContent = krw(due.reduce(function(a,b){ return a + b.amount; }, 0));
+  $('kDueSub').textContent = due.length + '건';
+
+  /* events */
+  var list = EVENTS.filter(function(e){
+    if(g !== 'all' && e.g !== g) return false;
+    if(s !== 'all' && e.s !== s) return false;
+    if(st !== 'all' && e.status !== st && e.settle !== st) return false;
+    return true;
+  });
+  $('erpCount').textContent = '행사 ' + list.length + '건' + (list.length !== EVENTS.length ? ' / 전체 ' + EVENTS.length + '건' : '');
+  $('erpEvents').innerHTML = list.length ? list.map(eventRow).join('') : '<div class="empty">조건에 맞는 행사가 없습니다.</div>';
+
+  /* suppliers */
+  var sups = SUPPLIERS.filter(function(x){
+    if(g !== 'all' && x.g !== g) return false;
+    if(s !== 'all' && x.s !== s) return false;
+    return true;
+  });
+  $('erpSupCount').textContent = sups.length + '곳';
+  $('erpSup').innerHTML = sups.length ? sups.map(supRow).join('') : '<div class="empty">조건에 맞는 거래처가 없습니다.</div>';
+
+  /* settlements */
+  var stl = EVENTS.filter(function(e){
+    if(e.settle === '—') return false;
+    if(g !== 'all' && e.g !== g) return false;
+    if(s !== 'all' && e.s !== s) return false;
+    return true;
+  });
+  $('erpStl').innerHTML = stl.length ? stl.map(stlRow).join('') : '<div class="empty">조건에 맞는 정산 건이 없습니다.</div>';
+}
+
+function initErp(){
+  fillGroupOptions($('erpGroup'), '전체 국가·권역');
+  $('erpGroup').value = 'all';
+  $('erpSub').innerHTML = '<option value="all">전체 세부지역</option>';
+  $('erpGroup').addEventListener('change', function(){
+    var gk = this.value;
+    var h = '<option value="all">전체 세부지역</option>';
+    if(gk !== 'all'){
+      h += groupByKey(gk).subs.map(function(sc){ return '<option value="' + sc[0] + '">' + esc(sc[1]) + '</option>'; }).join('');
+    }
+    $('erpSub').innerHTML = h;
+    $('erpSub').value = 'all';
+    renderErp();
+  });
+  $('erpSub').addEventListener('change', renderErp);
+  $('erpStatus').addEventListener('change', renderErp);
+  $('erpExport').addEventListener('click', function(){
+    toast('견본: 정산 내역 CSV 내보내기는 본 사이트 ERP에서 동작합니다');
+  });
+  renderErp();
+}
+
+/* =====================================================================
+   MODULE 3 · SELLERS
+   ===================================================================== */
+var sellers = [
+  {name:'한빛여행사', type:'dom', region:'충북 · 청주', code:'AGT-KR-001', comm:5, pax:24, settle:'정산 대기', amount:1480000, mgr:'김민수'},
+  {name:'서울 청년여행', type:'dom', region:'서울', code:'AGT-KR-002', comm:5, pax:12, settle:'정산 완료', amount:640000, mgr:'이지은'},
+  {name:'상하이 뤄유 여행사', type:'intl', region:'중화권 · 상하이', code:'AGT-CN-001', comm:7, pax:8, settle:'정산 대기', amount:980000, mgr:'첸'},
+  {name:'OSAKA TRAVEL', type:'intl', region:'일본 · 오사카', code:'AGT-JP-001', comm:5, pax:6, settle:'정산 완료', amount:500000, mgr:'사토'},
+  {name:'HANOI TOUR', type:'intl', region:'동남아 · 하노이', code:'AGT-VN-001', comm:5, pax:2, settle:'모객중', amount:0, mgr:'응우옌'},
+  {name:'PACIFIC HOLIDAYS', type:'intl', region:'미주 · LA', code:'AGT-US-001', comm:7, pax:0, settle:'모객중', amount:0, mgr:'잭'}
+];
+var sellerFilter = 'all';
+var NS_REGIONS = {
+  dom: [['서울 · 경기','서울 · 경기'],['인천','인천'],['충북 · 충남','충북 · 충남'],['전라','전라'],['경상','경상'],['제주','제주'],['기타','기타']],
+  intl: [['cn','중화권'],['jp','일본'],['vn','동남아'],['us','미주'],['eu','유럽'],['gl','기타']]
+};
+var NS_PREFIX = { cn:'CN', jp:'JP', vn:'VN', us:'US', eu:'EU', gl:'GL' };
+function sellerCard(s){
+  var cls = s.settle === '정산 대기' ? 'b-warn' : s.settle === '정산 완료' ? 'b-ok' : 'b-info';
+  var initial = s.name.trim().charAt(0).toUpperCase();
+  var amtLabel = s.settle === '정산 완료' ? '정산 완료 커미션' : '정산 예정 커미션';
+  return '<article class="scard">' +
+    '<div class="sc-top">' +
+      '<div class="sc-av" aria-hidden="true">' + esc(initial) + '</div>' +
+      '<div class="sc-id">' +
+        '<div class="sc-name"><b>' + esc(s.name) + '</b><span class="chip ' + (s.type === 'dom' ? 'chip-dom' : 'chip-intl') + '">' + (s.type === 'dom' ? '국내' : '해외') + '</span></div>' +
+        '<div class="sc-sub"><code>' + esc(s.code) + '</code><span>' + esc(s.region) + '</span></div>' +
+      '</div>' +
+      '<span class="badge ' + cls + '">' + esc(s.settle) + '</span>' +
+    '</div>' +
+    '<div class="sc-stats">' +
+      '<div><span>커미션</span><b>' + (Number(s.comm) || 0) + '%</b></div>' +
+      '<div><span>이번 달 모객</span><b>' + (Number(s.pax) || 0) + '명</b></div>' +
+      '<div><span>' + amtLabel + '</span><b>' + krw(s.amount) + '</b></div>' +
+    '</div>' +
+  '</article>';
+}
+function renderSellers(){
+  var list = sellers.filter(function(s){ return sellerFilter === 'all' || s.type === sellerFilter; });
+  var dom = sellers.filter(function(s){ return s.type === 'dom'; }).length;
+  var intl = sellers.length - dom;
+  $('skN').textContent = sellers.length + '팀';
+  $('skNSub').textContent = '국내 ' + dom + ' · 해외 ' + intl;
+  $('skPax').textContent = sellers.reduce(function(a,b){ return a + (Number(b.pax) || 0); }, 0) + '명';
+  $('skPlan').textContent = krw(sellers.filter(function(s){ return s.settle === '정산 대기'; }).reduce(function(a,b){ return a + b.amount; }, 0));
+  $('skDone').textContent = krw(sellers.filter(function(s){ return s.settle === '정산 완료'; }).reduce(function(a,b){ return a + b.amount; }, 0));
+  $('sCount').textContent = '판매사 ' + list.length + '팀';
+  $('sGrid').innerHTML = list.length ? list.map(sellerCard).join('') : '<div class="empty">조건에 맞는 판매사가 없습니다.</div>';
+}
+function refillNsRegions(){
+  var type = $('nsType').value;
+  $('nsRegion').innerHTML = NS_REGIONS[type].map(function(r){ return '<option value="' + r[0] + '">' + esc(r[1]) + '</option>'; }).join('');
+  updateNsCode();
+}
+function nextSellerCode(){
+  var type = $('nsType').value;
+  var pre = 'KR';
+  if(type === 'intl') pre = NS_PREFIX[$('nsRegion').value] || 'GL';
+  var n = sellers.filter(function(s){ return s.code.indexOf('AGT-' + pre + '-') === 0; }).length + 1;
+  return 'AGT-' + pre + '-' + String(n).padStart(3, '0');
+}
+function updateNsCode(){ $('nsCode').textContent = nextSellerCode(); }
+function openSellerModal(){
+  $('nsForm').reset();
+  $('nsType').value = 'dom';
+  $('nsComm').value = '5';
+  refillNsRegions();
+  openModal('sellerModal');
+  setTimeout(function(){ try{ $('nsName').focus(); }catch(e){} }, 60);
+}
+function initSellers(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sf]'), function(b){
+    b.addEventListener('click', function(){
+      sellerFilter = b.getAttribute('data-sf');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-sf]'), function(x){
+        var on = (x === b);
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderSellers();
+    });
+  });
+  $('sellerAdd').addEventListener('click', openSellerModal);
+  $('nsType').addEventListener('change', refillNsRegions);
+  $('nsRegion').addEventListener('change', updateNsCode);
+  $('nsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nameEl = $('nsName');
+    var name = nameEl.value.trim();
+    if(!name){ nameEl.classList.add('err'); nameEl.focus(); toast('판매사명을 입력해 주세요'); return; }
+    nameEl.classList.remove('err');
+    var type = $('nsType').value;
+    var regionSel = $('nsRegion');
+    var region = regionSel.options[regionSel.selectedIndex] ? regionSel.options[regionSel.selectedIndex].textContent : '';
+    var code = nextSellerCode();
+    sellers.unshift({
+      name: name, type: type, region: region, code: code,
+      comm: Number($('nsComm').value) || 0, pax: 0, settle: '모객중', amount: 0,
+      mgr: $('nsMgr').value.trim()
+    });
+    closeModal('sellerModal');
+    renderSellers();
+    toast(code + ' 발급 완료 — ‘' + name + '’ 판매사를 등록했어요');
+  });
+  renderSellers();
+}
+
+/* =====================================================================
+   MODULE 4 · CHARTER / BLOCK + MTALK
+   ===================================================================== */
+var CHARTERS = [
+  {kind:'전세기', title:'무이산 전세기 3박 4일', g:'china', s:'wuyishan', date:'2027.01.15 (금)', route:'인천 ↔ 우이산 국제공항 (직항)', left:18, total:40, price:889000},
+  {kind:'전세기', title:'장가계 전세기 3박 4일', g:'china', s:'zhangjiajie', date:'2027.01.29 (금)', route:'인천 ↔ 장가계 (직항)', left:9, total:30, price:990000},
+  {kind:'블록', title:'오사카 주말 블록 (금~일)', g:'japan', s:'kansai', date:'2027.01.22 (금)', route:'인천 ↔ 간사이 · 2박 3일', left:5, total:12, price:420000},
+  {kind:'블록', title:'다낭 4박 블록', g:'sea', s:'danang', date:'2027.02.05 (금)', route:'인천 ↔ 다낭 · 4박 5일', left:14, total:20, price:560000},
+  {kind:'전세기', title:'시드니 전세기 5박 6일', g:'oceania', s:'sydney', date:'2027.03.06 (토)', route:'인천 ↔ 시드니 (직항)', left:21, total:25, price:1750000},
+  {kind:'블록', title:'제주 인바운드 블록', g:'korea', s:'zh', date:'2027.01.18 (월)', route:'제주 · 중화권 인바운드 2박 3일', left:7, total:16, price:180000}
+];
+var chFilter = 'all';
+function charterCard(c){
+  var g = groupByKey(c.g);
+  var pct = Math.round(c.left / c.total * 100);
+  return '<article class="ccard">' +
+    '<div class="cc-top"><span class="kind ' + (c.kind === '전세기' ? 'kind-ch' : 'kind-bl') + '">' + esc(c.kind) + '</span><span class="cc-date">' + esc(c.date) + '</span></div>' +
+    '<h3>' + esc(c.title) + '</h3>' +
+    '<p class="cc-route">' + esc(g.label) + ' › ' + esc(subLabel(g, c.s)) + ' · ' + esc(c.route) + '</p>' +
+    '<div class="cc-seats"><div class="bar"><i style="width:' + pct + '%"></i></div><span>잔여 ' + c.left + '석 / ' + c.total + '석</span></div>' +
+    '<div class="cc-foot">' +
+      '<div><span>B2B 입금가 · 1인</span><b>' + krnOrWon(c.price) + '</b></div>' +
+      '<button type="button" class="btn btn-sm btn-teal" data-inq="' + esc(c.title) + '">💬 Mtalk 문의</button>' +
+    '</div>' +
+  '</article>';
+}
+function krnOrWon(n){ return won(n); }
+function renderCharters(){
+  var list = CHARTERS.filter(function(c){ return chFilter === 'all' || c.kind === chFilter; });
+  $('chGrid').innerHTML = list.length ? list.map(charterCard).join('') : '<div class="empty">조건에 맞는 좌석이 없습니다.</div>';
+}
+
+var THREADS = [
+  {id:'t1', name:'한빛여행사', tag:'AGT-KR-001 · 국내 판매사', unread:2, msgs:[
+    {me:false, t:'안녕하세요! 무이산 전세기 1/15 15명 좌석 가능할까요?'},
+    {me:true, t:'네, 지금 잔여 18석입니다. 15명 홀드해 둘까요?'},
+    {me:false, t:'네 부탁드립니다. 왕복 항공 포함 견적서도 부탁해요.'},
+    {me:false, t:'행사 종료 후 정산 조건으로 진행할게요.'}
+  ]},
+  {id:'t2', name:'KANSAI DMC', tag:'랜드사 · 일본 오사카', unread:0, msgs:[
+    {me:false, t:'12월 교토 4팀 정산서 보내드렸습니다. 확인 부탁드려요.'},
+    {me:true, t:'확인했습니다. 이번 주 안에 정산 진행할게요.'}
+  ]},
+  {id:'t3', name:'상하이 뤄유 여행사', tag:'AGT-CN-001 · 해외 판매사', unread:1, msgs:[
+    {me:false, t:'장가계 1/29 전세기 블록 20석 요청드립니다.'},
+    {me:true, t:'확인 후 홀드해드리겠습니다.'}
+  ]}
+];
+var mtTab = 'board';
+var curThread = 't1';
+
+function updateUnreadBadges(){
+  var un = THREADS.reduce(function(a,b){ return a + b.unread; }, 0);
+  var tb = $('tabBadge');
+  tb.textContent = String(un); tb.hidden = (un === 0);
+  var m2 = $('mtBadge2');
+  m2.textContent = String(un); m2.hidden = (un === 0);
+}
+function renderThreads(){
+  $('mtThreads').innerHTML = THREADS.map(function(t){
+    var last = t.msgs[t.msgs.length - 1];
+    var lastTxt = last ? ((last.me ? '나: ' : '') + last.t) : '';
+    return '<button type="button" class="mt-th' + (t.id === curThread ? ' on' : '') + '" data-th="' + t.id + '" role="listitem">' +
+      '<span class="mt-av" aria-hidden="true">' + esc(t.name.charAt(0)) + '</span>' +
+      '<span class="mt-thx"><b>' + esc(t.name) + '</b><small>' + esc(lastTxt) + '</small></span>' +
+      (t.unread ? '<span class="mt-un">' + t.unread + '</span>' : '') +
+    '</button>';
+  }).join('');
+  updateUnreadBadges();
+}
+function renderMsgs(){
+  var t = null;
+  for(var i=0;i<THREADS.length;i++){ if(THREADS[i].id === curThread) t = THREADS[i]; }
+  if(!t) t = THREADS[0];
+  $('mtWho').textContent = t.name;
+  $('mtTag').textContent = t.tag;
+  var box = $('mtMsgs');
+  box.innerHTML = t.msgs.map(function(m){ return '<div class="msg ' + (m.me ? 'me' : 'them') + '">' + esc(m.t) + '</div>'; }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function selectThread(id, clearUnread){
+  curThread = id;
+  if(clearUnread){
+    for(var i=0;i<THREADS.length;i++){ if(THREADS[i].id === id) THREADS[i].unread = 0; }
+  }
+  renderThreads(); renderMsgs();
+}
+function setMtTab(k){
+  mtTab = (k === 'chat') ? 'chat' : 'board';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mt]'), function(b){
+    var on = (b.getAttribute('data-mt') === mtTab);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $('mtBoard').hidden = (mtTab !== 'board');
+  $('mtChat').hidden = (mtTab !== 'chat');
+}
+function sendMsg(){
+  var inp = $('mtInput');
+  var v = inp.value.trim(); if(!v) return;
+  var t = null;
+  for(var i=0;i<THREADS.length;i++){ if(THREADS[i].id === curThread) t = THREADS[i]; }
+  if(!t) return;
+  t.msgs.push({me:true, t:v});
+  inp.value = '';
+  renderThreads(); renderMsgs();
+}
+function initMtalk(){
+  renderCharters();
+  renderThreads();
+  renderMsgs();
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mt]'), function(b){
+    b.addEventListener('click', function(){ setMtTab(b.getAttribute('data-mt')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ch]'), function(b){
+    b.addEventListener('click', function(){
+      chFilter = b.getAttribute('data-ch');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ch]'), function(x){
+        var on = (x === b);
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderCharters();
+    });
+  });
+  $('chGrid').addEventListener('click', function(e){
+    var b = e.target.closest('[data-inq]');
+    if(!b) return;
+    var title = b.getAttribute('data-inq');
+    setMtTab('chat');
+    selectThread('t1', true);
+    var inp = $('mtInput');
+    inp.value = '‘' + title + '’ 문의드립니다. ';
+    try{ inp.focus(); }catch(err){}
+    $('mtChat').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  $('mtThreads').addEventListener('click', function(e){
+    var b = e.target.closest('[data-th]');
+    if(!b) return;
+    selectThread(b.getAttribute('data-th'), true);
+  });
+  $('mtForm').addEventListener('submit', function(e){ e.preventDefault(); sendMsg(); });
+}
+
+/* =====================================================================
+   MODALS / GLOBAL
+   ===================================================================== */
+var lastFocus = null;
+function openModal(id){
+  lastFocus = document.activeElement;
+  var m = $(id); if(!m) return;
+  m.hidden = false;
+  document.body.classList.add('modal-open');
+}
+function closeModal(id){
+  var m = $(id); if(!m || m.hidden) return;
+  m.hidden = true;
+  if(!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('modal-open');
+  if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
+}
+
+function init(){
+  TABS.forEach(function(k){
+    var b = $('tab-' + k);
+    if(b) b.addEventListener('click', function(){ setTab(k); });
+  });
+  window.addEventListener('hashchange', function(){
+    var h = location.hash.replace(/^#/, '');
+    if(TABS.indexOf(h) >= 0) setTab(h, false);
+  });
+  document.addEventListener('click', function(e){
+    var c = e.target.closest('[data-close]');
+    if(c){ closeModal(c.getAttribute('data-close')); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      Array.prototype.forEach.call(document.querySelectorAll('.modal:not([hidden])'), function(m){ closeModal(m.id); });
+    }
+  });
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.id === 'nsName') e.target.classList.remove('err');
+  });
+
+  initBuilder();
+  initStudio();
+  initErp();
+  initSellers();
+  initMtalk();
+
+  var h0 = location.hash.replace(/^#/, '');
+  setTab(TABS.indexOf(h0) >= 0 ? h0 : 'product', false);
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+})();
+</script>
+</body>
+</html>
