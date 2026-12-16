@@ -3,7 +3,7 @@
   © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
   https://mantomankorea.com/rights.html
 
-  AI 통역 · AI 맞춤 설계 (2026-12-17)
+  AI 통역 · AI 맞춤 설계 · 단체 견적 · 택스리펀드 · 긴급 SOS (2026-12-17)
   · 두 사이트(mantomankorea.com · memberstourkorea.com) 공통 파일입니다.
     사이트 구분은 window.PP_SITE ('mm' | 'mt') 또는 호스트 이름으로 판단합니다.
   · 화면 왼쪽 아래 도구 두 개(통역 · AI 맞춤 설계)를 띄우고,
@@ -14,7 +14,7 @@
 */
 (function () {
   'use strict';
-  if (window.PPTOOLS && window.PPTOOLS.v === '20261217a') return;
+  if (window.PPTOOLS && window.PPTOOLS.v === '20261217b') return;
 
   var D = window.PP_TOOLS_DATA;
   if (!D) return;
@@ -33,6 +33,11 @@
     open: '',             /* '' | 'tr' | 'pl' */
     full: false,
     plan: { mode: 'in', dest: 'seoul', dur: 2, style: 'kcul', pax: 2 },
+    /* 2026-12-17 — 단체·워크숍 간편 견적 · 택스리펀드 · 긴급 SOS */
+    qt: { brand: '', area: 'jeju', os: 'japan', dur: 2, pax: 20, per: '' },
+    qdoc: false,
+    tax: { amt: 300000 },
+    sos: { mode: 'in' },
     built: null,          /* 만들어진 일정 */
     busy: false
   };
@@ -569,6 +574,271 @@
   }
 
   /* ------------------------------------------------------------- 그리기 */
+
+  /* ======================================================================
+     2026-12-17 — 실속 3대 기능
+     ① 단체·워크숍 간편 견적 : 지역·일정·인원 → 45인승 차량 자동 계산 → 견적서(인쇄/PDF)
+     ② 택스리펀드 계산기 & QR 환급 안내
+     ③ 24시간 긴급 SOS (국내 1330·112·119·120 / 해외 영사콜센터·주요국 번호)
+     ====================================================================== */
+  var QT_AREAS = [
+    ['jeju', { ko: '제주', en: 'Jeju', zh: '济州', ja: '済州', el: 'Τζέτζου', he: 'צ׳ג׳ו' }],
+    ['gangwon', { ko: '강원', en: 'Gangwon', zh: '江原', ja: '江原', el: 'Γκάνγκουον', he: 'קאנגוון' }],
+    ['busan', { ko: '부산', en: 'Busan', zh: '釜山', ja: '釜山', el: 'Πουσάν', he: 'פוסאן' }],
+    ['gyeongju', { ko: '경주', en: 'Gyeongju', zh: '庆州', ja: '慶州', el: 'Γκιόνγκτζου', he: 'קיונגג׳ו' }],
+    ['yeosu', { ko: '여수', en: 'Yeosu', zh: '丽水', ja: '麗水', el: 'Γιόσου', he: 'יוסו' }],
+    ['namhae', { ko: '남해', en: 'Namhae', zh: '南海', ja: '南海', el: 'Ναμφέ', he: 'נמהה' }],
+    ['seoul', { ko: '서울', en: 'Seoul', zh: '首尔', ja: 'ソウル', el: 'Σεούλ', he: 'סיאול' }]
+  ];
+  var QT_OS = [
+    ['japan', { ko: '일본', en: 'Japan', zh: '日本', ja: '日本', el: 'Ιαπωνία', he: 'יפן' }],
+    ['vietnam', { ko: '베트남', en: 'Vietnam', zh: '越南', ja: 'ベトナム', el: 'Βιετνάμ', he: 'וייטנאם' }],
+    ['thailand', { ko: '태국', en: 'Thailand', zh: '泰国', ja: 'タイ', el: 'Ταϊλάνδη', he: 'תאילנד' }],
+    ['china', { ko: '중국', en: 'China', zh: '中国', ja: '中国', el: 'Κίνα', he: 'סין' }],
+    ['taiwan', { ko: '대만', en: 'Taiwan', zh: '台湾', ja: '台湾', el: 'Ταϊβάν', he: 'טאיוואן' }],
+    ['europe', { ko: '유럽', en: 'Europe', zh: '欧洲', ja: 'ヨーロッパ', el: 'Ευρώπη', he: 'אירופה' }],
+    ['america', { ko: '미주', en: 'Americas', zh: '美洲', ja: '米州', el: 'Αμερική', he: 'אמריקה' }],
+    ['sea', { ko: '동남아', en: 'Southeast Asia', zh: '东南亚', ja: '東南アジア', el: 'ΝΑ Ασία', he: 'דרום־מזרח אסיה' }]
+  ];
+  var QT_DUR = [2, 3, 4];
+  function qtL(obj) { return obj ? (obj[S.lang] || obj.en || obj.ko) : ''; }
+  function qtAreaName() {
+    var a = S.qt.area, i;
+    if (a === 'overseas') {
+      for (i = 0; i < QT_OS.length; i++) if (QT_OS[i][0] === S.qt.os) return qtL(QT_OS[i][1]);
+      return qtL(QT_OS[0][1]);
+    }
+    for (i = 0; i < QT_AREAS.length; i++) if (QT_AREAS[i][0] === a) return qtL(QT_AREAS[i][1]);
+    return qtL(QT_AREAS[0][1]);
+  }
+  function qtBus(n) { return Math.max(1, Math.ceil((Number(n) || 1) / 45)); }
+  function qtDurLabel(d) {
+    var n = Number(d) || 2;
+    return (n - 1) + '박' + n + '일';
+  }
+  function qtTotal() {
+    var per = Number(String(S.qt.per).replace(/[^0-9]/g, '')) || 0;
+    return per * (Number(S.qt.pax) || 1);
+  }
+  function qtSummary() {
+    var pax = Number(S.qt.pax) || 1;
+    return (S.qt.brand ? S.qt.brand + ' · ' : '') + qtAreaName() + ' · ' + qtDurLabel(S.qt.dur) + ' · ' + pax + ' ' + t('pl.unit') + ' · ' + t('qt.busN').replace('{n}', qtBus(pax));
+  }
+  function qtHTML() {
+    if (S.qdoc) return qtDocHTML();
+    var pax = Number(S.qt.pax) || 1;
+    var per = Number(String(S.qt.per).replace(/[^0-9]/g, '')) || 0;
+    var total = per * pax;
+    var areas = QT_AREAS.map(function (a) {
+      return '<button type="button" class="pt-chip' + (S.qt.area === a[0] ? ' on' : '') + '" data-pt-qt-area="' + a[0] + '">' + esc(qtL(a[1])) + '</button>';
+    }).join('') +
+      '<button type="button" class="pt-chip' + (S.qt.area === 'overseas' ? ' on' : '') + '" data-pt-qt-area="overseas">✈️ ' + esc(t('qt.overseas')) + '</button>';
+    var osRow = S.qt.area === 'overseas'
+      ? '<div class="pt-chips pt-chips-sub">' + QT_OS.map(function (a) {
+          return '<button type="button" class="pt-chip' + (S.qt.os === a[0] ? ' on' : '') + '" data-pt-qt-os="' + a[0] + '">' + esc(qtL(a[1])) + '</button>';
+        }).join('') + '</div>'
+      : '';
+    var durs = QT_DUR.map(function (d) {
+      return '<button type="button" class="pt-chip' + (Number(S.qt.dur) === d ? ' on' : '') + '" data-pt-qt-dur="' + d + '">' + esc(qtDurLabel(d)) + '</button>';
+    }).join('');
+    return '<div class="pt-head"><div class="pt-brand">' +
+      '<span class="pt-mark" aria-hidden="true">🧭</span>' +
+      '<span class="pt-tt"><b>' + esc(t('qt.title')) + '</b><span>' + esc(t('qt.sub')) + '</span></span></div>' +
+      '<button type="button" class="pt-x" data-pt-close aria-label="' + esc(t('tr.close')) + '">✕</button></div>' +
+      '<div class="pt-body">' +
+      '<div class="pt-lab">' + esc(t('qt.brand')) + '</div>' +
+      '<input type="text" class="pt-in" id="ptQtBrand" maxlength="60" value="' + esc(S.qt.brand) + '" placeholder="' + esc(t('qt.brandPh')) + '">' +
+      '<div class="pt-lab">' + esc(t('qt.area')) + '</div>' +
+      '<div class="pt-chips" role="group">' + areas + '</div>' + osRow +
+      '<div class="pt-lab">' + esc(t('qt.dur')) + '</div>' +
+      '<div class="pt-chips" role="group">' + durs + '</div>' +
+      '<div class="pt-lab">' + esc(t('qt.pax')) + '</div>' +
+      '<div class="pt-row"><span class="pt-step">' +
+      '<button type="button" data-pt-qt-pax="-5" aria-label="minus 5">−</button>' +
+      '<b id="ptQtPax">' + pax + '</b>' +
+      '<button type="button" data-pt-qt-pax="5" aria-label="plus 5">+</button></span>' +
+      '<span class="pt-bus" id="ptQtBus">' + esc(t('qt.busN').replace('{n}', qtBus(pax))) + '</span></div>' +
+      '<p class="pt-busnote" id="ptQtBusNote">' + esc(t('qt.busNote').replace('{n}', pax).replace('{b}', qtBus(pax))) + '</p>' +
+      '<div class="pt-lab">' + esc(t('qt.perPrice')) + '</div>' +
+      '<input type="text" class="pt-in" id="ptQtPer" inputmode="numeric" maxlength="12" value="' + esc(per ? money(per) : '') + '" placeholder="' + esc(t('qt.perPricePh')) + '">' +
+      (total ? '<div class="pt-total"><span>' + esc(t('qt.total')) + '</span><b>' + money(total) + '원</b></div>' : '') +
+      '<button type="button" class="pt-go" data-pt-qt-doc>📄 ' + esc(t('qt.doc')) + '</button>' +
+      '<button type="button" class="pt-go ghost" data-pt-qt-send>💬 ' + esc(t('qt.talk')) + '</button>' +
+      '<p class="pt-note">' + esc(t('qt.note')) + '</p>' +
+      '</div>';
+  }
+  function qtDocHTML() {
+    var pax = Number(S.qt.pax) || 1, bus = qtBus(pax);
+    var per = Number(String(S.qt.per).replace(/[^0-9]/g, '')) || 0;
+    var total = per * pax;
+    var d = new Date();
+    var ymd = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var no = 'QT-' + ymd.replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
+    var rows = [
+      [t('qt.brand'), S.qt.brand || '-'],
+      [t('qt.area'), qtAreaName()],
+      [t('qt.dur'), qtDurLabel(S.qt.dur) + ' (' + (Number(S.qt.dur) - 1) + '박)'],
+      [t('qt.pax'), pax + ' ' + t('pl.unit')],
+      [t('qt.coach'), t('qt.busN').replace('{n}', bus)],
+      [t('qt.guide'), '1'],
+      [t('qt.perPrice'), per ? money(per) + '원' : esc(t('pl.priceAsk'))],
+      [t('qt.total'), total ? money(total) + '원' : esc(t('pl.priceAsk'))],
+      [t('qt.date'), ymd]
+    ];
+    S.qdocNo = no;
+    return '<div class="pt-head"><div class="pt-brand">' +
+      '<span class="pt-mark" aria-hidden="true">📄</span>' +
+      '<span class="pt-tt"><b>' + esc(t('qt.title')) + '</b><span>' + esc(t('qt.qNo')) + ' ' + esc(no) + '</span></span></div>' +
+      '<button type="button" class="pt-x" data-pt-close aria-label="' + esc(t('tr.close')) + '">✕</button></div>' +
+      '<div class="pt-body"><div class="pt-doc" id="ptQuoteDoc">' +
+      '<div class="pt-doc-h"><b>MEMBERS TOUR · MAN TO MAN</b><span>' + esc(t('qt.title')) + '</span></div>' +
+      '<table class="pt-doc-t">' + rows.map(function (r) {
+        return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+      }).join('') + '</table>' +
+      '<p class="pt-doc-n">' + esc(t('qt.note')) + '</p>' +
+      '<p class="pt-doc-c">070-7547-5947 · memberstour@kakao.com</p>' +
+      '</div>' +
+      '<button type="button" class="pt-go" data-pt-qt-print>🖨 ' + esc(t('qt.print')) + '</button>' +
+      '<button type="button" class="pt-go ghost" data-pt-qt-copy>⧉ ' + esc(t('qt.copy')) + '</button>' +
+      '<button type="button" class="pt-go ghost" data-pt-qt-send>💬 ' + esc(t('qt.talk')) + '</button>' +
+      '</div>';
+  }
+  function qtDocText() {
+    var pax = Number(S.qt.pax) || 1, bus = qtBus(pax);
+    var per = Number(String(S.qt.per).replace(/[^0-9]/g, '')) || 0;
+    return '[' + t('qt.title') + ']\n' +
+      t('qt.brand') + ': ' + (S.qt.brand || '-') + '\n' +
+      t('qt.area') + ': ' + qtAreaName() + '\n' +
+      t('qt.dur') + ': ' + qtDurLabel(S.qt.dur) + '\n' +
+      t('qt.pax') + ': ' + pax + ' ' + t('pl.unit') + '\n' +
+      t('qt.coach') + ': ' + t('qt.busN').replace('{n}', bus) + '\n' +
+      t('qt.perPrice') + ': ' + (per ? money(per) + '원' : t('pl.priceAsk')) + '\n' +
+      t('qt.total') + ': ' + (per ? money(per * pax) + '원' : t('pl.priceAsk')) + '\n' +
+      'MEMBERS TOUR · 070-7547-5947';
+  }
+  function qtPrint() {
+    var html = '<!doctype html><meta charset="utf-8"><title>' + esc(t('qt.title')) + '</title>' +
+      '<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:28px;color:#123}' +
+      'h1{font-size:18px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:14px}' +
+      'th,td{border-bottom:1px solid #dfe7e6;padding:9px 4px;text-align:left;font-size:13px}' +
+      'th{color:#5a7472;width:34%;font-weight:700}p{font-size:11px;color:#6b8481;line-height:1.6;margin-top:14px}</style>' +
+      '<h1>MEMBERS TOUR · MAN TO MAN</h1><div>' + esc(t('qt.title')) + ' · ' + esc(S.qdocNo || '') + '</div>' +
+      '<table>' + qtDocText().split('\n').slice(1).map(function (line) {
+        var m = line.split(': ');
+        return '<tr><th>' + esc(m[0]) + '</th><td>' + esc(m.slice(1).join(': ')) + '</td></tr>';
+      }).join('') + '</table><p>' + esc(t('qt.note')) + '</p>';
+    try {
+      var w = window.open('', '_blank');
+      if (w && w.document) { w.document.write(html); w.document.close(); setTimeout(function () { try { w.print(); } catch (e) { } }, 300); return; }
+    } catch (e) { }
+    /* 팝업이 막히면 견적서를 복사해 두고 안내합니다 */
+    copyText(qtDocText());
+    toast(t('qt.copied'));
+  }
+  function copyText(txt) {
+    function done() { }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(fb); }
+      else fb();
+    } catch (e) { fb(); }
+    function fb() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      } catch (e) { }
+    }
+  }
+  function qtSend() {
+    var pax = Number(S.qt.pax) || 1;
+    var memo = qtSummary();
+    if (!window.MTA_BOOK) { copyText(qtDocText()); toast(t('qt.copied')); return; }
+    try {
+      window.MTA_BOOK.add({
+        cat: 'ground', code: 'QT-' + S.qt.area + '-' + S.qt.dur + 'D',
+        title: t('qt.title') + ' · ' + qtAreaName(),
+        sub: qtDurLabel(S.qt.dur) + ' · ' + pax + ' ' + t('pl.unit') + ' · ' + t('qt.busN').replace('{n}', qtBus(pax)),
+        price: Number(String(S.qt.per).replace(/[^0-9]/g, '')) || null, pax: pax, qty: 1
+      }, true);
+      window.MTA_BOOK.open();
+      setTimeout(function () {
+        var el = document.getElementById('mbkMemo');
+        if (el && !el.value) {
+          el.value = memo.slice(0, 118);
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }, 260);
+      toast(t('qt.sent'));
+      close();
+    } catch (e) { }
+  }
+
+  /* ---- 택스리펀드 계산기 ------------------------------------------------ */
+  function taxHTML() {
+    var amt = Math.max(0, Number(String(S.tax.amt).replace(/[^0-9]/g, '')) || 0);
+    var vat = Math.round(amt * 10 / 110);
+    var rate = amt >= 30000 ? 7.3 : 0;
+    var refund = Math.round(amt * rate / 100);
+    var over = amt > 1000000;
+    return '<div class="pt-head"><div class="pt-brand">' +
+      '<span class="pt-mark" aria-hidden="true">🧾</span>' +
+      '<span class="pt-tt"><b>' + esc(t('tax.title')) + '</b><span>' + esc(t('tax.sub')) + '</span></span></div>' +
+      '<button type="button" class="pt-x" data-pt-close aria-label="' + esc(t('tr.close')) + '">✕</button></div>' +
+      '<div class="pt-body">' +
+      '<div class="pt-lab">' + esc(t('tax.amt')) + '</div>' +
+      '<input type="text" class="pt-in" id="ptTaxAmt" inputmode="numeric" maxlength="12" value="' + money(amt) + '" aria-label="' + esc(t('tax.amt')) + '">' +
+      '<div class="pt-calc">' +
+      '<div class="pt-calc-r"><span>' + esc(t('tax.vat')) + '</span><b>' + money(vat) + '원</b></div>' +
+      '<div class="pt-calc-r big"><span>' + esc(t('tax.refund')) + '</span><b id="ptTaxRefund">' + money(refund) + '원</b></div>' +
+      '</div>' +
+      '<p class="pt-note" id="ptTaxRate">' + esc(t('tax.rate').replace('{r}', rate || 0)) + '</p>' +
+      '<div class="pt-info' + (over ? ' warn' : '') + '"><b>⚡ ' + esc(t('tax.instant')) + '</b><p>' + esc(t('tax.instantL')) + '</p></div>' +
+      '<div class="pt-info"><b>🛫 ' + esc(t('tax.airport')) + '</b><p>' + esc(t('tax.airportL')) + '</p></div>' +
+      '<div class="pt-info qr"><b>📱 ' + esc(t('tax.qr')) + '</b><p>' + esc(t('tax.qrL')) + '</p></div>' +
+      '<p class="pt-note">' + esc(t('tax.note')) + '</p>' +
+      '</div>';
+  }
+
+  /* ---- 24시간 긴급 SOS -------------------------------------------------- */
+  var SOS_IN = [
+    ['1330', { ko: '관광통역안내 (24시간 · 8개 언어)', en: 'Tourist interpretation (24h · 8 languages)', zh: '旅游翻译咨询（24小时·8种语言）', ja: '観光通訳案内（24時間・8言語）', el: 'Τουριστική διερμηνεία (24/7)', he: 'תרגום לתיירים (24 שעות)' }, '1330'],
+    ['112', { ko: '경찰 (범죄·분실)', en: 'Police (crime · lost items)', zh: '警察（犯罪·遗失）', ja: '警察（犯罪・紛失）', el: 'Αστυνομία', he: 'משטרה' }, '112'],
+    ['119', { ko: '구급 · 소방 (생명이 위급할 때)', en: 'Ambulance & fire (life-threatening)', zh: '急救·消防（生命危急）', ja: '救急・消防（生命の危険）', el: 'Ασθενοφόρο & πυροσβεστική', he: 'אמבולנס וכיבוי אש' }, '119'],
+    ['120', { ko: '서울시 다산콜센터 (외국어 상담)', en: 'Seoul Dasan Call Center (foreign languages)', zh: '首尔市茶山呼叫中心（外语咨询）', ja: 'ソウル市ダサンコールセンター（外国語）', el: 'Κέντρο Dasan Σεούλ (ξένες γλώσσες)', he: 'מוקד דסאן סיאול (שפות זרות)' }, '120'],
+    ['010-6321-5945', { ko: '멤버스투어 긴급 연락 (24시간)', en: 'MEMBERS Tour emergency line (24h)', zh: 'MEMBERS Tour 紧急联络（24小时）', ja: 'MEMBERS Tour 緊急連絡（24時間）', el: 'Γραμμή έκτακτης ανάγκης MEMBERS Tour', he: 'קו חירום MEMBERS Tour' }, '+821063215945']
+  ];
+  var SOS_OUT = [
+    ['+82-2-3210-0404', { ko: '외교부 영사콜센터 (24시간)', en: 'Korea MFA consular call centre (24h)', zh: '韩国外交部领事呼叫中心（24小时）', ja: '韓国外交部 領事コールセンター（24時間）', el: 'Προξενικό κέντρο Κορέας (24/7)', he: 'מוקד קונסולרי קוריאה (24 שעות)' }, '+822232100404'],
+    ['010-6321-5945', { ko: '멤버스투어 긴급 연락 (24시간)', en: 'MEMBERS Tour emergency line (24h)', zh: 'MEMBERS Tour 紧急联络（24小时）', ja: 'MEMBERS Tour 緊急連絡（24時間）', el: 'Γραμμή έκτακτης ανάγκης MEMBERS Tour', he: 'קו חירום MEMBERS Tour' }, '+821063215945'],
+    ['112', { ko: '유럽 공통 긴급 (EU)', en: 'Europe common emergency (EU)', zh: '欧洲通用紧急（EU）', ja: 'ヨーロッパ共通緊急（EU）', el: 'Ευρωπαϊκός κοινός αριθμός (ΕΕ)', he: 'מספר חירום אירופי (EU)' }, '112'],
+    ['911', { ko: '미국 · 캐나다', en: 'USA & Canada', zh: '美国·加拿大', ja: 'アメリカ・カナダ', el: 'ΗΠΑ & Καναδάς', he: 'ארה״ב וקנדה' }, '911'],
+    ['110 / 119', { ko: '일본 (경찰 / 구급·소방)', en: 'Japan (police / ambulance)', zh: '日本（警察/急救）', ja: '日本（警察／救急）', el: 'Ιαπωνία (αστυνομία / ασθενοφόρο)', he: 'יפן (משטרה / אמבולנס)' }, '110'],
+    ['113 / 115', { ko: '베트남 (경찰 / 구급)', en: 'Vietnam (police / ambulance)', zh: '越南（警察/急救）', ja: 'ベトナム（警察／救急）', el: 'Βιετνάμ (αστυνομία / ασθενοφόρο)', he: 'וייטנאם (משטרה / אמבולנס)' }, '113'],
+    ['191 / 1669', { ko: '태국 (관광경찰 / 구급)', en: 'Thailand (tourist police / ambulance)', zh: '泰国（旅游警察/急救）', ja: 'タイ（観光警察／救急）', el: 'Ταϊλάνδη (τουριστική αστυνομία)', he: 'תאילנד (משטרת תיירים)' }, '191'],
+    ['110 / 120', { ko: '중국 (경찰 / 구급)', en: 'China (police / ambulance)', zh: '中国（警察/急救）', ja: '中国（警察／救急）', el: 'Κίνα (αστυνομία / ασθενοφόρο)', he: 'סין (משטרה / אמבולנס)' }, '110']
+  ];
+  function sosHTML() {
+    var mode = S.sos.mode === 'out' ? 'out' : 'in';
+    var rows = (mode === 'out' ? SOS_OUT : SOS_IN).map(function (r) {
+      return '<div class="pt-sos-row">' +
+        '<a class="pt-sos-n" href="tel:' + esc(r[2]) + '"><b>' + esc(r[0]) + '</b><span>' + esc(qtL(r[1])) + '</span></a>' +
+        '<button type="button" class="pt-sos-c" data-pt-sos-copy="' + esc(r[0]) + '" aria-label="' + esc(t('sos.copy')) + '">⧉</button>' +
+        '</div>';
+    }).join('');
+    return '<div class="pt-head"><div class="pt-brand">' +
+      '<span class="pt-mark sos" aria-hidden="true">🆘</span>' +
+      '<span class="pt-tt"><b>' + esc(t('sos.title')) + '</b><span>' + esc(t('sos.sub')) + '</span></span></div>' +
+      '<button type="button" class="pt-x" data-pt-close aria-label="' + esc(t('tr.close')) + '">✕</button></div>' +
+      '<div class="pt-body">' +
+      '<div class="pt-chips" role="group">' +
+      '<button type="button" class="pt-chip' + (mode === 'in' ? ' on' : '') + '" data-pt-sos-mode="in">🇰🇷 ' + esc(t('sos.in')) + '</button>' +
+      '<button type="button" class="pt-chip' + (mode === 'out' ? ' on' : '') + '" data-pt-sos-mode="out">✈️ ' + esc(t('sos.out')) + '</button>' +
+      '</div>' +
+      '<div class="pt-sos">' + rows + '</div>' +
+      '<p class="pt-note">' + esc(t('sos.note')) + '</p>' +
+      '</div>';
+  }
+
   function paint() {
     ensureShell();
     var scrim = document.getElementById('ptScrim');
@@ -581,8 +851,13 @@
       return;
     }
     scrim.classList.add('on');
-    sheet.innerHTML = S.open === 'tr' ? trHTML() : plHTML();
-    sheet.setAttribute('dir', S.lang === 'ar' ? 'rtl' : 'ltr');
+    sheet.innerHTML = S.open === 'tr' ? trHTML()
+      : S.open === 'pl' ? plHTML()
+      : S.open === 'qt' ? qtHTML()
+      : S.open === 'tax' ? taxHTML()
+      : sosHTML();
+    /* 히브리어(he)도 아랍어(ar)처럼 오른쪽에서 왼쪽으로 읽습니다 */
+    sheet.setAttribute('dir', (S.lang === 'ar' || S.lang === 'he') ? 'rtl' : 'ltr');
     lockBody(true);
     var q = document.getElementById('ptQ');
     if (q && S.q) {
@@ -614,6 +889,32 @@
     paintDockLabels();
     paint();
   }
+  function openQuote(opt) {
+    ensureShell();
+    S.lang = siteLang();
+    S.open = 'qt';
+    S.qdoc = false;
+    if (opt && opt.pax) S.qt.pax = Math.max(1, Math.min(500, Number(opt.pax) || 20));
+    if (opt && opt.area && (opt.area === 'overseas' || QT_AREAS.some(function (a) { return a[0] === opt.area; }))) S.qt.area = opt.area;
+    if (opt && opt.dur) S.qt.dur = Number(opt.dur) || 2;
+    paintDockLabels();
+    paint();
+  }
+  function openTax() {
+    ensureShell();
+    S.lang = siteLang();
+    S.open = 'tax';
+    paintDockLabels();
+    paint();
+  }
+  function openSos(opt) {
+    ensureShell();
+    S.lang = siteLang();
+    S.open = 'sos';
+    S.sos.mode = (opt && (opt.mode === 'out' || opt.mode === 'in')) ? opt.mode : guessMode();
+    paintDockLabels();
+    paint();
+  }
   function close() {
     if (S.full) { S.full = false; paintFull(); }
     S.open = '';
@@ -623,7 +924,7 @@
 
   /* --------------------------------------------------------------- 이벤트 */
   function onDoc(e) {
-    var el = e.target && e.target.closest ? e.target.closest('[data-pt-close],[data-pt-lang],[data-pt-cat],[data-pt-speak],[data-pt-big],[data-pt-full-close],[data-pt-mode],[data-pt-dest],[data-pt-dur],[data-pt-style],[data-pt-pax],[data-pt-build],[data-pt-addp],[data-pt-pl-addall],[data-pt-pl-talk],[data-pt-pl-copy],[data-pt-pl-again],[data-pt-card],[data-pt-ask]') : null;
+    var el = e.target && e.target.closest ? e.target.closest('[data-pt-close],[data-pt-lang],[data-pt-cat],[data-pt-speak],[data-pt-big],[data-pt-full-close],[data-pt-mode],[data-pt-dest],[data-pt-dur],[data-pt-style],[data-pt-pax],[data-pt-build],[data-pt-addp],[data-pt-pl-addall],[data-pt-pl-talk],[data-pt-pl-copy],[data-pt-pl-again],[data-pt-card],[data-pt-ask],[data-pt-qt-area],[data-pt-qt-os],[data-pt-qt-dur],[data-pt-qt-pax],[data-pt-qt-doc],[data-pt-qt-print],[data-pt-qt-copy],[data-pt-qt-send],[data-pt-sos-mode],[data-pt-sos-copy]') : null;
     if (!el) return;
     var at;
 
@@ -710,11 +1011,65 @@
     if (el.hasAttribute('data-pt-pl-talk')) { e.preventDefault(); addAll(true); return; }
     if (el.hasAttribute('data-pt-pl-copy')) { e.preventDefault(); copyPlan(); return; }
     if (el.hasAttribute('data-pt-pl-again')) { e.preventDefault(); S.built = null; paint(); return; }
+
+    /* ---- 단체·워크숍 견적 ---- */
+    if ((at = el.getAttribute('data-pt-qt-area'))) { e.preventDefault(); S.qt.area = at; S.qdoc = false; paint(); return; }
+    if ((at = el.getAttribute('data-pt-qt-os'))) { e.preventDefault(); S.qt.os = at; S.qt.area = 'overseas'; paint(); return; }
+    if ((at = el.getAttribute('data-pt-qt-dur'))) { e.preventDefault(); S.qt.dur = Number(at) || 2; paint(); return; }
+    if ((at = el.getAttribute('data-pt-qt-pax'))) {
+      e.preventDefault();
+      S.qt.pax = Math.max(1, Math.min(500, (Number(S.qt.pax) || 1) + (Number(at) || 0)));
+      paint();
+      return;
+    }
+    if (el.hasAttribute('data-pt-qt-doc')) { e.preventDefault(); S.qdoc = true; paint(); return; }
+    if (el.hasAttribute('data-pt-qt-print')) { e.preventDefault(); qtPrint(); return; }
+    if (el.hasAttribute('data-pt-qt-copy')) { e.preventDefault(); copyText(qtDocText()); toast(t('qt.copied')); return; }
+    if (el.hasAttribute('data-pt-qt-send')) { e.preventDefault(); qtSend(); return; }
+
+    /* ---- 긴급 SOS ---- */
+    if ((at = el.getAttribute('data-pt-sos-mode'))) { e.preventDefault(); S.sos.mode = at === 'out' ? 'out' : 'in'; paint(); return; }
+    if ((at = el.getAttribute('data-pt-sos-copy'))) { e.preventDefault(); copyText(at); toast(t('sos.copied') + ' · ' + at); return; }
   }
 
   function onInput(e) {
     var el = e.target;
-    if (!el || el.id !== 'ptQ') return;
+    if (!el) return;
+    /* 단체 견적 — 다시 그려도 입력값이 남도록 상태에 먼저 담습니다 */
+    if (el.id === 'ptQtBrand') { S.qt.brand = el.value; return; }
+    if (el.id === 'ptQtPer') {
+      var digits = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 9);
+      S.qt.per = digits;
+      var pax = Number(S.qt.pax) || 1;
+      var box = document.querySelector('#ptSheet .pt-total b');
+      if (digits) {
+        if (!box) {
+          var body = document.querySelector('#ptSheet .pt-body');
+          var go = body ? body.querySelector('[data-pt-qt-doc]') : null;
+          if (go && go.parentNode) go.insertAdjacentHTML('beforebegin',
+            '<div class="pt-total"><span>' + esc(t('qt.total')) + '</span><b></b></div>');
+          box = document.querySelector('#ptSheet .pt-total b');
+        }
+        if (box) box.textContent = money(Number(digits) * pax) + '원';
+      } else if (box && box.parentNode) {
+        box.parentNode.parentNode.removeChild(box.parentNode);
+      }
+      return;
+    }
+    /* 택스리펀드 — 금액을 넣으면 환급액이 바로 바뀝니다 */
+    if (el.id === 'ptTaxAmt') {
+      var amt = Math.max(0, Number(String(el.value || '').replace(/[^0-9]/g, '')) || 0);
+      S.tax.amt = amt;
+      var rate = amt >= 30000 ? 7.3 : 0;
+      var out = document.getElementById('ptTaxRefund');
+      if (out) out.textContent = money(Math.round(amt * rate / 100)) + '원';
+      var vatEl = document.querySelector('#ptSheet .pt-calc-r b');
+      if (vatEl) vatEl.textContent = money(Math.round(amt * 10 / 110)) + '원';
+      var rateEl = document.getElementById('ptTaxRate');
+      if (rateEl) rateEl.textContent = t('tax.rate').replace('{r}', rate || 0);
+      return;
+    }
+    if (el.id !== 'ptQ') return;
     S.q = el.value || '';
     var body = document.getElementById('ptSheet');
     if (!body) return;
@@ -828,9 +1183,12 @@
   else boot();
 
   window.PPTOOLS = {
-    v: '20261217a',
+    v: '20261217b',
     translator: openTranslator,
     planner: openPlanner,
+    quote: openQuote,
+    tax: openTax,
+    sos: openSos,
     close: close,
     state: S,
     t: t,

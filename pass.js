@@ -4,7 +4,7 @@
    · 두 사이트 공통 파일입니다. 사이트 구분은 window.PP_SITE ('mm' | 'mt').
    · 환율은 사이트가 이미 받아 두는 실시간 환율(window.WFX.rates())을 그대로 읽고,
      아직 없으면 참고 환율로 표시합니다.
-   · 문구: 화면 뼈대(라벨·섹션·안내)는 13개 국어, 현지 스팟·팁 안내문은 한/영.
+   · 문구: 화면 뼈대(라벨·섹션·안내)는 15개 국어, 현지 스팟·팁 안내문은 한/영.
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,13 +13,13 @@
   var SITE = window.PP_SITE || (/mantomankorea/.test(location.hostname) ? 'mm' : 'mt');
   var LANG_CODES = ['ko', 'en', 'zh', 'zh-TW', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'fr', 'ar', 'hi'];
 
-  /* ---- 13개 국어 라벨 --------------------------------------------------- */
+  /* ---- 15개 국어 라벨 --------------------------------------------------- */
   var L = {
     'kp.sub': { ko: '인바운드 여행자를 위한 올인원 패스', en: 'All-in-one pass for inbound travellers', zh: '为入境游客打造的一站式通行证', 'zh-TW': '為入境旅客打造的一站式通行證', ja: '訪韓旅行者のためのオールインワンパス', ru: 'Единый пропуск для въездных туристов', es: 'Pase todo en uno para viajeros entrantes', vi: 'Thẻ tất cả trong một cho khách đến Hàn Quốc', th: 'พาสครบวงจรสำหรับนักท่องเที่ยวขาเข้า', id: 'Pass serba ada untuk wisatawan masuk', fr: 'Pass tout-en-un pour les voyageurs entrants', ar: 'بطاقة شاملة للقادمين إلى كوريا', hi: 'इनबाउंड यात्रियों के लिए ऑल-इन-वन पास' },
     'wp.sub': { ko: '나라별 맞춤 여행 패스', en: 'Country-fit travel pass', zh: '按国家定制的旅行通行证', 'zh-TW': '依國家打造的旅行通行證', ja: '国別に合わせた旅のパス', ru: 'Пропуск под каждую страну', es: 'Pase a medida por país', vi: 'Thẻ du lịch riêng cho từng nước', th: 'พาสท่องเที่ยวเฉพาะประเทศ', id: 'Pass perjalanan sesuai negara', fr: 'Pass sur mesure par pays', ar: 'بطاقة سفر مخصّصة لكل بلد', hi: 'देश के अनुसार ट्रैवल पास' },
     'b.outbound': { ko: '아웃바운드', en: 'Outbound', zh: '出境', 'zh-TW': '出境', ja: '海外', ru: 'Выездной', es: 'Saliente', vi: 'Khách đi', th: 'ขาออก', id: 'Keluar', fr: 'Sortant', ar: 'مغادر', hi: 'आउटबाउंड' },
     'b.inbound': { ko: '인바운드 전용', en: 'Inbound', zh: '入境专用', 'zh-TW': '入境專用', ja: '訪韓専用', ru: 'Въездной', es: 'Entrante', vi: 'Khách đến', th: 'ขาเข้า', id: 'Masuk', fr: 'Entrant', ar: 'قادم', hi: 'इनबाउंड' },
-    'b.langs': { ko: '13개 국어', en: '13 languages', zh: '13种语言', 'zh-TW': '13種語言', ja: '13言語', ru: '13 языков', es: '13 idiomas', vi: '13 ngôn ngữ', th: '13 ภาษา', id: '13 bahasa', fr: '13 langues', ar: '13 لغة', hi: '13 भाषाएँ' },
+    'b.langs': { ko: '15개 국어', en: '15 languages', zh: '15种语言', 'zh-TW': '15種語言', ja: '15言語', ru: '15 языков', es: '15 idiomas', vi: '15 ngôn ngữ', th: '15 ภาษา', id: '15 bahasa', fr: '15 langues', de: '15 Sprachen', ar: '15 لغة', hi: '15 भाषाएँ', el: '15 γλώσσες', he: '15 שפות' },
     'b.live': { ko: '실시간 환율', en: 'Live FX', zh: '实时汇率', 'zh-TW': '即時匯率', ja: 'リアルタイム為替', ru: 'Курс в реальном времени', es: 'Tipo de cambio en vivo', vi: 'Tỷ giá trực tiếp', th: 'อัตราแลกเปลี่ยนสด', id: 'Kurs langsung', fr: 'Taux en direct', ar: 'سعر صرف مباشر', hi: 'लाइव विनिमय दर' },
     'b.ref': { ko: '참고 환율', en: 'Reference rate', zh: '参考汇率', 'zh-TW': '參考匯率', ja: '参考レート', ru: 'Справочный курс', es: 'Tipo de referencia', vi: 'Tỷ giá tham khảo', th: 'อัตราอ้างอิง', id: 'Kurs acuan', fr: 'Taux indicatif', ar: 'سعر مرجعي', hi: 'संदर्भ दर' },
     'fx.pay': { ko: '내가 낼 금액', en: 'You pay', zh: '支付金额', 'zh-TW': '支付金額', ja: '支払う金額', ru: 'Вы платите', es: 'Pagas', vi: 'Bạn trả', th: 'คุณจ่าย', id: 'Anda bayar', fr: 'Vous payez', ar: 'تدفع', hi: 'आप भुगतान' },
@@ -78,7 +78,7 @@
     'bn.cta': { ko: '설계 열기', en: 'Open', zh: '打开', 'zh-TW': '開啟', ja: '開く', ru: 'Открыть', es: 'Abrir', vi: 'Mở', th: 'เปิด', id: 'Buka', fr: 'Ouvrir', de: 'Öffnen', ar: 'افتح', hi: 'खोलें' }
   };
 
-  /* 타일 이름 — 13개 국어 */
+  /* 타일 이름 — 15개 국어 */
   var TILE_L = {
     ai: { ko: 'AI 통역', en: 'AI interpreter', zh: 'AI 翻译', 'zh-TW': 'AI 翻譯', ja: 'AI 通訳', ru: 'AI-переводчик', es: 'Intérprete IA', vi: 'Phiên dịch AI', th: 'ล่าม AI', id: 'Penerjemah AI', fr: 'Interprète IA', ar: 'مترجم ذكي', hi: 'AI दुभाषिया' },
     lens: { ko: '메뉴판 렌즈', en: 'Menu lens', zh: '菜单镜头', 'zh-TW': '菜單鏡頭', ja: 'メニューレンズ', ru: 'Перевод меню', es: 'Lente de menús', vi: 'Ống kính menu', th: 'เลนส์เมนู', id: 'Lensa menu', fr: 'Traduction de menu', ar: 'ترجمة القائمة', hi: 'मेन्यू लेंस' },
@@ -88,12 +88,13 @@
     dlv: { ko: '배달', en: 'Delivery', zh: '外卖', 'zh-TW': '外送', ja: 'デリバリー', ru: 'Доставка', es: 'Entrega', vi: 'Giao hàng', th: 'เดลิเวอรี', id: 'Antar', fr: 'Livraison', ar: 'توصيل', hi: 'डिलीवरी' },
     tax: { ko: '텍스리펀', en: 'Tax refund', zh: '退税', 'zh-TW': '退稅', ja: '免税還付', ru: 'Tax free', es: 'Devolución de IVA', vi: 'Hoàn thuế', th: 'คืนภาษี', id: 'Pengembalian pajak', fr: 'Détaxe', ar: 'استرداد الضريبة', hi: 'टैक्स रिफंड' },
     ktx: { ko: 'KTX·기차', en: 'KTX & rail', zh: 'KTX·火车', 'zh-TW': 'KTX·火車', ja: 'KTX・鉄道', ru: 'KTX и поезда', es: 'KTX y tren', vi: 'KTX & tàu', th: 'KTX และรถไฟ', id: 'KTX & kereta', fr: 'KTX et train', ar: 'KTX والقطار', hi: 'KTX और ट्रेन' },
+    qt: { ko: '단체 견적', en: 'Group quote', zh: '团体报价', 'zh-TW': '團體報價', ja: '団体見積', ru: 'Групповая смета', es: 'Presupuesto de grupo', vi: 'Báo giá đoàn', th: 'ใบเสนอราคาหมู่คณะ', id: 'Penawaran grup', fr: 'Devis groupe', ar: 'عرض سعر للمجموعة', hi: 'समूह कोटेशन' },
     sos: { ko: '1330 SOS', en: '1330 SOS', zh: '1330 求助', 'zh-TW': '1330 求助', ja: '1330 SOS', ru: '1330 SOS', es: '1330 SOS', vi: '1330 SOS', th: '1330 SOS', id: '1330 SOS', fr: '1330 SOS', ar: '1330 SOS', hi: '1330 SOS' }
   };
 
   /* 타일 안내문 — 한/영 */
   var TILE_B = {
-    ai: { ko: 'Mtalk에서 13개 국어로 바로 통역합니다. 여행 중 매장·택시에서 화면을 보여 주세요.', en: 'Live two-way interpretation in 13 languages in Mtalk. Show the screen in a shop or a taxi.' },
+    ai: { ko: 'Mtalk에서 15개 국어로 바로 통역합니다. 여행 중 매장·택시에서 화면을 보여 주세요.', en: 'Live two-way interpretation in 13 languages in Mtalk. Show the screen in a shop or a taxi.' },
     lens: { ko: '메뉴판·표지판을 사진으로 찍으면 번역해 줍니다. 시장·식당에서 특히 편합니다.', en: 'Photograph a menu or sign and it is translated. Handy at markets and small restaurants.' },
     esim: { ko: '도착 전에 eSIM을 설치하면 공항에서 바로 데이터를 씁니다. 한국 번호는 필요 없습니다.', en: 'Install an eSIM before landing and you have data at the airport — no Korean number needed.' },
     tm: { ko: 'T-money는 편의점에서 사서 충전하고 버스·지하철·택시에 씁니다. 공항철도 AREX는 인천공항 → 서울역 43분입니다.', en: 'Buy and top up a T-money card at any convenience store for buses, subway and taxis. AREX runs Incheon Airport to Seoul Station in 43 minutes.' },
@@ -101,6 +102,7 @@
     tax: { ko: '여권만 있으면 매장에서 즉시 환급(1회 100만 원 이하)을 받거나, 공항에서 QR로 신청합니다.', en: 'With your passport you can get an instant refund in store (up to ₩1,000,000 per sale) or claim by QR at the airport.' },
     ktx: { ko: '서울 → 부산 2시간 40분. 코레일 앱이나 역 창구에서 여권으로 발권합니다.', en: 'Seoul to Busan in 2 h 40 min. Book on the Korail app or at the station counter with your passport.' },
     sos: { ko: '1330은 24시간 관광 통역·안내입니다. 급하면 119(구급·소방), 112(경찰)로 바로 연락합니다.', en: '1330 is 24-hour tourist help and interpretation. In an emergency call 119 (ambulance, fire) or 112 (police).' },
+    qt: { ko: '단체·워크숍 인원을 고르면 45인승 차량 대수까지 계산해 견적서로 바로 뽑아 드립니다.', en: 'Pick the group size and we work out the 45-seat coaches and print the quote.' },
     plan: { ko: '도시·기간·스타일을 고르면 일자별 일정과 실제 상품을 함께 짜 드립니다. 담아 두면 상담으로 이어집니다.', en: 'Choose a city, length and style and we build a day-by-day plan with real products. Save it and it goes to consultation.' }
   };
 
@@ -457,7 +459,7 @@
     'w.kr': { ko: '대한민국', en: 'Korea', zh: '韩国', 'zh-TW': '韓國', ja: '韓国', ru: 'Корея', es: 'Corea', vi: 'Hàn Quốc', th: 'เกาหลี', id: 'Korea', fr: 'Corée', ar: 'كوريا', hi: 'कोरिया' }
   });
 
-  /* 제출 시점 — 13개 국어 */
+  /* 제출 시점 — 15개 국어 */
   var WIN = {
     before: { ko: '도착 전', en: 'Before arrival', zh: '抵达前', 'zh-TW': '抵達前', ja: '到着前', ru: 'До прилёта', es: 'Antes de llegar', vi: 'Trước khi đến', th: 'ก่อนถึง', id: 'Sebelum tiba', fr: 'Avant l’arrivée', ar: 'قبل الوصول', hi: 'आगमन से पहले' },
     d7: { ko: '도착 7일 이내', en: 'Within 7 days', zh: '抵达前7天内', 'zh-TW': '抵達前7天內', ja: '到着7日前から', ru: 'За 7 дней', es: '7 días antes', vi: 'Trong 7 ngày', th: 'ภายใน 7 วัน', id: 'Dalam 7 hari', fr: '7 jours avant', ar: 'خلال 7 أيام', hi: '7 दिन के भीतर' },
@@ -466,7 +468,7 @@
     visa: { ko: '출발 3~5일 전', en: '3–5 days before', zh: '出发前3~5天', 'zh-TW': '出發前3~5天', ja: '出発3~5日前', ru: 'За 3–5 дней', es: '3–5 días antes', vi: 'Trước 3–5 ngày', th: 'ก่อน 3–5 วัน', id: '3–5 hari sebelumnya', fr: '3–5 jours avant', ar: 'قبل 3–5 أيام', hi: '3–5 दिन पहले' }
   };
 
-  /* 신고서 종류 — 13개 국어 (브랜드명은 그대로 둡니다) */
+  /* 신고서 종류 — 15개 국어 (브랜드명은 그대로 둡니다) */
   var TY = {
     arrival: { ko: '온라인 입국카드', en: 'Online arrival card', zh: '在线入境卡', 'zh-TW': '線上入境卡', ja: 'オンライン入国カード', ru: 'Электронная въездная карта', es: 'Tarjeta de entrada online', vi: 'Tờ khai nhập cảnh trực tuyến', th: 'บัตรขาเข้าออนไลน์', id: 'Kartu kedatangan online', fr: 'Carte d’arrivée en ligne', ar: 'بطاقة دخول إلكترونية', hi: 'ऑनलाइन आगमन कार्ड' },
     evisa: { ko: '전자비자', en: 'e-Visa', zh: '电子签证', 'zh-TW': '電子簽證', ja: '電子ビザ', ru: 'Электронная виза', es: 'Visado electrónico', vi: 'Thị thực điện tử', th: 'วีซ่าอิเล็กทรอนิกส์', id: 'e-Visa', fr: 'e-Visa', ar: 'تأشيرة إلكترونية', hi: 'ई-वीज़ा' },
@@ -678,13 +680,14 @@
   }
 
   function tilesHTML(kind) {
+    /* 2026-12-17 — 단체 견적 타일 추가 · 해외(World Pass)에도 도구 타일을 둡니다 */
     var list = kind === 'korea'
-      ? ['ai', 'lens', 'esim', 'tm', 'dlv', 'tax', 'ktx', 'sos']
-      : [];
+      ? ['ai', 'lens', 'esim', 'tm', 'dlv', 'tax', 'ktx', 'sos', 'qt']
+      : ['ai', 'qt', 'tax', 'sos'];
     if (!list.length) return '';
-    var memoKey = 'korea_' + S.lang;
+    var memoKey = kind + '_' + S.lang;
     var t = tilesHTML[memoKey] || (tilesHTML[memoKey] = list.map(function (k) {
-      var emo = { ai: '🗣', lens: '📷', esim: '📶', tm: '🚌', dlv: '🛵', tax: '🧾', ktx: '🚄', sos: '☎️' }[k];
+      var emo = { ai: '🗣', lens: '📷', esim: '📶', tm: '🚌', dlv: '🛵', tax: '🧾', ktx: '🚄', sos: '☎️', qt: '🧭' }[k];
       return '<button type="button" class="pp-tile" data-pp-act="tile" data-pp-t="' + k + '">' +
         '<i aria-hidden="true">' + emo + '</i><b>' + esc(TL(TILE_L[k])) + '</b></button>';
     }).join(''));
@@ -814,6 +817,7 @@
       bannerHTML('world') +
       toolsHTML('world') +
       entryHTML('world', region) +
+      tilesHTML('world') +
       appsHTML(p.apps) +
       spotsHTML('world', key) +
       tipHTML('world', key) +
@@ -836,8 +840,14 @@
 
   function openTile(k) {
     /* 2026-12-17 — 「AI 통역」 타일은 사이트의 통역 화면(pp-tools.js)을 바로 엽니다 */
-    if (k === 'ai' && window.PPTOOLS && PPTOOLS.translator) { PPTOOLS.translator({ mode: 'in', lang: S.lang }); return; }
-    if (k === 'plan' && window.PPTOOLS && PPTOOLS.planner) { PPTOOLS.planner({ mode: 'in' }); return; }
+    var kind = (S.ctx && S.ctx.kind) === 'world' ? 'world' : 'korea';
+    var mode = kind === 'world' ? 'out' : 'in';
+    if (k === 'ai' && window.PPTOOLS && PPTOOLS.translator) { PPTOOLS.translator({ mode: mode, lang: S.lang }); return; }
+    if (k === 'plan' && window.PPTOOLS && PPTOOLS.planner) { PPTOOLS.planner({ mode: mode }); return; }
+    /* 2026-12-17 — 단체 견적 · 택스리펀드 계산기 · 24시간 긴급 SOS */
+    if (k === 'qt' && window.PPTOOLS && PPTOOLS.quote) { PPTOOLS.quote({ mode: mode }); return; }
+    if (k === 'tax' && window.PPTOOLS && PPTOOLS.tax) { PPTOOLS.tax(); return; }
+    if (k === 'sos' && window.PPTOOLS && PPTOOLS.sos) { PPTOOLS.sos({ mode: mode }); return; }
     var b = TILE_B[k];
     /* Mtalk 는 두 사이트 모두 /talk.html 로 열립니다 */
     var links = { ai: '/talk.html', dlv: '/talk.html', tm: '', lens: '', esim: '', tax: '', ktx: '', sos: '' };

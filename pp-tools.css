@@ -248,3 +248,65 @@ html[dir="rtl"] .pt-prod .pt-pp{text-align:left}
 /* 패스 대시보드 안에 같은 도구 줄(.pp-tools)이 보이면 플로팅 도구는 잠시 숨깁니다 (2026-12-17) */
 .pt-dock.off{opacity:0; transform:translateY(8px); pointer-events:none}
 .pt-dock{transition:opacity .18s ease, transform .18s ease}
+
+/* ======================================================================
+   2026-12-17 — 단체·워크숍 간편 견적 · 택스리펀드 계산기 · 24시간 긴급 SOS
+   ====================================================================== */
+.pt-in{width:100%; height:46px; margin:0 0 12px; padding:0 13px; border:1.5px solid #DCE9E7;
+  border-radius:12px; background:#fff; font-family:inherit; font-size:14.5px; font-weight:700; color:var(--pt-ink)}
+.pt-in:focus{outline:2px solid #9FD9D3; outline-offset:1px}
+.pt-chips-sub{margin-top:-6px}
+.pt-bus{margin-left:auto; display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 11px;
+  border-radius:999px; background:#EFF9F7; border:1px solid #CDE9E4; color:var(--pt-teal-d);
+  font-size:12px; font-weight:800; white-space:nowrap}
+.pt-busnote{margin:-6px 0 12px; font-size:11px; font-weight:700; color:var(--pt-mut)}
+.pt-total{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 12px;
+  padding:12px 14px; border-radius:13px; background:linear-gradient(135deg,#F2FBF9,#EAF7F4); border:1px solid #CDE9E4}
+.pt-total span{font-size:12px; font-weight:800; color:var(--pt-mut)}
+.pt-total b{font-size:19px; font-weight:900; color:var(--pt-navy); letter-spacing:-.02em}
+.pt-go+.pt-go{margin-top:8px}
+.pt-doc{border:1px solid #DCE9E7; border-radius:14px; padding:14px 13px; background:#fff; margin-bottom:12px}
+.pt-doc-h{display:flex; flex-direction:column; gap:2px; padding-bottom:10px; border-bottom:2px solid var(--pt-teal-d)}
+.pt-doc-h b{font-size:12px; letter-spacing:.08em; color:var(--pt-teal-d)}
+.pt-doc-h span{font-size:15px; font-weight:900; color:var(--pt-navy); letter-spacing:-.02em}
+.pt-doc-t{width:100%; border-collapse:collapse; margin-top:8px}
+.pt-doc-t th,.pt-doc-t td{padding:8px 2px; border-bottom:1px solid #EEF4F2; font-size:12.5px; text-align:left; vertical-align:top}
+.pt-doc-t th{width:36%; color:var(--pt-mut); font-weight:700}
+.pt-doc-t td{font-weight:800; color:var(--pt-ink)}
+.pt-doc-n{margin:10px 0 0; font-size:10.5px; line-height:1.55; color:var(--pt-mut); font-weight:600}
+.pt-doc-c{margin:8px 0 0; font-size:11px; font-weight:800; color:var(--pt-teal-d)}
+.pt-calc{display:flex; flex-direction:column; gap:6px; margin:0 0 10px}
+.pt-calc-r{display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding:11px 13px; border-radius:12px; background:#F7FBFA; border:1px solid #E6F1EF}
+.pt-calc-r span{font-size:12px; font-weight:800; color:var(--pt-mut)}
+.pt-calc-r b{font-size:16px; font-weight:900; color:var(--pt-navy)}
+.pt-calc-r.big{background:linear-gradient(135deg,#EAF7F4,#F2FBF9); border-color:#CDE9E4}
+.pt-calc-r.big b{font-size:22px; color:var(--pt-teal-d)}
+.pt-info{margin:0 0 10px; padding:11px 13px; border-radius:13px; background:#F7FBFA; border:1px solid #E6F1EF}
+.pt-info.warn{background:#FFF7E8; border-color:#F0DDB4}
+.pt-info b{display:block; font-size:12.5px; font-weight:900; color:var(--pt-navy); margin-bottom:4px}
+.pt-info p{margin:0; font-size:11.5px; line-height:1.6; color:var(--pt-mut); font-weight:600}
+.pt-info.qr{background:linear-gradient(135deg,#F2FBF9,#EFF7FB); border-color:#CFE4EC}
+.pt-sos{display:flex; flex-direction:column; gap:8px; margin:0 0 12px}
+.pt-sos-row{display:flex; align-items:stretch; gap:8px}
+.pt-sos-n{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:10px; min-height:56px;
+  padding:9px 13px; border-radius:13px; background:#fff; border:1.5px solid #DCE9E7;
+  text-decoration:none; color:inherit}
+.pt-sos-n:active{background:#F1FAF8}
+.pt-sos-n b{flex:0 0 auto; font-size:15px; font-weight:900; color:var(--pt-teal-d); letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.pt-sos-n span{flex:1 1 auto; min-width:0; font-size:11.5px; font-weight:700; line-height:1.35; color:var(--pt-ink)}
+.pt-sos-c{flex:0 0 46px; width:46px; border-radius:13px; border:1.5px solid #DCE9E7; background:#F7FBFA;
+  color:var(--pt-mut); font-size:15px; cursor:pointer}
+.pt-sos-c:active{background:#EAF7F4}
+.pt-mark.sos{background:linear-gradient(140deg,#E25A4A,#B23425)}
+html[dir="rtl"] .pt-sos-n,html[dir="rtl"] .pt-doc-t th,html[dir="rtl"] .pt-doc-t td{text-align:right}
+html[dir="rtl"] .pt-step b,html[dir="rtl"] .pt-total,html[dir="rtl"] .pt-calc-r{flex-direction:row-reverse}
+
+/* 2026-12-17 — 폰에서는 플로팅 도구를 아이콘 원형 두 개로 (상품 카드 가림 최소화) */
+@media (max-width:619px){
+  .pt-dock{flex-direction:row; gap:8px; left:8px; bottom:calc(74px + env(safe-area-inset-bottom)); align-items:flex-end}
+  .pt-fab{width:44px; height:44px; padding:0; justify-content:center; border-radius:50%}
+  .pt-fab span[data-pt-lbl]{display:none}
+  .pt-fab i{font-size:19px}
+}
+html[dir="rtl"] .pt-dock{left:auto; right:8px}
