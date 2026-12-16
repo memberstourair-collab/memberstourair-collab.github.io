@@ -308,7 +308,8 @@
       '</div>' +
       '<div class="pt-chips" role="group">' + cats + '</div>' +
       cards +
-      '<p class="pt-note" style="text-align:center">' + esc(t('tr.tts')) + '</p>' +
+      '<button type="button" class="pt-go ghost" data-pt-ask>💬 ' + esc(t('tr.ask')) + '</button>' +
+      '<p class="pt-note" style="text-align:center;margin-top:10px">' + esc(t('tr.tts')) + '</p>' +
       '</div>';
   }
 
@@ -491,7 +492,7 @@
   function planText(pl) {
     if (!pl) return '';
     var L = [];
-    L.push('[AI 맞춤 설계] ' + nl(pl.dest) + ' · ' + nl(pl.dur.l) + ' · ' + nl(pl.style) + ' · ' + pl.pax + t('pl.unit'));
+    L.push('[AI 맞춤 설계] ' + nl(pl.dest) + ' · ' + nl(pl.dur.l) + ' · ' + nl(pl.style) + ' · ' + pl.pax + ' ' + t('pl.unit'));
     pl.days_.forEach(function (d, i) {
       L.push('');
       L.push(t('pl.day').replace('{n}', i + 1) + ' · ' + nl(d.th));
@@ -608,7 +609,7 @@
 
   /* --------------------------------------------------------------- 이벤트 */
   function onDoc(e) {
-    var el = e.target && e.target.closest ? e.target.closest('[data-pt-close],[data-pt-lang],[data-pt-cat],[data-pt-speak],[data-pt-big],[data-pt-full-close],[data-pt-mode],[data-pt-dest],[data-pt-dur],[data-pt-style],[data-pt-pax],[data-pt-build],[data-pt-addp],[data-pt-pl-addall],[data-pt-pl-talk],[data-pt-pl-copy],[data-pt-pl-again],[data-pt-card]') : null;
+    var el = e.target && e.target.closest ? e.target.closest('[data-pt-close],[data-pt-lang],[data-pt-cat],[data-pt-speak],[data-pt-big],[data-pt-full-close],[data-pt-mode],[data-pt-dest],[data-pt-dur],[data-pt-style],[data-pt-pax],[data-pt-build],[data-pt-addp],[data-pt-pl-addall],[data-pt-pl-talk],[data-pt-pl-copy],[data-pt-pl-again],[data-pt-card],[data-pt-ask]') : null;
     if (!el) return;
     var at;
 
@@ -617,6 +618,16 @@
 
     if ((at = el.getAttribute('data-pt-lang'))) {
       e.preventDefault(); S.pick = at; savePick(); paint(); return;
+    }
+    if (el.hasAttribute('data-pt-ask')) {
+      e.preventDefault();
+      close();
+      setTimeout(function () {
+        var g = document.getElementById('genieFab');
+        if (g && !g.classList.contains('hidden')) { g.click(); return; }
+        location.href = (SITE === 'mm' ? '/talk.html' : '/talk.html');
+      }, 220);
+      return;
     }
     if ((at = el.getAttribute('data-pt-cat'))) {
       e.preventDefault(); S.cat = at; paint(); return;
@@ -729,7 +740,7 @@
       var head = {
         cat: 'ground', code: 'AIPLAN-' + pl.destKey + '-' + pl.dur.d,
         title: 'AI 맞춤 설계 · ' + nl(pl.dest) + ' ' + nl(pl.dur.l),
-        sub: nl(pl.style) + ' · ' + pl.pax + t('pl.unit'),
+        sub: nl(pl.style) + ' · ' + pl.pax + ' ' + t('pl.unit'),
         price: null, pax: pl.pax, qty: 1
       };
       window.MTA_BOOK.add(head, true); added++;
@@ -739,7 +750,10 @@
         setTimeout(function () {
           var memo = document.getElementById('mbkMemo');
           if (memo && !memo.value) {
-            memo.value = planText(pl);
+            /* 장바구니 메모는 한 줄 120자까지 — 일정 요약만 넣고 전체 일정은 「일정 복사」로 */
+            var sum = 'AI 맞춤 설계 · ' + nl(pl.dest) + ' · ' + nl(pl.dur.l) + ' · ' + nl(pl.style) + ' · ' + pl.pax + ' ' + t('pl.unit');
+            if (pl.prods && pl.prods.length) sum += ' · ' + pl.prods[0].title;
+            memo.value = sum.slice(0, 118);
             memo.dispatchEvent(new Event('input', { bubbles: true }));
           }
           var note = document.getElementById('mbkMemo');
