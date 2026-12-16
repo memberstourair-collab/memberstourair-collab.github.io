@@ -24,15 +24,15 @@
 }
 .pt-dock *{box-sizing:border-box}
 .pt-fab{
-  display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 13px 0 10px;
+  display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 11px 0 9px;
   border-radius:999px; border:1px solid var(--pt-teal-line); background:rgba(255,255,255,.97);
-  color:var(--pt-navy); font:800 12.5px/1 inherit; letter-spacing:-.02em; cursor:pointer;
+  color:var(--pt-navy); font:800 11.5px/1 inherit; letter-spacing:-.02em; cursor:pointer;
   box-shadow:0 10px 24px -14px rgba(11,34,57,.5), 0 1px 0 rgba(255,255,255,.8) inset;
   transition:transform .12s, border-color .12s; white-space:nowrap; font-family:inherit;
 }
 .pt-fab:active{transform:scale(.96)}
 .pt-fab:hover{border-color:var(--pt-teal)}
-.pt-fab i{font-style:normal; font-size:16px; line-height:1;
+.pt-fab i{font-style:normal; font-size:15px; line-height:1;
   font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",emoji,sans-serif}
 .pt-fab.plan{
   background:linear-gradient(180deg,#12A89B,#0B7F7C); color:#fff; border-color:#0A6B69;
