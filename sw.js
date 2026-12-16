@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v34';  /* 2026-12-16 v34 — 국가×세부지역 2단계 분류 · ERP·파트너 폼 국가+세부지역 */
+var CACHE = 'mta-pwa-v35';  /* 2026-12-16 v35 — 첫 화면 정돈 · 메뉴 순서(항공·호텔·국내·해외) · 지상→파트너ERP 재배치 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './pass.css', './pass.js', './pass-data.js', './mta-taxonomy.js', './erp.js', './mta-auth.js', './mta-reviews.js', './mta-seller.js'];
 

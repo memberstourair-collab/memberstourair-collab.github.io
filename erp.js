@@ -437,6 +437,8 @@
     'erp.cu.trips': ['{n}회 이용', '{n} trips', '出行 {n} 次', '{n}回利用', 'Поездок: {n}', '{n} viajes', '{n} chuyến', 'เดินทาง {n} ครั้ง', '{n} perjalanan', '出行 {n} 次', '{n} voyages', '{n} رحلات', '{n} यात्राएं'],
 
     'erp.bd.live': ['Supabase 실연동', 'Supabase live', 'Supabase 已连接', 'Supabase 実連携', 'Supabase подключён', 'Supabase conectado', 'Supabase đã kết nối', 'เชื่อมต่อ Supabase แล้ว', 'Supabase aktif', 'Supabase 已連線', 'Supabase connecté', 'متصل بـ Supabase', 'Supabase जुड़ा है'],
+    'erp.go.partner': ['파트너 제휴관 열기', 'Open partner centre', '打开合作伙伴中心', 'パートナー提携館を開く', 'Открыть партнёрский центр', 'Abrir centro de socios', 'Mở khu đối tác', 'เปิดศูนย์พาร์ทเนอร์', 'Buka pusat mitra', '開啟合作夥伴中心', 'Ouvrir l’espace partenaires', 'افتح مركز الشركاء', 'पार्टनर सेंटर खोलें'],
+    'erp.go.sellers': ['판매사 코드 안내', 'Seller codes', '销售商代码', '販売店コード', 'Коды продавцов', 'Códigos de vendedor', 'Mã người bán', 'รหัสผู้ขาย', 'Kode penjual', '銷售商代碼', 'Codes vendeurs', 'أكواد البائعين', 'विक्रेता कोड'],
     'erp.bd.local': ['로컬 임시 저장 모드', 'Local mode', '本地暂存模式', 'ローカル保存モード', 'Локальный режим', 'Modo local', 'Chế độ lưu tạm', 'โหมดบันทึกชั่วคราว', 'Mode lokal', '本機暫存模式', 'Mode local', 'وضع التخزين المحلي', 'स्थानीय मोड'],
     'erp.bd.sql': ['SQL 실행 필요', 'SQL not run yet', '需执行 SQL', 'SQL 実行が必要', 'Нужно выполнить SQL', 'Falta ejecutar el SQL', 'Cần chạy SQL', 'ต้องรัน SQL', 'Perlu jalankan SQL', '需執行 SQL', 'SQL à exécuter', 'يجب تنفيذ SQL', 'SQL चलाना बाकी'],
     'erp.bd.admin': ['관리자 코드 필요', 'Admin code needed', '需要管理员代码', '管理者コードが必要', 'Нужен код админа', 'Se necesita código admin', 'Cần mã quản trị', 'ต้องใช้รหัสผู้ดูแล', 'Perlu kode admin', '需要管理員代碼', 'Code admin requis', 'يلزم كود الإدارة', 'प्रशासक कोड चाहिए'],
@@ -805,6 +807,10 @@
         '<span class="erp-mchip">🧪 ' + esc(t('erp.demo')) + '</span>' +
         '<span class="erp-mchip">📅 <b>' + esc(fdate(todayStr())) + '</b></span>' +
         agentChip() +
+      '</div>' +
+      '<div class="erp-metarow" style="margin-top:8px">' +
+        '<a class="erp-mchip" href="#partner" style="text-decoration:none">🤝 ' + esc(t('erp.go.partner')) + ' →</a>' +
+        '<a class="erp-mchip" href="#sellers" style="text-decoration:none">🏷️ ' + esc(t('erp.go.sellers')) + ' →</a>' +
       '</div></div></div>';
   }
 
