@@ -245,8 +245,8 @@ html[dir="rtl"] .pp-ent-h span{margin-left:0;margin-right:auto}
 .pp-tool span{min-width:0;display:block}
 .pp-tool b{display:block;font-size:12px;font-weight:900;letter-spacing:-.03em;color:var(--pp-navy);
   line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pp-tool small{display:block;font-size:9.5px;font-weight:700;color:var(--pp-mut);margin-top:2px;
-  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-tool small{display:-webkit-box;font-size:9.5px;font-weight:700;color:var(--pp-mut);margin-top:2px;
+  line-height:1.3;white-space:normal;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pp-tool.pl{background:linear-gradient(135deg,#0B7F7C,#12A89B);border-color:#0A6B69;
   box-shadow:0 12px 24px -18px rgba(10,107,105,.95)}
 .pp-tool.pl b{color:#fff}

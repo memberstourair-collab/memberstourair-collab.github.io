@@ -182,7 +182,7 @@
       raf = 0;
       var d = document.getElementById('ptDock');
       if (!d) return;
-      var bands = document.querySelectorAll('.pp-tools');
+      var bands = document.querySelectorAll('.pp-wrap, .pp-tools');
       var hide = false, vh = window.innerHeight || 800;
       for (var i = 0; i < bands.length; i++) {
         var r = bands[i].getBoundingClientRect();
