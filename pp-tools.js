@@ -205,11 +205,17 @@
   }
   /* 지금 보고 있는 화면이 인바운드인지 아웃바운드인지 — 한국어 화면이면 인바운드가 기본 */
   function guessMode() {
+    function vis(el) {
+      try { return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length)); } catch (e) { return false; }
+    }
     try {
-      if (document.getElementById('ppKorea') && !document.getElementById('ppWorld')) return 'in';
-      if (document.getElementById('ppWorld') && !document.getElementById('ppKorea')) return 'out';
-      if (window.PP && PP.state && PP.state.ctx && PP.state.ctx.kind === 'world') return 'out';
-      if (window.PP && PP.state && PP.state.ctx && PP.state.ctx.kind === 'korea') return 'in';
+      var k = document.getElementById('ppKorea'), w = document.getElementById('ppWorld');
+      if (vis(k) && !vis(w)) return 'in';
+      if (vis(w) && !vis(k)) return 'out';
+      if (!k && !w) {
+        if (window.PP && PP.state && PP.state.ctx && PP.state.ctx.kind === 'world') return 'out';
+        if (window.PP && PP.state && PP.state.ctx && PP.state.ctx.kind === 'korea') return 'in';
+      }
     } catch (e) { }
     return S.lang === 'ko' ? 'out' : 'in';
   }

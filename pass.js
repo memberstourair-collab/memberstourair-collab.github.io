@@ -545,18 +545,19 @@
 
   /* ---- 입국신고 · QR 섹션 ------------------------------------------------ */
   /* ---- AI 통역 · AI 맞춤 설계 도구 줄 (2026-12-17) ---------------------- */
-  function toolsHTML() {
+  function toolsHTML(kind) {
+    var k = kind === 'world' ? 'out' : 'in';
     return '<div class="pp-tools">' +
-      '<button type="button" class="pp-tool" data-pp-act="tool" data-pp-tool="tr">' +
+      '<button type="button" class="pp-tool" data-pp-act="tool" data-pp-tool="tr" data-pp-mode="' + k + '">' +
       '<i aria-hidden="true">🗣</i><span><b>' + esc(T('tool.tr')) + '</b><small>' + esc(T('tool.tr.sub')) + '</small></span></button>' +
-      '<button type="button" class="pp-tool pl" data-pp-act="tool" data-pp-tool="pl">' +
+      '<button type="button" class="pp-tool pl" data-pp-act="tool" data-pp-tool="pl" data-pp-mode="' + k + '">' +
       '<i aria-hidden="true">✨</i><span><b>' + esc(T('tool.pl')) + '</b><small>' + esc(T('tool.pl.sub')) + '</small></span></button>' +
       '</div>';
   }
 
   /* ---- AI 맞춤 설계 배너 (참고 화면의 원스톱 설계 배너 자리) ------------ */
-  function bannerHTML() {
-    return '<button type="button" class="pp-bn" data-pp-act="tool" data-pp-tool="pl">' +
+  function bannerHTML(kind) {
+    return '<button type="button" class="pp-bn" data-pp-act="tool" data-pp-tool="pl" data-pp-mode="' + (kind === 'world' ? 'out' : 'in') + '">' +
       '<span class="pp-bn-k">' + esc(T('bn.kicker')) + '</span>' +
       '<span class="pp-bn-t"><b>' + esc(T('bn.title')) + '</b><em>' + esc(T('bn.cta')) + ' →</em></span>' +
       '<span class="pp-bn-s">' + esc(T('bn.sub')) + '</span></button>';
@@ -762,7 +763,7 @@
     return '<div class="pp-wrap" id="ppKorea">' +
       headHTML('korea') + koreaChips(market) +
       fxHTML('kr', ['USD', 'CNY', 'JPY', 'EUR', 'RUB', 'TWD', 'THB', 'VND'], S.krAmt, S.krCur) +
-      bannerHTML() +
+      bannerHTML('korea') +
       toolsHTML('korea') +
       entryHTML('korea') +
       tilesHTML('korea') +
@@ -810,7 +811,7 @@
     return '<div class="pp-wrap" id="ppWorld">' +
       headHTML('world') + worldChips(region) +
       fxHTML('wd', curs, amt, cur) +
-      bannerHTML() +
+      bannerHTML('world') +
       toolsHTML('world') +
       entryHTML('world', region) +
       appsHTML(p.apps) +
@@ -933,9 +934,10 @@
     if (act === 'tool') {
       e.preventDefault();
       var tl = el.getAttribute('data-pp-tool');
+      var md = el.getAttribute('data-pp-mode') || ((S.ctx && S.ctx.kind === 'world') ? 'out' : 'in');
       if (window.PPTOOLS) {
-        if (tl === 'pl') PPTOOLS.planner({ mode: (S.ctx && S.ctx.kind === 'world') ? 'out' : 'in' });
-        else PPTOOLS.translator({ mode: (S.ctx && S.ctx.kind === 'world') ? 'out' : 'in', lang: S.lang });
+        if (tl === 'pl') PPTOOLS.planner({ mode: md });
+        else PPTOOLS.translator({ mode: md, lang: S.lang });
         return;
       }
       openTile(tl === 'pl' ? 'plan' : 'ai');
