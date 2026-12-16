@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.PP && window.PP.v === '20261216f') return;
+  if (window.PP && window.PP.v === '20261217a') return;
 
   var SITE = window.PP_SITE || (/mantomankorea/.test(location.hostname) ? 'mm' : 'mt');
   var LANG_CODES = ['ko', 'en', 'zh', 'zh-TW', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'fr', 'ar', 'hi'];
@@ -65,7 +65,17 @@
     'w.afr': { ko: '아프리카', en: 'Africa', zh: '非洲', 'zh-TW': '非洲', ja: 'アフリカ', ru: 'Африка', es: 'África', vi: 'Châu Phi', th: 'แอฟริกา', id: 'Afrika', fr: 'Afrique', ar: 'أفريقيا', hi: 'अफ्रीका' },
     'm.close': { ko: '닫기', en: 'Close', zh: '关闭', 'zh-TW': '關閉', ja: '閉じる', ru: 'Закрыть', es: 'Cerrar', vi: 'Đóng', th: 'ปิด', id: 'Tutup', fr: 'Fermer', ar: 'إغلاق', hi: 'बंद करें' },
     'm.link': { ko: '사이트에서 이어서 보기', en: 'Continue on the site', zh: '在网站上继续', 'zh-TW': '在網站上繼續', ja: 'サイトで続きを見る', ru: 'Продолжить на сайте', es: 'Continuar en el sitio', vi: 'Xem tiếp trên trang', th: 'ดูต่อบนเว็บไซต์', id: 'Lanjut di situs', fr: 'Continuer sur le site', ar: 'المتابعة على الموقع', hi: 'साइट पर जारी रखें' },
-    'spots.all': { ko: '전체 추천', en: 'All picks', zh: '全部推荐', 'zh-TW': '全部推薦', ja: 'すべての提案', ru: 'Все подборки', es: 'Todas', vi: 'Tất cả gợi ý', th: 'ทั้งหมด', id: 'Semua pilihan', fr: 'Toutes', ar: 'كل الاختيارات', hi: 'सभी सुझाव' }
+    'spots.all': { ko: '전체 추천', en: 'All picks', zh: '全部推荐', 'zh-TW': '全部推薦', ja: 'すべての提案', ru: 'Все подборки', es: 'Todas', vi: 'Tất cả gợi ý', th: 'ทั้งหมด', id: 'Semua pilihan', fr: 'Toutes', ar: 'كل الاختيارات', hi: 'सभी सुझाव' },
+
+    /* 2026-12-17 — AI 통역 · AI 맞춤 설계 (pp-tools.js 와 같은 이름) */
+    'tool.tr': { ko: 'AI 통역', en: 'AI interpreter', zh: 'AI 翻译', 'zh-TW': 'AI 翻譯', ja: 'AI 通訳', ru: 'AI-переводчик', es: 'Intérprete IA', vi: 'Phiên dịch AI', th: 'ล่าม AI', id: 'Penerjemah AI', fr: 'Interprète IA', de: 'KI-Dolmetscher', ar: 'مترجم ذكي', hi: 'AI दुभाषिया' },
+    'tool.tr.sub': { ko: '18문장 · 듣기 · 크게 보기', en: '18 phrases · listen · show big' },
+    'tool.pl': { ko: 'AI 맞춤 설계', en: 'AI trip design', zh: 'AI 定制行程', 'zh-TW': 'AI 訂製行程', ja: 'AI オーダーメイド', ru: 'AI-подбор', es: 'Diseño IA', vi: 'Thiết kế AI', th: 'ออกแบบทริป AI', id: 'Desain AI', fr: 'Voyage IA', de: 'KI-Reise', ar: 'تصميم ذكي', hi: 'AI यात्रा' },
+    'tool.pl.sub': { ko: '도시·기간·스타일로 일정', en: 'city · length · style' },
+    'bn.title': { ko: 'AI 맞춤 설계', en: 'AI trip design', zh: 'AI 定制行程', 'zh-TW': 'AI 訂製行程', ja: 'AI オーダーメイド', ru: 'AI-подбор тура', es: 'Diseño IA', vi: 'Thiết kế AI', th: 'ออกแบบทริป AI', id: 'Desain AI', fr: 'Voyage IA', de: 'KI-Reise', ar: 'تصميم ذكي', hi: 'AI यात्रा' },
+    'bn.kicker': { ko: 'AI 원스톱 설계·견적', en: 'One-stop design & quote', zh: '一站式设计与报价', 'zh-TW': '一站式設計與報價', ja: 'ワンストップ設計・見積', ru: 'Дизайн и расчёт', es: 'Diseño y cotización', vi: 'Thiết kế & báo giá', th: 'ออกแบบและเสนอราคา', id: 'Desain & penawaran', fr: 'Design et devis', de: 'Planung & Angebot', ar: 'تصميم وتسعير', hi: 'डिज़ाइन और कोटेशन' },
+    'bn.sub': { ko: '도시·기간·스타일만 고르면 일자별 일정과 상품을 함께 짜 드립니다.', en: 'Pick a city, length and style — we build a day-by-day plan with products.' },
+    'bn.cta': { ko: '설계 열기', en: 'Open', zh: '打开', 'zh-TW': '開啟', ja: '開く', ru: 'Открыть', es: 'Abrir', vi: 'Mở', th: 'เปิด', id: 'Buka', fr: 'Ouvrir', de: 'Öffnen', ar: 'افتح', hi: 'खोलें' }
   };
 
   /* 타일 이름 — 13개 국어 */
@@ -74,6 +84,7 @@
     lens: { ko: '메뉴판 렌즈', en: 'Menu lens', zh: '菜单镜头', 'zh-TW': '菜單鏡頭', ja: 'メニューレンズ', ru: 'Перевод меню', es: 'Lente de menús', vi: 'Ống kính menu', th: 'เลนส์เมนู', id: 'Lensa menu', fr: 'Traduction de menu', ar: 'ترجمة القائمة', hi: 'मेन्यू लेंस' },
     esim: { ko: 'eSIM', en: 'eSIM', zh: 'eSIM', 'zh-TW': 'eSIM', ja: 'eSIM', ru: 'eSIM', es: 'eSIM', vi: 'eSIM', th: 'eSIM', id: 'eSIM', fr: 'eSIM', ar: 'eSIM', hi: 'eSIM' },
     tm: { ko: 'T-money·AREX', en: 'T-money · AREX', zh: 'T-money·机场铁路', 'zh-TW': 'T-money·機場鐵路', ja: 'T-money・AREX', ru: 'T-money · AREX', es: 'T-money · AREX', vi: 'T-money · AREX', th: 'T-money · AREX', id: 'T-money · AREX', fr: 'T-money · AREX', ar: 'T-money · AREX', hi: 'T-money · AREX' },
+    plan: { ko: 'AI 맞춤 설계', en: 'AI design', zh: 'AI 定制', 'zh-TW': 'AI 訂製', ja: 'AI 設計', ru: 'AI-подбор', es: 'Diseño IA', vi: 'Thiết kế AI', th: 'ออกแบบ AI', id: 'Desain AI', fr: 'Voyage IA', de: 'KI-Plan', ar: 'تصميم ذكي', hi: 'AI यात्रा' },
     dlv: { ko: '배달', en: 'Delivery', zh: '外卖', 'zh-TW': '外送', ja: 'デリバリー', ru: 'Доставка', es: 'Entrega', vi: 'Giao hàng', th: 'เดลิเวอรี', id: 'Antar', fr: 'Livraison', ar: 'توصيل', hi: 'डिलीवरी' },
     tax: { ko: '텍스리펀', en: 'Tax refund', zh: '退税', 'zh-TW': '退稅', ja: '免税還付', ru: 'Tax free', es: 'Devolución de IVA', vi: 'Hoàn thuế', th: 'คืนภาษี', id: 'Pengembalian pajak', fr: 'Détaxe', ar: 'استرداد الضريبة', hi: 'टैक्स रिफंड' },
     ktx: { ko: 'KTX·기차', en: 'KTX & rail', zh: 'KTX·火车', 'zh-TW': 'KTX·火車', ja: 'KTX・鉄道', ru: 'KTX и поезда', es: 'KTX y tren', vi: 'KTX & tàu', th: 'KTX และรถไฟ', id: 'KTX & kereta', fr: 'KTX et train', ar: 'KTX والقطار', hi: 'KTX और ट्रेन' },
@@ -89,7 +100,8 @@
     dlv: { ko: '한국 번호가 없어도 채팅으로 주문할 수 있습니다. 채널에서 메뉴를 고르면 담당자가 연결해 드립니다.', en: 'Order by chat without a Korean phone number — pick from the channel menu and our staff connect you.' },
     tax: { ko: '여권만 있으면 매장에서 즉시 환급(1회 100만 원 이하)을 받거나, 공항에서 QR로 신청합니다.', en: 'With your passport you can get an instant refund in store (up to ₩1,000,000 per sale) or claim by QR at the airport.' },
     ktx: { ko: '서울 → 부산 2시간 40분. 코레일 앱이나 역 창구에서 여권으로 발권합니다.', en: 'Seoul to Busan in 2 h 40 min. Book on the Korail app or at the station counter with your passport.' },
-    sos: { ko: '1330은 24시간 관광 통역·안내입니다. 급하면 119(구급·소방), 112(경찰)로 바로 연락합니다.', en: '1330 is 24-hour tourist help and interpretation. In an emergency call 119 (ambulance, fire) or 112 (police).' }
+    sos: { ko: '1330은 24시간 관광 통역·안내입니다. 급하면 119(구급·소방), 112(경찰)로 바로 연락합니다.', en: '1330 is 24-hour tourist help and interpretation. In an emergency call 119 (ambulance, fire) or 112 (police).' },
+    plan: { ko: '도시·기간·스타일을 고르면 일자별 일정과 실제 상품을 함께 짜 드립니다. 담아 두면 상담으로 이어집니다.', en: 'Choose a city, length and style and we build a day-by-day plan with real products. Save it and it goes to consultation.' }
   };
 
   /* ---- 국내(인바운드) 권역별 추천 스팟 -------------------------------- */
@@ -532,6 +544,24 @@
   }
 
   /* ---- 입국신고 · QR 섹션 ------------------------------------------------ */
+  /* ---- AI 통역 · AI 맞춤 설계 도구 줄 (2026-12-17) ---------------------- */
+  function toolsHTML() {
+    return '<div class="pp-tools">' +
+      '<button type="button" class="pp-tool" data-pp-act="tool" data-pp-tool="tr">' +
+      '<i aria-hidden="true">🗣</i><span><b>' + esc(T('tool.tr')) + '</b><small>' + esc(T('tool.tr.sub')) + '</small></span></button>' +
+      '<button type="button" class="pp-tool pl" data-pp-act="tool" data-pp-tool="pl">' +
+      '<i aria-hidden="true">✨</i><span><b>' + esc(T('tool.pl')) + '</b><small>' + esc(T('tool.pl.sub')) + '</small></span></button>' +
+      '</div>';
+  }
+
+  /* ---- AI 맞춤 설계 배너 (참고 화면의 원스톱 설계 배너 자리) ------------ */
+  function bannerHTML() {
+    return '<button type="button" class="pp-bn" data-pp-act="tool" data-pp-tool="pl">' +
+      '<span class="pp-bn-k">' + esc(T('bn.kicker')) + '</span>' +
+      '<span class="pp-bn-t"><b>' + esc(T('bn.title')) + '</b><em>' + esc(T('bn.cta')) + ' →</em></span>' +
+      '<span class="pp-bn-s">' + esc(T('bn.sub')) + '</span></button>';
+  }
+
   function entryHTML(kind, region) {
     var items = entryItems(kind, region);
     var title = kind === 'korea' ? T('en.kr.title') : T('en.title');
@@ -732,6 +762,8 @@
     return '<div class="pp-wrap" id="ppKorea">' +
       headHTML('korea') + koreaChips(market) +
       fxHTML('kr', ['USD', 'CNY', 'JPY', 'EUR', 'RUB', 'TWD', 'THB', 'VND'], S.krAmt, S.krCur) +
+      bannerHTML() +
+      toolsHTML('korea') +
       entryHTML('korea') +
       tilesHTML('korea') +
       spotsHTML('korea', market) +
@@ -778,6 +810,8 @@
     return '<div class="pp-wrap" id="ppWorld">' +
       headHTML('world') + worldChips(region) +
       fxHTML('wd', curs, amt, cur) +
+      bannerHTML() +
+      toolsHTML('world') +
       entryHTML('world', region) +
       appsHTML(p.apps) +
       spotsHTML('world', key) +
@@ -800,6 +834,9 @@
   }
 
   function openTile(k) {
+    /* 2026-12-17 — 「AI 통역」 타일은 사이트의 통역 화면(pp-tools.js)을 바로 엽니다 */
+    if (k === 'ai' && window.PPTOOLS && PPTOOLS.translator) { PPTOOLS.translator({ mode: 'in', lang: S.lang }); return; }
+    if (k === 'plan' && window.PPTOOLS && PPTOOLS.planner) { PPTOOLS.planner({ mode: 'in' }); return; }
     var b = TILE_B[k];
     /* Mtalk 는 두 사이트 모두 /talk.html 로 열립니다 */
     var links = { ai: '/talk.html', dlv: '/talk.html', tm: '', lens: '', esim: '', tax: '', ktx: '', sos: '' };
@@ -893,6 +930,17 @@
     if (!el) return;
     var act = el.getAttribute('data-pp-act');
     if (act === 'tile') { e.preventDefault(); openTile(el.getAttribute('data-pp-t')); return; }
+    if (act === 'tool') {
+      e.preventDefault();
+      var tl = el.getAttribute('data-pp-tool');
+      if (window.PPTOOLS) {
+        if (tl === 'pl') PPTOOLS.planner({ mode: (S.ctx && S.ctx.kind === 'world') ? 'out' : 'in' });
+        else PPTOOLS.translator({ mode: (S.ctx && S.ctx.kind === 'world') ? 'out' : 'in', lang: S.lang });
+        return;
+      }
+      openTile(tl === 'pl' ? 'plan' : 'ai');
+      return;
+    }
     if (act === 'app') { e.preventDefault(); openApp(el.getAttribute('data-pp-a')); return; }
     if (act === 'close') { e.preventDefault(); S.open = null; draw(); return; }
     if (act === 'swap') {
@@ -981,7 +1029,7 @@
   } catch (e) { }
 
   window.PP = {
-    v: '20261216f',
+    v: '20261217a',
     korea: korea,
     world: world,
     draw: draw,

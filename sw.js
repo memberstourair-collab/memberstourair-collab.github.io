@@ -8,9 +8,10 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v36';  /* 2026-12-16 v36 — 첫 화면 정돈·메뉴 순서 + 🛂 입국신고·QR 바로가기(pass.js 20261216e · pass.css 20261216b) */
+var CACHE = 'mta-pwa-v37';  /* 2026-12-17 v37 — AI 통역 · AI 맞춤 설계(pp-tools 20261217a · pass.js 20261217a) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './pass.css', './pass.js', './pass-data.js', './mta-taxonomy.js', './erp.js', './mta-auth.js', './mta-reviews.js', './mta-seller.js'];
+  './pass.css', './pass.js', './pass-data.js', './mta-taxonomy.js', './erp.js', './mta-auth.js', './mta-reviews.js', './mta-seller.js',
+  './pp-tools.css', './pp-tools.js', './pp-tools-data.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

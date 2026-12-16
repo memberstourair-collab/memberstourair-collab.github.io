@@ -1456,6 +1456,27 @@ body.modal-open{overflow:hidden}
 .rev-tag.you{color:#1B5E96;background:#E7F0FC}
 .rev-form{margin-top:11px;padding:13px;border:1px dashed #C9DCE4;border-radius:15px;background:#FBFDFE}
 .rev-form .field{margin-bottom:9px}
+/* 2026-12-17 — 후기 영역을 상세 맨 아래로 내리고 콤팩트하게 (사용자 요청) */
+.rev-sum{padding:7px 10px;gap:8px;border-radius:12px;background:#FAFDFC;flex-wrap:nowrap}
+.rev-sum .btn{width:auto!important;flex:none;margin-left:auto}
+.rev-score b{font-size:18px}
+.rev-score span{font-size:10px}
+.rev-sum .rev-count{font-size:10.5px}
+.rev-sum .btn{margin-left:auto;height:29px;font-size:11px;padding:0 10px;border-radius:9px}
+.rev-list{gap:0;margin-top:6px;border-top:1px solid #F1F6F5}
+.rev-item{padding:7px 0;border:0;border-bottom:1px solid #F3F8F7;border-radius:0;background:transparent}
+.rev-item.mine{background:transparent;border-color:#F3F8F7}
+.rev-item:last-child{border-bottom:0}
+.rev-top b{font-size:11.5px}
+.rev-top .rev-date{font-size:9.5px}
+.rev-stars svg{width:10px;height:10px}
+.rev-text{font-size:11px;line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rev-item.alls .rev-text{-webkit-line-clamp:unset;display:block}
+.rev-item.extra{display:none}
+#revBlock.alls .rev-item.extra{display:block}
+.rev-more{margin-top:6px;height:28px;padding:0 10px;border-radius:9px;border:1px solid #E1EDEB;background:#fff;color:#3D6A66;font-size:10.5px;font-weight:900}
+.rev-form{margin-top:8px;padding:11px;border-radius:12px}
+#revBlock>h4{font-size:12.5px;margin-bottom:5px}
 .rev-stars-in{display:flex;align-items:center;gap:4px}
 .rev-star{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:#D6DEE6}
 .rev-star svg{width:17px;height:17px}
@@ -6465,7 +6486,8 @@ html.mt-gate-held #mtGate{display:flex}
   if (!open) document.documentElement.className += ' mt-gate-held';
 })();
 </script>
-<link rel="stylesheet" href="pass.css?v=20261216c">
+<link rel="stylesheet" href="pass.css?v=20261217a">
+<link rel="stylesheet" href="pp-tools.css?v=20261217a">
 <style id="wrap-cjk-2026-12-16">
 /* 2026-12-16 — 일본어·중국어는 띄어쓰기가 없어 word-break:keep-all 이면 한 줄이 끊기지 않습니다.
    body 의 overflow-wrap:break-word 는 최소 폭 계산에는 관여하지 않아, 카드가 자기 폭보다 넓어져
@@ -7164,7 +7186,9 @@ const DATA = {"tours":[{"id":"pc01","code":"MTA-D01","cat":"day","badges":["bus"
 </script>
 <!-- ✨ Korea Pass · World Pass — 상단 대시보드 (2026-12-16) -->
 <script src="pass-data.js?v=20261216a"></script>
-<script src="pass.js?v=20261216f"></script>
+<script src="pass.js?v=20261217a"></script>
+<script src="pp-tools-data.js?v=20261217a"></script>
+<script src="pp-tools.js?v=20261217a"></script>
 <script>
 /* ===================== 관리자 인증 (MTA_AUTH) =====================
    관리자 코드 원문은 어느 파일에도 두지 않습니다. 입력값을 대문자·하이픈 제거로
@@ -15985,8 +16009,8 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
     var list = revList(x.id);
     var avg = revAvg(x.id);
     var items = list.length
-      ? list.slice(0, 8).map(function (r) {
-        return '<div class="rev-item' + (r.mine ? ' mine' : '') + '">' +
+      ? list.map(function (r, ri) {
+        return '<div class="rev-item' + (r.mine ? ' mine' : '') + (ri > 2 ? ' extra' : '') + '">' +
           '<div class="rev-top"><b>' + esc(r.author) + '</b>' +
           (r.country ? '<span class="rev-co">' + esc(r.country) + '</span>' : '') +
           '<span class="rev-stars">' + starsSVG(r.stars) + '</span>' +
@@ -16008,6 +16032,7 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
       '<button type="button" class="btn btn-light" data-act="rev-form">' + ic.plus + t('mrt.rev.write') + '</button>' +
       '</div>' +
       '<div class="rev-list">' + items + '</div>' +
+      (list.length > 3 ? '<button type="button" class="rev-more" data-act="rev-more">' + t('mrt.guide.reviews', { n: list.length - 3 }) + ' ↓</button>' : '') +
       '<div class="rev-form" id="revForm" style="display:none">' +
       '<form data-form="review" data-id="' + x.id + '">' +
       '<div class="field"><label for="revName">' + t('mrt.rev.name') + '</label>' +
@@ -18857,6 +18882,13 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
       $('#view-tours').innerHTML = viewTours();
       var box = $('#whoBox');
       if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    else if (act === 'rev-more') {
+      var rb = $('#revBlock');
+      if (rb) {
+        var onm = rb.classList.toggle('alls');
+        el.textContent = onm ? '▲' : el.textContent;
+      }
     }
     else if (act === 'rev-form') {
       var rf = $('#revForm');
@@ -34238,7 +34270,7 @@ Object.assign(I18N, {"living.b2b.title":{"ar":"نبحث عن وسطاء عقار
 <script>window.MTA_BOOK_SITE = 'mt';</script>
 <!-- 👤 회원가입·소셜 로그인 · ⭐ 상품 후기/별점 · 🤝 판매사 전용 칸·커미션 (2026-12-16) -->
 <script src="mta-auth.js?v=20261216a" defer></script>
-<script src="mta-reviews.js?v=20261216a" defer></script>
+<script src="mta-reviews.js?v=20261217a" defer></script>
 <script src="mta-seller.js?v=20261216a" defer></script>
 <script src="mta-book.js?v=20261216a" defer></script>
 <script id="ui-tidy-js-20261216">

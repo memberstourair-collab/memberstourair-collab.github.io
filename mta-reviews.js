@@ -13,7 +13,7 @@
 */
 (function () {
   'use strict';
-  var V = '20261216a';
+  var V = '20261217a';
   if (window.MTA_REVIEWS && window.MTA_REVIEWS.v === V) return;
 
   var SB = {

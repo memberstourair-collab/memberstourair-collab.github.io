@@ -219,3 +219,41 @@ html[dir="rtl"] .pp-ent-h span{margin-left:0;margin-right:auto}
 /* 태블릿·PC — 카드가 지나치게 좁아지지 않게 열 수를 묶습니다 */
 @media (min-width:520px){.pp-ent-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px){.pp-ent-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---- ✨ AI 맞춤 설계 배너 · AI 통역/설계 도구 줄 (2026-12-17) ------------- */
+.pp-bn{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;
+  border:1px solid var(--pp-gold-line);border-radius:16px;padding:11px 12px 12px;margin:0 0 10px;
+  background:radial-gradient(120% 120% at 100% 0%,#FFF6DF 0%,rgba(255,255,255,0) 62%),linear-gradient(135deg,#FFFDF7,#FBF3E0);
+  transition:transform .12s,box-shadow .14s}
+.pp-bn:hover{box-shadow:0 12px 26px -20px rgba(126,95,15,.8)}
+.pp-bn:active{transform:scale(.995)}
+.pp-bn-k{display:block;font-size:9.5px;font-weight:900;letter-spacing:.04em;color:#8A6A14;margin:0 0 3px}
+.pp-bn-t{display:flex;align-items:center;gap:7px;margin:0 0 3px}
+.pp-bn-t b{font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:var(--pp-navy);line-height:1.25}
+.pp-bn-t em{font-style:normal;margin-left:auto;flex:none;font-size:10px;font-weight:900;color:#7E5F0F;
+  background:#F6E7B8;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.pp-bn-s{display:block;font-size:11px;font-weight:700;color:#6B5826;line-height:1.45;word-break:keep-all}
+
+.pp-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.pp-tool{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 10px;border-radius:14px;
+  border:1px solid var(--pp-line);background:#fff;cursor:pointer;text-align:left;font-family:inherit;
+  transition:transform .12s,border-color .14s,box-shadow .14s}
+.pp-tool:hover{border-color:var(--pp-teal-line);box-shadow:0 10px 22px -20px rgba(10,107,105,.9)}
+.pp-tool:active{transform:scale(.98)}
+.pp-tool i{flex:none;font-style:normal;font-size:18px;line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",emoji,sans-serif}
+.pp-tool span{min-width:0;display:block}
+.pp-tool b{display:block;font-size:12px;font-weight:900;letter-spacing:-.03em;color:var(--pp-navy);
+  line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-tool small{display:block;font-size:9.5px;font-weight:700;color:var(--pp-mut);margin-top:2px;
+  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-tool.pl{background:linear-gradient(135deg,#0B7F7C,#12A89B);border-color:#0A6B69;
+  box-shadow:0 12px 24px -18px rgba(10,107,105,.95)}
+.pp-tool.pl b{color:#fff}
+.pp-tool.pl small{color:#CFEDE8}
+@media (max-width:359px){
+  .pp-tools{grid-template-columns:1fr}
+  .pp-tool small{white-space:normal}
+}
+html[dir="rtl"] .pp-bn,html[dir="rtl"] .pp-tool{text-align:right}
+
