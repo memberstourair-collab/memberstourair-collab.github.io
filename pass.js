@@ -8,7 +8,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.PP && window.PP.v === '20261216a') return;
+  if (window.PP && window.PP.v === '20261216b') return;
 
   var SITE = window.PP_SITE || (/mantomankorea/.test(location.hostname) ? 'mm' : 'mt');
   var LANG_CODES = ['ko', 'en', 'zh', 'zh-TW', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'fr', 'ar', 'hi'];
@@ -420,6 +420,140 @@
   };
   /* 2026-12-16 — 국가×세부지역 2단계 분류 라벨 */
   Object.assign(L, {"w.sea": {"ko": "동남아", "en": "Southeast Asia", "zh": "东南亚", "zh-TW": "東南亞", "ja": "東南アジア", "ru": "Юго-Восточная Азия", "es": "Sudeste asiático", "vi": "Đông Nam Á", "th": "เอเชียตะวันออกเฉียงใต้", "id": "Asia Tenggara", "fr": "Asie du Sud-Est", "ar": "جنوب شرق آسيا", "hi": "दक्षिण-पूर्व एशिया"}, "w.russia_ca": {"ko": "러시아·중앙아", "en": "Russia & Central Asia", "zh": "俄罗斯·中亚", "zh-TW": "俄羅斯·中亞", "ja": "ロシア・中央アジア", "ru": "Россия и Центральная Азия", "es": "Rusia y Asia Central", "vi": "Nga·Trung Á", "th": "รัสเซีย·เอเชียกลาง", "id": "Rusia & Asia Tengah", "fr": "Russie et Asie centrale", "ar": "روسيا وآسيا الوسطى", "hi": "रूस और मध्य एशिया"}});
+  /* ======================= PP_ENTRY_20261216 ============================
+     🛂 입국신고 · QR — 해외(아웃바운드) 국가별 공식 신고서와 한국(인바운드) 입국 절차
+     · 정부 공식 사이트만 넣습니다. 유료 대행·사칭 사이트는 넣지 않습니다.
+     · 제출 시점·요금은 2026-12-16 확인 기준이며, 화면에도 그 사실을 적습니다.
+     ==================================================================== */
+  Object.assign(L, {
+    'en.title': { ko: '입국신고 · QR 바로가기', en: 'Entry card & QR', zh: '入境申报 · 二维码', 'zh-TW': '入境申報 · 二維碼', ja: '入国申告・QR', ru: 'Въездная карта и QR', es: 'Tarjeta de entrada y QR', vi: 'Khai báo nhập cảnh & QR', th: 'บัตรขาเข้าและ QR', id: 'Kartu kedatangan & QR', fr: 'Carte d’arrivée et QR', ar: 'بطاقة الدخول ورمز QR', hi: 'एंट्री कार्ड और QR' },
+    'en.sub': { ko: '나라를 고르면 그 나라 공식 신고서로 바로 갑니다', en: 'Straight to each country’s official form', zh: '选择国家即进入该国官方申报页', 'zh-TW': '選擇國家即進入該國官方申報頁', ja: '国を選ぶと公式の申告ページが開きます', ru: 'Прямые ссылки на официальные формы', es: 'Enlace directo al formulario oficial', vi: 'Liên kết thẳng tới biểu mẫu chính thức', th: 'ลิงก์ตรงไปยังแบบฟอร์มราชการ', id: 'Tautan langsung ke formulir resmi', fr: 'Lien direct vers le formulaire officiel', ar: 'روابط مباشرة إلى النموذج الرسمي', hi: 'सीधे आधिकारिक फ़ॉर्म पर' },
+    'en.official': { ko: '정부 공식 사이트만 연결했습니다 — 유료 대행·사칭 사이트를 조심하세요.', en: 'Official government sites only — beware paid look-alike sites.', zh: '仅链接政府官方网站 — 当心收费的仿冒网站。', 'zh-TW': '僅連結政府官方網站 — 當心收費的仿冒網站。', ja: '政府公式サイトのみリンクしています — 有料代行・偽サイトにご注意ください。', ru: 'Только официальные госсайты — остерегайтесь платных подделок.', es: 'Solo sitios oficiales del gobierno: cuidado con las webs falsas de pago.', vi: 'Chỉ liên kết trang chính thức của chính phủ — cảnh giác trang giả thu phí.', th: 'ลิงก์เฉพาะเว็บราชการเท่านั้น — ระวังเว็บปลอมที่เรียกเก็บเงิน', id: 'Hanya situs resmi pemerintah — waspadai situs palsu berbayar.', fr: 'Uniquement les sites officiels — méfiez-vous des faux sites payants.', ar: 'روابط لمواقع حكومية رسمية فقط — احذر المواقع المزيفة المدفوعة.', hi: 'केवल सरकारी आधिकारिक साइटें — पैसे लेने वाली नकली साइटों से सावधान।' },
+    'en.all': { ko: '9개국 한눈에', en: 'All 9 at a glance', zh: '9国一覧', 'zh-TW': '9國一覽', ja: '9か国を一覧', ru: 'Все 9 стран', es: 'Los 9 países', vi: 'Cả 9 nước', th: 'ทั้ง 9 ประเทศ', id: '9 negara sekaligus', fr: 'Les 9 pays', ar: 'تسعة بلدان في مكان واحد', hi: 'सभी 9 देश' },
+    'en.free': { ko: '무료', en: 'Free', zh: '免费', 'zh-TW': '免費', ja: '無料', ru: 'Бесплатно', es: 'Gratis', vi: 'Miễn phí', th: 'ฟรี', id: 'Gratis', fr: 'Gratuit', ar: 'مجاناً', hi: 'मुफ़्त' },
+    'en.of': { ko: '공식', en: 'Official', zh: '官方', 'zh-TW': '官方', ja: '公式', ru: 'Офиц.', es: 'Oficial', vi: 'Chính thức', th: 'ทางการ', id: 'Resmi', fr: 'Officiel', ar: 'رسمي', hi: 'आधिकारिक' },
+    'en.paid': { ko: '유료', en: 'Paid', zh: '收费', 'zh-TW': '收費', ja: '有料', ru: 'Платно', es: 'De pago', vi: 'Có phí', th: 'มีค่าใช้จ่าย', id: 'Berbayar', fr: 'Payant', ar: 'مدفوع', hi: 'शुल्क' },
+    'en.more': { ko: '전체 보기', en: 'See all', zh: '查看全部', 'zh-TW': '查看全部', ja: 'すべて見る', ru: 'Все страны', es: 'Ver todo', vi: 'Xem tất cả', th: 'ดูทั้งหมด', id: 'Lihat semua', fr: 'Voir tout', ar: 'عرض الكل', hi: 'सभी देखें' },
+    'en.none': { ko: '이 권역의 입국 서류는 국가마다 다릅니다. 「전체」에서 자주 가는 9개국을 한눈에 보세요.', en: 'Entry rules here differ by country. Open “All” to see the nine most-booked countries.', zh: '该地区的入境手续各国不同。请在“全部”中一次查看常去的9个国家。', 'zh-TW': '該地區的入境手續各國不同。請在「全部」中一次查看常去的9個國家。', ja: 'この地域の入国手続きは国ごとに異なります。「すべて」でよく行く9か国を一覧できます。', ru: 'Правила въезда здесь различаются по странам. Откройте «Все», чтобы увидеть девять популярных стран.', es: 'Los requisitos varían según el país. Abre «Todos» para ver los nueve países más frecuentes.', vi: 'Thủ tục nhập cảnh khác nhau theo từng nước. Mở “Tất cả” để xem 9 nước phổ biến.', th: 'ขั้นตอนเข้าเมืองต่างกันในแต่ละประเทศ เปิด “ทั้งหมด” เพื่อดู 9 ประเทศยอดนิยม', id: 'Aturan masuk berbeda tiap negara. Buka “Semua” untuk melihat sembilan negara populer.', fr: 'Les formalités varient selon le pays. Ouvrez « Tout » pour voir les neuf pays les plus demandés.', ar: 'تختلف إجراءات الدخول بين البلدان. افتح «الكل» لرؤية البلدان التسعة الأكثر طلباً.', hi: 'यहाँ प्रवेश नियम देश के अनुसार बदलते हैं। “सभी” खोलकर लोकप्रिय नौ देश देखें।' },
+    'en.kr.title': { ko: '한국 입국신고 · 전자여행허가', en: 'Korea entry card & K-ETA', zh: '韩国入境申报 · 电子旅行许可', 'zh-TW': '韓國入境申報 · 電子旅行許可', ja: '韓国入国申告・K-ETA', ru: 'Въезд в Корею: карта и K-ETA', es: 'Entrada a Corea: tarjeta y K-ETA', vi: 'Khai báo nhập cảnh Hàn Quốc & K-ETA', th: 'บัตรขาเข้าเกาหลีและ K-ETA', id: 'Kartu kedatangan Korea & K-ETA', fr: 'Carte d’arrivée Corée et K-ETA', ar: 'بطاقة الدخول إلى كوريا وK-ETA', hi: 'कोरिया एंट्री कार्ड और K-ETA' },
+    'en.kr.sub': { ko: '외국인 방한객이 출발 전에 하는 절차', en: 'What foreign visitors complete before flying to Korea', zh: '外国旅客访韩前需要办理的手续', 'zh-TW': '外國旅客訪韓前需要辦理的流程', ja: '訪韓前に済ませておく手続き', ru: 'Что оформляют иностранцы до вылета в Корею', es: 'Trámites que hacen los visitantes antes de volar a Corea', vi: 'Thủ tục khách nước ngoài làm trước khi đến Hàn Quốc', th: 'ขั้นตอนที่ชาวต่างชาติทำก่อนเดินทางเข้าเกาหลี', id: 'Prosedur yang diselesaikan wisatawan asing sebelum ke Korea', fr: 'Démarches des visiteurs étrangers avant le vol pour la Corée', ar: 'الإجراءات التي يكملها الزائر الأجنبي قبل السفر إلى كوريا', hi: 'कोरिया जाने से पहले विदेशी यात्री क्या करते हैं' },
+    'en.eacwarn': { ko: '전자입국신고(e-Arrival Card)는 2027-01-06까지 시스템 점검 중입니다. 그동안은 기내·공항의 종이 입국신고서를 작성하세요.', en: 'The e-Arrival Card system is under maintenance until 6 Jan 2027. Use the paper arrival card on the plane or at the airport.', zh: '电子入境申报系统维护至2027年1月6日。期间请在机上或机场填写纸质入境卡。', 'zh-TW': '電子入境申報系統維護至2027年1月6日。期間請在機上或機場填寫紙本入境卡。', ja: '電子入国申告は2027年1月6日までメンテナンス中です。期間中は機内・空港の紙の入国カードをご利用ください。', ru: 'Система e-Arrival Card на техобслуживании до 6 января 2027 г. Используйте бумажную карту в самолёте или аэропорту.', es: 'El sistema de tarjeta electrónica está en mantenimiento hasta el 6 de enero de 2027. Use la tarjeta de papel en el avión o el aeropuerto.', vi: 'Hệ thống khai báo điện tử đang bảo trì đến 06/01/2027. Trong thời gian này hãy điền thẻ giấy trên máy bay hoặc tại sân bay.', th: 'ระบบบัตรขาเข้าอิเล็กทรอนิกส์ปิดปรับปรุงถึง 6 ม.ค. 2027 ระหว่างนี้ใช้บัตรกระดาษบนเครื่องหรือที่สนามบิน', id: 'Sistem kartu kedatangan elektronik dalam perawatan hingga 6 Jan 2027. Gunakan kartu kertas di pesawat atau bandara.', fr: 'Le système de carte d’arrivée électronique est en maintenance jusqu’au 6 janvier 2027. Utilisez la carte papier dans l’avion ou à l’aéroport.', ar: 'نظام بطاقة الدخول الإلكترونية قيد الصيانة حتى 6 يناير 2027. استخدم البطاقة الورقية في الطائرة أو المطار.', hi: 'ई-अराइवल कार्ड सिस्टम 6 जनवरी 2027 तक रखरखाव में है। तब तक विमान या हवाई अड्डे पर कागज़ी कार्ड भरें।' },
+    'w.ph': { ko: '필리핀', en: 'Philippines', zh: '菲律宾', 'zh-TW': '菲律賓', ja: 'フィリピン', ru: 'Филиппины', es: 'Filipinas', vi: 'Philippines', th: 'ฟิลิปปินส์', id: 'Filipina', fr: 'Philippines', ar: 'الفلبين', hi: 'फ़िलीपींस' },
+    'w.id': { ko: '인도네시아', en: 'Indonesia', zh: '印度尼西亚', 'zh-TW': '印尼', ja: 'インドネシア', ru: 'Индонезия', es: 'Indonesia', vi: 'Indonesia', th: 'อินโดนีเซีย', id: 'Indonesia', fr: 'Indonésie', ar: 'إندونيسيا', hi: 'इंडोनेशिया' },
+    'w.sg': { ko: '싱가포르', en: 'Singapore', zh: '新加坡', 'zh-TW': '新加坡', ja: 'シンガポール', ru: 'Сингапур', es: 'Singapur', vi: 'Singapore', th: 'สิงคโปร์', id: 'Singapura', fr: 'Singapour', ar: 'سنغافورة', hi: 'सिंगापुर' },
+    'w.usa': { ko: '미국', en: 'USA', zh: '美国', 'zh-TW': '美國', ja: 'アメリカ', ru: 'США', es: 'EE. UU.', vi: 'Hoa Kỳ', th: 'สหรัฐฯ', id: 'AS', fr: 'États-Unis', ar: 'الولايات المتحدة', hi: 'अमेरिका' },
+    'w.kr': { ko: '대한민국', en: 'Korea', zh: '韩国', 'zh-TW': '韓國', ja: '韓国', ru: 'Корея', es: 'Corea', vi: 'Hàn Quốc', th: 'เกาหลี', id: 'Korea', fr: 'Corée', ar: 'كوريا', hi: 'कोरिया' }
+  });
+
+  /* 제출 시점 — 13개 국어 */
+  var WIN = {
+    before: { ko: '도착 전', en: 'Before arrival', zh: '抵达前', 'zh-TW': '抵達前', ja: '到着前', ru: 'До прилёта', es: 'Antes de llegar', vi: 'Trước khi đến', th: 'ก่อนถึง', id: 'Sebelum tiba', fr: 'Avant l’arrivée', ar: 'قبل الوصول', hi: 'आगमन से पहले' },
+    d7: { ko: '도착 7일 이내', en: 'Within 7 days', zh: '抵达前7天内', 'zh-TW': '抵達前7天內', ja: '到着7日前から', ru: 'За 7 дней', es: '7 días antes', vi: 'Trong 7 ngày', th: 'ภายใน 7 วัน', id: 'Dalam 7 hari', fr: '7 jours avant', ar: 'خلال 7 أيام', hi: '7 दिन के भीतर' },
+    d3: { ko: '도착 3일 전부터', en: 'From 3 days before', zh: '抵达前3天起', 'zh-TW': '抵達前3天起', ja: '到着3日前から', ru: 'За 3 дня', es: 'Desde 3 días antes', vi: 'Từ 3 ngày trước', th: 'ตั้งแต่ 3 วันก่อน', id: 'Mulai 3 hari sebelum', fr: 'À partir de 3 jours avant', ar: 'منذ 3 أيام', hi: '3 दिन पहले से' },
+    h72: { ko: '출발 72시간 이내', en: 'Within 72 h', zh: '出发前72小时内', 'zh-TW': '出發前72小時內', ja: '出発72時間以内', ru: 'За 72 часа', es: 'Dentro de 72 h', vi: 'Trong 72 giờ', th: 'ภายใน 72 ชม.', id: 'Dalam 72 jam', fr: 'Sous 72 h', ar: 'خلال 72 ساعة', hi: '72 घंटे के भीतर' },
+    visa: { ko: '출발 3~5일 전', en: '3–5 days before', zh: '出发前3~5天', 'zh-TW': '出發前3~5天', ja: '出発3~5日前', ru: 'За 3–5 дней', es: '3–5 días antes', vi: 'Trước 3–5 ngày', th: 'ก่อน 3–5 วัน', id: '3–5 hari sebelumnya', fr: '3–5 jours avant', ar: 'قبل 3–5 أيام', hi: '3–5 दिन पहले' }
+  };
+
+  /* 신고서 종류 — 13개 국어 (브랜드명은 그대로 둡니다) */
+  var TY = {
+    arrival: { ko: '온라인 입국카드', en: 'Online arrival card', zh: '在线入境卡', 'zh-TW': '線上入境卡', ja: 'オンライン入国カード', ru: 'Электронная въездная карта', es: 'Tarjeta de entrada online', vi: 'Tờ khai nhập cảnh trực tuyến', th: 'บัตรขาเข้าออนไลน์', id: 'Kartu kedatangan online', fr: 'Carte d’arrivée en ligne', ar: 'بطاقة دخول إلكترونية', hi: 'ऑनलाइन आगमन कार्ड' },
+    evisa: { ko: '전자비자', en: 'e-Visa', zh: '电子签证', 'zh-TW': '電子簽證', ja: '電子ビザ', ru: 'Электронная виза', es: 'Visado electrónico', vi: 'Thị thực điện tử', th: 'วีซ่าอิเล็กทรอนิกส์', id: 'e-Visa', fr: 'e-Visa', ar: 'تأشيرة إلكترونية', hi: 'ई-वीज़ा' },
+    pai: { ko: '사전 입국정보', en: 'Pre-arrival info', zh: '入境信息预报', 'zh-TW': '入境資訊預報', ja: '事前入国情報', ru: 'Предварительные данные', es: 'Información previa', vi: 'Khai báo trước', th: 'ข้อมูลก่อนเดินทาง', id: 'Info pra-kedatangan', fr: 'Infos préalables', ar: 'بيانات مسبقة', hi: 'पूर्व-आगमन सूचना' },
+    decl: { ko: '통합 입국신고', en: 'Arrival declaration', zh: '综合入境申报', 'zh-TW': '整合入境申報', ja: '統合入国申告', ru: 'Единая декларация', es: 'Declaración de entrada', vi: 'Khai báo nhập cảnh tổng hợp', th: 'ใบประกาศขาเข้าแบบรวม', id: 'Deklarasi kedatangan', fr: 'Déclaration d’arrivée', ar: 'إقرار دخول موحّد', hi: 'एकीकृत आगमन घोषणा' },
+    qr: { ko: '입국·세관 QR', en: 'Immigration & customs QR', zh: '入境·海关二维码', 'zh-TW': '入境·海關二維碼', ja: '入国・税関QR', ru: 'QR для границы и таможни', es: 'QR de inmigración y aduana', vi: 'QR nhập cảnh & hải quan', th: 'QR ตรวจคนเข้าเมืองและศุลกากร', id: 'QR imigrasi & bea cukai', fr: 'QR immigration et douanes', ar: 'رمز الدخول والجمارك', hi: 'इमीग्रेशन और कस्टम QR' },
+    eta: { ko: '전자여행허가', en: 'Travel authorization', zh: '电子旅行许可', 'zh-TW': '電子旅行許可', ja: '電子渡航認証', ru: 'Электронное разрешение', es: 'Autorización de viaje', vi: 'Giấy phép du lịch điện tử', th: 'การอนุญาตเดินทางอิเล็กทรอนิกส์', id: 'Izin perjalanan elektronik', fr: 'Autorisation de voyage', ar: 'تصريح سفر إلكتروني', hi: 'इलेक्ट्रॉनिक यात्रा अनुमति' }
+  };
+
+  /* 공식 사이트 — 2026-12-16 확인. 유료 대행·사칭 사이트는 넣지 않습니다. */
+  var ENTRY = [
+    { c: 'cn', region: 'china', grp: 'china', flag: '🇨🇳', brand: 'NIA', ty: 'arrival', win: 'before', fee: 'free',
+      url: 'https://s.nia.gov.cn/ArrivalCardFillingPC/',
+      note: { ko: '위챗·알리페이 「NIA 12367」 미니프로그램이나 공항 QR로도 됩니다. 단체비자·24시간 경유·패스트트랙 등 7가지는 면제입니다.', en: 'Also in the WeChat/Alipay “NIA 12367” mini program or by airport QR. Seven cases are exempt, including group visas, 24-hour transit and e-channel arrivals.' } },
+    { c: 'vn', region: 'vietnam', grp: 'sea', flag: '🇻🇳', brand: 'evisa.gov.vn', ty: 'evisa', win: 'visa', fee: 'paid',
+      url: 'https://evisa.gov.vn',
+      note: { ko: '45일 무비자는 그대로입니다. 45일을 넘기거나 여러 번 들어올 때만 필요합니다 — 단수 US$25 · 복수 US$50.', en: 'Visa-free stays up to 45 days are unchanged; apply only for longer or multiple entries — US$25 single, US$50 multiple.' } },
+    { c: 'vn', region: 'vietnam', grp: 'sea', flag: '🇻🇳', brand: 'PAI', ty: 'pai', win: 'd3', fee: 'free',
+      url: 'https://prearrival.immigration.gov.vn',
+      note: { ko: '도착 3일 전부터 미리 내면 입국심사 대기가 줄어듭니다.', en: 'Submit from three days before arrival to shorten the immigration queue.' } },
+    { c: 'tw', region: 'taiwan', grp: 'taiwan', flag: '🇹🇼', brand: 'TWAC', ty: 'arrival', win: 'd7', fee: 'free',
+      url: 'https://twac.immigration.gov.tw',
+      note: { ko: '도착 7일 이내 제출 · 무료. 수수료를 받는 대행 사칭 사이트가 많습니다.', en: 'Submit within seven days of arrival, free. Many look-alike agents charge for it.' } },
+    { c: 'ph', region: 'sea', grp: 'sea', flag: '🇵🇭', brand: 'eTravel', ty: 'decl', win: 'h72', fee: 'free',
+      url: 'https://www.etravel.gov.ph',
+      note: { ko: '출발 72시간 이내 필수 · 무료. eGovPH 앱에서도 됩니다.', en: 'Required within 72 hours of departure, free. Also available in the eGovPH app.' } },
+    { c: 'jp', region: 'japan', grp: 'japan', flag: '🇯🇵', brand: 'Visit Japan Web', ty: 'qr', win: 'before', fee: 'free',
+      url: 'https://services.digital.go.jp/visit-japan-web',
+      note: { ko: '입국심사·세관 QR을 한 번에 등록합니다. 등록은 출발 전 언제든 되고, QR은 휴대폰으로 제시합니다.', en: 'Registers the immigration and customs QR in one place. Register any time before departure and show the QR on your phone.' } },
+    { c: 'th', region: 'thailand', grp: 'sea', flag: '🇹🇭', brand: 'TDAC', ty: 'arrival', win: 'd3', fee: 'free',
+      url: 'https://tdac.immigration.go.th',
+      note: { ko: '도착 3일 전부터 · 무료. 종이 입국카드를 대신합니다.', en: 'From three days before arrival, free — it replaces the paper arrival card.' } },
+    { c: 'id', region: 'sea', grp: 'sea', flag: '🇮🇩', brand: 'All Indonesia', ty: 'decl', win: 'd3', fee: 'free',
+      url: 'https://allindonesia.imigrasi.go.id',
+      note: { ko: '도착 3일 전부터 · 무료. 입국·세관·검역을 한 번에 냅니다(발리 포함).', en: 'From three days before arrival, free — immigration, customs and health in one form, Bali included.' } },
+    { c: 'sg', region: 'sea', grp: 'sea', flag: '🇸🇬', brand: 'SGAC', ty: 'arrival', win: 'd3', fee: 'free',
+      url: 'https://eservices.ica.gov.sg/sgarrivalcard',
+      note: { ko: '도착 3일 전부터 · 무료. 환승만 하는 승객은 내지 않습니다.', en: 'From three days before arrival, free. Transit passengers do not submit one.' } },
+    { c: 'usa', region: 'america', grp: 'america', flag: '🇺🇸', brand: 'ESTA', ty: 'eta', win: 'h72', fee: 'paid',
+      url: 'https://esta.cbp.dhs.gov',
+      note: { ko: '공식 수수료 US$40.62(2026-10-16 기준) · 승인 후 2년. 수수료를 더 받는 대행 사이트가 많습니다.', en: 'Official fee US$40.62 (from 16 Oct 2026), valid two years. Many agents charge more for the same form.' } },
+    { c: 'kr', region: 'korea', grp: 'korea', flag: '🇰🇷', brand: 'e-Arrival Card', ty: 'arrival', win: 'd3', fee: 'free', kr: 1,
+      url: 'https://www.e-arrivalcard.go.kr' },
+    { c: 'kr', region: 'korea', grp: 'korea', flag: '🇰🇷', brand: 'K-ETA', ty: 'eta', win: 'h72', fee: 'paid', kr: 1,
+      url: 'https://www.k-eta.go.kr',
+      note: { ko: '수수료 10,000원 · 심사 보통 72시간 · 유효 3년. K-ETA가 있으면 입국신고서가 면제됩니다.', en: '₩10,000, usually reviewed within 72 hours, valid three years. K-ETA holders are exempt from the arrival card.' } }
+  ];
+
+  /* 권역 → 그 권역에 보여 줄 신고서 */
+  function entryItems(kind, region) {
+    var out = [], i, e;
+    for (i = 0; i < ENTRY.length; i++) {
+      e = ENTRY[i];
+      if (kind === 'korea') { if (e.kr) out.push(e); continue; }
+      if (e.kr) continue;
+      if (!region || region === 'all') { out.push(e); continue; }
+      if (region === 'sea') { if (e.grp === 'sea') out.push(e); continue; }
+      if (e.region === region) out.push(e);
+    }
+    return out;
+  }
+
+  function entryCardHTML(e) {
+    var cn = T('w.' + e.c);
+    var ty = TL(TY[e.ty]);
+    var win = WIN[e.win] ? TL(WIN[e.win]) : '';
+    return '<a class="pp-ent" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer"' +
+      ' aria-label="' + esc(cn + ' · ' + e.brand + ' · ' + ty + ' · ' + T('en.official')) + '">' +
+      '<span class="pp-ent-h"><i aria-hidden="true">' + e.flag + '</i><b>' + esc(cn) + '</b>' +
+      '<span class="of">' + esc(T('en.of')) + ' ↗</span></span>' +
+      '<span class="pp-ent-n">' + esc(e.brand) + ' <em>' + esc(ty) + '</em></span>' +
+      '<span class="pp-ent-m"><i class="' + (e.fee === 'paid' ? 'pd' : 'fr') + '">' +
+      esc(e.fee === 'paid' ? T('en.paid') : T('en.free')) + '</i><i>' + esc(win) +
+      '</i></span></a>';
+  }
+
+  /* ---- 입국신고 · QR 섹션 ------------------------------------------------ */
+  function entryHTML(kind, region) {
+    var items = entryItems(kind, region);
+    var title = kind === 'korea' ? T('en.kr.title') : T('en.title');
+    var sub = items.length ? (kind === 'korea' ? T('en.kr.sub') : T('en.sub')) : '';
+    var body = items.length
+      ? '<div class="pp-ent-grid">' + items.map(entryCardHTML).join('') + '</div>'
+      : '<p class="pp-ent-none">' + esc(T('en.none')) + '</p>';
+    var tips = '';
+    if (items.length && items.length <= 2) {
+      tips = items.filter(function (e) { return e.note; }).map(function (e) {
+        return '<p class="pp-ent-tip">' + esc(TL(e.note)) + '</p>';
+      }).join('');
+    }
+    var warn = kind === 'korea' ? '<p class="pp-ent-warn">⚠ ' + esc(T('en.eacwarn')) + '</p>' : '';
+    var more = (kind === 'world' && region && region !== 'all')
+      ? '<button type="button" class="pp-ent-all" data-pp-act="wr" data-pp-r="all">' +
+        esc(T('en.all')) + ' →</button>' : '';
+    return '<div class="pp-sec pp-ent-sec"><div class="pp-sec-h"><span class="pp-uni" aria-hidden="true">🛂</span>' +
+      '<h3>' + esc(title) + '</h3>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div>' +
+      body + tips + warn + '<p class="pp-ent-note">' + esc(T('en.official')) + '</p>' + more + '</div>';
+  }
+
   /* 참고 환율(1단위 = ?원) — 실시간 환율이 없을 때만 씁니다 */
   var REF = { USD: 1380, JPY: 9.2, CNY: 190, EUR: 1500, GBP: 1760, CHF: 1600, RUB: 17.4, TWD: 43, THB: 38.5,
     VND: 0.054, KZT: 2.75, UZS: 0.11, KGS: 16.5, AUD: 920, NZD: 840, CAD: 1010, GEL: 500, AMD: 3.5, AZN: 810,
@@ -597,6 +731,7 @@
     return '<div class="pp-wrap" id="ppKorea">' +
       headHTML('korea') + koreaChips(market) +
       fxHTML('kr', ['USD', 'CNY', 'JPY', 'EUR', 'RUB', 'TWD', 'THB', 'VND'], S.krAmt, S.krCur) +
+      entryHTML('korea') +
       tilesHTML('korea') +
       spotsHTML('korea', market) +
       tipHTML('korea') +
@@ -642,6 +777,7 @@
     return '<div class="pp-wrap" id="ppWorld">' +
       headHTML('world') + worldChips(region) +
       fxHTML('wd', curs, amt, cur) +
+      entryHTML('world', region) +
       appsHTML(p.apps) +
       spotsHTML('world', key) +
       tipHTML('world', key) +
@@ -844,7 +980,7 @@
   } catch (e) { }
 
   window.PP = {
-    v: '20261216a',
+    v: '20261216b',
     korea: korea,
     world: world,
     draw: draw,
@@ -852,7 +988,7 @@
     tile: openTile,
     lang: function (v) { if (v) { S.lang = v; } return S.lang; },
     state: S,
-    _L: L, _W: W, _K: K_SPOT
+    _L: L, _W: W, _K: K_SPOT, _ENTRY: ENTRY
   };
 
   /* 맨투맨 언어 엔진은 DOM 글자만 바꿉니다 — 언어가 바뀌면 카드도 다시 그립니다 */
