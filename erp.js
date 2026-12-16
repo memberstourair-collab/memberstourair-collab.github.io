@@ -447,6 +447,14 @@
     'erp.footLive': ['실데이터는 서버(Supabase)에 저장됩니다. 이 기기 사본은 화면을 빠르게 열기 위한 것이고, 연결되면 서버 내용에 맞춰집니다.', 'Live rows are saved in Supabase. The copy on this device only makes the screen open fast and is matched to the server when connected.', '实数据保存在服务器(Supabase)。本机副本只用于快速打开页面，联网时会与服务器同步。', '実データはサーバー(Supabase)に保存されます。この端末のコピーは画面を速く開くためのもので、接続時にサーバー内容へ合わせます。', 'Рабочие данные хранятся в Supabase. Копия на устройстве нужна для быстрого открытия и сверяется с сервером.', 'Los datos reales se guardan en Supabase. La copia del dispositivo solo abre la pantalla más rápido y se ajusta al servidor.', 'Dữ liệu thật lưu trên Supabase. Bản trên thiết bị chỉ để mở nhanh và được khớp theo máy chủ.', 'ข้อมูลจริงเก็บใน Supabase สำเนาในเครื่องนี้เพื่อเปิดหน้าจอให้เร็ว และจะปรับตามเซิร์ฟเวอร์เมื่อเชื่อมต่อ', 'Data asli tersimpan di Supabase. Salinan di perangkat hanya mempercepat pembukaan dan disesuaikan dengan server.', '實資料保存在伺服器(Supabase)。本機副本僅用於快速開啟，連線時會與伺服器同步。', 'Les données réelles sont enregistrées dans Supabase. La copie sur cet appareil sert à ouvrir l’écran plus vite et s’aligne sur le serveur.', 'تُحفظ البيانات الحقيقية في Supabase. نسخة الجهاز لتسريع فتح الشاشة وتُطابق الخادم عند الاتصال.', 'वास्तविक डेटा Supabase में सहेजा जाता है। डिवाइस की प्रति केवल स्क्रीन जल्दी खोलने के लिए है और कनेक्ट होने पर सर्वर से मिलाई जाती है।']
   };
 
+  /* 🗺️ 국가(대분류)·세부지역(소분류) 필터 라벨 (2026-12-16) */
+  Object.assign(I18, {
+    'erp.f.country': ["국가", "Country", "国家", "国", "Страна", "País", "Quốc gia", "ประเทศ", "Negara", "國家", "Pays", "الدولة", "देश"],
+    'erp.f.countryAll': ["전체 국가", "All countries", "全部国家", "すべての国", "Все страны", "Todos los países", "Tất cả quốc gia", "ทุกประเทศ", "Semua negara", "所有國家", "Tous les pays", "كل الدول", "सभी देश"],
+    'erp.f.subregion': ["세부지역", "Sub-region", "细分地区", "詳細地域", "Субрегион", "Subregión", "Tiểu vùng", "ภูมิภาคย่อย", "Sub-wilayah", "細分地區", "Sous-région", "المنطقة الفرعية", "उप-क्षेत्र"],
+    'erp.f.subAll': ["전체 세부지역", "All sub-regions", "全部细分地区", "すべての詳細地域", "Все субрегионы", "Todas las subregiones", "Tất cả tiểu vùng", "ทุกภูมิภาคย่อย", "Semua sub-wilayah", "所有細分地區", "Toutes les sous-régions", "جميع المناطق الفرعية", "सभी उप-क्षेत्र"]
+  });
+
   var used = {};
   var LANG = 'ko';
   function t(key, vars) {
@@ -562,11 +570,11 @@
        Same rows the setup SQL seeds into erp_* (is_demo = true), so the screen
        looks the same before and after the tables are created. */
     var vend = [
-      { id: 'v_kyushu', name: '규슈 랜드 (SJ Kyushu)', kind: 'land', region: 'erp.rg.fukuoka', contact: '다나카', phone: '+81-92-271-8844', email: 'op@sjk-kyushu.jp', account: '미쓰이스미토모 1234567 / SJ KYUSHU', cycle: 'month', verified: true, memo: '하카타·벳푸 버스·가이드 포함', isDemo: 1 },
-      { id: 'v_sapa', name: '사파노이 트래블', kind: 'land', region: 'erp.rg.sapa', contact: 'Ms. Hoa', phone: '+84-20-3871-2200', email: '', account: '', cycle: 'after', verified: false, memo: '랜드사 검증 미완료 — 보증보험 확인 필요', isDemo: 1 },
-      { id: 'v_kal', name: '대한항공 (KAL)', kind: 'air', region: 'erp.ct.kr', contact: '단체팀', phone: '02-6566-2001', email: '', account: '', cycle: 'week', verified: true, memo: '단체 10인 이상 그룹 요금', isDemo: 1 },
-      { id: 'v_hakata', name: '하카타 그랜드 호텔', kind: 'hotel', region: 'erp.rg.fukuoka', contact: '예약과', phone: '+81-92-000-0000', email: '', account: '', cycle: 'pre', verified: true, memo: '트윈 8실 · 조식 포함', isDemo: 1 },
-      { id: 'v_bus', name: '하카타 관광버스', kind: 'move', region: 'erp.rg.fukuoka', contact: 'Mr. Ito', phone: '', email: '', account: '', cycle: 'after', verified: false, memo: '45인승 1대 · 28인승 1대', isDemo: 1 }
+      { id: 'v_kyushu', name: '규슈 랜드 (SJ Kyushu)', kind: 'land', country: 'erp.ct.jp', region: 'erp.rg.fukuoka', contact: '다나카', phone: '+81-92-271-8844', email: 'op@sjk-kyushu.jp', account: '미쓰이스미토모 1234567 / SJ KYUSHU', cycle: 'month', verified: true, memo: '하카타·벳푸 버스·가이드 포함', isDemo: 1 },
+      { id: 'v_sapa', name: '사파노이 트래블', kind: 'land', country: 'erp.ct.vn', region: 'erp.rg.sapa', contact: 'Ms. Hoa', phone: '+84-20-3871-2200', email: '', account: '', cycle: 'after', verified: false, memo: '랜드사 검증 미완료 — 보증보험 확인 필요', isDemo: 1 },
+      { id: 'v_kal', name: '대한항공 (KAL)', kind: 'air', country: 'erp.ct.kr', region: '', contact: '단체팀', phone: '02-6566-2001', email: '', account: '', cycle: 'week', verified: true, memo: '단체 10인 이상 그룹 요금', isDemo: 1 },
+      { id: 'v_hakata', name: '하카타 그랜드 호텔', kind: 'hotel', country: 'erp.ct.jp', region: 'erp.rg.fukuoka', contact: '예약과', phone: '+81-92-000-0000', email: '', account: '', cycle: 'pre', verified: true, memo: '트윈 8실 · 조식 포함', isDemo: 1 },
+      { id: 'v_bus', name: '하카타 관광버스', kind: 'move', country: 'erp.ct.jp', region: 'erp.rg.fukuoka', contact: 'Mr. Ito', phone: '', email: '', account: '', cycle: 'after', verified: false, memo: '45인승 1대 · 28인승 1대', isDemo: 1 }
     ];
     var chan = [
       { id: 'c_hana', name: '하나투어 강남지점', kind: 'b2b', commission: 5, contact: '김지원 실장', phone: '02-0000-1111', email: '', memo: '규슈·홋카이도 도매', isDemo: 1 },
@@ -593,7 +601,7 @@
 
   /* --------------------------------------------------------------- store */
   var S = null;
-  var U = { tab: 'travel', tv: 'dash', mo: '', ct: 'all', drg: 'all', scope: 'all', region: 'all', partner: 'all', cat: 'all', seller: 'all', m: null, pin: null, pick: null, pinErr: '', hint: false, sb: '',
+  var U = { tab: 'travel', tv: 'dash', mo: '', ct: 'all', drg: 'all', scope: 'all', cty: 'all', region: 'all', vcty: 'all', vsub: 'all', partner: 'all', cat: 'all', seller: 'all', m: null, pin: null, pick: null, pinErr: '', hint: false, sb: '',
             cv: 'vendors', sd: 'all', sst: 'all', c: null };
   var ROOT = null;
 
@@ -701,6 +709,7 @@
     if (S.role === 'partner') out = out.filter(function (e) { return e.partner === S.partner; });
     if (S.role === 'seller') return [];
     if (U.scope !== 'all') out = out.filter(function (e) { return e.scope === U.scope; });
+    if (U.cty && U.cty !== 'all') out = out.filter(function (e) { return e.country === U.cty; });
     if (U.region !== 'all') out = out.filter(function (e) { return e.region === U.region; });
     if (U.partner !== 'all' && S.role === 'admin') out = out.filter(function (e) { return e.partner === U.partner; });
     out.sort(function (a, b) { return a.dep < b.dep ? -1 : (a.dep > b.dep ? 1 : 0); });
@@ -723,6 +732,45 @@
     return h;
   }
   function uniq(arr) { var o = {}, out = []; for (var i = 0; i < arr.length; i++) if (!o[arr[i]]) { o[arr[i]] = 1; out.push(arr[i]); } return out; }
+
+  /* ---- 2026-12-16 국가(대분류) × 세부지역(소분류) ----
+     거래처(랜드사)의 region 컬럼(text)은 "국가키|세부지역키" 로 보관합니다(예: erp.ct.jp|erp.rg.fukuoka).
+     예전 행(지역키만 있는 값)은 RG_CTY 로 국가를 채워 읽습니다. */
+  var RG_CTY = { 'erp.rg.fukuoka': 'erp.ct.jp', 'erp.rg.okinawa': 'erp.ct.jp', 'erp.rg.shanghai': 'erp.ct.cn',
+    'erp.rg.guizhou': 'erp.ct.cn', 'erp.rg.zhangjiajie': 'erp.ct.cn', 'erp.rg.hk': 'erp.ct.hk', 'erp.rg.danang': 'erp.ct.vn',
+    'erp.rg.sapa': 'erp.ct.vn', 'erp.rg.hanoi': 'erp.ct.vn', 'erp.rg.bangkok': 'erp.ct.th', 'erp.rg.taipei': 'erp.ct.tw',
+    'erp.rg.kaohsiung': 'erp.ct.tw', 'erp.rg.paris': 'erp.ct.eu', 'erp.rg.seoul': 'erp.ct.kr', 'erp.rg.gyeongnam': 'erp.ct.kr',
+    'erp.rg.jeonnam': 'erp.ct.kr', 'erp.rg.gyeongbuk': 'erp.ct.kr', 'erp.rg.jeju': 'erp.ct.kr' };
+  var CTY_LIST = ['erp.ct.kr', 'erp.ct.jp', 'erp.ct.cn', 'erp.ct.vn', 'erp.ct.th', 'erp.ct.tw', 'erp.ct.hk', 'erp.ct.eu'];
+  var RG_BY_CTY = {
+    'erp.ct.kr': ['erp.rg.seoul', 'erp.rg.gyeongnam', 'erp.rg.jeonnam', 'erp.rg.gyeongbuk', 'erp.rg.jeju'],
+    'erp.ct.jp': ['erp.rg.fukuoka', 'erp.rg.okinawa'],
+    'erp.ct.cn': ['erp.rg.shanghai', 'erp.rg.guizhou', 'erp.rg.zhangjiajie'],
+    'erp.ct.vn': ['erp.rg.danang', 'erp.rg.sapa', 'erp.rg.hanoi'],
+    'erp.ct.th': ['erp.rg.bangkok'],
+    'erp.ct.tw': ['erp.rg.taipei', 'erp.rg.kaohsiung'],
+    'erp.ct.hk': ['erp.rg.hk'],
+    'erp.ct.eu': ['erp.rg.paris']
+  };
+  function vRegion(v) {
+    var raw = String((v && v.region) || ''), cty = String((v && v.country) || '');
+    if (raw.indexOf('|') >= 0) { var pr = raw.split('|'); return { country: pr[0] || cty, region: pr[1] || '' }; }
+    if (CTY_LIST.indexOf(raw) >= 0) return { country: raw, region: '' };
+    if (!cty) cty = RG_CTY[raw] || '';
+    return { country: cty, region: raw };
+  }
+  function ctyOpts(cur) {
+    var o = '<option value="">—</option>';
+    CTY_LIST.forEach(function (c) { o += '<option value="' + c + '"' + (cur === c ? ' selected' : '') + '>' + esc(t(c)) + '</option>'; });
+    return o;
+  }
+  function rgOpts(cty, cur) {
+    var list = (RG_BY_CTY[cty] || []).slice();
+    if (cur && list.indexOf(cur) < 0) list.push(cur);
+    var o = '<option value="">—</option>';
+    list.forEach(function (r) { o += '<option value="' + r + '"' + (cur === r ? ' selected' : '') + '>' + esc(t(r)) + '</option>'; });
+    return o;
+  }
 
   /* --------------------------------------------------------------- render */
   function sbChip() {
@@ -821,7 +869,14 @@
   }
 
   function filtersTravel(list) {
-    var regions = uniq(list.map(function (e) { return e.region; })).sort();
+    var base = S.events.slice();
+    if (S.role === 'partner') base = base.filter(function (e) { return e.partner === S.partner; });
+    if (S.role === 'seller') base = [];
+    var ctyCur = U.cty || 'all';
+    var cties = uniq(base.map(function (e) { return e.country; }).filter(Boolean)).sort(function (a, b) { return t(a).localeCompare(t(b)); });
+    var rgPool = ctyCur === 'all' ? base : base.filter(function (e) { return e.country === ctyCur; });
+    var regions = uniq(rgPool.map(function (e) { return e.region; })).filter(Boolean).sort(function (a, b) { return t(a).localeCompare(t(b)); });
+    if (U.region !== 'all' && regions.indexOf(U.region) < 0) U.region = 'all';
     var partners = uniq(S.events.map(function (e) { return e.partner; })).sort();
     var scopes = [['all', 'erp.f.all'], ['domestic', 'erp.f.domestic'], ['overseas', 'erp.f.overseas']];
     var chips = '';
@@ -833,8 +888,10 @@
       '<span class="erp-count">' + esc(t('erp.f.count', { n: list.length })) + '</span>' +
       '<button type="button" class="erp-reset" data-erp="reset">↺ ' + esc(t('erp.f.reset')) + '</button>' +
       '</div><div class="erp-frow">' +
-      '<label class="erp-sel"><span class="lbl">' + esc(t('erp.f.region')) + '</span><select data-erp-f="region">' +
-        opt(regions.map(function (r) { return [r, t(r)]; }), U.region, 'erp.f.regionAll') + '</select></label>' +
+      '<label class="erp-sel"><span class="lbl">' + esc(t('erp.f.country')) + '</span><select data-erp-f="cty">' +
+        opt(cties.map(function (c) { return [c, t(c)]; }), ctyCur, 'erp.f.countryAll') + '</select></label>' +
+      '<label class="erp-sel"><span class="lbl">' + esc(t('erp.f.subregion')) + '</span><select data-erp-f="region">' +
+        opt(regions.map(function (r) { return [r, t(r)]; }), U.region, 'erp.f.subAll') + '</select></label>' +
       (isAdmin() ? '<label class="erp-sel"><span class="lbl">' + esc(t('erp.f.partner')) + '</span><select data-erp-f="partner">' +
         opt(partners.map(function (p) { return [p, t(p)]; }), U.partner, 'erp.f.partnerAll') + '</select></label>' : '') +
       '</div></div>';
@@ -1409,7 +1466,7 @@
     return p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   }
   function blankRow(kind) {
-    if (kind === 'vendor') return { id: '', name: '', kind: 'land', region: '', contact: '', phone: '', email: '', account: '', cycle: 'month', verified: false, memo: '' };
+    if (kind === 'vendor') return { id: '', name: '', kind: 'land', country: '', region: '', contact: '', phone: '', email: '', account: '', cycle: 'month', verified: false, memo: '' };
     if (kind === 'channel') return { id: '', name: '', kind: 'b2b', commission: 4, contact: '', phone: '', email: '', memo: '' };
     if (kind === 'customer') return { id: '', name: '', kind: 'fit', phone: '', email: '', passport: '', seat: '', meal: '', memo: '', trips: 0 };
     return { id: '', dir: 'in', partyId: '', partyName: '', title: '', amount: 0, due: '', status: 'due', doneAt: '', memo: '' };
@@ -1475,16 +1532,32 @@
   }
 
   function vendorSection() {
-    var list = S.vendors.slice().sort(function (a, b) {
+    var all = S.vendors.slice().sort(function (a, b) {
       if (!!a.verified !== !!b.verified) return a.verified ? 1 : -1;
       return String(a.name).localeCompare(String(b.name));
     });
+    var vc = U.vcty || 'all', vs = U.vsub || 'all';
+    var withLoc = all.map(function (x) { var vr = vRegion(x); return { v: x, c: vr.country, r: vr.region }; });
+    var ctyList = uniq(withLoc.map(function (o) { return o.c; }).filter(Boolean)).sort(function (a2, b2) { return t(a2).localeCompare(t(b2)); });
+    var rgList = uniq(withLoc.filter(function (o) { return vc === 'all' || o.c === vc; }).map(function (o) { return o.r; }).filter(Boolean)).sort(function (a2, b2) { return t(a2).localeCompare(t(b2)); });
+    if (vs !== 'all' && rgList.indexOf(vs) < 0) { vs = 'all'; U.vsub = 'all'; }
+    var list = withLoc.filter(function (o) { return (vc === 'all' || o.c === vc) && (vs === 'all' || o.r === vs); });
     var h = secHead('🏭', t(KIND.vendor.title), t(KIND.vendor.sub), 'vendor');
+    h += '<div class="erp-filters"><div class="erp-frow">' +
+      '<label class="erp-sel"><span class="lbl">' + esc(t('erp.f.country')) + '</span><select data-erp-f="vcty">' +
+      '<option value="all"' + (vc === 'all' ? ' selected' : '') + '>' + esc(t('erp.f.countryAll')) + '</option>' +
+      ctyList.map(function (c) { return '<option value="' + esc(c) + '"' + (vc === c ? ' selected' : '') + '>' + esc(t(c)) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="erp-sel"><span class="lbl">' + esc(t('erp.f.subregion')) + '</span><select data-erp-f="vsub">' +
+      '<option value="all"' + (vs === 'all' ? ' selected' : '') + '>' + esc(t('erp.f.subAll')) + '</option>' +
+      rgList.map(function (r) { return '<option value="' + esc(r) + '"' + (vs === r ? ' selected' : '') + '>' + esc(t(r)) + '</option>'; }).join('') + '</select></label>' +
+      '<span class="erp-count">' + esc(t('erp.f.count', { n: list.length })) + '</span>' +
+      '</div></div>';
     if (!list.length) return h + '<div class="erp-empty">' + esc(t('erp.cr.empty')) + '</div></section>';
     h += '<div class="erp-rwlist">';
-    for (var i = 0; i < list.length; i++) {
-      var v = list[i];
-      var meta = [t('erp.vk.' + v.kind), tx(v.region), v.contact, v.phone].filter(Boolean).join(' · ');
+    for (var i = 0; i < withLoc.length; i++) {
+      if ((vc !== 'all' && withLoc[i].c !== vc) || (vs !== 'all' && withLoc[i].r !== vs)) continue;
+      var v = withLoc[i].v, vloc = withLoc[i];
+      var meta = [t('erp.vk.' + v.kind), vloc.c ? t(vloc.c) : '', vloc.r ? t(vloc.r) : '', v.contact, v.phone].filter(Boolean).join(' · ');
       h += rw('v', esc(v.name), esc(meta), demoTags(v), [
         [esc(t('erp.fd.account')), esc(v.account || '—')],
         [esc(t('erp.fd.cycle')), esc(t('erp.cy.' + v.cycle))],
@@ -1627,7 +1700,8 @@
       body = '<fieldset class="erp-fieldset"><div class="erp-grid2">' +
         crField({ k: 'name', t: 'erp.fd.name', val: d.name }) +
         crField({ k: 'kind', t: 'erp.fd.kind', type: 'select', val: d.kind, opts: KIND.vendor.types.map(function (x) { return [x, t('erp.vk.' + x)]; }) }) +
-        crField({ k: 'region', t: 'erp.fd.region', val: d.region }) +
+        '<div class="erp-fld"><label for="erpcf_country">' + esc(t('erp.f.country')) + '</label><select id="erpcf_country" data-cf="country">' + ctyOpts(d.country || vRegion(d).country) + '</select></div>' +
+        '<div class="erp-fld"><label for="erpcf_region">' + esc(t('erp.f.subregion')) + '</label><select id="erpcf_region" data-cf="region">' + rgOpts(d.country || vRegion(d).country, d.region) + '</select></div>' +
         crField({ k: 'contact', t: 'erp.fd.contact', val: d.contact }) +
         crField({ k: 'phone', t: 'erp.fd.phone', val: d.phone }) +
         crField({ k: 'email', t: 'erp.fd.email', val: d.email }) +
@@ -1687,7 +1761,7 @@
   function crMoney(k) { return clamp(String(crVal(k)).replace(/[^\d.-]/g, ''), -100000000000, 100000000000); }
   function crRead(kind) {
     if (kind === 'vendor') return {
-      name: crVal('name').trim(), kind: crVal('kind') || 'land', region: crVal('region').trim(), contact: crVal('contact').trim(),
+      name: crVal('name').trim(), kind: crVal('kind') || 'land', country: crVal('country'), region: crVal('region').trim(), contact: crVal('contact').trim(),
       phone: crVal('phone').trim(), email: crVal('email').trim(), account: crVal('account').trim(),
       cycle: crVal('cycle') || 'month', verified: crChk('verified'), memo: crVal('memo').trim()
     };
@@ -1764,13 +1838,13 @@
       });
   }
   function toRow(kind, o) {
-    if (kind === 'vendor') return { id: o.id, name: o.name, vendor_kind: o.kind, region: o.region || '', contact: o.contact || '', phone: o.phone || '', email: o.email || '', account: o.account || '', pay_cycle: o.cycle || 'month', verified: !!o.verified, memo: o.memo || '', is_demo: !!o.isDemo };
+    if (kind === 'vendor') { var vr0 = vRegion(o); return { id: o.id, name: o.name, vendor_kind: o.kind, region: (vr0.country ? vr0.country + '|' + (vr0.region || '') : (vr0.region || '')), contact: o.contact || '', phone: o.phone || '', email: o.email || '', account: o.account || '', pay_cycle: o.cycle || 'month', verified: !!o.verified, memo: o.memo || '', is_demo: !!o.isDemo }; }
     if (kind === 'channel') return { id: o.id, name: o.name, channel_kind: o.kind, commission: +o.commission || 0, contact: o.contact || '', phone: o.phone || '', email: o.email || '', memo: o.memo || '', is_demo: !!o.isDemo };
     if (kind === 'customer') return { id: o.id, name: o.name, customer_kind: o.kind, phone: o.phone || '', email: o.email || '', passport_exp: o.passport || null, seat: o.seat || '', meal: o.meal || '', memo: o.memo || '', trips: +o.trips || 0, is_demo: !!o.isDemo };
     return { id: o.id, direction: o.dir || 'in', party_id: o.partyId || '', party_name: o.partyName || '', title: o.title || '', amount: Math.round(+o.amount || 0), due_date: o.due || null, status: o.status || 'due', done_at: o.doneAt || null, memo: o.memo || '', is_demo: !!o.isDemo };
   }
   function fromRow(kind, r) {
-    if (kind === 'vendor') return { id: r.id, name: r.name || '', kind: r.vendor_kind || 'land', region: r.region || '', contact: r.contact || '', phone: r.phone || '', email: r.email || '', account: r.account || '', cycle: r.pay_cycle || 'month', verified: !!r.verified, memo: r.memo || '', isDemo: !!r.is_demo };
+    if (kind === 'vendor') { var vr1 = vRegion({ region: r.region || '' }); return { id: r.id, name: r.name || '', kind: r.vendor_kind || 'land', country: vr1.country, region: vr1.region, contact: r.contact || '', phone: r.phone || '', email: r.email || '', account: r.account || '', cycle: r.pay_cycle || 'month', verified: !!r.verified, memo: r.memo || '', isDemo: !!r.is_demo }; }
     if (kind === 'channel') return { id: r.id, name: r.name || '', kind: r.channel_kind || 'b2b', commission: +r.commission || 0, contact: r.contact || '', phone: r.phone || '', email: r.email || '', memo: r.memo || '', isDemo: !!r.is_demo };
     if (kind === 'customer') return { id: r.id, name: r.name || '', kind: r.customer_kind || 'fit', phone: r.phone || '', email: r.email || '', passport: r.passport_exp || '', seat: r.seat || '', meal: r.meal || '', memo: r.memo || '', trips: +r.trips || 0, isDemo: !!r.is_demo };
     return { id: r.id, dir: r.direction || 'in', partyId: r.party_id || '', partyName: r.party_name || '', title: r.title || '', amount: +r.amount || 0, due: r.due_date || '', status: r.status || 'due', doneAt: r.done_at || '', memo: r.memo || '', isDemo: !!r.is_demo };
@@ -2121,13 +2195,19 @@
       var f = el.getAttribute('data-erp-f');
       if (f) {
         var v = el.value;
+        if (f === 'cty') { U.cty = v; U.region = 'all'; }
         if (f === 'region') U.region = v;
+        if (f === 'vcty') { U.vcty = v; U.vsub = 'all'; }
+        if (f === 'vsub') U.vsub = v;
         if (f === 'partner') U.partner = v;
         if (f === 'seller') U.seller = v;
         paint(); return;
       }
       /* 매출/매입을 바꾸면 대상 목록(판매처↔거래처)이 달라집니다 — 입력중인
          다른 칸은 보존하려고 먼저 초안을 읽어 둡니다. */
+      if (el.getAttribute('data-cf') === 'country' && U.c && U.c.kind === 'vendor') {
+        var dv = crRead('vendor'); dv.region = ''; U.c.draft = dv; paint(); return;
+      }
       if (el.getAttribute('data-cf') === 'dir' && U.c && U.c.kind === 'settle') {
         U.c.draft = crRead('settle');
         U.c.draft.partyId = '';

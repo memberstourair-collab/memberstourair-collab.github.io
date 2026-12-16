@@ -8,9 +8,9 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v33';  /* 2026-12-16 v33 — 회원 탈퇴(계정 삭제) 2단계 확인 · Apple 5.1.1(v) */
+var CACHE = 'mta-pwa-v34';  /* 2026-12-16 v34 — 국가×세부지역 2단계 분류 · ERP·파트너 폼 국가+세부지역 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './pass.css', './pass.js', './pass-data.js', './mta-auth.js', './mta-reviews.js', './mta-seller.js'];
+  './pass.css', './pass.js', './pass-data.js', './mta-taxonomy.js', './erp.js', './mta-auth.js', './mta-reviews.js', './mta-seller.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

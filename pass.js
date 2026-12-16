@@ -606,9 +606,12 @@
     ['taiwan', 'w.tw'], ['europe', 'w.eu'], ['caucasus', 'w.cau'], ['centralasia', 'w.ca'], ['america', 'w.us'],
     ['oceania', 'w.oce'], ['africa', 'w.afr']];
 
+  /* 2026-12-16 — 국가×세부지역 2단계 분류: 대권역 키(sea·russia_ca)를 월드패스 키로 이어 줍니다 */
+  var WMAP = { sea: 'vietnam', russia_ca: 'caucasus' };
   function worldKey(r) {
     if (!r || r === 'all') return 'all';
     if (W[r]) return r;
+    if (WMAP[r] && W[WMAP[r]]) return WMAP[r];
     if (r === 'africacont') return 'africa';
     if (W[r]) return r;
     return 'all';
@@ -718,13 +721,15 @@
   /* ---- 이벤트 ---------------------------------------------------------- */
   function setSiteRegion(r) {
     try {
+      /* 2026-12-16 — 사이트 필터는 대권역(동남아·러시아·중앙아) 단위입니다 */
+      var g = (r === 'vietnam' || r === 'thailand') ? 'sea' : ((r === 'caucasus' || r === 'centralasia') ? 'russia_ca' : r);
       if (SITE === 'mm') {
-        var b = document.querySelector('#chips [data-r="' + r + '"]');
+        var b = document.querySelector('#chips [data-r="' + g + '"]') || document.querySelector('#chips [data-r="' + r + '"]');
         if (b) { b.click(); return true; }
       } else {
-        var b2 = document.querySelector('[data-act="ob-region"][data-r="' + r + '"]');
+        var b2 = document.querySelector('[data-act="ob-region"][data-r="' + g + '"]') || document.querySelector('[data-act="ob-region"][data-r="' + r + '"]');
         if (b2) { b2.click(); return true; }
-        var b3 = document.querySelector('#obCountries [data-r="' + r + '"]');
+        var b3 = document.querySelector('#obCountries [data-r="' + g + '"]') || document.querySelector('#obCountries [data-r="' + r + '"]');
         if (b3) { b3.click(); return true; }
       }
     } catch (e) { }
