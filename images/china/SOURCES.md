@@ -73,3 +73,31 @@ CC BY / CC BY-SA 사진이며, 두 사이트 `/credits.html`(푸터 「사진 �
 - `can02-c` 백운산에서 내려다본 광저우 시내 — CAN4 상세 갤러리
 - `can02-d` 영남인상원 입구 — CAN4 상세 갤러리
 - `can02-e` 톈허 스카이라인 — CAN4 상세 갤러리
+
+## 중국 4대 도시 12일 (2026-12-18 추가)
+
+`cn12-*` 10장은 '[프라이빗 12일] 중국 4대 도시 일주 · 청두·충칭·장가계·광저우'(MTA-OB-CN12)에 씁니다.
+모두 Wikimedia Commons에서 내려받아 1200px WebP(품질 78)로 줄였고, 두 사이트 `/credits.html`에
+원본 제목·저작자·라이선스·링크를 표기했습니다.
+
+| `china/cn12-a.webp` | Panda in Chengdu Research Base of Giant Panda Breeding - 7708872342.jpg | George Lu | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Panda_in_Chengdu_Research_Base_of_Giant_Panda_Breeding_-_7708872342.jpg |
+| `china/cn12-b.webp` | Jinli Street - Chengdu, China - DSC05394.jpg | Daderot | CC0 | https://commons.wikimedia.org/wiki/File:Jinli_Street_-_Chengdu,_China_-_DSC05394.jpg |
+| `china/cn12-c.webp` | Dujiangyan Irrigation System (50619502518).jpg | Hugh Llewelyn from Keynsham, UK | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Dujiangyan_Irrigation_System_(50619502518).jpg |
+| `china/cn12-d.webp` | 20250521 Hongyadong (223216).jpg | Yumeto | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20250521_Hongyadong_(223216).jpg |
+| `china/cn12-e.webp` | Liziba Station with 02031 (20191224152311).jpg | N509FZ | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Liziba_Station_with_02031_(20191224152311).jpg |
+| `china/cn12-f.webp` | 重庆长江索道 - Chongqing Yangtze River Cableway - 2015.04 - panoramio.jpg | rheins | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E9%95%BF%E6%B1%9F%E7%B4%A2%E9%81%93_-_Chongqing_Yangtze_River_Cableway_-_2015.04_-_panoramio.jpg |
+| `china/cn12-g.webp` | Tianmen 38220-Zhangjiajie (49047309516).jpg | xiquinhosilva | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Tianmen_38220-Zhangjiajie_(49047309516).jpg |
+| `china/cn12-h.webp` | Stunning rock formations in Bailong (白龙）Yuanjiajie （袁家界）scenic area.jpg | Rocio Gil | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Stunning_rock_formations_in_Bailong_(%E7%99%BD%E9%BE%99%EF%BC%89Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg |
+| `china/cn12-i.webp` | Baofeng Lake.jpg | Yoo Chung | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Baofeng_Lake.jpg |
+| `china/cn12-j.webp` | Guangzhou Opera House and Canton Tower.JPG | Ecow | CC0 | https://commons.wikimedia.org/wiki/File:Guangzhou_Opera_House_and_Canton_Tower.JPG |
+
+- `cn12-a` 청두 자이언트판다 번식연구기지(대표)
+- `cn12-b` 청두 진리거리
+- `cn12-c` 두장옌 관개 유적
+- `cn12-d` 충칭 홍야동 야경
+- `cn12-e` 충칭 리쯔바역 모노레일
+- `cn12-f` 충칭 장강 케이블카
+- `cn12-g` 장자제 톈먼산 절벽 잔도(대표)
+- `cn12-h` 장자제 위안자제 봉림
+- `cn12-i` 장자제 바오펑호
+- `cn12-j` 광저우 오페라하우스와 광저우타워
