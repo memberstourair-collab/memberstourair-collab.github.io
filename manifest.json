@@ -1,14 +1,14 @@
 {
-  "name": "MEMBERS Tour",
-  "short_name": "MEMBERS",
-  "description": "MEMBERS Tour (멤버스 투어) — Korea inbound packages, overseas tours, flights, hotels and partner products in 7 languages.",
+  "name": "MEMBERS ALL-IN-ONE · 멤버스 올인원",
+  "short_name": "멤버스 올인원",
+  "description": "멤버스투어 B2B 시스템 포털 — 상품·AI 제작, 예약·오더, 다통화 정산·ERP, 거래처·판매사, 승인센터, 전세기·블록 · Mtalk",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F8FAFC",
-  "theme_color": "#0B1F3A",
-  "lang": "en",
+  "background_color": "#F2F6F8",
+  "theme_color": "#0F2E44",
+  "lang": "ko",
   "categories": [
     "travel",
     "business"

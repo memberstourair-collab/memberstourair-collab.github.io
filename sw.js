@@ -8,10 +8,9 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v38';  /* 2026-12-17 v38 — 15개 국어 · 단체견적/택스리펀드/SOS · 지역/상품 먼저(pp-tools 20261217b) */
+var CACHE = 'mta-pwa-v39';  /* 2026-12-17 v39 — MEMBERS ALL-IN-ONE 멤버스 올인원 B2B 시스템 포털 (Supabase 실연동) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './pass.css', './pass.js', './pass-data.js', './mta-taxonomy.js', './erp.js', './mta-auth.js', './mta-reviews.js', './mta-seller.js',
-  './pp-tools.css', './pp-tools.js', './pp-tools-data.js'];
+  './mta-taxonomy.js', './copy-guard.css'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
