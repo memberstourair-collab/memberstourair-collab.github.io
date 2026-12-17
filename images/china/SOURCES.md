@@ -101,3 +101,20 @@ CC BY / CC BY-SA 사진이며, 두 사이트 `/credits.html`(푸터 「사진 �
 - `cn12-h` 장자제 위안자제 봉림
 - `cn12-i` 장자제 바오펑호
 - `cn12-j` 광저우 오페라하우스와 광저우타워
+
+## 5대 그랜드 투어 — 실크로드(sr01) · 중국 전국일주(cn21) (2026-12-18 추가)
+
+`sr01-*` 5장은 정통 실크로드 9일(MTA-OB-SILK), `cn21-*` 4장은 중국 전국일주 12일(MTA-OB-CNALL) 상품 사진입니다.
+모두 Wikimedia Commons에서 내려받아 1200px WebP(품질 78)로 줄였고, 두 사이트 `/credits.html` 에 원본 제목·저작자·라이선스를 표기했습니다.
+
+| 파일 | 원본 제목 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `china/sr01-a.webp` | 天山天池.jpg | Mingyixun | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B1%B1%E5%A4%A9%E6%B1%A0.jpg |
+| `china/sr01-b.webp` | 火焰山 - panoramio.jpg | zhanyoun | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%E7%81%AB%E7%84%B0%E5%B1%B1_-_panoramio.jpg |
+| `china/sr01-c.webp` | Crescent Lake from the Singing Sand Dunes (20230918101214).jpg | N509FZ | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Crescent_Lake_from_the_Singing_Sand_Dunes_(20230918101214).jpg |
+| `china/sr01-d.webp` | Dunhuang Mogao Ku 2013.12.31 12-30-18.jpg | Zhangzhugang | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dunhuang_Mogao_Ku_2013.12.31_12-30-18.jpg |
+| `china/sr01-e.webp` | Xi'an City Wall South Gate (9911970375).jpg | Gary Todd from Xinzheng, China | CC0 | https://commons.wikimedia.org/wiki/File:Xi%27an_City_Wall_South_Gate_(9911970375).jpg |
+| `china/cn21-a.webp` | Hall of Supreme Harmony (20220218132012).jpg | N509FZ | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_(20220218132012).jpg |
+| `china/cn21-b.webp` | Mutianyu, grande muraglia cinese, veduta (autunno 2024) 11.jpg | Francesco Bini | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mutianyu,_grande_muraglia_cinese,_veduta_(autunno_2024)_11.jpg |
+| `china/cn21-c.webp` | Rows of terracota warriors are arranged in rows of pits (35648437816).jpg | shankar s. from Dubai, united arab emirates | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Rows_of_terracota_warriors_are_arranged_in_rows_of_pits_(35648437816).jpg |
+| `china/cn21-d.webp` | 20170130从上海中心大厦观景台眺望陆家嘴和外滩夜景.jpg | MasaneMiyaPA | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20170130%E4%BB%8E%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E5%A4%A7%E5%8E%A6%E8%A7%82%E6%99%AF%E5%8F%B0%E7%9C%BA%E6%9C%9B%E9%99%86%E5%AE%B6%E5%98%B4%E5%92%8C%E5%A4%96%E6%BB%A9%E5%A4%9C%E6%99%AF.jpg |

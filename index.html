@@ -1888,7 +1888,7 @@ select.en-inp option{color:#16202C;background:#fff}
 </div>
 
 
-<script src="mta-taxonomy.js?v=20261218b"></script>
+<script src="mta-taxonomy.js?v=20261219a"></script>
 <script>
 /* ===================== 관리자 인증 (MTA_AUTH) =====================
    관리자 코드 원문은 어느 파일에도 두지 않습니다. 입력값을 대문자·하이픈 제거로
@@ -2127,9 +2127,9 @@ select.en-inp option{color:#16202C;background:#fff}
   /* domestic region strings used by the products table (mm normRegion 과 동일) */
   var DOM_REGIONS = { korea: 1, jeju: 1, inbound: 1, seoul: 1, busan: 1, daegu: 1, incheon: 1, gwangju: 1, daejeon: 1, ulsan: 1, gyeonggi: 1, gangwon: 1, chungbuk: 1, chungnam: 1, jeonbuk: 1, jeonnam: 1, gyeongbuk: 1, gyeongnam: 1, jeonju: 1, gyeongju: 1, yeosu: 1, ulleungdo: 1, gapyeong: 1, pyeongchang: 1, taebaek: 1 };
   /* taxonomy group → products.region 문자열 (맨투맨 normRegion 이 읽는 값) */
-  var REGION_OUT = { china: 'china', japan: 'japan', europe: 'europe', america: 'america', oceania: 'oceania', russia_ca: 'russia', taiwan: 'taiwan', africa: 'africa', korea: 'korea', golf: 'korea' };
-  var REGION_SEA = { danang: 'vietnam', hanoi_sapa: 'vietnam', nhatrang_phuquoc: 'vietnam', thailand: 'thailand', bali_sg: 'indonesia', malaysia: 'malaysia', philippines: 'philippines' };
-  var SUB_CODE = { kansai: 'KIX', tokyo: 'TYO', kyushu: 'KYU', hokkaido: 'HKD', okinawa: 'OKA', zhangjiajie: 'ZJJ', huangshan: 'HS', shanghai: 'SHA', beijing: 'PEK', yangzhou: 'YZ', guangzhou: 'CAN', guizhou: 'GZ', haikou: 'HAK', wuyishan: 'WYS', jiangxi: 'JXC', hongkong: 'HKG', danang: 'DAD', hanoi_sapa: 'SAP', nhatrang_phuquoc: 'PQC', thailand: 'BKK', bali_sg: 'DPS', malaysia: 'KUL', philippines: 'MNL', sydney: 'SYD', goldcoast: 'OOL', newzealand: 'AKL', guam: 'GUM', hawaii: 'HNL', useast: 'NYC', uswest: 'LAX', north_canada: 'YVR', west: 'PAR', east: 'PRG', north: 'CPH', caucasus_med: 'IST', moscow: 'SVO', vladivostok: 'VVO', almaty: 'ALA', uzbekistan: 'UZB', taipei: 'TPE', kaohsiung: 'KHH', southafrica: 'CPT', kenya_tanzania: 'NBO', namibia_zimbabwe: 'WDH', madagascar: 'TNR', zh: 'CN', sea: 'SEA', jp: 'JP', eu: 'EU', ru: 'RU', latam: 'LATAM', korea: 'KR', japan: 'JP', china: 'CN', other: 'ETC' };
+  var REGION_OUT = { china: 'china', japan: 'japan', europe: 'europe', america: 'america', oceania: 'oceania', russia_ca: 'russia', taiwan: 'taiwan', africa: 'africa', korea: 'korea', golf: 'korea', world: 'world' };
+  var REGION_SEA = { vietnam_all: 'vietnam', danang: 'vietnam', hanoi_sapa: 'vietnam', nhatrang_phuquoc: 'vietnam', thailand: 'thailand', bali_sg: 'indonesia', malaysia: 'malaysia', philippines: 'philippines' };
+  var SUB_CODE = { silkroad: 'SILK', china_all: 'CNALL', vietnam_all: 'VNALL', global: 'WORLD', kansai: 'KIX', tokyo: 'TYO', kyushu: 'KYU', hokkaido: 'HKD', okinawa: 'OKA', zhangjiajie: 'ZJJ', huangshan: 'HS', shanghai: 'SHA', beijing: 'PEK', yangzhou: 'YZ', guangzhou: 'CAN', guizhou: 'GZ', haikou: 'HAK', wuyishan: 'WYS', jiangxi: 'JXC', hongkong: 'HKG', danang: 'DAD', hanoi_sapa: 'SAP', nhatrang_phuquoc: 'PQC', thailand: 'BKK', bali_sg: 'DPS', malaysia: 'KUL', philippines: 'MNL', sydney: 'SYD', goldcoast: 'OOL', newzealand: 'AKL', guam: 'GUM', hawaii: 'HNL', useast: 'NYC', uswest: 'LAX', north_canada: 'YVR', west: 'PAR', east: 'PRG', north: 'CPH', caucasus_med: 'IST', moscow: 'SVO', vladivostok: 'VVO', almaty: 'ALA', uzbekistan: 'UZB', taipei: 'TPE', kaohsiung: 'KHH', southafrica: 'CPT', kenya_tanzania: 'NBO', namibia_zimbabwe: 'WDH', madagascar: 'TNR', zh: 'CN', sea: 'SEA', jp: 'JP', eu: 'EU', ru: 'RU', latam: 'LATAM', korea: 'KR', japan: 'JP', china: 'CN', other: 'ETC' };
 
   var BADGE = { '확정': 'b-ok', '진행중': 'b-info', '모객중': 'b-info', '배송중': 'b-info', '접수': 'b-muted', '방송예정': 'b-warn', '완료': 'b-ok', '정산예정': 'b-warn', '지급완료': 'b-ok', '정상': 'b-ok', '승인대기': 'b-info', '보류': 'b-warn', '취소': 'b-danger', '문의': 'b-info' };
   function badge(txt) { return '<span class="badge ' + (BADGE[txt] || 'b-muted') + '">' + esc(txt) + '</span>'; }

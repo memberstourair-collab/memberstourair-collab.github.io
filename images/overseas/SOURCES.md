@@ -35,3 +35,14 @@ CC0 / Public Domain / CC BY / CC BY-SA 만 사용했고, CC BY·CC BY-SA 사진�
 | `overseas/vn03-a.webp` | Dragon Bridge, Da Nang, 2026 04 30 Reunification Day anniversary.jpg | Shenzybaby | CC0 | https://commons.wikimedia.org/wiki/File%3ADragon_Bridge%2C_Da_Nang%2C_2026_04_30_Reunification_Day_anniversary.jpg |
 | `overseas/vn03-b.webp` | Hoi An - HoiAn1441.jpg | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File%3AHoi_An_-_HoiAn1441.jpg |
 | `overseas/vn03-c.webp` | Golden Bridge at Ba Na Hills 20250718.jpg | DvTor8303 | CC0 | https://commons.wikimedia.org/wiki/File%3AGolden_Bridge_at_Ba_Na_Hills_20250718.jpg |
+
+## 베트남 종단 전국일주(vn04) (2026-12-18 추가)
+
+`vn04-*` 4장은 베트남 종단 전국일주 8일(MTA-OB-VNALL) 상품 사진입니다. Wikimedia Commons에서 1200px WebP로 변환했고 `/credits.html` 에 표기했습니다.
+
+| 파일 | 원본 제목 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `overseas/vn04-a.webp` | Halong Bay in Vietnam.jpg | Thomas Hirsch / User:Ravn | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Halong_Bay_in_Vietnam.jpg |
+| `overseas/vn04-b.webp` | Lanterns in Hoi An (40542858941).jpg | Mig Gilbert from Brighton | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_(40542858941).jpg |
+| `overseas/vn04-c.webp` | Hanoi - Turtle Tower (Tháp Rùa), Hoàn Kiếm Lake.jpg | P. Hughes | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Hanoi_-_Turtle_Tower_(Th%C3%A1p_R%C3%B9a),_Ho%C3%A0n_Ki%E1%BA%BFm_Lake.jpg |
+| `overseas/vn04-d.webp` | Ho Chi Minh City - Saigon1324.jpg | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_-_Saigon1324.jpg |
