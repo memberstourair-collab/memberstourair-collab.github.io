@@ -779,6 +779,198 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
   body[data-tab="product"] .toast{bottom:calc(146px + env(safe-area-inset-bottom))}
 }
 </style>
+<style id="portal-merge">/* ==========================================================================
+   MEMBERS ALL-IN-ONE — 3-way B2B 입장 · 경영 대시보드 · 데스크톱 사이드바 (2026-12-17)
+   · #entryGate  : 최고 관리자 / 파트너·판매사 / 신규 파트너 KYB 3-way 입장 화면
+   · #panel-dash : 재무 KPI 4 + 운영 KPI 4 · 월별 매출 · 채널별 매출 · 최근 오더
+   · ≥1080px 좌측 사이드바 내비게이션 · <1080px 상단 탭 내비게이션
+   ========================================================================== */
+html.entry-held,html.entry-held body{overflow:hidden!important;height:100%!important}
+
+/* ---------- 3-way entry screen ---------- */
+#entryGate{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:
+    radial-gradient(900px 520px at 12% -12%,rgba(56,163,157,.44) 0%,rgba(56,163,157,0) 58%),
+    radial-gradient(760px 500px at 96% 112%,rgba(42,140,130,.36) 0%,rgba(42,140,130,0) 55%),
+    linear-gradient(160deg,#0B2A36 0%,#123F50 46%,#164E63 100%);
+  color:#fff;
+}
+#entryGate[hidden]{display:none!important}
+#entryGate::before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.42;
+}
+.en-wrap{position:relative;width:100%;max-width:452px;margin:auto}
+.en-card{
+  width:100%;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.16);
+  border-radius:24px;padding:26px 22px 20px;color:#fff;
+  box-shadow:0 34px 80px -30px rgba(0,0,0,.66),0 1px 0 rgba(255,255,255,.12) inset;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  animation:enIn .3s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes enIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.en-card{animation:none}}
+.en-brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.en-mark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25);display:grid;place-items:center}
+.en-mark img{width:100%;height:100%;object-fit:cover}
+.en-brand b{display:block;font-size:13px;font-weight:800;letter-spacing:.02em;color:#fff}
+.en-brand i{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.62);letter-spacing:.04em;margin-top:1px}
+.en-card h1{font-size:22px;line-height:1.25;font-weight:800;letter-spacing:-.035em;margin:0 0 5px}
+.en-card h2{font-size:19px;line-height:1.28;font-weight:800;letter-spacing:-.03em;margin:0 0 4px}
+.en-card .en-sub{margin:0 0 18px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.72)}
+.en-btn{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:12px 14px;border-radius:14px;border:1px solid transparent;
+  font-weight:800;transition:filter .15s,transform .1s;cursor:pointer;
+}
+.en-btn:active{transform:scale(.99)}
+.en-btn .en-ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.16)}
+.en-btn .en-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.en-btn .en-tx b{font-size:13.5px;letter-spacing:-.01em}
+.en-btn .en-tx small{font-size:10.5px;font-weight:600;opacity:.82;margin-top:1px}
+.en-admin{background:linear-gradient(135deg,#E8826B 0%,#F2A07B 100%);color:#fff;box-shadow:0 12px 24px -12px rgba(232,130,107,.85)}
+.en-admin:hover{filter:brightness(1.04)}
+.en-admin .en-ic{background:rgba(255,255,255,.22)}
+.en-sec{margin:16px 0 12px}
+.en-sec-h{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#fff}
+.en-sec-s{font-size:10.5px;color:rgba(255,255,255,.62);margin:2px 0 8px;line-height:1.4}
+.en-partners{display:flex;flex-direction:column;gap:6px}
+.en-pbtn{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#fff;transition:background .15s;
+}
+.en-pbtn:hover,.en-pbtn:focus-visible{background:rgba(255,255,255,.16)}
+.en-av{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:14px}
+.en-ptx{display:flex;flex-direction:column;line-height:1.28;min-width:0;flex:1 1 auto}
+.en-ptx b{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-ptx small{font-size:10px;font-weight:600;color:rgba(255,255,255,.66);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.en-arrow{font-size:16px;opacity:.55;flex:0 0 auto}
+.en-quick{border-style:dashed}
+.en-kyb{background:#fff;color:#123F50;box-shadow:0 10px 22px -14px rgba(0,0,0,.55);margin-top:2px}
+.en-kyb .en-ic{background:#EAF6F4;color:#164E63}
+.en-kyb:hover{filter:brightness(.98)}
+.en-kyb .en-tx small{color:#63728A;opacity:1}
+.en-link{display:block;text-align:center;margin-top:14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.76)}
+.en-link:hover{color:#fff}
+.en-note{margin:10px 0 0;text-align:center;font-size:10px;letter-spacing:.01em;color:rgba(255,255,255,.52);line-height:1.5}
+
+/* KYB form */
+.en-fld{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.en-fld span{font-size:11px;font-weight:700;color:rgba(255,255,255,.78)}
+.en-fld span em{font-style:normal;color:#F5B7A4;margin-left:3px}
+.en-inp{
+  width:100%;height:42px;border:1px solid rgba(255,255,255,.24);border-radius:10px;
+  background:rgba(255,255,255,.09);padding:0 11px;font-size:14px;color:#fff;outline:none;
+}
+.en-inp::placeholder{color:rgba(255,255,255,.45)}
+.en-inp:focus{border-color:#7BD6C9;background:rgba(255,255,255,.14);box-shadow:0 0 0 3px rgba(56,163,157,.28)}
+select.en-inp option{color:#16202C;background:#fff}
+.en-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.en-two{grid-template-columns:minmax(0,1fr)}}
+.en-file{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed rgba(255,255,255,.32);border-radius:10px;padding:9px 11px;background:rgba(255,255,255,.05);cursor:pointer;margin-bottom:8px}
+.en-file b{font-size:11.5px}
+.en-file small{display:block;font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}
+.en-file .en-file-pick{flex:0 0 auto;background:rgba(255,255,255,.18);border-radius:8px;padding:5px 8px;font-size:10.5px;font-weight:800}
+.en-file input{position:absolute;opacity:0;width:1px;height:1px}
+.en-err{font-size:11.5px;font-weight:700;color:#FFB3A3;min-height:16px;margin:2px 0 0;line-height:1.4}
+.en-acts{display:flex;gap:8px;margin-top:12px}
+.en-acts .en-btn{justify-content:center;flex:1 1 auto;padding:12px 10px}
+.en-btn.en-ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26);color:#fff}
+.en-btn.en-primary{background:linear-gradient(135deg,#2A8C82 0%,#38A39D 100%);color:#fff;box-shadow:0 12px 24px -12px rgba(42,140,130,.9)}
+.en-btn[disabled]{opacity:.6;cursor:default}
+.en-done{text-align:center;padding:14px 4px 4px}
+.en-done .en-okic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:26px;background:rgba(56,163,157,.28);border:1px solid rgba(123,214,201,.5)}
+.en-done h2{font-size:19px;margin:0 0 6px}
+.en-done p{font-size:12px;line-height:1.55;color:rgba(255,255,255,.72);margin:0 0 6px}
+.en-done .en-ref{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.12);font-size:11.5px;font-weight:800;letter-spacing:.03em}
+
+/* 계정 전환 (header rolebar) + desktop sidebar */
+.acct-switch{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:800;white-space:nowrap;flex:0 0 auto}
+.acct-switch:hover{background:rgba(255,255,255,.22)}
+.rolebar-in #adminOut{margin-left:0!important}
+#acctSwitch{margin-left:auto}
+@media(max-width:640px){
+  .rolebar-in{flex-wrap:wrap;row-gap:4px}
+  .acct-switch{padding:0 8px}
+}
+.app-shell{max-width:1440px;margin:0 auto}
+.app-main{min-width:0}
+.side-nav{display:none}
+@media(min-width:1080px){
+  .app-shell{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start}
+  .side-nav{
+    display:flex;flex-direction:column;gap:12px;
+    position:sticky;top:calc(var(--hd-h) + var(--role-h) + 10px);
+    margin:14px 0 14px 14px;padding:16px 12px 12px;border-radius:18px;
+    background:linear-gradient(180deg,#164E63 0%,#123F50 55%,#0F2E44 100%);
+    color:#fff;box-shadow:0 18px 40px -24px rgba(11,34,57,.55);
+    max-height:calc(100vh - var(--hd-h) - var(--role-h) - 28px);overflow:auto;
+  }
+  .tabs{display:none!important}
+  .app-shell .wrap{padding-top:18px}
+}
+.snav-hd{display:flex;flex-direction:column;gap:1px;padding:2px 8px 4px;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.snav-hd b{font-size:14px;letter-spacing:-.02em;color:#fff;display:flex;align-items:center;gap:6px}
+.snav-list{display:flex;flex-direction:column;gap:3px}
+.snav-i{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 10px;border-radius:11px;color:rgba(255,255,255,.76);font-weight:700;transition:background .15s}
+.snav-i:hover{background:rgba(255,255,255,.08);color:#fff}
+.snav-i.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.snav-i .snav-ic{width:22px;flex:0 0 22px;text-align:center;font-size:15px}
+.snav-i .snav-tx{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1 1 auto}
+.snav-i .snav-tx b{font-size:12.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snav-i .snav-tx small{font-size:9px;font-weight:700;letter-spacing:.03em;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.snav-badge{min-width:17px;height:17px;border-radius:999px;background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;display:inline-grid;place-items:center;padding:0 4px}
+.snav-foot{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+.snav-link{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:11px;font-weight:800;text-align:left}
+.snav-link:hover{background:rgba(255,255,255,.16);color:#fff}
+
+/* ---------- executive dashboard ---------- */
+.dkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+@media(max-width:860px){.dkpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.dkpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:var(--sh-sm);min-width:0}
+.dkpi-l{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkpi-v{display:block;font-size:20px;font-weight:800;letter-spacing:-.035em;color:var(--navy-d);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkpi-s{display:block;font-size:10px;font-weight:700;color:var(--teal);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkpi-v.teal{color:var(--teal)} .dkpi-v.navy{color:var(--navy)} .dkpi-v.violet{color:#5E4FA8}
+.dkpi-v.coral{color:#C9533F} .dkpi-v.amber{color:#B26B00} .dkpi-v.green{color:var(--ok)}
+@media(max-width:420px){.dkpi-v{font-size:17px}}
+.dgrid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:900px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
+.dcard{padding:14px 15px 13px}
+.dcard-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;color:var(--navy-d);letter-spacing:-.02em;margin-bottom:10px}
+.dcard-h small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.dcard-note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.dchart{display:flex;align-items:flex-end;gap:8px;height:158px;padding:4px 2px 0}
+.dbar-c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;flex:1 1 0;min-width:0;height:100%}
+.dbar-v{font-size:9px;font-weight:800;color:var(--navy);white-space:nowrap;letter-spacing:-.02em}
+.dbar{display:block;width:100%;max-width:30px;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#38A39D 0%,#2A8C82 45%,#164E63 100%)}
+.dbar-c.is-zero .dbar{background:#D9E4E9}
+.dbar-m{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dchart-sum{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.dchart-sum span{font-size:10px;color:var(--muted);font-weight:700}
+.dchart-sum b{color:var(--navy-d);font-weight:800}
+.dch-row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0}
+.dch-l{font-size:11.5px;font-weight:800;color:var(--navy-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dch-w{height:12px;border-radius:999px;background:#EEF3F6;overflow:hidden}
+.dch-bar{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#164E63,#38A39D)}
+.dch-v{font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap;text-align:right}
+.dch-v small{display:block;font-size:9px;font-weight:700;color:var(--muted);text-align:right}
+@media(max-width:420px){.dch-row{grid-template-columns:84px minmax(0,1fr) auto}.dch-l{font-size:10.5px}.dch-v{font-size:10.5px}}
+.drow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.drow + .drow{margin-top:7px}
+.drow:hover{border-color:var(--teal);background:#F7FCFB}
+.drow-ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#EEF4F7;display:grid;place-items:center;font-size:16px}
+.drow-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.drow-mid b{font-size:12.5px;font-weight:800;color:var(--navy-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow-mid small{font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.drow-e{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.drow-e b{font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap}
+@media(max-width:520px){.drow-e b{display:none}}
+</style>
 </head>
 <body data-view="partner">
 
@@ -803,6 +995,107 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     </form>
     <p class="mtg-note" id="mtgNote">정식 오픈 전 미리보기 화면입니다. 입장 코드는 담당자에게 문의해 주세요.<span class="en">Preview before the official launch — ask your MEMBERS Tour contact for the access code.</span></p>
     <p class="mtg-foot">© 2026 MAN TO MAN Korea · MEMBERS Tour<span class="dot">·</span><span class="tel">070-7547-5947</span></p>
+  </div>
+</div>
+
+<!-- ===== 3-way B2B 입장 화면 — MTA2027 잠금 통과 후 · 헤더 「계정 전환」으로 언제든 복귀 ===== -->
+<div id="entryGate" role="dialog" aria-modal="true" aria-labelledby="enTitle" hidden>
+  <div class="en-wrap">
+    <section class="en-card" id="entryMain">
+      <div class="en-brand">
+        <span class="en-mark"><img src="icons/icon-192.png" alt="MEMBERS ALL-IN-ONE" width="40" height="40"></span>
+        <div><b>MEMBERS ALL-IN-ONE</b><i>멤버스 올인원 · B2B 시스템 포털</i></div>
+      </div>
+      <h1 id="enTitle">B2B 파트너 포털 · 통합 ERP</h1>
+      <p class="en-sub">입점 심사부터 상품 승인, 오더, 정산까지 — 한 곳에서 시작합니다.</p>
+
+      <button type="button" class="en-btn en-admin" id="enAdmin">
+        <span class="en-ic" aria-hidden="true">🛡</span>
+        <span class="en-tx"><b>최고 관리자 (본사 총괄) 입장</b><small>입점 심사 · 상품 승인 · 전사 정산</small></span>
+      </button>
+
+      <div class="en-sec">
+        <div class="en-sec-h">파트너·판매사 입장</div>
+        <div class="en-sec-s">승인된 파트너사로 입장해 내 상품·오더·정산 관리</div>
+        <div class="en-partners" id="enPartners"></div>
+      </div>
+
+      <button type="button" class="en-btn en-kyb" id="enKyb">
+        <span class="en-ic" aria-hidden="true">⬆</span>
+        <span class="en-tx"><b>신규 파트너 입점 신청 (KYB)</b><small>사업자등록증·관광사업자 번호·담당자 입력 → 본사 심사 → 승인 후 판매 개시</small></span>
+      </button>
+
+      <a class="en-link" href="https://mantomankorea.com" target="_blank" rel="noopener">↗ 맨투맨(B2C) 상품창 열기</a>
+      <p class="en-note">🔒 관계자 전용 · memberstourkorea.com<br>Supabase 실데이터 연동 · 멤버스투어 B2B 시스템 포털</p>
+    </section>
+
+    <section class="en-card en-card-form" id="kybForm" hidden>
+      <div class="en-brand">
+        <span class="en-mark"><img src="icons/icon-192.png" alt="MEMBERS ALL-IN-ONE" width="40" height="40"></span>
+        <div><b>MEMBERS ALL-IN-ONE</b><i>신규 파트너 입점 신청 · KYB</i></div>
+      </div>
+      <h2>신규 파트너 입점 신청</h2>
+      <p class="en-sub">증빙 제출 → 본사 심사 → 승인 후 판매 개시. 접수 즉시 승인센터 대기열에 오릅니다.</p>
+      <form id="kybFormEl" autocomplete="off" novalidate>
+        <label class="en-fld"><span>파트너사명 <em>*</em></span>
+          <input class="en-inp" id="kybCompany" type="text" maxlength="60" placeholder="예: (주)제주여행공작소">
+        </label>
+        <div class="en-two">
+          <label class="en-fld"><span>사업자등록번호 <em>*</em></span>
+            <input class="en-inp" id="kybBizNo" type="text" inputmode="numeric" maxlength="20" placeholder="123-45-67890">
+          </label>
+          <label class="en-fld"><span>관광사업자 등록번호</span>
+            <input class="en-inp" id="kybTourNo" type="text" maxlength="40" placeholder="제2019-000075호">
+          </label>
+        </div>
+        <div class="en-two">
+          <label class="en-fld"><span>담당자 이름 <em>*</em></span>
+            <input class="en-inp" id="kybManager" type="text" maxlength="30" placeholder="예: 김민수">
+          </label>
+          <label class="en-fld"><span>담당자 연락처 <em>*</em></span>
+            <input class="en-inp" id="kybPhone" type="text" maxlength="30" placeholder="010-0000-0000">
+          </label>
+        </div>
+        <div class="en-two">
+          <label class="en-fld"><span>담당자 이메일 <em>*</em></span>
+            <input class="en-inp" id="kybEmail" type="email" maxlength="80" placeholder="partner@company.com">
+          </label>
+          <label class="en-fld"><span>파트너 구분</span>
+            <select class="en-inp" id="kybKind">
+              <option value="국내 파트너">국내 파트너 (인바운드)</option>
+              <option value="해외 파트너">해외 파트너 (아웃바운드)</option>
+              <option value="유통·마트">유통·마트</option>
+              <option value="라이브방송">라이브방송</option>
+              <option value="생활관">생활관</option>
+            </select>
+          </label>
+        </div>
+        <label class="en-fld"><span>주력 지역 · 취급 상품 <em>선택</em></span>
+          <input class="en-inp" id="kybRegion" type="text" maxlength="60" placeholder="예: 서울·경기 / 일본·동남아 / K-FOOD">
+        </label>
+        <label class="en-file" for="kybFile">
+          <span><b>📎 사업자등록증 첨부</b><small id="kybFileN">PDF·JPG·PNG · 선택했을 때 파일명이 기록됩니다</small></span>
+          <span class="en-file-pick">파일 선택</span>
+          <input id="kybFile" type="file" accept="image/*,.pdf">
+        </label>
+        <p class="en-err" id="kybErr" role="alert"></p>
+        <div class="en-acts">
+          <button type="button" class="en-btn en-ghost" id="kybBack">← 입장 화면</button>
+          <button type="submit" class="en-btn en-primary" id="kybSubmit">입점 신청 제출 →</button>
+        </div>
+      </form>
+      <p class="en-note">제출하신 정보는 본사 입점 심사 목적으로만 사용됩니다.</p>
+    </section>
+
+    <section class="en-card en-card-form" id="kybDone" hidden>
+      <div class="en-done">
+        <div class="en-okic" aria-hidden="true">✓</div>
+        <h2>입점 신청이 접수되었습니다</h2>
+        <p>본사에서 사업자등록증·관광사업자 등록번호를 확인한 뒤 승인 안내를 드립니다.<br>승인 전까지는 판매를 시작할 수 없습니다.</p>
+        <span class="en-ref" id="kybRef">KYB-000000</span>
+        <div class="en-acts"><button type="button" class="en-btn en-primary" id="kybDoneBtn">입장 화면으로 돌아가기</button></div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -832,15 +1125,40 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
       </div>
       <span class="role-note" id="roleNote">파트너·판매사 화면 — 상품 등록·오더·정산 조회</span>
       <button type="button" class="btn btn-sm btn-ghost admin-only" id="adminOut" style="margin-left:auto">🔒 관리자 종료</button>
+      <button type="button" class="acct-switch" id="acctSwitch" title="입장 화면으로 돌아가 계정 전환 · Switch account" aria-label="계정 전환 · 입장 화면으로 돌아가기">⇄ 계정 전환</button>
     </div>
   </div>
   <div class="lang-sheet" id="langSheet" role="menu" aria-label="Language"></div>
 </header>
 
-<!-- ===== 모듈 전환 ===== -->
+<!-- ===== 데스크톱 좌측 사이드바 내비게이션 (≥1080px) · <1080px은 상단 탭 내비게이션 ===== -->
+<div class="app-shell">
+<aside class="side-nav" id="sideNav" aria-label="B2B 모듈 사이드바 내비게이션">
+  <div class="snav-hd">MEMBERS ALL-IN-ONE<b>멤버스 올인원</b></div>
+  <nav class="snav-list">
+    <button type="button" class="snav-i on" data-stab="dash"><span class="snav-ic" aria-hidden="true">📊</span><span class="snav-tx"><b data-i18n="tab.dash">대시보드</b><small>Dashboard</small></span></button>
+    <button type="button" class="snav-i" data-stab="product"><span class="snav-ic" aria-hidden="true">📦</span><span class="snav-tx"><b data-i18n="tab.product">상품·AI 제작</b><small>Product Builder · AI</small></span></button>
+    <button type="button" class="snav-i" data-stab="orders"><span class="snav-ic" aria-hidden="true">📋</span><span class="snav-tx"><b data-i18n="tab.orders">예약·오더</b><small>Orders · Docs</small></span></button>
+    <button type="button" class="snav-i" data-stab="settle"><span class="snav-ic" aria-hidden="true">💱</span><span class="snav-tx"><b data-i18n="tab.settle">정산·ERP</b><small>Multi-Currency</small></span></button>
+    <button type="button" class="snav-i" data-stab="partners"><span class="snav-ic" aria-hidden="true">🤝</span><span class="snav-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span></button>
+    <button type="button" class="snav-i" data-stab="approvals"><span class="snav-ic" aria-hidden="true">👑</span><span class="snav-tx"><b data-i18n="tab.approvals">승인센터</b><small>Super Admin</small></span><span class="snav-badge" id="snavBadgeAp" hidden>0</span></button>
+    <button type="button" class="snav-i" data-stab="mtalk"><span class="snav-ic" aria-hidden="true">✈️</span><span class="snav-tx"><b data-i18n="tab.mtalk">전세기·Mtalk</b><small>Charter · Chat</small></span><span class="snav-badge" id="snavBadgeMt" hidden>0</span></button>
+  </nav>
+  <div class="snav-foot">
+    <a class="snav-link" href="https://mantomankorea.com" target="_blank" rel="noopener">↗ 맨투맨(B2C) 상품창</a>
+    <button type="button" class="snav-link" id="acctSwitchSide">⇄ 계정 전환</button>
+  </div>
+</aside>
+<div class="app-main">
+
+<!-- ===== 모듈 전환 (모바일·태블릿 상단 탭) ===== -->
 <nav class="tabs" aria-label="B2B 시스템 모듈">
   <div class="tabs-in" role="tablist">
-    <button type="button" role="tab" class="tab on" id="tab-product" aria-controls="panel-product" aria-selected="true" data-tab="product">
+    <button type="button" role="tab" class="tab on" id="tab-dash" aria-controls="panel-dash" aria-selected="true" data-tab="dash">
+      <span class="tab-ic" aria-hidden="true">📊</span>
+      <span class="tab-tx"><b data-i18n="tab.dash">대시보드</b><small>Dashboard</small></span>
+    </button>
+    <button type="button" role="tab" class="tab" id="tab-product" aria-controls="panel-product" aria-selected="false" data-tab="product">
       <span class="tab-ic" aria-hidden="true">📦</span>
       <span class="tab-tx"><b data-i18n="tab.product">상품·AI 제작</b><small>Product Builder · AI</small></span>
     </button>
@@ -870,6 +1188,42 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 </nav>
 
 <main class="wrap">
+
+  <!-- =====================================================================
+       0 · 📊 대시보드 (Executive Dashboard)
+       ===================================================================== -->
+  <section class="panel" id="panel-dash" role="tabpanel" aria-labelledby="tab-dash" data-panel="dash" hidden>
+
+    <div class="phead">
+      <div>
+        <div class="eyebrow">EXECUTIVE DASHBOARD</div>
+        <h1 data-i18n="dash.h1">경영 대시보드</h1>
+        <p data-i18n="dash.lead">Supabase 실데이터로 집계한 매출·운영 현황을 한눈에.</p>
+        <div class="srcnote" id="dashSrc"></div>
+      </div>
+    </div>
+
+    <div class="dkpis" id="dashFin" role="group" aria-label="재무 KPI"></div>
+    <div class="dkpis" id="dashOps" role="group" aria-label="운영 현황"></div>
+
+    <div class="dgrid2">
+      <div class="card dcard">
+        <div class="dcard-h"><span>월별 매출 추이</span><small>최근 6개월 · KRW 환산</small></div>
+        <div class="dchart" id="dashMonth" role="img" aria-label="월별 매출 추이 막대 차트"></div>
+        <div class="dchart-sum" id="dashMonthSum"></div>
+      </div>
+      <div class="card dcard">
+        <div class="dcard-h"><span>채널별 매출</span><small>5개 사업 채널</small></div>
+        <div id="dashChannel"></div>
+        <div class="dcard-note">국내(인바운드) · 해외(아웃바운드) · 유통·마트 · 라이브방송 · 생활관</div>
+      </div>
+    </div>
+
+    <div class="card dcard">
+      <div class="dcard-h"><span>최근 오더</span><small id="dashRecentN"></small></div>
+      <div id="dashRecent"></div>
+    </div>
+  </section>
 
   <!-- =====================================================================
        1 · 📦 상품·AI 제작
@@ -1389,6 +1743,8 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
   <div class="ft-biz">멤버스투어 (이승우 · 사업자등록번호 209-06-64087 · 관광사업자 등록번호 제2019-000075호) · 주식회사 에이맨컴퍼니 (관광사업자 등록번호 제2024-000075호) · Tel 070-7547-5947</div>
   <div class="ft-biz">© 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved. · memberstourkorea.com</div>
 </footer>
+</div><!-- /app-main -->
+</div><!-- /app-shell -->
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1717,6 +2073,10 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     'lock.label': ['화면 잠그기', 'Lock screen', '锁定画面', '鎖定畫面', '画面ロック', 'Заблокировать', 'Bloquear pantalla', 'Khóa màn hình', 'ล็อกหน้าจอ', 'Kunci layar', 'Verrouiller', 'قفل الشاشة', 'स्क्रीन लॉक', 'Κλείδωμα οθόνης', 'נעילת מסך'],
     'ai.title': ['B2B 지니 AI 실무 어시스턴트', 'B2B Genie AI assistant', 'B2B Genie AI 实务助手', 'B2B Genie AI 實務助手', 'B2B Genie AI 実務アシスタント', 'B2B Genie AI — рабочий ассистент', 'Asistente B2B Genie AI', 'Trợ lý B2B Genie AI', 'ผู้ช่วยงาน B2B Genie AI', 'Asisten B2B Genie AI', 'Assistant B2B Genie AI', 'مساعد Genie AI للأعمال', 'B2B जिनी AI सहायक', 'B2B Genie AI βοηθός', 'עוזר Genie AI עסקי'],
     'ai.fab': ['🤖 AI 실무', '🤖 AI help', '🤖 AI 实务', '🤖 AI 實務', '🤖 AI 実務', '🤖 AI помощь', '🤖 IA práctica', '🤖 AI trợ lý', '🤖 AI ช่วยงาน', '🤖 AI praktis', '🤖 IA pratique', '🤖 مساعد AI', '🤖 AI सहायक', '🤖 AI βοηθός', '🤖 AI עזרה']
+    ,
+    'tab.dash': ['대시보드', 'Dashboard', '仪表盘', '儀表板', 'ダッシュボード', 'Панель', 'Panel', 'Bảng điều khiển', 'แดชบอร์ด', 'Dasbor', 'Tableau de bord', 'لوحة التحكم', 'डैशबोर्ड', 'Πίνακας ελέγχου', 'לוח בקרה'],
+    'dash.h1': ['경영 대시보드', 'Executive dashboard', '经营仪表盘', '經營儀表板', '経営ダッシュボード', 'Панель руководителя', 'Panel ejecutivo', 'Bảng điều khiển điều hành', 'แดชบอร์ดผู้บริหาร', 'Dasbor eksekutif', 'Tableau de bord exécutif', 'لوحة القيادة التنفيذية', 'कार्यकारी डैशबोर्ड', 'Πίνακας διοίκησης', 'לוח בקרה ניהולי'],
+    'dash.lead': ['Supabase 실데이터로 집계한 매출·운영 현황을 한눈에.', 'Sales and operations at a glance, computed from live Supabase data.', '一屏掌握基于 Supabase 实时数据汇总的销售额与运营状况。', '一屏掌握基於 Supabase 即時資料彙總的銷售額與營運狀況。', 'Supabase の実データで集計した売上・運営状況を一覧。', 'Продажи и операционная сводка по живым данным Supabase.', 'Ventas y operación de un vistazo, con datos reales de Supabase.', 'Doanh số và vận hành trong một màn hình, từ dữ liệu Supabase thực.', 'ยอดขายและสถานะปฏิบัติการจากข้อมูล Supabase จริงในหน้าเดียว', 'Penjualan dan operasional sekilas, dari data Supabase langsung.', 'Ventes et opérations en un coup d’œil, données Supabase en direct.', 'المبيعات والعمليات في لمحة من بيانات Supabase الحية.', 'लाइव Supabase डेटा से बिक्री व संचालन एक नज़र में।', 'Πωλήσεις και λειτουργία με μια ματιά, από ζωντανά δεδομένα Supabase.', 'מכירות ותפעול במבט אחד, מנתוני Supabase חיים.']
   };
   var langIdx = {};
   LANGS.forEach(function (l, i) { langIdx[l.code] = i; });
@@ -1729,7 +2089,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
   function hasLang(code) { return langIdx[code] != null; }
 
   /* ================================================================ constants */
-  var TABS = ['product', 'orders', 'settle', 'partners', 'approvals', 'mtalk'];
+  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'approvals', 'mtalk'];
   var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '라이브방송' }, { key: 'living', label: '생활관' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
@@ -1781,6 +2141,224 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     erp: { vendors: [], channels: [], customers: [], settlements: [] },
     sources: {}, errors: [], seen: {}
   };
+
+  /* ================================================================ 3-way B2B entry screen (2026-12-17) */
+  var ENTRY_KEY = 'mta_entry_v1';
+  var entryDecided = false, entryHeld = [];
+  state.partner = null;
+
+  function entryRead() { try { var v = JSON.parse(sessionStorage.getItem(ENTRY_KEY) || 'null'); return (v && (v.role === 'admin' || v.role === 'partner')) ? v : null; } catch (e) { return null; } }
+  function entrySave(v) { try { sessionStorage.setItem(ENTRY_KEY, JSON.stringify(v)); } catch (e) {} }
+  function entryClear() { try { sessionStorage.removeItem(ENTRY_KEY); } catch (e) {} }
+  function entryShowing() { var g = $('entryGate'); return !!(g && !g.hidden); }
+
+  function entryPartnerList() {
+    var out = [];
+    (DATA.sellers || []).forEach(function (s) {
+      if (s.status && s.status !== 'active') return;
+      out.push({ id: 'sa:' + (s.code || s.company || ''), name: s.company || s.code || '파트너', sub: '승인 · ' + (s.code || '') + (s.region ? ' · ' + s.region : '') });
+    });
+    return out;
+  }
+  function renderEntryPartners() {
+    var box = $('enPartners'); if (!box) return;
+    var list = entryPartnerList();
+    var html = list.map(function (p) {
+      return '<button type="button" class="en-pbtn" data-en-partner="' + esc(p.id) + '"><span class="en-av" aria-hidden="true">🏢</span><span class="en-ptx"><b>' + esc(p.name) + '</b><small>' + esc(p.sub) + '</small></span><span class="en-arrow" aria-hidden="true">›</span></button>';
+    }).join('');
+    html += '<button type="button" class="en-pbtn en-quick" data-en-partner="quick"><span class="en-av" aria-hidden="true">⚡</span><span class="en-ptx"><b>빠른 파트너 모드</b><small>' + (list.length ? '승인 없이 파트너 화면 바로 둘러보기' : '승인된 파트너 없음 · 파트너 화면 바로 둘러보기') + '</small></span><span class="en-arrow" aria-hidden="true">›</span></button>';
+    box.innerHTML = html;
+  }
+  function entryLock() {
+    entryHeld = [];
+    try {
+      var kids = document.body.children;
+      for (var i = 0; i < kids.length; i++) {
+        var el = kids[i];
+        if (!el || el.id === 'entryGate' || el.id === 'mtGate' || el.id === 'toast' || el.classList.contains('modal') || el.id === 'aiDrawer' || el.id === 'aiBg') continue;
+        if (el.hasAttribute('inert') || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+        entryHeld.push([el, el.getAttribute('aria-hidden')]);
+        el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true');
+      }
+    } catch (e) {}
+  }
+  function entryUnlock() {
+    for (var i = 0; i < entryHeld.length; i++) { var el = entryHeld[i][0], prev = entryHeld[i][1]; el.removeAttribute('inert'); if (prev === null) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', prev); }
+    entryHeld = [];
+  }
+  function entryShowMain() {
+    if ($('entryMain')) $('entryMain').hidden = false;
+    if ($('kybForm')) $('kybForm').hidden = true;
+    if ($('kybDone')) $('kybDone').hidden = true;
+    var e = $('kybErr'); if (e) e.textContent = '';
+  }
+  function entryShowKyb() {
+    if ($('entryMain')) $('entryMain').hidden = true;
+    if ($('kybForm')) $('kybForm').hidden = false;
+    if ($('kybDone')) $('kybDone').hidden = true;
+    var e = $('kybErr'); if (e) e.textContent = '';
+    setTimeout(function () { try { $('kybCompany').focus({ preventScroll: true }); } catch (x) {} }, 60);
+  }
+  function entryOpen() {
+    var g = $('entryGate'); if (!g) return;
+    g.hidden = false;
+    document.documentElement.classList.add('entry-held');
+    document.body.classList.add('entry-open');
+    entryLock();
+    entryShowMain();
+    renderEntryPartners();
+    try { window.scrollTo(0, 0); } catch (e) {}
+    setTimeout(function () { try { var f = $('enAdmin'); if (f) f.focus({ preventScroll: true }); } catch (e) {} }, 80);
+  }
+  function entryClose() {
+    var g = $('entryGate'); if (!g || g.hidden) return;
+    g.hidden = true;
+    document.documentElement.classList.remove('entry-held');
+    document.body.classList.remove('entry-open');
+    entryUnlock();
+  }
+  function entryRoleNote() {
+    if (!state.partner) return t('role.partner');
+    return '🤝 파트너 · ' + state.partner.name + ' — 상품·오더·정산';
+  }
+  function entryApplyPartnerView() {
+    state.view = 'partner';
+    document.body.setAttribute('data-view', 'partner');
+    Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'partner'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if ($('roleNote')) $('roleNote').textContent = entryRoleNote();
+  }
+  function entryEnterPartner(id) {
+    var p = null;
+    if (id && id !== 'quick') { var list = entryPartnerList(); for (var i = 0; i < list.length; i++) if (list[i].id === id) p = list[i]; }
+    state.partner = p ? { id: p.id, name: p.name, quick: false } : { id: '', name: '빠른 파트너 모드', quick: true };
+    entrySave({ role: 'partner', partnerId: p ? p.id : '', partnerName: p ? p.name : '' });
+    clearAdminSession();
+    entryApplyPartnerView();
+    entryClose();
+    setTab('dash');
+    renderAll();
+    toast(p ? ('🤝 ' + p.name + ' — 파트너·판매사로 입장했습니다') : '⚡ 빠른 파트너 모드 — 파트너·판매사로 입장했습니다');
+  }
+  function entryEnterAdmin() {
+    entrySave({ role: 'admin' });
+    state.partner = null;
+    state.view = 'admin'; document.body.setAttribute('data-view', 'admin');
+    Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'admin'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if ($('roleNote')) $('roleNote').textContent = t('role.admin');
+    entryClose();
+    setTab('dash');
+    renderAll();
+  }
+  function entryApply(v) {
+    if (!v) { entryOpen(); return; }
+    if (v.role === 'admin') {
+      if (isAdmin()) {
+        state.view = 'admin'; document.body.setAttribute('data-view', 'admin');
+        Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'admin'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        if ($('roleNote')) $('roleNote').textContent = t('role.admin');
+        entryClose();
+      } else { entryClear(); entryOpen(); }
+      return;
+    }
+    state.partner = v.partnerName ? { id: v.partnerId || '', name: v.partnerName, quick: !v.partnerId } : { id: '', name: '빠른 파트너 모드', quick: true };
+    entryApplyPartnerView();
+    entryClose();
+  }
+  function entryOnGateOpen() {
+    if (entryDecided) return;
+    entryDecided = true;
+    var v = entryRead();
+    if (v) entryApply(v); else entryOpen();
+  }
+  function entryReset() { entryDecided = false; entryClose(); entryClear(); }
+  function entrySwitchAccount() {
+    clearAdminSession();
+    entryClear();
+    state.partner = null;
+    DATA.erp = { vendors: [], channels: [], customers: [], settlements: [] }; DATA.sources.erp = '';
+    buildPartners(); buildLedger();
+    state.view = 'partner'; document.body.setAttribute('data-view', 'partner');
+    Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'partner'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if ($('roleNote')) $('roleNote').textContent = t('role.partner');
+    renderAll();
+    entryDecided = true;
+    entryOpen();
+  }
+  function whenDocReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fn(); }, { once: true }); else fn(); }
+
+  /* ---------- KYB (신규 파트너 입점 신청) ---------- */
+  function kybCode() { var d = new Date(); var r = Math.random().toString(36).slice(2, 6).toUpperCase(); return 'KYB-' + d.getFullYear() + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + '-' + r; }
+  function kybAgentCode() {
+    var used = {}; (DATA.sellers || []).forEach(function (s) { used[s.code] = 1; });
+    var n = 1, code;
+    do { code = 'AGT-GL' + pad(900 + n, 3); n++; } while (used[code] && n < 99);
+    return code;
+  }
+  function submitKyb() {
+    var company = ($('kybCompany').value || '').trim();
+    var bizno = ($('kybBizNo').value || '').trim();
+    var tourno = ($('kybTourNo').value || '').trim();
+    var mgr = ($('kybManager').value || '').trim();
+    var phone = ($('kybPhone').value || '').trim();
+    var email = ($('kybEmail').value || '').trim();
+    var kind = $('kybKind') ? $('kybKind').value : '국내 파트너';
+    var region = ($('kybRegion').value || '').trim();
+    var fileEl = $('kybFile'); var f = fileEl && fileEl.files && fileEl.files[0];
+    var errEl = $('kybErr');
+    function fail(msg) { if (errEl) errEl.textContent = msg; }
+    if (!company) { fail('파트너사명을 입력해 주세요.'); try { $('kybCompany').focus(); } catch (e) {} return; }
+    if (!bizno) { fail('사업자등록번호를 입력해 주세요.'); try { $('kybBizNo').focus(); } catch (e) {} return; }
+    if (!mgr) { fail('담당자 이름을 입력해 주세요.'); try { $('kybManager').focus(); } catch (e) {} return; }
+    if (!phone && !email) { fail('담당자 연락처(전화 또는 이메일)를 입력해 주세요.'); try { $('kybPhone').focus(); } catch (e) {} return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('이메일 형식을 확인해 주세요.'); return; }
+    if (errEl) errEl.textContent = '';
+    var ref = kybCode();
+    var fileTxt = f ? (f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB') : '미첨부 (심사 시 별도 요청)';
+    var lines = [
+      '[신규 파트너 입점 신청 · KYB] ' + ref,
+      '파트너사명 : ' + company,
+      '사업자등록번호 : ' + bizno,
+      '관광사업자 등록번호 : ' + (tourno || '-'),
+      '담당자 : ' + mgr + ' · ' + (phone || '-') + ' · ' + (email || '-'),
+      '파트너 구분 : ' + kind,
+      '주력 지역 : ' + (region || '-'),
+      '사업자등록증 : ' + fileTxt,
+      '증빙 제출 → 본사 심사 → 승인 후 판매 개시'
+    ];
+    var msg = lines.join('\n');
+    var inq = { kind: 'partner_application', name: company, phone: phone, email: email, message: msg, lang: 'ko', status: 'new', site: 'memberstour' };
+    var agentCode = kybAgentCode();
+    var vend = { code: agentCode, company: company, manager: mgr, phone: phone, email: email, region: region || kind, bank: '', site: 'mt', lang: 'ko', status: 'pending', note: '[KYB ' + ref + '] 사업자등록번호 ' + bizno + ' · 관광사업자 ' + (tourno || '-') + ' · ' + kind + ' · 사업자등록증 ' + fileTxt, created_at: new Date().toISOString() };
+    var btn = $('kybSubmit'); if (btn) btn.disabled = true;
+    var vendorOk = false;
+    var pVendor = sbSend('POST', 'seller_agents', vend, { prefer: 'return=minimal' }).then(function () { vendorOk = true; }).catch(function () { return null; });
+    var pInq = sbSend('POST', 'inquiries', inq, { prefer: 'return=minimal' });
+    Promise.all([pInq, pVendor]).then(function () {
+      try {
+        DATA.inquiries.unshift({ id: 'local-' + ref, kind: 'partner_application', name: company, phone: phone, email: email, message: msg, lang: 'ko', status: 'new', site: 'memberstour', created_at: new Date().toISOString() });
+        if (vendorOk) DATA.sellers.unshift({ code: agentCode, company: company, region: region || kind, status: 'pending', created_at: new Date().toISOString() });
+        buildOrders(); buildPartners(); renderAll();
+      } catch (e) {}
+      if ($('kybRef')) $('kybRef').textContent = ref;
+      if ($('kybForm')) $('kybForm').hidden = true;
+      if ($('kybDone')) $('kybDone').hidden = false;
+      try { $('kybFormEl').reset(); } catch (e) {}
+      if ($('kybFileN')) $('kybFileN').textContent = 'PDF·JPG·PNG · 선택했을 때 파일명이 기록됩니다';
+      toast('입점 신청 접수 완료 — ' + ref);
+    }).catch(function (e) { if (errEl) errEl.textContent = '접수에 실패했습니다: ' + (e && e.message ? e.message : e) + ' — 잠시 후 다시 시도해 주세요.'; })
+      .then(function () { if (btn) btn.disabled = false; });
+  }
+  function initEntryUI() {
+    if ($('enAdmin')) $('enAdmin').addEventListener('click', function () { if (isAdmin()) entryEnterAdmin(); else requestAdmin(); });
+    if ($('enPartners')) $('enPartners').addEventListener('click', function (e) { var b = e.target.closest('[data-en-partner]'); if (!b) return; entryEnterPartner(b.getAttribute('data-en-partner')); });
+    if ($('enKyb')) $('enKyb').addEventListener('click', entryShowKyb);
+    if ($('kybBack')) $('kybBack').addEventListener('click', entryShowMain);
+    if ($('kybDoneBtn')) $('kybDoneBtn').addEventListener('click', entryShowMain);
+    if ($('kybFormEl')) $('kybFormEl').addEventListener('submit', function (e) { e.preventDefault(); submitKyb(); });
+    if ($('kybFile')) $('kybFile').addEventListener('change', function () { var f = this.files && this.files[0]; if ($('kybFileN')) $('kybFileN').textContent = f ? ('📎 ' + f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB') : 'PDF·JPG·PNG · 선택했을 때 파일명이 기록됩니다'; });
+    if ($('acctSwitch')) $('acctSwitch').addEventListener('click', entrySwitchAccount);
+    if ($('acctSwitchSide')) $('acctSwitchSide').addEventListener('click', entrySwitchAccount);
+  }
 
   function adminPin() { try { return sessionStorage.getItem(SS_CODE) || ''; } catch (e) { return ''; } }
   function isAdmin() { try { return sessionStorage.getItem(SS_ADMIN) === '1' && !!adminPin(); } catch (e) { return false; } }
@@ -2059,7 +2637,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     return sbGet('seller_agents?select=code,company,region,status,created_at&limit=500')
       .then(function (r) { DATA.sellers = r || []; DATA.sources.sellers = 'ok'; })
       .catch(function (e) { DATA.sellers = []; DATA.sources.sellers = 'err'; DATA.sources.sellersMsg = e.message; })
-      .then(buildPartners);
+      .then(function () { buildPartners(); if (entryShowing()) renderEntryPartners(); });
   }
   function loadErp() {
     if (!isAdmin()) return Promise.resolve(false);
@@ -2111,13 +2689,16 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
         id: 'inq:' + q.id, src: 'inquiry', inqId: q.id,
         name: q.name || '(이름 없음)', biz: 'travel', kind: isSeller ? '판매사 등록' : '파트너 입점 신청',
         region: (msg.match(/주력 지역\s*:\s*(.+)/) || [])[1] ? (msg.match(/주력 지역\s*:\s*(.+)/) || [])[1].trim() : '-',
-        code: (msg.match(/\[판매사 무료 등록\]\s*([A-Z0-9-]+)/) || [])[1] || ('INQ-' + String(q.id || '').slice(0, 6).toUpperCase()),
+        code: (msg.match(/\[판매사 무료 등록\]\s*([A-Z0-9-]+)/) || [])[1] || (msg.match(/\[신규 파트너 입점 신청 · KYB\]\s*([A-Z0-9-]+)/) || [])[1] || ('INQ-' + String(q.id || '').slice(0, 6).toUpperCase()),
         mgr: q.name || '-', at: (q.created_at || '').slice(0, 16).replace('T', ' '),
         ai: aiCheckOf(checks), checks: checks
       });
     });
+    var inqNames = {};
+    (DATA.inquiries || []).forEach(function (q) { if ((q.kind === 'partner_application' || q.kind === 'partner_apply' || q.kind === 'partner' || q.kind === 'seller_register') && q.status === 'new' && q.name) inqNames[String(q.name).trim().toLowerCase()] = 1; });
     (DATA.sellers || []).forEach(function (s) {
       if (s.status === 'active' || !s.status) return;
+      if (inqNames[String(s.company || '').trim().toLowerCase()]) return; /* KYB 접수(inquiries) 카드로 표시 — 중복 방지 */
       var checks = [
         { k: '사업자등록증', v: '접수 — 원문 대조 대기', ok: null },
         { k: '인허가 · 신고증', v: '접수 — 원문 대조 대기', ok: null },
@@ -2137,6 +2718,24 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     var hasPhone = !!String(q.phone || '').trim();
     var hasRegion = /주력 지역\s*:/.test(msg);
     var hasBank = /정산 계좌은행\s*:\s*\S/.test(msg);
+    var isKyb = /\[신규 파트너 입점 신청 · KYB\]/.test(msg) || /사업자등록번호\s*:/.test(msg);
+    if (isKyb) {
+      var bizM = msg.match(/사업자등록번호\s*:\s*([^\n]+)/); var bizVal = bizM ? bizM[1].trim() : '';
+      var tourM = msg.match(/관광사업자 등록번호\s*:\s*([^\n]+)/); var tourVal = tourM ? tourM[1].trim() : '';
+      var fileM = msg.match(/사업자등록증\s*:\s*([^\n]+)/); var fileVal = fileM ? fileM[1].trim() : '';
+      var mgrM = msg.match(/담당자\s*:\s*([^\n]+)/); var mgrVal = mgrM ? mgrM[1].trim() : '';
+      var hasBiz = !!bizVal && bizVal !== '-';
+      var hasTour = !!tourVal && tourVal !== '-';
+      var hasFile = !!fileVal && fileVal.indexOf('미첨부') !== 0;
+      var hasContact = hasPhone || !!String(q.email || '').trim();
+      return [
+        { k: '사업자등록증', v: hasFile ? '첨부됨 — 원문 대조 대기' : '미첨부 — 보완 요청 필요', ok: hasFile ? null : false },
+        { k: '사업자등록번호', v: hasBiz ? (bizVal + ' — 국세청 진위확인 대기') : '미입력 — 보완 요청 필요', ok: hasBiz ? null : false },
+        { k: '관광사업자등록증 (인허가)', v: hasTour ? (tourVal + ' — 원문 대조 대기') : '미입력 — 보완 요청 필요', ok: hasTour ? null : false },
+        { k: '정산계좌 (법인/대표자 명의)', v: hasBank ? '계좌은행 입력됨 — 명의 대조 대기' : '미입력 — 승인 시 등록', ok: hasBank ? null : false },
+        { k: '담당자 실명·연락처', v: (mgrVal && hasContact) ? '입력됨 — ' + mgrVal.slice(0, 30) : '연락처 없음', ok: (!!mgrVal && hasContact) }
+      ];
+    }
     return [
       { k: '사업자등록증', v: '서류 미첨부 — 보완 요청 필요', ok: false },
       { k: '관광사업자등록증 (인허가)', v: '서류 미첨부 — 보완 요청 필요', ok: false },
@@ -2340,6 +2939,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
       note.textContent = s === 'ok' ? ('Supabase products · ' + DATA.products.length + '개 상품 실연동') : (s === 'err' ? ('상품 불러오기 실패 — ' + (DATA.sources.productsMsg || '') ) : '');
       note.className = 'srcnote' + (s === 'err' ? ' bad' : '');
     }
+    renderDash();
   }
 
   function resetForm() {
@@ -2721,6 +3321,92 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     } catch (e) { toast('문서 생성 실패: ' + e.message); }
   }
 
+  /* ================================================================ module 0 · executive dashboard */
+  var DASH_CH = [
+    { key: 'in', label: '국내(인바운드)' },
+    { key: 'out', label: '해외(아웃바운드)' },
+    { key: 'dist', label: '유통·마트' },
+    { key: 'live', label: '라이브방송' },
+    { key: 'living', label: '생활관' }
+  ];
+  function dashKRW(o) { return Math.round((Number(o.amount) || 0) * (Number(o.fx) || 1)); }
+  function shortWon(n) {
+    n = Math.round(Number(n) || 0);
+    if (!n) return '₩0';
+    if (n >= 100000000) return '₩' + (n / 100000000).toFixed(1) + '억';
+    if (n >= 10000) return '₩' + Math.round(n / 10000).toLocaleString('ko-KR') + '만';
+    return '₩' + n.toLocaleString('ko-KR');
+  }
+  function dkpi(label, value, tone, sub) {
+    return '<div class="dkpi"><span class="dkpi-l">' + esc(label) + '</span><b class="dkpi-v ' + (tone || '') + '">' + value + '</b><small class="dkpi-s">' + esc(sub || '') + '</small></div>';
+  }
+  function ymNow(shift) { var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + (shift || 0)); return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2); }
+  function renderDash() {
+    var fin = $('dashFin'), ops = $('dashOps'); if (!fin || !ops) return;
+    var O = DATA.orders || [], B = DATA.products || [];
+    var live = O.filter(function (o) { return o.status !== '취소'; });
+    var total = live.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var month = ymNow(0);
+    var mList = live.filter(function (o) { return String(o.date || o.created || '').indexOf(month) === 0; });
+    var monthRev = mList.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var plan = live.filter(function (o) { return o.settle === '정산예정'; });
+    var done = live.filter(function (o) { return o.settle === '지급완료'; });
+    var planSum = plan.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var doneSum = done.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var pendP = (DATA.apps || []).length;
+    var pendPr = B.filter(function (p) { return p.status === '승인대기'; }).length;
+    var livePr = B.filter(function (p) { return p.status === '정상'; }).length;
+    var openO = O.filter(function (o) { return ['확정', '진행중', '모객중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
+
+    fin.innerHTML =
+      dkpi('총 매출 (KRW 환산)', krw(total), 'teal', '오더 ' + O.length + '건 · 실데이터') +
+      dkpi('이번 달 매출', krw(monthRev), 'navy', month.replace('-', '.') + ' · ' + mList.length + '건') +
+      dkpi('정산 예정', krw(planSum), 'violet', plan.length + '건') +
+      dkpi('지급 완료', krw(doneSum), 'coral', done.length + '건');
+    ops.innerHTML =
+      dkpi('승인대기 파트너', String(pendP), pendP ? 'amber' : 'green', '입점 심사 대기') +
+      dkpi('승인대기 상품', String(pendPr), pendPr ? 'amber' : 'green', '게시 승인 대기') +
+      dkpi('판매중 상품', String(livePr), 'teal', '맨투맨(B2C) 게시중') +
+      dkpi('진행 중 오더', String(openO), openO ? 'amber' : 'green', '확정·진행·방송·배송');
+
+    var months = []; for (var i = 5; i >= 0; i--) months.push(ymNow(-i));
+    var byM = months.map(function (m) {
+      var l = live.filter(function (o) { return String(o.date || o.created || '').indexOf(m) === 0; });
+      return { m: m, v: l.reduce(function (a, o) { return a + dashKRW(o); }, 0), n: l.length };
+    });
+    var maxM = Math.max.apply(null, byM.map(function (x) { return x.v; }).concat([1]));
+    var mb = $('dashMonth');
+    if (mb) mb.innerHTML = byM.map(function (x) {
+      var h = Math.max(3, Math.round(x.v / maxM * 118));
+      return '<div class="dbar-c' + (x.v ? '' : ' is-zero') + '" title="' + x.m + ' · ' + krw(x.v) + '"><span class="dbar-v">' + shortWon(x.v) + '</span><i class="dbar" style="height:' + h + 'px"></i><span class="dbar-m">' + x.m.slice(2).replace('-', '.') + '</span></div>';
+    }).join('');
+    var ms = $('dashMonthSum');
+    if (ms) ms.innerHTML = byM.map(function (x) { return '<span>' + x.m.slice(2).replace('-', '.') + ' <b>' + krw(x.v) + '</b></span>'; }).join('');
+
+    var chans = DASH_CH.map(function (c) {
+      var l = live.filter(function (o) { return matchScope(c.key, o.biz, o.g); });
+      return { key: c.key, label: c.label, v: l.reduce(function (a, o) { return a + dashKRW(o); }, 0), n: l.length };
+    });
+    var maxC = Math.max.apply(null, chans.map(function (x) { return x.v; }).concat([1]));
+    var cb = $('dashChannel');
+    if (cb) cb.innerHTML = chans.map(function (x) {
+      var w = x.v ? Math.max(3, Math.round(x.v / maxC * 100)) : 0;
+      return '<div class="dch-row"><span class="dch-l">' + esc(x.label) + '</span><span class="dch-w"><i class="dch-bar" style="width:' + w + '%"></i></span><span class="dch-v">' + krw(x.v) + '<small>' + x.n + '건</small></span></div>';
+    }).join('');
+
+    var recent = O.slice(0, 5);
+    var rc = $('dashRecent');
+    if (rc) rc.innerHTML = recent.length ? recent.map(function (o) {
+      var ch = DASH_CH.filter(function (c) { return matchScope(c.key, o.biz, o.g); })[0];
+      var ic = o.biz === 'live' ? '📺' : o.biz === 'dist' ? '🛒' : o.biz === 'living' ? '🏠' : (o.g === 'korea' ? '🇰🇷' : '✈️');
+      return '<button type="button" class="drow" data-dash-go="orders"><span class="drow-ic" aria-hidden="true">' + ic + '</span><span class="drow-mid"><b>' + esc(o.title) + '</b><small>' + esc(o.no || '') + ' · ' + esc(o.party || '-') + ' · ' + esc(o.date || '-') + ' · ' + esc(ch ? ch.label : bizLabel(o.biz)) + '</small></span><span class="drow-e"><b>' + krw(dashKRW(o)) + '</b>' + badge(o.status) + '</span></button>';
+    }).join('') : '<div class="empty">아직 접수된 오더가 없습니다. 예약·문의가 들어오면 여기에 표시됩니다.</div>';
+    if ($('dashRecentN')) $('dashRecentN').textContent = O.length ? ('최근 ' + recent.length + '건 / 전체 ' + O.length + '건') : '';
+
+    var ds = $('dashSrc');
+    if (ds) ds.textContent = DATA.loaded ? ('Supabase 실연동 · 상품 ' + B.length + ' · 오더 ' + O.length + ' (bookings ' + DATA.bookings.length + ' · inquiries ' + DATA.inquiries.length + ' · live ' + DATA.live.length + ')' + (isAdmin() ? ' · ERP ' + DATA.erp.settlements.length : '')) : '불러오는 중…';
+  }
+
   /* ================================================================ module 2 · orders */
   var orderBiz = 'in';
   function renderOrders() {
@@ -3038,6 +3724,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     var pendProds = DATA.products.filter(function (p) { return p.status === '승인대기'; }).length;
     var total = DATA.apps.length + pendProds;
     var tb = $('tabBadge'); if (tb) { tb.textContent = String(total); tb.hidden = (total === 0); }
+    var sb = $('snavBadgeAp'); if (sb) { sb.textContent = String(total); sb.hidden = (total === 0); }
     if ($('appBadge')) $('appBadge').textContent = String(DATA.apps.length);
     if ($('prodBadge')) $('prodBadge').textContent = String(pendProds);
   }
@@ -3113,6 +3800,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     if ($('appsList')) $('appsList').innerHTML = DATA.apps.length ? DATA.apps.map(appCard).join('') : '<div class="card"><div class="empty">심사 대기 중인 가입·입점 신청이 없습니다. 판매사 등록(seller_agents · inquiries)이 들어오면 여기에 자동으로 표시됩니다.</div></div>';
     if ($('prodsCount')) $('prodsCount').textContent = '상품 게시 승인 대기 ' + pendProds.length + '건';
     if ($('prodsList')) $('prodsList').innerHTML = pendProds.length ? pendProds.map(appProductCard).join('') : '<div class="card"><div class="empty">게시 승인 대기 중인 상품이 없습니다. 상품·AI 제작에서 상품을 등록하면 여기에 올라옵니다.</div></div>';
+    renderDash();
   }
   function setApTab(k) {
     apTab = (k === 'prods') ? 'prods' : 'apps';
@@ -3210,6 +3898,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     var un = DATA.threads.reduce(function (a, b) { return a + (b.unread || 0); }, 0);
     var tb = $('mtBadge'); if (tb) { tb.textContent = String(un); tb.hidden = (un === 0); }
     var m2 = $('mtBadge2'); if (m2) { m2.textContent = String(un); m2.hidden = (un === 0); }
+    var sb2 = $('snavBadgeMt'); if (sb2) { sb2.textContent = String(un); sb2.hidden = (un === 0); }
   }
   function renderThreads() {
     var box = $('mtThreads'); if (!box) return;
@@ -3350,7 +4039,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 
   /* ================================================================ tabs / views / admin gate */
   function setTab(tab, updateHash) {
-    if (TABS.indexOf(tab) < 0) tab = 'product';
+    if (TABS.indexOf(tab) < 0) tab = 'dash';
     state.tab = tab;
     TABS.forEach(function (k) {
       var b = $('tab-' + k), p = $('panel-' + k);
@@ -3358,6 +4047,11 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
       var on = (k === tab);
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
       p.hidden = !on;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (x) {
+      var on = (x.getAttribute('data-stab') === tab);
+      x.classList.toggle('on', on);
+      if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current');
     });
     if (updateHash !== false) { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }
     document.body.setAttribute('data-tab', tab);
@@ -3371,7 +4065,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
       var on = (b.getAttribute('data-view') === state.view);
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if ($('roleNote')) $('roleNote').textContent = state.view === 'admin' ? t('role.admin') : t('role.partner');
+    if ($('roleNote')) $('roleNote').textContent = state.view === 'admin' ? t('role.admin') : entryRoleNote();
     renderProducts(); renderApprovals(); renderPartners(); renderSettle();
     if (!silent) toast(state.view === 'admin' ? '👑 최고 관리자 뷰로 전환했어요 — 승인센터·ERP가 열립니다' : '파트너·판매사 뷰로 전환했어요');
   }
@@ -3397,13 +4091,14 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     if ($('roleNote')) $('roleNote').textContent = t('role.admin');
     loadErp().then(function () { renderAll(); });
     renderAll();
+    if (entryShowing()) entryEnterAdmin();
     toast('👑 최고 관리자 인증 완료 — 승인센터·ERP 원장이 열립니다');
   }
   function exitAdmin() {
     clearAdminSession();
     state.view = 'partner'; document.body.setAttribute('data-view', 'partner');
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'partner'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    if ($('roleNote')) $('roleNote').textContent = t('role.partner');
+    if ($('roleNote')) $('roleNote').textContent = entryRoleNote();
     DATA.erp = { vendors: [], channels: [], customers: [], settlements: [] }; DATA.sources.erp = '';
     buildPartners(); buildLedger(); renderAll();
     toast('관리자 세션을 종료했어요 — 파트너·판매사 뷰로 돌아왔습니다');
@@ -3430,7 +4125,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     if ($('aiFab')) $('aiFab').innerHTML = '<span class="dot" aria-hidden="true"></span>' + t('ai.fab');
     if ($('aiTitle')) $('aiTitle').textContent = t('ai.title');
     if ($('lockTxt')) $('lockTxt').textContent = t('lock.label');
-    if ($('roleNote')) $('roleNote').textContent = state.view === 'admin' ? t('role.admin') : t('role.partner');
+    if ($('roleNote')) $('roleNote').textContent = state.view === 'admin' ? t('role.admin') : entryRoleNote();
     buildGroups(); buildLangSheet();
     renderAll();
   }
@@ -3666,7 +4361,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
   }
 
   function renderAll() {
-    renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs());
+    renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash();
   }
   function updateSyncBadge() {
     var b = $('syncBadge'); if (!b) return;
@@ -3708,7 +4403,9 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     });
     document.addEventListener('input', function (e) { if (e.target && e.target.id === 'nsName') e.target.classList.remove('err'); });
 
-    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI();
+    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI();
+    Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-stab')); }); });
+    if ($('dashRecent')) $('dashRecent').addEventListener('click', function (e) { if (e.target.closest('[data-dash-go]')) setTab('orders'); });
 
     /* restore admin session (same tab only) */
     if (isAdmin()) {
@@ -3717,7 +4414,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
     } else setView('partner', true);
     applyLang();
     var h0 = location.hash.replace(/^#/, '');
-    setTab(TABS.indexOf(h0) >= 0 ? h0 : 'product', false);
+    setTab(TABS.indexOf(h0) >= 0 ? h0 : 'dash', false);
 
     /* service worker (same as the previous site) */
     if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
@@ -3731,11 +4428,21 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
       DATA.loaded = true;
       if (isAdmin()) return loadErp();
     }).then(function () {
+      buildPartners(); buildLedger(); buildApps();
       renderAll(); updateSyncBadge();
+      if (entryShowing()) renderEntryPartners();
     }).catch(function (e) { DATA.loaded = true; renderAll(); updateSyncBadge(); try { console.warn('[portal] load:', e && e.message); } catch (x) {} });
     /* admin pin → reload erp on start */
     if (isAdmin()) loadErp().then(function () { renderAll(); });
   }
+
+  /* 3-way entry screen handle (MTA2027 gate script calls onGateOpen after unlock) */
+  window.MTA_ENTRY = {
+    onGateOpen: function () { whenDocReady(entryOnGateOpen); },
+    open: entryOpen,
+    close: entryClose,
+    reset: entryReset
+  };
 
   /* small public handle for later wiring / manual refresh */
   window.MTA_PORTAL = {
@@ -3844,7 +4551,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
       if (h === GATE_HASH) return true;
       return sha256(raw.toUpperCase()).then(function (h2) { return h2 === GATE_HASH; });
     }).then(function (ok) {
-      if (ok) { writeToken(); unlock(); if (btn) btn.blur(); }
+      if (ok) { writeToken(); unlock(); if (window.MTA_ENTRY) window.MTA_ENTRY.onGateOpen(); if (btn) btn.blur(); }
       else {
         setErr('입장 코드가 올바르지 않습니다. 다시 확인해 주세요.<span class="en">Incorrect access code. Please check and try again.</span>');
         shake();
@@ -3871,6 +4578,8 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
      저장된 통과 토큰을 지우고 즉시 잠급니다. */
   function relockNow() {
     clearToken();
+    try { sessionStorage.removeItem('mta_entry_v1'); } catch (e) {}
+    if (window.MTA_ENTRY && window.MTA_ENTRY.reset) window.MTA_ENTRY.reset();
     if (input) input.value = '';
     setErr('');
     var drawer = document.getElementById('mtMenuDrawer');
@@ -3894,7 +4603,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
   setTimeout(bindLockBtn, 3000);
 
   /* 이 자리(본문 끝)에서 잠금 상태를 확정합니다 — 헤드의 조기 판정과 같은 결과입니다. */
-  if (readToken()) root.classList.remove('mt-gate-held');
+  if (readToken()) { root.classList.remove('mt-gate-held'); if (window.MTA_ENTRY) window.MTA_ENTRY.onGateOpen(); }
   else lock(true);
 })();
 </script>
