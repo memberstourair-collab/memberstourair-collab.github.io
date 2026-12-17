@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v39';  /* 2026-12-17 v39 — MEMBERS ALL-IN-ONE 멤버스 올인원 B2B 시스템 포털 (Supabase 실연동) */
+var CACHE = 'mta-pwa-v40';  /* 2026-12-17 v40 — 상품 올리기·삭제 상단 빠른 실행 + 모바일 상시 제출 바 + 국내/해외 엄격 분리 필터 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './mta-taxonomy.js', './copy-guard.css'];
 
