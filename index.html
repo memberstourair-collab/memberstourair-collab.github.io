@@ -755,7 +755,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
   .qbtn-manage .qcnt{margin-left:auto}
 }
 
-/* 필터 칩 개수 뱃지 — 국내/해외/유통·마트/라이브방송/생활관 (2026-12-17) */
+/* 필터 칩 개수 뱃지 — 국내/해외/유통·마트/엠라이브/생활관 (2026-12-17 · 2026-12-18 엠라이브) */
 .bizchips button .cchip{display:inline-block;margin-left:2px;font-size:10px;font-weight:800;opacity:.68;letter-spacing:0}
 .bizchips button.on .cchip{opacity:.92}
 @media(min-width:900px){.pb-card,#prodListCard{scroll-margin-top:164px}}
@@ -1065,7 +1065,7 @@ select.en-inp option{color:#16202C;background:#fff}
               <option value="국내 파트너">국내 파트너 (인바운드)</option>
               <option value="해외 파트너">해외 파트너 (아웃바운드)</option>
               <option value="유통·마트">유통·마트</option>
-              <option value="라이브방송">라이브방송</option>
+              <option value="라이브방송">엠라이브 (M-Live)</option>
               <option value="생활관">생활관</option>
             </select>
           </label>
@@ -1215,7 +1215,7 @@ select.en-inp option{color:#16202C;background:#fff}
       <div class="card dcard">
         <div class="dcard-h"><span>채널별 매출</span><small>5개 사업 채널</small></div>
         <div id="dashChannel"></div>
-        <div class="dcard-note">국내(인바운드) · 해외(아웃바운드) · 유통·마트 · 라이브방송 · 생활관</div>
+        <div class="dcard-note">국내(인바운드) · 해외(아웃바운드) · 유통·마트 · 엠라이브 (M-Live) · 생활관</div>
       </div>
     </div>
 
@@ -1271,7 +1271,7 @@ select.en-inp option{color:#16202C;background:#fff}
             <select id="fBiz" class="inp" aria-label="사업부">
               <option value="travel">여행 (인바운드 · 국내 · 해외)</option>
               <option value="dist">유통·마트 (MK MART · K-FOOD)</option>
-              <option value="live">라이브방송 (라이브 커머스)</option>
+              <option value="live">엠라이브 (M-Live) — 라이브쇼핑 · 라이브커머스</option>
               <option value="living">생활관 (외국인 생활관 · 부가서비스)</option>
             </select>
           </label>
@@ -1451,11 +1451,11 @@ select.en-inp option{color:#16202C;background:#fff}
           <button type="button" class="btn btn-sm btn-out admin-only" id="pbGoApprovals">👑 상품 승인센터에서 심사 →</button>
         </div>
       </div>
-      <div class="bizchips" id="pbizChips" role="group" aria-label="등록 상품 구분 필터 — 국내·해외·유통·마트·라이브방송·생활관">
+      <div class="bizchips" id="pbizChips" role="group" aria-label="등록 상품 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
         <button type="button" class="on" data-pbiz="in" aria-pressed="true">국내 <span class="cchip" id="pc-in">0</span></button>
         <button type="button" data-pbiz="out" aria-pressed="false">해외 <span class="cchip" id="pc-out">0</span></button>
         <button type="button" data-pbiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="pc-dist">0</span></button>
-        <button type="button" data-pbiz="live" aria-pressed="false">라이브방송 <span class="cchip" id="pc-live">0</span></button>
+        <button type="button" data-pbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="pc-live">0</span></button>
         <button type="button" data-pbiz="living" aria-pressed="false">생활관 <span class="cchip" id="pc-living">0</span></button>
       </div>
       <div class="ftools">
@@ -1497,11 +1497,11 @@ select.en-inp option{color:#16202C;background:#fff}
       <div class="kpi"><span data-i18n="orders.amount">총 판매액 (KRW 환산)</span><b id="oAmt">₩0</b><small>실시간 오더 기준</small></div>
     </div>
 
-    <div class="bizchips" id="obizChips" role="group" aria-label="오더 구분 필터 — 국내·해외·유통·마트·라이브방송·생활관">
+    <div class="bizchips" id="obizChips" role="group" aria-label="오더 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
       <button type="button" class="on" data-obiz="in" aria-pressed="true">국내 <span class="cchip" id="oc-in">0</span></button>
       <button type="button" data-obiz="out" aria-pressed="false">해외 <span class="cchip" id="oc-out">0</span></button>
       <button type="button" data-obiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="oc-dist">0</span></button>
-      <button type="button" data-obiz="live" aria-pressed="false">라이브방송 <span class="cchip" id="oc-live">0</span></button>
+      <button type="button" data-obiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="oc-live">0</span></button>
       <button type="button" data-obiz="living" aria-pressed="false">생활관 <span class="cchip" id="oc-living">0</span></button>
     </div>
     <div class="ftools">
@@ -1555,11 +1555,11 @@ select.en-inp option{color:#16202C;background:#fff}
 
     <div class="curstrip" id="curStrip"></div>
 
-    <div class="bizchips" id="sbizChips" role="group" aria-label="정산 구분 필터 — 국내·해외·유통·마트·라이브방송·생활관">
+    <div class="bizchips" id="sbizChips" role="group" aria-label="정산 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
       <button type="button" class="on" data-sbiz="in" aria-pressed="true">국내 <span class="cchip" id="sc-in">0</span></button>
       <button type="button" data-sbiz="out" aria-pressed="false">해외 <span class="cchip" id="sc-out">0</span></button>
       <button type="button" data-sbiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="sc-dist">0</span></button>
-      <button type="button" data-sbiz="live" aria-pressed="false">라이브방송 <span class="cchip" id="sc-live">0</span></button>
+      <button type="button" data-sbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="sc-live">0</span></button>
       <button type="button" data-sbiz="living" aria-pressed="false">생활관 <span class="cchip" id="sc-living">0</span></button>
     </div>
 
@@ -1615,11 +1615,11 @@ select.en-inp option{color:#16202C;background:#fff}
       <div class="kpi alert"><span data-i18n="partners.hold">보류</span><b id="pkHold">0곳</b><small id="pkHoldSub">—</small></div>
     </div>
 
-    <div class="bizchips" id="vbizChips" role="group" aria-label="거래처 구분 필터 — 국내·해외·유통·마트·라이브방송·생활관">
+    <div class="bizchips" id="vbizChips" role="group" aria-label="거래처 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
       <button type="button" class="on" data-vbiz="in" aria-pressed="true">국내 <span class="cchip" id="vc-in">0</span></button>
       <button type="button" data-vbiz="out" aria-pressed="false">해외 <span class="cchip" id="vc-out">0</span></button>
       <button type="button" data-vbiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="vc-dist">0</span></button>
-      <button type="button" data-vbiz="live" aria-pressed="false">라이브방송 <span class="cchip" id="vc-live">0</span></button>
+      <button type="button" data-vbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="vc-live">0</span></button>
       <button type="button" data-vbiz="living" aria-pressed="false">생활관 <span class="cchip" id="vc-living">0</span></button>
     </div>
     <div class="ftools">
@@ -1741,6 +1741,7 @@ select.en-inp option{color:#16202C;background:#fff}
     <a href="https://mantomankorea.com" target="_blank" rel="noopener">맨투맨(B2C) ↗</a>
   </div>
   <div class="ft-biz">멤버스투어 (이승우 · 사업자등록번호 209-06-64087 · 관광사업자 등록번호 제2019-000075호) · 주식회사 에이맨컴퍼니 (관광사업자 등록번호 제2024-000075호) · Tel 070-7547-5947</div>
+  <div class="ft-biz">콘텐츠 채널 — 엠튜브 (M-Tube) 유튜브 · 엠라이브 (M-Live) 라이브쇼핑</div>
   <div class="ft-biz">© 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved. · memberstourkorea.com</div>
 </footer>
 </div><!-- /app-main -->
@@ -1818,7 +1819,7 @@ select.en-inp option{color:#16202C;background:#fff}
           <select id="nsBiz" class="inp" aria-label="사업부">
             <option value="travel">여행</option>
             <option value="dist">유통·마트</option>
-            <option value="live">라이브방송</option>
+            <option value="live">엠라이브 (M-Live)</option>
             <option value="living">생활관</option>
           </select>
         </label>
@@ -1887,7 +1888,7 @@ select.en-inp option{color:#16202C;background:#fff}
 </div>
 
 
-<script src="mta-taxonomy.js?v=20261218a"></script>
+<script src="mta-taxonomy.js?v=20261218b"></script>
 <script>
 /* ===================== 관리자 인증 (MTA_AUTH) =====================
    관리자 코드 원문은 어느 파일에도 두지 않습니다. 입력값을 대문자·하이픈 제거로
@@ -2090,7 +2091,7 @@ select.en-inp option{color:#16202C;background:#fff}
 
   /* ================================================================ constants */
   var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'approvals', 'mtalk'];
-  var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '라이브방송' }, { key: 'living', label: '생활관' }];
+  var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '생활관' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
 
@@ -3326,7 +3327,7 @@ select.en-inp option{color:#16202C;background:#fff}
     { key: 'in', label: '국내(인바운드)' },
     { key: 'out', label: '해외(아웃바운드)' },
     { key: 'dist', label: '유통·마트' },
-    { key: 'live', label: '라이브방송' },
+    { key: 'live', label: '엠라이브 (M-Live)' },
     { key: 'living', label: '생활관' }
   ];
   function dashKRW(o) { return Math.round((Number(o.amount) || 0) * (Number(o.fx) || 1)); }
@@ -4005,7 +4006,7 @@ select.en-inp option{color:#16202C;background:#fff}
         var m = rev - cost - cm; var rate = rev ? Math.round(m / rev * 1000) / 10 : 0;
         return '· ' + bizLabel(b) + ': ' + l.length + '건 · 판매 ' + krw(rev) + ' − 원가 ' + krw(cost) + ' − 커미션 ' + krw(cm) + ' = 마진 ' + krw(m) + ' (' + rate + '%)';
       });
-      return '유통·마트 / 라이브방송 마진 계산 (현재 불러온 오더 기준)\n' + out.join('\n') + '\n\n유통·라이브 주문이 아직 없으면 금액은 0으로 나옵니다.';
+      return '유통·마트 / 엠라이브 마진 계산 (현재 불러온 오더 기준)\n' + out.join('\n') + '\n\n유통·엠라이브 주문이 아직 없으면 금액은 0으로 나옵니다.';
     }
     if (/상품|검토|게시/.test(txt)) {
       var pend = B.filter(function (p) { return p.status === '승인대기'; });

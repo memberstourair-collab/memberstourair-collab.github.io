@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v42';  /* 2026-12-18 v42 — 서남·화남 일주 세부지역(mta-taxonomy 20261218a) · 이전 v41 — 3-way B2B 입장(최고관리자·파트너·KYB) + 경영 대시보드 + 데스크톱 사이드바 */
+var CACHE = 'mta-pwa-v43';  /* 2026-12-18 v43 — 엠라이브(M-Live)·엠튜브(M-Tube) 이름 반영 · 해남항공 하이커우 4종 세부지역(haikou) · 이전 v42 — 서남·화남 일주 세부지역 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './mta-taxonomy.js', './copy-guard.css'];
 
