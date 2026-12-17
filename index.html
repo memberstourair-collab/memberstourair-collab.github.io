@@ -1818,7 +1818,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
   function buildGroups() {
     var out = [];
     if (TAX) {
-      var ksubs = [{ key: 'all', label: '전체 시장' }];
+      var ksubs = [{ key: 'all', label: '모든 시장' }];
       TAX.marketsList.forEach(function (m) { ksubs.push({ key: m.key, label: TAX.marketLabel(m.key, state.lang) }); });
       out.push({ key: 'korea', label: TAX.label('g.korea', state.lang) || (state.lang === 'ko' ? '국내(인바운드)' : 'Korea'), subs: ksubs });
       TAX.out.forEach(function (g) {
@@ -1827,7 +1827,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
       });
     } else {
       out = [
-        { key: 'korea', label: '국내(인바운드)', subs: [['all', '전체 시장'], ['zh', '중화권'], ['sea', '동남아권'], ['jp', '일본'], ['eu', '미주·유럽'], ['ru', '러시아·CIS'], ['latam', '중남미·중동']].map(function (s) { return { key: s[0], label: s[1] }; }) },
+        { key: 'korea', label: '국내(인바운드)', subs: [['all', '모든 시장'], ['zh', '중화권'], ['sea', '동남아권'], ['jp', '일본'], ['eu', '미주·유럽'], ['ru', '러시아·CIS'], ['latam', '중남미·중동']].map(function (s) { return { key: s[0], label: s[1] }; }) },
         { key: 'japan', label: '일본', subs: [['tokyo', '도쿄/관동'], ['kansai', '오사카/간사이'], ['kyushu', '큐슈(후쿠오카·대마도)'], ['hokkaido', '북해도'], ['okinawa', '오키나와'], ['other', '기타 일본']].map(function (s) { return { key: s[0], label: s[1] }; }) },
         { key: 'china', label: '중국', subs: [['zhangjiajie', '장가계'], ['huangshan', '황산'], ['shanghai', '상해'], ['beijing', '북경'], ['yangzhou', '양저우'], ['guangzhou', '광저우'], ['guizhou', '구이저우'], ['haikou', '해구(하이난)'], ['wuyishan', '무이산'], ['jiangxi', '장시성'], ['hongkong', '홍콩·마카오'], ['other', '기타 중국']].map(function (s) { return { key: s[0], label: s[1] }; }) },
         { key: 'sea', label: '동남아', subs: [['danang', '다낭'], ['hanoi_sapa', '하노이/사파'], ['nhatrang_phuquoc', '나트랑/푸꾸옥'], ['thailand', '방콕/태국'], ['bali_sg', '발리/싱가포르'], ['malaysia', '말레이시아'], ['philippines', '필리핀'], ['other', '기타 동남아']].map(function (s) { return { key: s[0], label: s[1] }; }) },
