@@ -99,6 +99,11 @@ body[data-view="admin"] .partner-only{display:none !important}
 .btn-auto{height:38px}
 @media(max-width:640px){
   .hd .btn-out{font-size:11px;height:32px;padding:0 8px;border-radius:9px}
+  /* 브랜드명(멤버스 올인원 · B2B 시스템 포털)이 잘리지 않도록 헤더를 2줄로 */
+  .hd-in{flex-wrap:wrap;height:auto;padding:8px 12px;row-gap:6px}
+  .brand{flex:1 1 100%;min-width:0}
+  .brand-tx strong{overflow:visible;text-overflow:clip}
+  .hd-act{flex:1 1 100%;justify-content:flex-end}
 }
 
 /* ---------- module tabs ---------- */
