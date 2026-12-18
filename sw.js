@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v51';  /* 2026-12-18 v51 — 🌏 지역별 문의 알림·담당 배정 (거래처·판매사 배정표 · 오더 지역 필터 · [지역]→담당 배지 · 알림 문구 복사/메일/전화) · 이전 v50 — 크루즈 대권역(cruise) 분류·상품코드(MTA-CR-) 지원 · 이전 v49 — 세부지역 중국 '계림' 추가·복수 세부지역(광저우·계림) 동시 노출(mta-taxonomy v20261220a) · 이전 v48 — AI 자동 세팅: 어떤 파일(PDF·엑셀·워드·텍스트)을 올려도 「N일차 제목 — 시간 일정 · 식사 · 숙소」 표준 4탭 형식으로 저장(칸 쪼개짐·표 기호·숫자 조각 정리, 포함/불포함 대괄호 유지) · 이전 v47 — AI 자동 세팅 PDF·Excel(.xlsx/.xls)·Word(.docx) 본문 자동 읽기(vendor/pdf.js·SheetJS·mammoth) + 일정표 파서 보강 · 이전 v46 — 입장·관리자·파트너 코드 mta0330 전면 교체 */
+var CACHE = 'mta-pwa-v52';  /* 2026-12-18 v52 — 단체·맞춤 문의 [지역] 태그를 오더 제목·요약·Mtalk 알림 목록에 표시 · 이전 v51 — 🌏 지역별 문의 알림·담당 배정 (거래처·판매사 배정표 · 오더 지역 필터 · [지역]→담당 배지 · 알림 문구 복사/메일/전화) · 이전 v50 — 크루즈 대권역(cruise) 분류·상품코드(MTA-CR-) 지원 · 이전 v49 — 세부지역 중국 '계림' 추가·복수 세부지역(광저우·계림) 동시 노출(mta-taxonomy v20261220a) · 이전 v48 — AI 자동 세팅: 어떤 파일(PDF·엑셀·워드·텍스트)을 올려도 「N일차 제목 — 시간 일정 · 식사 · 숙소」 표준 4탭 형식으로 저장(칸 쪼개짐·표 기호·숫자 조각 정리, 포함/불포함 대괄호 유지) · 이전 v47 — AI 자동 세팅 PDF·Excel(.xlsx/.xls)·Word(.docx) 본문 자동 읽기(vendor/pdf.js·SheetJS·mammoth) + 일정표 파서 보강 · 이전 v46 — 입장·관리자·파트너 코드 mta0330 전면 교체 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './mta-taxonomy.js', './copy-guard.css'];
 

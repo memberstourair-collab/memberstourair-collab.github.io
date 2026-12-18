@@ -2618,6 +2618,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     return { partner: (c && c.partner) || '', manager: (c && c.manager) || '', phone: (c && c.phone) || '', email: (c && c.email) || '', method: (c && c.method) || 'mtalk', memo: (c && c.memo) || '', updated_at: (c && c.updated_at) || '' };
   }
   function routeAssigned(cfg) { cfg = cfg || {}; return !!(cfg.partner || cfg.manager || cfg.email || cfg.phone); }
+  function routeEditable() { try { return isAdmin() && state.view === 'admin'; } catch (e) { return false; } }
   function routeAssignedCount() { var n = 0; ROUTE_REGIONS.forEach(function (r) { if (routeAssigned(routeCfg(r.key))) n++; }); return n; }
   function routeSaveLocal() { try { localStorage.setItem(ROUTE_KEY, JSON.stringify(ROUTE)); } catch (e) {} }
   function routeKeyOf(g, s) {
@@ -2651,8 +2652,24 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function guessInquiryTax(raw, label, productCode) {
     var text = String(raw || '');
     var both = text + ' ' + String(label || '');
-    var m = text.match(/(?:지역|권역|목적지|Region|Destination)\s*[:：]\s*([^\n]{1,40})/i);
-    if (m) { var rk = routeRegionFromText(m[1]); if (rk) return { g: rk, s: '' }; }
+    var m = text.match(/(?:^|\n)\s*지역\s*[:：]\s*([^\n]{1,40})/i) || text.match(/(?:지역|권역|목적지|Region|Destination)\s*[:：]\s*([^\n]{1,40})/i);
+    if (m) {
+      var rk = routeRegionFromText(m[1]);
+      if (rk) {
+        /* 2026-12-18 — 단체·맞춤 문의 「세부 지역: 다낭」 줄이 있으면 세부지역까지 붙입니다 */
+        var sk = '';
+        var sm = text.match(/(?:^|\n)\s*세부\s*지역\s*[:：]\s*([^\n]{1,40})/i);
+        if (sm && TAX && TAX.subsOf) {
+          var sl = sm[1].trim(), ssubs = TAX.subsOf(rk) || [];
+          for (var si = 0; si < ssubs.length; si++) {
+            var lb = '';
+            try { lb = TAX.subLabel(rk, ssubs[si].key, 'ko'); } catch (e) { }
+            if (lb && lb === sl) { sk = ssubs[si].key; break; }
+          }
+        }
+        return { g: rk, s: sk };
+      }
+    }
     if (productCode) {
       for (var i = 0; i < DATA.products.length; i++) {
         if (DATA.products[i].code === productCode && DATA.products[i].g && DATA.products[i].g !== 'travel') return { g: DATA.products[i].g, s: DATA.products[i].s || '' };
@@ -4818,7 +4835,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function routeRowHtml(r, stats) {
     var key = r.key, cfg = routeCfg(key), st = (stats && stats[key]) || { n: 0, new: 0 };
-    var dis = isAdmin() ? '' : ' disabled';
+    var dis = routeEditable() ? '' : ' disabled';
     var assigned = routeAssigned(cfg);
     var state = assigned ? '<span class="rt-assigned">✓ 배정완료</span>' : '<span class="rt-unset">담당 미배정</span>';
     var counts = '문의 ' + st.n + '건' + (st.new ? ' · 접수 ' + st.new : '');
@@ -4835,7 +4852,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function renderRouting() {
     var listEl = $('routeList'); if (!listEl) return;
-    var admin = isAdmin();
+    var admin = routeEditable();
     var stats = routeStats();
     listEl.innerHTML = ROUTE_REGIONS.map(function (r) { return routeRowHtml(r, stats); }).join('');
     Array.prototype.forEach.call(listEl.querySelectorAll('select[data-rf="method"]'), function (sel) {
@@ -4872,7 +4889,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     return null;
   }
   function routeSaveRows(keys) {
-    if (!isAdmin()) { toast('최고관리자 모드에서만 저장할 수 있어요'); return; }
+    if (!routeEditable()) { toast('최고관리자 모드에서만 저장할 수 있어요'); return; }
     var rows = [];
     var badEmail = false;
     keys.forEach(function (key) {
@@ -4904,6 +4921,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function routeOrderByNo(no) { for (var i = 0; i < DATA.orders.length; i++) if (DATA.orders[i].no === no) return DATA.orders[i]; return null; }
   function routeGoEdit(key) {
     setTab('partners');
+    if (!routeEditable()) toast('🔒 최고관리자 모드(👑 최고관리자)에서 담당을 배정할 수 있어요');
     setTimeout(function () {
       var row = document.querySelector('.rtrow[data-region="' + key + '"]');
       var c = $('routeCard');
@@ -4911,7 +4929,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       if (row) {
         row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 2000);
         var inp = row.querySelector('[data-rf="partner"]');
-        if (isAdmin() && inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+        if (routeEditable() && inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
       }
     }, 80);
   }
