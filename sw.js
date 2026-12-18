@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v44';  /* 2026-12-18 v44 — 5대 그랜드 투어 세부지역(실크로드·중국 전국일주·베트남 종단·세계일주) + 상품 등록 폼 지역 매핑 · 이전 v43 — 엠라이브·엠튜브 이름 반영 */
+var CACHE = 'mta-pwa-v45';  /* 2026-12-18 v45 — 나라별 전국일주 20종 세부지역 매핑(CODE_SUB) 추가 · 이전 v44 — 5대 그랜드 투어 세부지역(실크로드·중국 전국일주·베트남 종단·세계일주) + 상품 등록 폼 지역 매핑 · 이전 v43 — 엠라이브·엠튜브 이름 반영 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './mta-taxonomy.js', './copy-guard.css'];
 
