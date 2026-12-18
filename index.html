@@ -1532,14 +1532,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           <label class="fld"><span class="fl">상품 소개 <em>요약 · 맨투맨 카드에 표시</em></span>
             <textarea id="fSummary" class="inp" rows="2" placeholder="예: 도톤보리 야경, 후시미 이나리, 나라 사슴공원까지 한 번에." aria-label="상품 소개"></textarea>
           </label>
-          <!-- 🎬 엠라이브(M-Live) 전용 — 유튜브 · 라이브 영상 URL (2026-12-19). 사업부를 엠라이브로 고르면 열립니다.
+          <!-- 🎬 엠라이브(M-Live) 전용 — 유튜브 · 인스타 릴스 · 틱톡 영상 URL (2026-12-19). 사업부를 엠라이브로 고르면 열립니다.
                products 테이블에 video_url 컬럼이 없어서 summary_ko 끝에 [[mlive:URL]] 표식으로 저장하고,
-               맨투맨(mantomankorea.com) 엠라이브 쇼핑관이 이 표식을 읽어 youtube.com/embed/{id} 로 재생합니다. -->
+               맨투맨(mantomankorea.com) 엠라이브 쇼핑관이 이 표식을 읽어 플랫폼별 embed(유튜브 16:9 · 인스타 릴스 · 틱톡 9:16)로 재생합니다. -->
           <div id="liveVideoWrap" hidden>
-            <label class="fld"><span class="fl">🎬 유튜브 · 라이브 영상 URL <em>엠라이브 · 엠튜브</em></span>
-              <input id="fVideoUrl" class="inp" type="url" inputmode="url" maxlength="300" value="" placeholder="https://www.youtube.com/watch?v=… · youtu.be/… · youtube.com/shorts/… · /live/…" aria-label="유튜브 · 라이브 영상 URL">
+            <label class="fld"><span class="fl">🎬 유튜브 · 인스타 릴스 · 틱톡 영상 URL <em>엠라이브 · 엠튜브</em></span>
+              <input id="fVideoUrl" class="inp" type="url" inputmode="url" maxlength="300" value="" placeholder="youtube.com/watch?v=… · instagram.com/reel/… · tiktok.com/@…/video/…" aria-label="유튜브 · 인스타 릴스 · 틱톡 영상 URL">
             </label>
-            <div class="hint" id="fVideoHint">유튜브 일반 영상 · Shorts · 라이브 주소를 그대로 붙여넣으세요. 최고관리자 승인 후 맨투맨 엠라이브(M-Live) 쇼핑관에 영상과 함께 바로 예약·장바구니 버튼이 붙습니다.</div>
+            <div class="hint" id="fVideoHint">유튜브 영상·Shorts·라이브, 인스타그램 릴스·게시물, 틱톡 영상 주소를 그대로 붙여넣으세요 (틱톡 단축 주소 vt.tiktok.com · vm.tiktok.com 도 됩니다). 최고관리자 승인 후 맨투맨 엠라이브(M-Live) 쇼핑관에 영상과 함께 바로 예약·장바구니 버튼이 붙습니다.</div>
           </div>
           <div class="two">
             <label class="fld"><span class="fl">상품 코드 <em>자동 생성</em></span>
@@ -3664,11 +3664,18 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (biz === 'travel') $('fCode').value = codeFor($('fGroup').value, $('fSub').value);
     else $('fCode').value = codeForBiz(biz);
   }
-  /* 🎬 엠라이브(M-Live) 유튜브 · 라이브 영상 URL (2026-12-19)
+  /* 🎬 엠라이브(M-Live) 영상 URL — 유튜브 · 인스타그램 · 틱톡 (2026-12-19)
      · products 테이블에는 video_url 컬럼이 없습니다(실제 스키마 확인).
      · 그래서 상품 소개(summary_ko) 끝에 [[mlive:URL]] 표식으로 저장하고, 읽을 때는 떼어 냅니다.
        기존 컬럼·기존 화면에는 표식이 보이지 않습니다(맨투맨도 같은 표식을 읽어 strip).
-     · 지원 주소: youtube.com/watch?v=ID · youtu.be/ID · youtube.com/shorts/ID · youtube.com/live/ID · youtube.com/embed/ID */
+     · 지원 주소
+       - 유튜브: youtube.com/watch?v=ID · youtu.be/ID · youtube.com/shorts/ID · youtube.com/live/ID · youtube.com/embed/ID
+                 → https://www.youtube.com/watch?v=ID
+       - 인스타그램: instagram.com/reel/CODE · /reels/CODE · /p/CODE · /tv/CODE
+                 → https://www.instagram.com/{reel|p|tv}/CODE/  (쿼리 스트링 ?igsh=… 제거)
+       - 틱톡: tiktok.com/@{user}/video/ID → https://www.tiktok.com/@{user}/video/ID (쿼리 제거)
+               tiktok.com/video/ID → https://www.tiktok.com/video/ID
+               단축 vt.tiktok.com/CODE · vm.tiktok.com/CODE → https://vt.tiktok.com/CODE/ */
   var LIVE_TAG = /\[\[mlive:([^\]\s]+)\]\]/;
   var LIVE_TAG_G = /\s*\[\[mlive:[^\]\s]+\]\]\s*/g;
   var YT_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -3679,13 +3686,41 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var m = s.match(/(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
     return m ? m[1] : '';
   }
-  function youTubeUrlOf(text) {
-    var s = String(text || '');
-    var m = s.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^\s"'<>]*v=|shorts\/|live\/|embed\/)[A-Za-z0-9_-]{11}[^\s"'<>]*|youtu\.be\/[A-Za-z0-9_-]{11}[^\s"'<>]*)/i);
-    if (!m) return '';
-    var id = ytVideoId(m[0]);
-    return id ? ('https://www.youtube.com/watch?v=' + id) : '';
+  /* 영상 주소 1개 → 정규화된 주소 (지원하지 않는 주소면 '') */
+  function liveVideoNorm(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    var yt = ytVideoId(s);
+    if (yt) return 'https://www.youtube.com/watch?v=' + yt;
+    var ig = s.match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]{5,})/i);
+    if (ig) {
+      var kind = ig[1].toLowerCase(); if (kind === 'reels') kind = 'reel';
+      return 'https://www.instagram.com/' + kind + '/' + ig[2] + '/';
+    }
+    var tt = s.match(/tiktok\.com\/@([A-Za-z0-9_.]+)\/video\/(\d{8,})/i);
+    if (tt) return 'https://www.tiktok.com/@' + tt[1] + '/video/' + tt[2];
+    var tt2 = s.match(/tiktok\.com\/(?:video|v)\/(\d{8,})/i);
+    if (tt2) return 'https://www.tiktok.com/video/' + tt2[1];
+    var ts = s.match(/(?:https?:\/\/)?(?:www\.)?(vt|vm)\.tiktok\.com\/([A-Za-z0-9]+)/i);
+    if (ts) return 'https://' + ts[1].toLowerCase() + '.tiktok.com/' + ts[2] + '/';
+    return '';
   }
+  /* 자유 텍스트(붙여넣은 원문·문서) 안에 든 첫 영상 주소를 찾아 정규화 */
+  function liveVideoFromText(text) {
+    var s = String(text || '');
+    var m = s.match(/(?:https?:\/\/)?(?:[\w-]+\.)*(?:youtube\.com\/(?:watch\?[^\s"'<>]*v=|shorts\/|live\/|embed\/)[A-Za-z0-9_-]{11}[^\s"'<>]*|youtu\.be\/[A-Za-z0-9_-]{11}[^\s"'<>]*|instagram\.com\/(?:[^\s"'<>\/]+\/)?(?:reel|reels|p|tv)\/[A-Za-z0-9_-]{5,}[^\s"'<>]*|tiktok\.com\/@[A-Za-z0-9_.]+\/video\/\d{8,}[^\s"'<>]*|tiktok\.com\/(?:video|v)\/\d{8,}[^\s"'<>]*|(?:vt|vm)\.tiktok\.com\/[A-Za-z0-9]+[^\s"'<>]*)/i);
+    if (!m) return '';
+    return liveVideoNorm(m[0]);
+  }
+  function liveVideoPlatform(url) {
+    var u = liveVideoNorm(url);
+    if (!u) return '';
+    if (/^https:\/\/www\.youtube\.com\//.test(u)) return 'youtube';
+    if (/^https:\/\/www\.instagram\.com\//.test(u)) return 'instagram';
+    if (/tiktok\.com\//.test(u)) return 'tiktok';
+    return '';
+  }
+  var LIVE_VIDEO_NAME = { youtube: '유튜브', instagram: '인스타', tiktok: '틱톡' };
   function liveVideoOf(summary) {
     var m = String(summary || '').match(LIVE_TAG);
     return m ? m[1] : '';
@@ -3726,7 +3761,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     chip.classList.toggle('off', !on);
     $('pvLangs').textContent = $('fLangs').checked ? '🌐 15개 국어' : '한국어만';
     var pvV = $('pvVideo');
-    if (pvV) pvV.hidden = !($('fBiz').value === 'live' && $('fVideoUrl') && youTubeUrlOf($('fVideoUrl').value));
+    if (pvV) pvV.hidden = !($('fBiz').value === 'live' && $('fVideoUrl') && liveVideoNorm($('fVideoUrl').value));
   }
   function commLabel(p) { return p.commKind === 'amount' ? ('₩' + (Number(p.comm) || 0).toLocaleString('ko-KR') + '/인') : ((Number(p.comm) || 0) + '%'); }
   function productRow(p) {
@@ -4745,9 +4780,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var tx = String(text || '').replace(/\r/g, '');
     var P = parseTourDoc(tx);
     var pick = aiGuessTax(P.title, tx);
-    /* 분류 — 원문에 유튜브 영상 URL 이 있으면 자동 추출해 채우고,
+    /* 분류 — 원문에 유튜브 · 인스타 · 틱톡 영상 URL 이 있으면 자동 추출해 채우고,
        엠라이브(M-Live) 상품 글이면 사업부를 엠라이브로 올립니다 (2026-12-19). */
-    var aiVideo = youTubeUrlOf(tx);
+    var aiVideo = liveVideoFromText(tx);
     var aiLive = /엠라이브|M[\s-]?Live|라이브\s*(?:쇼핑|커머스|방송|특가)|엠튜브/i.test(tx);
     $('fBiz').value = aiLive ? 'live' : 'travel';
     $('classTravel').hidden = aiLive; $('classOther').hidden = !aiLive;
@@ -4785,7 +4820,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     /* 결과 요약 · 비어 있는 항목 안내 */
     var g = groupByKey($('fGroup').value);
     var bits = ['<b>' + esc((aiLive ? '📺 엠라이브 (M-Live)' : g.label + ' › ' + subLabelOf($('fGroup').value, $('fSub').value))) + '</b>'];
-    if (aiVideo) bits.push('🎬 유튜브 영상 링크 추출');
+    if (aiVideo) bits.push('🎬 ' + (LIVE_VIDEO_NAME[liveVideoPlatform(aiVideo)] || '영상') + ' 영상 링크 추출');
     bits.push(esc($('fNights').value));
     bits.push('일정 ' + (dayList.length ? dayList.length + '일' : '0일'));
     bits.push(P.b2b != null ? ('B2B ' + krw(P.b2b)) : 'B2B 가격 미검출');
@@ -4798,7 +4833,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     else if (P.b2c == null) miss.push('B2C 판매가는 찾지 못했어요 — 확인 후 입력해 주세요');
     if (!dayList.length) miss.push('일차별 일정 표기(1일차·제1일·Day 1…)를 찾지 못했어요 — 일정을 확인해 주세요');
     if (!P.includes.length && !P.excludes.length) miss.push('포함·불포함 내역을 찾지 못했어요 — 확인 후 입력해 주세요');
-    if (aiLive && !aiVideo) miss.push('유튜브 · 라이브 영상 URL을 찾지 못했어요 — 직접 입력해 주세요');
+    if (aiLive && !aiVideo) miss.push('유튜브 · 인스타 · 틱톡 영상 URL을 찾지 못했어요 — 직접 입력해 주세요');
     else if (aiVideo && !aiLive) miss.push('영상 링크를 채워 두었어요 — 엠라이브(M-Live) 상품이면 사업부를 엠라이브로 바꿔 주세요');
     $('aiRes').innerHTML = '✅ AI 자동 세팅 완료 — ' + bits.join(' · ') + (miss.length ? '<br><span style="color:#8A6A00">⚠️ ' + esc(miss.join(' · ')) + '</span>' : '');
     $('aiRes').classList.add('on');
@@ -4867,7 +4902,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var sync = $('fSync').checked;
     var region = biz === 'travel' ? regionFor(g, s) : (biz === 'dist' ? 'dist' : biz === 'live' ? 'live' : 'living');
     /* 🎬 엠라이브 영상 URL → summary_ko 끝의 [[mlive:URL]] 표식으로 저장 (별도 컬럼 없음) */
-    var videoUrl = biz === 'live' ? youTubeUrlOf($('fVideoUrl') ? $('fVideoUrl').value : '') : '';
+    var videoUrl = biz === 'live' ? liveVideoNorm($('fVideoUrl') ? $('fVideoUrl').value : '') : '';
     var summaryKo = ($('fSummary') ? $('fSummary').value.trim() : '');
     if (videoUrl) summaryKo = summaryKo ? (summaryKo + '\n[[mlive:' + videoUrl + ']]') : ('[[mlive:' + videoUrl + ']]');
     return {
@@ -4893,9 +4928,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var titleEl = $('fTitle');
     var name = titleEl.value.trim();
     if (!name) { titleEl.classList.add('err'); titleEl.focus(); toast('상품명을 입력해 주세요'); return; }
-    if ($('fBiz').value === 'live' && $('fVideoUrl') && $('fVideoUrl').value.trim() && !ytVideoId($('fVideoUrl').value)) {
+    if ($('fBiz').value === 'live' && $('fVideoUrl') && $('fVideoUrl').value.trim() && !liveVideoNorm($('fVideoUrl').value)) {
       $('fVideoUrl').classList.add('err'); $('fVideoUrl').focus();
-      toast('유튜브 주소를 확인해 주세요 — youtube.com/watch · youtu.be · /shorts/ · /live/ 주소를 붙여넣어 주세요');
+      toast('영상 주소를 확인해 주세요 — 유튜브 · 인스타 릴스 · 틱톡 주소를 붙여넣어 주세요 (youtu.be/… · instagram.com/reel/… · tiktok.com/@…/video/…)');
       return;
     }
     var row = formToRow();
