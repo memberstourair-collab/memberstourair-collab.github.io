@@ -2957,7 +2957,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function mapInquiry(q) {
     var kind = q.kind || 'general';
     var raw = String(q.message || '');
-    var flat = raw.replace(/\s+/g, ' ').trim();
+    /* 「[판매사: AGT-XXX · 회사명]」 태그는 제목·요약에서 빼고 보여 줍니다 (pcode 배지로 따로 표시) */
+    var flat = raw.replace(/[\판매사\s*[:：]?\s*AGT-[A-Z0-9]{4,10}\s*(?:·[^\]]*)?\]/g, '').replace(/\s+/g, ' ').trim();
     var biz = KIND_BIZ[kind] || (kind === 'living' ? 'living' : (kind === 'dist' ? 'dist' : (kind === 'live' ? 'live' : 'travel')));
     var st = q.status === 'new' ? '접수' : '완료';
     var no = 'INQ-' + String(q.id || '').replace(/-/g, '').slice(0, 6).toUpperCase();
@@ -4916,9 +4917,15 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function ssKey(o) { return String(o.no || ('ID-' + o.id)); }
   function ssFind(key) { var O = DATA.orders || []; for (var i = 0; i < O.length; i++) if (ssKey(O[i]) === String(key)) return O[i]; return null; }
   function ssOrders(code) {
+    /* 금액이 있는 여행 오더만 정산 대상 — 금액 미정 문의(₩0)는 「예약·오더」에만 표시 */
     return (DATA.orders || []).filter(function (o) {
-      return String(o.pcode || '').toUpperCase() === code && o.biz === 'travel';
+      return String(o.pcode || '').toUpperCase() === code && o.biz === 'travel' && (Number(o.amount) || 0) > 0;
     }).sort(function (a, b) { return String(b.created || b.date).localeCompare(String(a.created || a.date)); });
+  }
+  function ssInqCount(code) {
+    return (DATA.orders || []).filter(function (o) {
+      return String(o.pcode || '').toUpperCase() === code && o.biz === 'travel' && !((Number(o.amount) || 0) > 0);
+    }).length;
   }
   function ssCodes() {
     var codes = [];
@@ -5014,7 +5021,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       ssKpi('환불 · 패널티', krw(rf) + ' · ' + krw(pen), '실환불 ' + krw(Math.max(0, rf - pen)), 'amber') +
       ssKpi('최종 정산액', krw(fin), '입금 확인액 − (환불 − 패널티)', 'gold');
     box.innerHTML = os.length ? os.map(function (o) { return ssRowHtml(o, all[ssKey(o)], defs); }).join('') : '<div class="empty">' + esc(agentLabel(cur)) + ' 코드가 붙은 예약·문의가 아직 없습니다.<br><span style="font-size:11px">화이트라벨 홈페이지(예: mantomankorea.com/amen/)나 ?agent=AGT-XXXX 링크로 들어온 예약·문의가 여기에 자동으로 모입니다.</span></div>';
-    if (cnt) cnt.textContent = cur + ' · ' + os.length + '건';
+    if (cnt) cnt.textContent = cur + ' · ' + os.length + '건' + (ssInqCount(cur) ? ' · 금액 미정 문의 ' + ssInqCount(cur) + '건 제외' : '');
   }
   function ssEdit(key, field, val) {
     var all = ssAll(), rec = all[key] || (all[key] = {});
