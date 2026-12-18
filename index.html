@@ -130,7 +130,7 @@ html.mt-gate-held #mtGate{display:flex}
 <script id="mt-gate-early">
 /* 잠금 여부는 첫 페인트 전에 정합니다 — 본문이 잠깐이라도 보이는 일이 없도록. */
 (function () {
-  var HASH = 'd4533b7422f79e230f1d30d1b6a16f3c8de7a8bcb43b8e0e35903278072b0d50';
+  var HASH = '0fbd54a489a40d09c951e7f5620d89028618d07beeb2caca9d2ecc114e519895';
   var open = false;
   try {
     var v = JSON.parse(localStorage.getItem('mta_site_gate_v1') || 'null');
@@ -998,7 +998,7 @@ select.en-inp option{color:#16202C;background:#fff}
   </div>
 </div>
 
-<!-- ===== 3-way B2B 입장 화면 — MTA2027 잠금 통과 후 · 헤더 「계정 전환」으로 언제든 복귀 ===== -->
+<!-- ===== 3-way B2B 입장 화면 — mta0330 잠금 통과 후 · 헤더 「계정 전환」으로 언제든 복귀 ===== -->
 <div id="entryGate" role="dialog" aria-modal="true" aria-labelledby="enTitle" hidden>
   <div class="en-wrap">
     <section class="en-card" id="entryMain">
@@ -1897,7 +1897,7 @@ select.en-inp option{color:#16202C;background:#fff}
      옮길 때는 genie-api 워커에 POST /api/admin-verify {code} 를 두고 시크릿 ADMIN_PIN 과
      비교하게 하면 이 해시도 지울 수 있습니다 (새 엔드포인트 코드는 작업 보고에 첨부).
    - 해시 재생성: sha256Hex(코드.replace(/[^A-Za-z0-9]/g,'').toUpperCase())
-     예) python3 -c "import hashlib;print(hashlib.sha256(b'MTAADMIN2027').hexdigest())" */
+     예) python3 -c "import hashlib;print(hashlib.sha256(b'MTA0330').hexdigest())" */
 (function () {
   /* 동기 SHA-256 (ASCII) — crypto.subtle 은 async 라서 기존 동기 판정부를 그대로 씁니다. */
   function sha256Hex(ascii) {
@@ -1956,7 +1956,7 @@ select.en-inp option{color:#16202C;background:#fff}
     }
     return result;
   }
-  var H_ADMIN = '723f7add577ee6a31c93b311b965a94f5b5218dd76f35ca5ab63832eb7cb8599';
+  var H_ADMIN = 'ac07abf99c805b79d34bab8200d6c3e09b6d1df9596c75bdd502dbd8cfbac8ef'; /* SHA-256('MTA0330') — mta0330 / MTA0330 대소문자 무관 */
   function norm(code) { return String(code == null ? '' : code).replace(/[^A-Za-z0-9]/g, '').toUpperCase(); }
   function adminOk(code) {
     var n = norm(code);
@@ -2096,8 +2096,8 @@ select.en-inp option{color:#16202C;background:#fff}
   function bizTag(k) { return 't-' + (k || 'travel'); }
 
   /* live Supabase project (publishable key only — same as the rest of the site) */
-  var SB = { url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co', key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT', pin: 'MTA2027' };
-  var ADMIN_HASH = '723f7add577ee6a31c93b311b965a94f5b5218dd76f35ca5ab63832eb7cb8599'; /* SHA-256(정규화 관리자 코드) — 평문 없음 */
+  var SB = { url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co', key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT', pin: 'MTA0330' };
+  var ADMIN_HASH = 'ac07abf99c805b79d34bab8200d6c3e09b6d1df9596c75bdd502dbd8cfbac8ef'; /* SHA-256('MTA0330') (정규화 관리자 코드) — 평문 없음 */
   var SS_ADMIN = 'mta_erp_admin_ok_v1', SS_CODE = 'mta_erp_admin_code_v1';
   var FX = { KRW: 1, USD: 1380, CNY: 195, JPY: 9.3, EUR: 1500 };
   var CUR_LIST = ['KRW', 'USD', 'CNY', 'JPY', 'EUR'];
@@ -4437,7 +4437,7 @@ select.en-inp option{color:#16202C;background:#fff}
     if (isAdmin()) loadErp().then(function () { renderAll(); });
   }
 
-  /* 3-way entry screen handle (MTA2027 gate script calls onGateOpen after unlock) */
+  /* 3-way entry screen handle (mta0330 gate script calls onGateOpen after unlock) */
   window.MTA_ENTRY = {
     onGateOpen: function () { whenDocReady(entryOnGateOpen); },
     open: entryOpen,
@@ -4458,7 +4458,7 @@ select.en-inp option{color:#16202C;background:#fff}
 </script>
 <script id="mt-gate-js">
 (function () {
-  var GATE_HASH = 'd4533b7422f79e230f1d30d1b6a16f3c8de7a8bcb43b8e0e35903278072b0d50'; /* SHA-256('관계자 코드') */
+  var GATE_HASH = '0fbd54a489a40d09c951e7f5620d89028618d07beeb2caca9d2ecc114e519895'; /* SHA-256('mta0330') — 입력은 소문자로 정규화해 대소문자 무관 대조 */
   var STORE = 'mta_site_gate_v1';
   var root = document.documentElement;
   var gate = document.getElementById('mtGate');
@@ -4548,7 +4548,7 @@ select.en-inp option{color:#16202C;background:#fff}
     var raw = (input && input.value ? input.value : '').replace(/\s+/g, '');
     if (!raw) { setErr('입장 코드를 입력해 주세요.<span class="en">Please enter the access code.</span>'); shake(); if (input) input.focus(); return; }
     busy = true; btn.disabled = true; setErr('');
-    sha256(raw).then(function (h) {
+    sha256(raw.toLowerCase()).then(function (h) {
       if (h === GATE_HASH) return true;
       return sha256(raw.toUpperCase()).then(function (h2) { return h2 === GATE_HASH; });
     }).then(function (ok) {

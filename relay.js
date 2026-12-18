@@ -200,7 +200,7 @@
     var _sb = qs('relay_sb');
     if (_sb && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) SB.url = _sb.replace(/\/+$/, '');
   } catch (e) { /* ignore */ }
-  var HQ_PIN = String((window.BRAND && BRAND.partnerPin) || 'MTA2027').toUpperCase();
+  var HQ_PIN = String((window.BRAND && BRAND.partnerPin) || 'MTA0330').toUpperCase();
   /* 관리자 코드 원문은 소스에 두지 않습니다 — index.html 의 window.MTA_AUTH(해시 대조)를 씁니다. */
   function isAdminPin(v) { return !!(window.MTA_AUTH && window.MTA_AUTH.adminOk(v)); }
 
