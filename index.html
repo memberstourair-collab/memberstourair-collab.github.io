@@ -970,6 +970,54 @@ select.en-inp option{color:#16202C;background:#fff}
 .drow-e{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .drow-e b{font-size:12px;font-weight:800;color:var(--navy);white-space:nowrap}
 @media(max-width:520px){.drow-e b{display:none}}
+
+/* ---------- 🌏 지역별 문의 알림 · 담당 배정 (2026-12-18) ---------- */
+.route-card{padding:14px 15px 12px;margin-bottom:12px}
+.route-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.route-hd h2{margin:0}
+.route-lead{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5;margin:3px 0 0}
+.route-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.route-lock{font-size:10.5px;font-weight:800;color:var(--muted);background:#F1F5F7;border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-color:#CDE6E1}
+.rtlist{display:flex;flex-direction:column;gap:6px}
+.rtrow{display:grid;grid-template-columns:118px minmax(0,1.2fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.1fr) 108px auto;gap:6px 8px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#FBFDFE;transition:box-shadow .2s,border-color .2s,background .2s}
+.rtrow.flash{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.18);background:#F3FAF9}
+.rtrow .fld .fl{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtrow .inp{height:36px;font-size:12.5px;padding:0 8px}
+.rtrow .inp:disabled{background:#F1F5F7;color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1;cursor:not-allowed}
+.rt-reg{display:flex;flex-direction:column;gap:2px;align-self:center;min-width:0}
+.rt-reg b{font-size:12.5px;color:var(--navy-d);letter-spacing:-.02em;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-reg small{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-reg .rt-assigned{color:var(--ok);font-weight:800}
+.rt-reg .rt-unset{color:#B26B00;font-weight:800}
+.rt-row-acts{display:flex;gap:4px;align-items:center;justify-content:flex-end;align-self:center}
+.rt-row-acts .mini-btn{height:30px;padding:0 8px}
+.route-hint{font-size:10.5px;color:var(--muted);line-height:1.55;margin:8px 2px 0}
+.route-hint code{font-size:10px;background:#EDF3F6;border-radius:4px;padding:1px 4px;color:var(--navy)}
+@media(max-width:980px){
+  .rtrow{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+  .rt-reg{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px}
+  .rt-row-acts{grid-column:1/-1;justify-content:flex-start}
+}
+@media(max-width:560px){
+  .rtrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rtrow label.fld:nth-of-type(5){grid-column:1/-1}
+}
+
+/* 오더 카드 — 지역→담당 매칭 배지 · 알림 버튼 */
+.rtbadge{display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#EAF5F3;border:1px solid #CDE6E1;border-radius:9px;padding:5px 8px;font-size:11px;font-weight:700;color:#0A5C46;line-height:1.3}
+.rtbadge.unset{background:#FDF3DC;border-color:#EBD79E;color:#6B5212}
+.rtb-reg{font-weight:800;white-space:nowrap}
+.rtb-arrow{opacity:.6}
+.rtb-who b{font-weight:800}
+.rtb-who small{font-size:10px;font-weight:700;opacity:.78;margin-left:3px}
+.rtb-method{margin-left:auto;font-size:9.5px;font-weight:800;background:rgba(255,255,255,.7);border:1px solid rgba(10,92,70,.15);border-radius:999px;padding:2px 6px;white-space:nowrap}
+.rtbadge.unset .rtb-method{color:#8A5A00;border-color:#E3CB8F;background:#FFF8E6}
+.rtacts{display:flex;gap:4px;flex-wrap:wrap;margin-top:1px}
+.rtbtn{text-decoration:none;display:inline-flex;align-items:center;line-height:26px}
+.rtbtn.rt-primary{background:#EAF5F3;border-color:#CDE6E1;color:#0A6A5F}
+.rtmod-to{font-size:11.5px;font-weight:700;color:var(--navy);background:#F3F8FA;border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin-bottom:7px;line-height:1.5;word-break:break-word}
+.notify-text{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;line-height:1.55;color:var(--ink);background:#FBFDFE;border:1px solid var(--line);border-radius:10px;padding:10px 11px;max-height:46vh;overflow:auto;margin:0}
 </style>
 </head>
 <body data-view="partner">
@@ -1516,6 +1564,10 @@ select.en-inp option{color:#16202C;background:#fff}
         <option value="방송예정">방송예정</option>
         <option value="완료">완료</option>
       </select>
+      <select id="orderRegion" class="inp inp-sm" aria-label="지역 필터">
+        <option value="all">모든 지역</option>
+      </select>
+      <button type="button" class="mini-btn" id="orderRouteGo" title="거래처·판매사 화면의 지역별 문의 알림·담당 배정으로 이동">🌏 지역별 담당 배정</button>
       <span class="cnt" id="orderCount"></span>
     </div>
     <div class="ogrid" id="orderList"></div>
@@ -1600,6 +1652,24 @@ select.en-inp option{color:#16202C;background:#fff}
       </div>
       <button type="button" class="btn btn-primary btn-auto" id="partnerAdd" data-i18n="partners.add">＋ 거래처 등록 · 코드 발급</button>
     </div>
+
+    <!-- 🌏 지역별 문의 알림 · 담당 배정 (2026-12-18) -->
+    <section class="card route-card" id="routeCard" aria-labelledby="routeTitle">
+      <div class="route-hd">
+        <div>
+          <h2 class="h2s" id="routeTitle">🌏 지역별 문의 알림 · 담당 배정</h2>
+          <p class="route-lead">맨투맨 · 멤버스투어로 들어온 지역 문의를 담당 파트너·담당자에게 자동 매칭합니다. 예약·오더의 문의 카드에서 알림 문구 복사 · 메일 · 전화로 바로 전달하세요.</p>
+          <div class="srcnote" id="routeSrc"></div>
+        </div>
+        <div class="route-tools">
+          <span class="route-lock" id="routeLock">🔒 최고관리자 모드에서 편집</span>
+          <button type="button" class="btn btn-primary btn-sm admin-only" id="routeSaveAll">💾 전체 저장</button>
+        </div>
+      </div>
+      <div class="rtlist" id="routeList"></div>
+      <datalist id="routePartnerList"></datalist>
+      <p class="route-hint">· 담당 파트너사 칸에 거래처 이름을 고르면 담당자 · 연락처 · 이메일을 자동으로 불러옵니다. · 서버 테이블(<code>region_routing</code>)이 없어도 이 기기에 바로 저장되고, SQL을 실행하면 Supabase로 자동 동기화됩니다.</p>
+    </section>
 
     <div class="perks">
       <span class="perk"><i>✓</i> 가입비 0원</span>
@@ -1795,6 +1865,28 @@ select.en-inp option{color:#16202C;background:#fff}
     <div class="sheet-ft">
       <button type="button" class="btn btn-primary" id="studioGo">문서 만들기</button>
       <button type="button" class="btn btn-ghost" data-close="studioModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 지역 문의 알림 문구 미리보기 모달 ===== -->
+<div class="modal" id="notifyModal" hidden>
+  <div class="modal-bg" data-close="notifyModal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="notifyTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="notifyTitle">🔔 지역 문의 알림 미리보기</h2>
+        <p id="notifySub">—</p>
+      </div>
+      <button type="button" class="x" data-close="notifyModal" aria-label="닫기">×</button>
+    </div>
+    <div class="rtmod-to" id="notifyTo"></div>
+    <pre class="notify-text" id="notifyText"></pre>
+    <div class="sheet-ft">
+      <button type="button" class="btn btn-primary" id="notifyCopy">📋 알림 문구 복사</button>
+      <a class="btn btn-ghost" id="notifyMail" href="#">✉️ 메일 열기</a>
+      <a class="btn btn-ghost" id="notifyTel" href="#">📞 전화걸기</a>
+      <button type="button" class="btn btn-ghost" data-close="notifyModal">닫기</button>
     </div>
   </div>
 </div>
@@ -2471,6 +2563,227 @@ select.en-inp option{color:#16202C;background:#fff}
     return { g: 'travel', s: '' };
   }
 
+  /* ================================================================ 🌏 지역별 문의 알림·담당 배정 (2026-12-18) */
+  var ROUTE_KEY = 'mta_region_routing_v1';
+  var ROUTE_REGIONS = [
+    { key: 'korea', label: '국내(인바운드)', ic: '🇰🇷' },
+    { key: 'japan', label: '일본', ic: '🇯🇵' },
+    { key: 'china', label: '중국', ic: '🇨🇳' },
+    { key: 'sea', label: '동남아', ic: '🌏' },
+    { key: 'europe', label: '유럽', ic: '🇪🇺' },
+    { key: 'america', label: '미주', ic: '🇺🇸' },
+    { key: 'oceania', label: '대양주', ic: '🇦🇺' },
+    { key: 'russia_ca', label: '러시아·중앙아', ic: '🇷🇺' },
+    { key: 'taiwan', label: '대만·홍콩', ic: '🇹🇼' },
+    { key: 'africa', label: '아프리카', ic: '🌍' },
+    { key: 'cruise', label: '크루즈', ic: '🚢' },
+    { key: 'golf', label: '골프', ic: '⛳' },
+    { key: 'world', label: '세계일주', ic: '🌐' },
+    { key: 'other', label: '기타·미분류', ic: '📌' }
+  ];
+  var ROUTE_DEF = {};
+  ROUTE_REGIONS.forEach(function (r) { ROUTE_DEF[r.key] = r; });
+  var ROUTE_METHODS = [
+    { key: 'mtalk', label: '💬 엠톡(Mtalk)', short: '💬 엠톡' },
+    { key: 'email', label: '✉️ 이메일', short: '✉️ 메일' },
+    { key: 'sms', label: '📱 문자', short: '📱 문자' },
+    { key: 'kakao', label: '🟡 카카오톡', short: '🟡 카톡' }
+  ];
+  var ROUTE_METHOD_LABEL = {}, ROUTE_METHOD_SHORT = {};
+  ROUTE_METHODS.forEach(function (m) { ROUTE_METHOD_LABEL[m.key] = m.label; ROUTE_METHOD_SHORT[m.key] = m.short; });
+  var ROUTE_SKIP_KINDS = { partner: 1, partner_application: 1, partner_apply: 1, seller_register: 1, talk_report: 1, kfood_order: 1, kfood: 1, mart_order: 1, delivery: 1, live_order: 1, living: 1, living_inquiry: 1, app_alert: 1, fare_alert: 1 };
+  var ROUTE_HINTS = {
+    korea: ['국내', '인바운드', '한국', '서울', '부산', '제주', '경주', 'korea', 'seoul', 'busan', 'jeju', 'incheon', 'gyeongju'],
+    japan: ['일본', '도쿄', '오사카', '교토', '후쿠오카', '규슈', '북해도', '홋카이도', '오키나와', 'japan', 'tokyo', 'osaka', 'kyoto', 'fukuoka', 'kyushu', 'hokkaido', 'okinawa', 'nagoya'],
+    china: ['중국', '장가계', '황산', '상해', '상하이', '북경', '베이징', '양저우', '광저우', '구이저우', '해구', '하이난', '무이산', '장시', '실크로드', '계림', 'china', 'beijing', 'shanghai', 'zhangjiajie', 'huangshan', 'yangzhou', 'guangzhou', 'guizhou', 'haikou', 'hainan', 'wuyishan', 'jiangxi', 'silk road', 'guilin'],
+    sea: ['동남아', '베트남', '다낭', '하노이', '사파', '나트랑', '푸꾸옥', '태국', '방콕', '푸켓', '치앙마이', '발리', '싱가포르', '말레이시아', '필리핀', '세부', '보라카이', '마닐라', 'southeast asia', 'vietnam', 'da nang', 'hanoi', 'sapa', 'nha trang', 'phu quoc', 'thailand', 'bangkok', 'phuket', 'bali', 'singapore', 'malaysia', 'philippines', 'manila', 'cebu', 'indonesia'],
+    europe: ['유럽', '프랑스', '파리', '스위스', '이탈리아', '로마', '영국', '런던', '독일', '스페인', '포르투갈', '체코', '프라하', '오스트리아', '헝가리', '북유럽', '노르웨이', '핀란드', '스웨덴', '아이슬란드', '그리스', '튀르키예', '터키', '이스탄불', '코카서스', '지중해', 'europe', 'france', 'paris', 'swiss', 'italy', 'rome', 'london', 'england', 'germany', 'spain', 'portugal', 'prague', 'vienna', 'budapest', 'nordic', 'norway', 'finland', 'sweden', 'iceland', 'greece', 'turkey', 'istanbul'],
+    america: ['미주', '미국', '뉴욕', '미동부', '미서부', '로스앤젤레스', '라스베가스', '샌프란시스코', '캐나다', '밴쿠버', '토론토', '하와이', '호놀룰루', 'america', 'usa', 'united states', 'new york', 'las vegas', 'los angeles', 'san francisco', 'seattle', 'canada', 'vancouver', 'toronto', 'hawaii', 'honolulu'],
+    oceania: ['대양주', '호주', '시드니', '골드코스트', '브리즈번', '케언즈', '뉴질랜드', '오클랜드', '괌', '사이판', '오세아니아', 'oceania', 'australia', 'sydney', 'gold coast', 'brisbane', 'cairns', 'new zealand', 'auckland', 'guam', 'saipan'],
+    russia_ca: ['러시아', '중앙아', '모스크바', '상트페테르부르크', '블라디보스토크', '연해주', '알마티', '카자흐스탄', '우즈벡', '우즈베키스탄', '타슈켄트', '사마르칸트', '아제르바이잔', '조지아', '아르메니아', 'russia', 'moscow', 'vladivostok', 'almaty', 'kazakhstan', 'uzbekistan', 'tashkent', 'samarkand', 'caucasus', 'armenia', 'azerbaijan'],
+    taiwan: ['대만', '타이베이', '가오슝', '홍콩', '마카오', 'taiwan', 'taipei', 'kaohsiung', 'hong kong', 'macau'],
+    africa: ['아프리카', '남아공', '케이프타운', '케냐', '탄자니아', '세렝게티', '킬리만자로', '나미비아', '짐바브웨', '빅토리아폭포', '마다가스카르', 'africa', 'south africa', 'cape town', 'kenya', 'tanzania', 'serengeti', 'kilimanjaro', 'namibia', 'zimbabwe', 'madagascar'],
+    cruise: ['크루즈', 'cruise'],
+    golf: ['골프', 'golf'],
+    world: ['세계일주', 'world tour', 'round the world']
+  };
+  var ROUTE = {};
+  var routeSb = '';         /* '' 확인 전 · 'ok' Supabase region_routing 연결 · 'none' 테이블 없음(로컬 저장) */
+  var routeSbMsg = '';
+  var notifyCur = null;
+  try { var routeSaved = JSON.parse(localStorage.getItem(ROUTE_KEY) || '{}'); if (routeSaved && typeof routeSaved === 'object') ROUTE = routeSaved; } catch (e) { ROUTE = {}; }
+
+  function routeCfg(key) {
+    var c = ROUTE[key];
+    return { partner: (c && c.partner) || '', manager: (c && c.manager) || '', phone: (c && c.phone) || '', email: (c && c.email) || '', method: (c && c.method) || 'mtalk', memo: (c && c.memo) || '', updated_at: (c && c.updated_at) || '' };
+  }
+  function routeAssigned(cfg) { cfg = cfg || {}; return !!(cfg.partner || cfg.manager || cfg.email || cfg.phone); }
+  function routeAssignedCount() { var n = 0; ROUTE_REGIONS.forEach(function (r) { if (routeAssigned(routeCfg(r.key))) n++; }); return n; }
+  function routeSaveLocal() { try { localStorage.setItem(ROUTE_KEY, JSON.stringify(ROUTE)); } catch (e) {} }
+  function routeKeyOf(g, s) {
+    g = String(g || '').toLowerCase(); s = String(s || '').toLowerCase();
+    if (!g || g === 'travel' || g === 'other') return '';
+    if (g === 'china' && s === 'hongkong') return 'taiwan';
+    return ROUTE_DEF[g] ? g : '';
+  }
+  function routeGroupOfSub(sub) {
+    if (!TAX || !sub) return '';
+    var groups = TAX.out || [];
+    for (var i = 0; i < groups.length; i++) {
+      var g = groups[i];
+      if (!g || g.key === 'all' || g.key === 'other') continue;
+      var subs = g.subs || [];
+      for (var j = 0; j < subs.length; j++) if (subs[j].key === sub) return g.key;
+    }
+    return '';
+  }
+  function routeRegionFromText(txt) {
+    var t = String(txt || '').toLowerCase();
+    if (!t) return '';
+    for (var i = 0; i < ROUTE_REGIONS.length; i++) {
+      var k = ROUTE_REGIONS[i].key; if (k === 'other') continue;
+      var hs = ROUTE_HINTS[k] || [];
+      for (var j = 0; j < hs.length; j++) if (t.indexOf(String(hs[j]).toLowerCase()) >= 0) return k;
+    }
+    return '';
+  }
+  /* 문의 지역 추정 — ① 지역 명시 줄 ② 상품코드 ③ 한국어 키워드 ④ 다국어 taxonomy 키워드 ⑤ 영문 권역명 */
+  function guessInquiryTax(raw, label, productCode) {
+    var text = String(raw || '');
+    var both = text + ' ' + String(label || '');
+    var m = text.match(/(?:지역|권역|목적지|Region|Destination)\s*[:：]\s*([^\n]{1,40})/i);
+    if (m) { var rk = routeRegionFromText(m[1]); if (rk) return { g: rk, s: '' }; }
+    if (productCode) {
+      for (var i = 0; i < DATA.products.length; i++) {
+        if (DATA.products[i].code === productCode && DATA.products[i].g && DATA.products[i].g !== 'travel') return { g: DATA.products[i].g, s: DATA.products[i].s || '' };
+      }
+      if (TAX && TAX.codeSub) {
+        var psub = TAX.codeSub[productCode];
+        if (psub) {
+          var sv = (typeof psub === 'string') ? psub : ((psub.s && psub.s[0]) || '');
+          var pg = (psub && psub.g) ? psub.g : routeGroupOfSub(sv);
+          if (pg && ROUTE_DEF[pg]) return { g: pg, s: sv };
+        }
+      }
+    }
+    var gs = guessTaxFromText(both);
+    if (gs.g) return gs;
+    if (TAX) {
+      var subs = TAX.kwSubs({ ko: both, en: both });
+      for (var j = 0; j < subs.length; j++) { var g = routeGroupOfSub(subs[j]); if (g && ROUTE_DEF[g]) return { g: g, s: subs[j] }; }
+    }
+    var rk2 = routeRegionFromText(both);
+    if (rk2) return { g: rk2, s: '' };
+    return { g: '', s: '' };
+  }
+  function finalizeRouteKeys() {
+    (DATA.orders || []).forEach(function (o) {
+      if (o.src === 'inquiry') {
+        if (KIND_BIZ[o.inqKind] || ROUTE_SKIP_KINDS[o.inqKind] || (o.biz && o.biz !== 'travel')) { o.rkey = ''; return; }
+        o.rkey = routeKeyOf(o.g, o.s) || 'other';
+      } else if (o.kind === 'booking') {
+        o.rkey = routeKeyOf(o.g, o.s);
+      } else o.rkey = '';
+    });
+  }
+  function routeInfoOf(o) {
+    if (!o) return null;
+    var key = '';
+    if (o.src === 'inquiry') { if (!o.rkey) return null; key = o.rkey; }
+    else if (o.kind === 'booking') { key = o.rkey || routeKeyOf(o.g, o.s); if (!key) return null; }
+    else return null;
+    var def = ROUTE_DEF[key] || ROUTE_DEF.other;
+    var cfg = routeCfg(key);
+    return { key: key, def: def, cfg: cfg, assigned: routeAssigned(cfg) };
+  }
+  function routeStats() {
+    var st = {};
+    (DATA.orders || []).forEach(function (o) {
+      if (o.src !== 'inquiry') return;
+      var ri = routeInfoOf(o); if (!ri) return;
+      var s = st[ri.key] || (st[ri.key] = { n: 0, new: 0 });
+      s.n++; if (o.rawStatus === 'new') s.new++;
+    });
+    return st;
+  }
+  function routePhoneNumber(phone) {
+    var s = String(phone || '');
+    var m = s.match(/\+?\d[\d\s\-().]{6,}\d/);
+    return m ? m[0].replace(/[^\d+]/g, '') : '';
+  }
+  function routeNotifyText(o, ri) {
+    var cfg = (ri && ri.cfg) || routeCfg((ri && ri.key) || 'other');
+    var def = (ri && ri.def) || ROUTE_DEF.other;
+    var sub = '';
+    if (o.g && o.s) { try { sub = subLabelOf(o.g, o.s); } catch (e) {} }
+    var kindLab = KIND_LABEL[o.inqKind] || (o.kind === 'booking' ? '예약' : '문의');
+    var raw = String(o.note || o.title || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    if (raw.length > 700) raw = raw.slice(0, 700) + ' …';
+    var lines = [];
+    lines.push('[멤버스투어 · 지역 문의 알림]');
+    lines.push('■ 지역 : ' + def.ic + ' ' + def.label + (sub ? ' › ' + sub : ''));
+    lines.push('■ 문의 : ' + o.no + ' · ' + kindLab + ' · ' + (o.site || '-'));
+    lines.push('■ 고객 : ' + (o.party || '-') + (o.phone ? ' · ' + o.phone : '') + (o.email ? ' · ' + o.email : ''));
+    lines.push('■ 접수 : ' + String(o.created || o.date || '').replace('T', ' ').slice(0, 16));
+    if (o.amount) lines.push('■ 금액 : ' + fmtCur(o.cur, o.amount));
+    lines.push('');
+    lines.push('■ 내용');
+    lines.push(raw || '(내용 없음)');
+    lines.push('');
+    lines.push('■ 담당 : ' + ([cfg.partner, cfg.manager].filter(Boolean).join(' · ') || '미배정') + (cfg.phone ? ' (' + cfg.phone + ')' : '') + (cfg.email ? ' · ' + cfg.email : ''));
+    lines.push('■ 알림 방식 : ' + (ROUTE_METHOD_SHORT[cfg.method] || '💬 엠톡') + ' 대기 — 회신 부탁드립니다.');
+    return lines.join('\n');
+  }
+  function routeMailHref(o, ri) {
+    var cfg = ri.cfg;
+    var subj = '[멤버스투어] ' + ri.def.label + ' 문의 알림 — ' + o.no;
+    return 'mailto:' + String(cfg.email || '').trim() + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(routeNotifyText(o, ri));
+  }
+  function routeTelHref(o, ri) {
+    var p = routePhoneNumber(ri.cfg.phone);
+    return p ? ('tel:' + p) : '';
+  }
+  function copyFallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    text = String(text == null ? '' : text);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return copyFallback(text); });
+    }
+    return Promise.resolve(copyFallback(text));
+  }
+  function loadRouting() {
+    if (!isAdmin()) return Promise.resolve(null);
+    return sbGet('region_routing?select=*&limit=100', { erp: true })
+      .then(function (rows) {
+        routeSb = 'ok';
+        if (Array.isArray(rows)) {
+          if (rows.length) {
+            rows.forEach(function (r) {
+              if (!r || !r.region || !ROUTE_DEF[r.region]) return;
+              ROUTE[r.region] = { partner: r.partner || '', manager: r.manager || '', phone: r.phone || '', email: r.email || '', method: r.method || 'mtalk', memo: r.memo || '', updated_at: r.updated_at || '' };
+            });
+            routeSaveLocal();
+          } else if (routeAssignedCount() > 0) {
+            /* 테이블을 막 만들었을 때 이 기기에 저장해 둔 배정을 서버로 올립니다 */
+            var up = [];
+            ROUTE_REGIONS.forEach(function (r) { var c = routeCfg(r.key); if (routeAssigned(c)) up.push({ region: r.key, region_label: r.label, partner: c.partner, manager: c.manager, phone: c.phone, email: c.email, method: c.method || 'mtalk', memo: c.memo || '', updated_at: c.updated_at || new Date().toISOString() }); });
+            if (up.length) sbSend('POST', 'region_routing?on_conflict=region', up, { erp: true, prefer: 'resolution=merge-duplicates,return=minimal' }).catch(function () {});
+          }
+        }
+        return rows;
+      })
+      .catch(function (e) { routeSb = 'none'; routeSbMsg = (e && e.message) ? e.message : String(e); return null; });
+  }
+
   /* ================================================================ loaders */
   var P_COLS = 'id,code,title_ko,title_en,summary_ko,summary_en,region,days,nights,price_b2c,photo,badge,itinerary,includes,excludes,min_pax,seats_booked,is_hidden,is_active,sort,site,currency,updated_at,created_at';
 
@@ -2563,7 +2876,7 @@ select.en-inp option{color:#16202C;background:#fff}
     }
     var label = KIND_LABEL[kind] || '문의';
     var excerpt = flat.replace(/^\[[^\]]+\]\s*/, '').slice(0, 46);
-    var gs = biz === 'travel' ? guessTaxFromText(raw + ' ' + label) : { g: '', s: '' };
+    var gs = biz === 'travel' ? guessInquiryTax(raw, label, q.product_code || '') : { g: '', s: '' };
     return {
       src: 'inquiry', kind: 'inquiry', id: q.id, inqKind: kind,
       no: no, biz: biz, scope: biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : '', title: label + (excerpt ? ' · ' + excerpt : ''),
@@ -2631,6 +2944,7 @@ select.en-inp option{color:#16202C;background:#fff}
     DATA.live.forEach(function (v) { if (v && (v.title || v.product_code)) list.push(mapLiveItem(v)); });
     list.sort(function (a, b) { return String(b.created || b.date).localeCompare(String(a.created || a.date)); });
     DATA.orders = list;
+    finalizeRouteKeys();
     buildLedger();
     buildApps();
   }
@@ -2662,16 +2976,16 @@ select.en-inp option{color:#16202C;background:#fff}
     var out = [];
     (DATA.sellers || []).forEach(function (s) {
       var st = s.status === 'active' ? '정상' : (s.status === 'pending' ? '승인대기' : (s.status ? '보류' : '정상'));
-      out.push({ id: 'sa:' + s.code, name: s.company || s.code, biz: 'travel', g: regionG(s.region || ''), kind: '판매사', region: s.region || '-', code: s.code || '', comm: '-', month: '-', status: st, mgr: '-', src: 'seller' });
+      out.push({ id: 'sa:' + s.code, name: s.company || s.code, biz: 'travel', g: regionG(s.region || ''), kind: '판매사', region: s.region || '-', code: s.code || '', comm: '-', month: '-', status: st, mgr: s.manager || '-', phone: s.phone || '', email: s.email || '', src: 'seller' });
     });
     if (isAdmin()) {
       (DATA.erp.channels || []).forEach(function (c) {
         var k = ({ b2b: 'B2B 파트너', corp: '기업·단체', leader: '인솔자', own: '자사몰' })[c.channel_kind] || c.channel_kind || '파트너';
-        out.push({ id: 'ch:' + c.id, name: c.name || c.id, biz: 'travel', g: regionG(c.region || ''), kind: k, region: c.region || '-', code: c.id || '', comm: (Number(c.commission) || 0) + '%', month: '-', status: '정상', mgr: c.contact || '-', src: 'channel' });
+        out.push({ id: 'ch:' + c.id, name: c.name || c.id, biz: 'travel', g: regionG(c.region || ''), kind: k, region: c.region || '-', code: c.id || '', comm: (Number(c.commission) || 0) + '%', month: '-', status: '정상', mgr: c.contact || '-', phone: c.phone || '', email: c.email || '', src: 'channel' });
       });
       (DATA.erp.vendors || []).forEach(function (v) {
         var k = ({ land: '랜드사', air: '항공', hotel: '호텔', move: '차량·가이드' })[v.vendor_kind] || v.vendor_kind || '벤더';
-        out.push({ id: 'vn:' + v.id, name: v.name || v.id, biz: 'travel', g: regionG(v.region || ''), kind: k, region: v.region || '-', code: v.id || '', comm: '원가 계약', month: '-', status: v.verified ? '정상' : '보류', mgr: v.contact || '-', src: 'vendor' });
+        out.push({ id: 'vn:' + v.id, name: v.name || v.id, biz: 'travel', g: regionG(v.region || ''), kind: k, region: v.region || '-', code: v.id || '', comm: '원가 계약', month: '-', status: v.verified ? '정상' : '보류', mgr: v.contact || '-', phone: v.phone || '', email: v.email || '', src: 'vendor' });
       });
     }
     DATA.partners = out;
@@ -4266,16 +4580,21 @@ select.en-inp option{color:#16202C;background:#fff}
   function renderOrders() {
     var listEl = $('orderList'); if (!listEl) return;
     if (!DATA.loaded && !DATA.orders.length) { listEl.innerHTML = '<div class="loading-row" style="grid-column:1/-1"><i></i>' + esc(t('common.loading')) + '</div>'; return; }
+    rebuildOrderRegionFilter();
     var st = $('orderStatus').value || 'all';
+    var rsel = $('orderRegion');
+    var rk = rsel ? (rsel.value || 'all') : 'all';
     var q = $('orderSearch').value.trim().toLowerCase();
     var O = DATA.orders;
     var list = O.filter(function (o) {
       if (!matchScope(orderBiz, o.biz, o.g)) return false;
+      if (rk !== 'all') { var ri = routeInfoOf(o); if (!ri || ri.key !== rk) return false; }
       if (st !== 'all' && o.status !== st) return false;
       if (q) { var hay = (o.no + ' ' + o.title + ' ' + o.party + ' ' + o.pcode).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       return true;
     });
     renderChipCounts('oc-', O, function (o) { return o.biz; }, function (o) { return o.g; });
+    var routeGo = $('orderRouteGo'); if (routeGo) routeGo.textContent = '🌏 지역별 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
     var active = O.filter(function (o) { return ['확정', '진행중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
     var plan = O.filter(function (o) { return o.settle === '정산예정'; }).length;
     $('oN').textContent = O.length + '건';
@@ -4308,6 +4627,7 @@ select.en-inp option{color:#16202C;background:#fff}
       '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) + '</div>' +
       '<h3 class="oc-title">' + esc(o.title) + '</h3>' +
       '<div class="oc-meta"><span>출발 ' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>' + esc(o.party || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span></div>' +
+      routeBadgeHtml(o) + routeActsHtml(o) +
       '<div class="oc-foot"><span class="oc-amt">' + esc(o.amount ? fmtCur(o.cur, o.amount) : '—') + (krwTxt ? '<small>' + esc(krwTxt) + '</small>' : '') + '</span>' +
         '<div class="oc-acts">' + docs + '</div>' +
       '</div>' +
@@ -4465,6 +4785,200 @@ select.en-inp option{color:#16202C;background:#fff}
       '</div>' +
       '<div class="lright">' + badge(o.settle) + '</div>' +
     '</div>';
+  }
+
+  /* ================================================================ 🌏 지역별 문의 알림·담당 배정 UI */
+  function routeReadDomRow(row) {
+    var rec = {};
+    ['partner', 'manager', 'phone', 'email', 'method'].forEach(function (k) {
+      var el = row ? row.querySelector('[data-rf="' + k + '"]') : null;
+      rec[k] = el ? String(el.value || '').trim() : '';
+    });
+    return rec;
+  }
+  function routeRowHtml(r, stats) {
+    var key = r.key, cfg = routeCfg(key), st = (stats && stats[key]) || { n: 0, new: 0 };
+    var dis = isAdmin() ? '' : ' disabled';
+    var assigned = routeAssigned(cfg);
+    var state = assigned ? '<span class="rt-assigned">✓ 배정완료</span>' : '<span class="rt-unset">담당 미배정</span>';
+    var counts = '문의 ' + st.n + '건' + (st.new ? ' · 접수 ' + st.new : '');
+    var opts = ROUTE_METHODS.map(function (m) { return '<option value="' + m.key + '">' + esc(m.label) + '</option>'; }).join('');
+    return '<div class="rtrow" data-region="' + key + '">' +
+      '<div class="rt-reg"><b><span aria-hidden="true">' + r.ic + '</span>' + esc(r.label) + '</b><small>' + state + ' · ' + counts + '</small></div>' +
+      '<label class="fld"><span class="fl">담당 파트너사</span><input class="inp" data-rf="partner" list="routePartnerList" value="' + esc(cfg.partner) + '" placeholder="예: 규슈 랜드" aria-label="' + esc(r.label) + ' 담당 파트너사"' + dis + '></label>' +
+      '<label class="fld"><span class="fl">담당자명</span><input class="inp" data-rf="manager" value="' + esc(cfg.manager) + '" placeholder="예: 다나카" aria-label="' + esc(r.label) + ' 담당자명"' + dis + '></label>' +
+      '<label class="fld"><span class="fl">휴대폰 / 카카오</span><input class="inp" data-rf="phone" value="' + esc(cfg.phone) + '" placeholder="010-0000-0000 / Kakao ID" aria-label="' + esc(r.label) + ' 휴대폰 카카오"' + dis + '></label>' +
+      '<label class="fld"><span class="fl">이메일</span><input class="inp" data-rf="email" type="email" value="' + esc(cfg.email) + '" placeholder="name@partner.com" aria-label="' + esc(r.label) + ' 이메일"' + dis + '></label>' +
+      '<label class="fld"><span class="fl">알림 방식</span><select class="inp" data-rf="method" aria-label="' + esc(r.label) + ' 알림 방식"' + dis + '>' + opts + '</select></label>' +
+      '<div class="rt-row-acts"><button type="button" class="mini-btn admin-only" data-route-save="' + key + '">💾 저장</button></div>' +
+    '</div>';
+  }
+  function renderRouting() {
+    var listEl = $('routeList'); if (!listEl) return;
+    var admin = isAdmin();
+    var stats = routeStats();
+    listEl.innerHTML = ROUTE_REGIONS.map(function (r) { return routeRowHtml(r, stats); }).join('');
+    Array.prototype.forEach.call(listEl.querySelectorAll('select[data-rf="method"]'), function (sel) {
+      var row = sel.closest('.rtrow'); var key = row ? row.getAttribute('data-region') : '';
+      sel.value = routeCfg(key).method || 'mtalk';
+    });
+    var dl = $('routePartnerList');
+    if (dl) {
+      var seen = {}, html = '';
+      (DATA.partners || []).forEach(function (p) {
+        var nm = String(p.name || '').trim(); if (!nm || seen[nm]) return; seen[nm] = 1;
+        html += '<option value="' + esc(nm) + '">' + esc((p.code ? p.code + ' · ' : '') + (p.kind || '') + (p.mgr && p.mgr !== '-' ? ' · 담당 ' + p.mgr : '')) + '</option>';
+      });
+      dl.innerHTML = html;
+    }
+    var lock = $('routeLock');
+    if (lock) lock.textContent = admin ? '👑 최고관리자 모드 — 편집 가능' : '🔒 최고관리자 모드에서 편집';
+    var sa = $('routeSaveAll'); if (sa) sa.hidden = !admin;
+    var src = $('routeSrc');
+    if (src) {
+      if (routeSb === 'ok') src.textContent = 'Supabase region_routing 실연동 · 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
+      else if (routeSb === 'none') src.textContent = '이 기기 저장(localStorage) — Supabase region_routing 테이블이 없어 로컬로 동작합니다 · SQL 실행 후 자동 동기화';
+      else src.textContent = '이 기기 저장(localStorage) · 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length + ' · 최고관리자 로그인 시 Supabase 동기화 확인';
+    }
+    var go = $('orderRouteGo'); if (go) go.textContent = '🌏 지역별 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
+  }
+  function findPartnerByName(name) {
+    var q = String(name || '').trim().toLowerCase(); if (!q) return null;
+    var P = DATA.partners || [];
+    for (var i = 0; i < P.length; i++) {
+      if (String(P[i].name || '').trim().toLowerCase() === q || String(P[i].code || '').trim().toLowerCase() === q) return P[i];
+    }
+    for (var j = 0; j < P.length; j++) if (String(P[j].name || '').toLowerCase().indexOf(q) >= 0) return P[j];
+    return null;
+  }
+  function routeSaveRows(keys) {
+    if (!isAdmin()) { toast('최고관리자 모드에서만 저장할 수 있어요'); return; }
+    var rows = [];
+    var badEmail = false;
+    keys.forEach(function (key) {
+      var row = document.querySelector('.rtrow[data-region="' + key + '"]');
+      var rec = row ? routeReadDomRow(row) : routeCfg(key);
+      var em = String(rec.email || '').trim();
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        var inp = row && row.querySelector('[data-rf="email"]'); if (inp) { inp.classList.add('err'); try { inp.focus(); } catch (e) {} }
+        badEmail = true;
+        return;
+      }
+      rec.method = rec.method || 'mtalk';
+      rec.updated_at = new Date().toISOString();
+      ROUTE[key] = rec;
+      rows.push({ region: key, region_label: (ROUTE_DEF[key] ? ROUTE_DEF[key].label : key), partner: rec.partner || '', manager: rec.manager || '', phone: rec.phone || '', email: rec.email || '', method: rec.method || 'mtalk', memo: rec.memo || '', updated_at: rec.updated_at });
+    });
+    if (badEmail) { toast('이메일 형식을 확인해 주세요'); routeSaveLocal(); return; }
+    routeSaveLocal();
+    if (!rows.length) return;
+    renderRouting(); renderOrders();
+    if (routeSb === 'ok') {
+      sbSend('POST', 'region_routing?on_conflict=region', rows, { erp: true, prefer: 'resolution=merge-duplicates,return=minimal' })
+        .then(function () { toast('💾 저장 완료 — Supabase 동기화 (' + rows.length + '개 지역)'); })
+        .catch(function (e) { toast('💾 이 기기에 저장했어요 — Supabase 동기화 실패: ' + (e.message || e)); });
+    } else {
+      toast('💾 이 기기에 저장했어요 (' + rows.length + '개 지역) — Supabase region_routing SQL 실행 후 서버 동기화');
+    }
+  }
+  function routeOrderByNo(no) { for (var i = 0; i < DATA.orders.length; i++) if (DATA.orders[i].no === no) return DATA.orders[i]; return null; }
+  function routeGoEdit(key) {
+    setTab('partners');
+    setTimeout(function () {
+      var row = document.querySelector('.rtrow[data-region="' + key + '"]');
+      var c = $('routeCard');
+      try { (row || c).scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      if (row) {
+        row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 2000);
+        var inp = row.querySelector('[data-rf="partner"]');
+        if (isAdmin() && inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }, 80);
+  }
+  function openNotify(o, ri) {
+    notifyCur = { o: o, ri: ri };
+    var cfg = ri.cfg;
+    $('notifySub').textContent = o.no + ' · ' + ri.def.ic + ' ' + ri.def.label;
+    $('notifyTo').textContent = '받는 담당자 : ' + ([cfg.partner, cfg.manager].filter(Boolean).join(' · ') || '미배정') + (cfg.phone ? ' · 📞 ' + cfg.phone : '') + (cfg.email ? ' · ✉️ ' + cfg.email : '') + ' · 알림 ' + (ROUTE_METHOD_LABEL[cfg.method] || ROUTE_METHOD_LABEL.mtalk);
+    $('notifyText').textContent = routeNotifyText(o, ri);
+    var mail = $('notifyMail');
+    if (mail) { if (cfg.email) { mail.href = routeMailHref(o, ri); mail.hidden = false; } else mail.hidden = true; }
+    var tel = $('notifyTel');
+    if (tel) { var th = routeTelHref(o, ri); if (th) { tel.href = th; tel.hidden = false; } else tel.hidden = true; }
+    openModal('notifyModal');
+  }
+  function routeBadgeHtml(o) {
+    var ri = routeInfoOf(o); if (!ri) return '';
+    var cfg = ri.cfg;
+    var who = cfg.manager || cfg.partner || '미배정';
+    var extra = (cfg.manager && cfg.partner) ? '<small>' + esc(cfg.partner) + '</small>' : '';
+    var method = cfg.method || 'mtalk';
+    return '<div class="rtbadge' + (ri.assigned ? '' : ' unset') + '" data-rk="' + ri.key + '">' +
+      '<span class="rtb-reg">' + ri.def.ic + ' ' + esc(ri.def.label) + '</span>' +
+      '<span class="rtb-arrow" aria-hidden="true">→</span>' +
+      '<span class="rtb-who">담당: <b>' + esc(who) + '</b>' + extra + '</span>' +
+      '<span class="rtb-method">' + (ri.assigned ? esc((ROUTE_METHOD_SHORT[method] || '💬 엠톡') + ' 대기') : '담당 미배정') + '</span>' +
+    '</div>';
+  }
+  function routeActsHtml(o) {
+    var ri = routeInfoOf(o); if (!ri) return '';
+    var cfg = ri.cfg;
+    if (!ri.assigned) return '<div class="rtacts"><button type="button" class="docbtn rtbtn" data-route-act="edit" data-rk="' + ri.key + '">🌏 담당 배정 →</button></div>';
+    var h = '<div class="rtacts">' +
+      '<button type="button" class="docbtn rtbtn rt-primary" data-route-act="preview" data-no="' + esc(o.no) + '">👁 알림 미리보기</button>' +
+      '<button type="button" class="docbtn rtbtn" data-route-act="copy" data-no="' + esc(o.no) + '">📋 알림 문구 복사</button>';
+    if (cfg.email) h += '<a class="docbtn rtbtn" href="' + esc(routeMailHref(o, ri)) + '">✉️ 메일</a>';
+    var th = routeTelHref(o, ri); if (th) h += '<a class="docbtn rtbtn" href="' + esc(th) + '">📞 전화</a>';
+    h += '<button type="button" class="docbtn rtbtn" data-route-act="edit" data-rk="' + ri.key + '">🌏 담당 배정</button></div>';
+    return h;
+  }
+  function rebuildOrderRegionFilter() {
+    var sel = $('orderRegion'); if (!sel) return;
+    var cur = sel.value || 'all';
+    var counts = {};
+    (DATA.orders || []).forEach(function (o) { var ri = routeInfoOf(o); if (ri) counts[ri.key] = (counts[ri.key] || 0) + 1; });
+    var h = '<option value="all">모든 지역</option>';
+    ROUTE_REGIONS.forEach(function (r) { if (counts[r.key]) h += '<option value="' + r.key + '">' + r.ic + ' ' + esc(r.label) + ' (' + counts[r.key] + ')</option>'; });
+    sel.innerHTML = h;
+    if (Array.prototype.some.call(sel.options, function (o) { return o.value === cur; })) sel.value = cur;
+  }
+  function initRoutingUI() {
+    var listEl = $('routeList');
+    if (listEl) {
+      listEl.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-route-save]'); if (!b) return;
+        routeSaveRows([b.getAttribute('data-route-save')]);
+      });
+      listEl.addEventListener('change', function (e) {
+        var t = e.target; if (!t || !t.getAttribute) return;
+        if (t.getAttribute('data-rf') === 'partner') {
+          var p = findPartnerByName(t.value); if (!p) return;
+          var row = t.closest('.rtrow'); if (!row) return;
+          var mgr = row.querySelector('[data-rf="manager"]'), ph = row.querySelector('[data-rf="phone"]'), em = row.querySelector('[data-rf="email"]');
+          var filled = false;
+          if (mgr && !mgr.value.trim() && p.mgr && p.mgr !== '-') { mgr.value = p.mgr; filled = true; }
+          if (ph && !ph.value.trim() && p.phone) { ph.value = p.phone; filled = true; }
+          if (em && !em.value.trim() && p.email) { em.value = p.email; filled = true; }
+          if (filled) toast('거래처 정보를 불러왔어요 — 💾 저장을 눌러 주세요');
+        }
+      });
+      listEl.addEventListener('input', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('err')) t.classList.remove('err'); });
+    }
+    if ($('routeSaveAll')) $('routeSaveAll').addEventListener('click', function () { routeSaveRows(ROUTE_REGIONS.map(function (r) { return r.key; })); });
+    if ($('orderRouteGo')) $('orderRouteGo').addEventListener('click', function () { setTab('partners'); setTimeout(function () { var c = $('routeCard'); if (c) try { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60); });
+    if ($('orderRegion')) $('orderRegion').addEventListener('change', renderOrders);
+    if ($('orderList')) $('orderList').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-route-act]'); if (!b) return;
+      var act = b.getAttribute('data-route-act');
+      if (act === 'edit') { routeGoEdit(b.getAttribute('data-rk')); return; }
+      var o = routeOrderByNo(b.getAttribute('data-no')); if (!o) return;
+      var ri = routeInfoOf(o); if (!ri) return;
+      if (act === 'preview') { openNotify(o, ri); return; }
+      if (act === 'copy') {
+        copyText(routeNotifyText(o, ri)).then(function (ok) { toast(ok ? '📋 알림 문구를 복사했어요 — 담당자에게 붙여넣기 하세요' : '복사에 실패했어요 — 👁 알림 미리보기에서 문구를 길게 눌러 복사해 주세요'); });
+      }
+    });
+    if ($('notifyCopy')) $('notifyCopy').addEventListener('click', function () { if (!notifyCur) return; copyText($('notifyText').textContent).then(function (ok) { toast(ok ? '📋 알림 문구를 복사했어요 — 담당자에게 붙여넣기 하세요' : '복사에 실패했어요 — 문구를 길게 눌러 복사해 주세요'); }); });
   }
 
   /* ================================================================ module 4 · partners */
@@ -4920,7 +5434,8 @@ select.en-inp option{color:#16202C;background:#fff}
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if ($('roleNote')) $('roleNote').textContent = state.view === 'admin' ? t('role.admin') : entryRoleNote();
-    renderProducts(); renderApprovals(); renderPartners(); renderSettle();
+    if (state.view === 'admin' && routeSb === '') loadRouting().then(function () { renderRouting(); renderOrders(); });
+    renderProducts(); renderApprovals(); renderPartners(); renderSettle(); renderRouting(); renderOrders();
     if (!silent) toast(state.view === 'admin' ? '👑 최고 관리자 뷰로 전환했어요 — 승인센터·ERP가 열립니다' : '파트너·판매사 뷰로 전환했어요');
   }
   function requestAdmin() {
@@ -4943,6 +5458,7 @@ select.en-inp option{color:#16202C;background:#fff}
     state.view = 'admin'; document.body.setAttribute('data-view', 'admin');
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'admin'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if ($('roleNote')) $('roleNote').textContent = t('role.admin');
+    loadRouting().then(function () { renderRouting(); renderOrders(); });
     loadErp().then(function () { renderAll(); });
     renderAll();
     if (entryShowing()) entryEnterAdmin();
@@ -5240,7 +5756,7 @@ select.en-inp option{color:#16202C;background:#fff}
   }
 
   function renderAll() {
-    renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash();
+    renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash(); renderRouting();
   }
   function updateSyncBadge() {
     var b = $('syncBadge'); if (!b) return;
@@ -5282,7 +5798,7 @@ select.en-inp option{color:#16202C;background:#fff}
     });
     document.addEventListener('input', function (e) { if (e.target && e.target.id === 'nsName') e.target.classList.remove('err'); });
 
-    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI();
+    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI();
     Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-stab')); }); });
     if ($('dashRecent')) $('dashRecent').addEventListener('click', function (e) { if (e.target.closest('[data-dash-go]')) setTab('orders'); });
 
@@ -5305,9 +5821,9 @@ select.en-inp option{color:#16202C;background:#fff}
     DATA.loaded = false;
     Promise.allSettled([loadProducts(), loadOrders(), loadSellers(), loadTalk()]).then(function () {
       DATA.loaded = true;
-      if (isAdmin()) return loadErp();
+      if (isAdmin()) return Promise.all([loadErp(), loadRouting()]);
     }).then(function () {
-      buildPartners(); buildLedger(); buildApps();
+      buildOrders(); buildPartners(); buildLedger(); buildApps();
       renderAll(); updateSyncBadge();
       if (entryShowing()) renderEntryPartners();
     }).catch(function (e) { DATA.loaded = true; renderAll(); updateSyncBadge(); try { console.warn('[portal] load:', e && e.message); } catch (x) {} });
