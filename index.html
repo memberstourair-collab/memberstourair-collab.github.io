@@ -980,14 +980,14 @@ select.en-inp option{color:#16202C;background:#fff}
 .route-lock{font-size:10.5px;font-weight:800;color:var(--muted);background:#F1F5F7;border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
 body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-color:#CDE6E1}
 .rtlist{display:flex;flex-direction:column;gap:6px}
-.rtrow{display:grid;grid-template-columns:118px minmax(0,1.2fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.1fr) 108px auto;gap:6px 8px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#FBFDFE;transition:box-shadow .2s,border-color .2s,background .2s}
+.rtrow{display:grid;grid-template-columns:154px minmax(0,1.15fr) minmax(0,.8fr) minmax(0,.95fr) minmax(0,1.05fr) 132px auto;gap:6px 8px;align-items:end;border:1px solid var(--line);border-radius:12px;padding:9px 10px;background:#FBFDFE;transition:box-shadow .2s,border-color .2s,background .2s}
 .rtrow.flash{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.18);background:#F3FAF9}
 .rtrow .fld .fl{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rtrow .inp{height:36px;font-size:12.5px;padding:0 8px}
 .rtrow .inp:disabled{background:#F1F5F7;color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1;cursor:not-allowed}
 .rt-reg{display:flex;flex-direction:column;gap:2px;align-self:center;min-width:0}
 .rt-reg b{font-size:12.5px;color:var(--navy-d);letter-spacing:-.02em;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rt-reg small{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-reg small{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.35;white-space:normal;word-break:keep-all}
 .rt-reg .rt-assigned{color:var(--ok);font-weight:800}
 .rt-reg .rt-unset{color:#B26B00;font-weight:800}
 .rt-row-acts{display:flex;gap:4px;align-items:center;justify-content:flex-end;align-self:center}
@@ -2877,10 +2877,23 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var label = KIND_LABEL[kind] || '문의';
     var excerpt = flat.replace(/^\[[^\]]+\]\s*/, '').slice(0, 46);
     var gs = biz === 'travel' ? guessInquiryTax(raw, label, q.product_code || '') : { g: '', s: '' };
+    /* 2026-12-18 — 맨투맨 단체·맞춤 문의 첫 줄 「[지역] 단체·맞춤 문의」 태그를 오더 제목·요약에 그대로 노출 */
+    var gTagM = null;
+    if (kind === 'general') {
+      var gFirst = String(raw.split('\n')[0] || '');
+      if (/단체\s*[·ㆍ]?\s*맞춤\s*문의/.test(gFirst) || /\n\s*지역\s*[:：]/.test(raw)) gTagM = raw.match(/^\s*\[([^\]\n]{1,40})\]/);
+    }
+    var gTag = gTagM ? '[' + gTagM[1] + ']' : '';
+    var gLine = function (k) { var m = raw.match(new RegExp('(?:^|\\n)\\s*' + k + '\\s*[:：]\\s*([^\\n]{1,60})')); return m ? m[1].trim() : ''; };
+    var gBits = gTag ? [gLine('행사 유형'), gLine('인원'), gLine('기간')].filter(Boolean) : [];
+    var gPax = gTag ? String(gLine('인원')).replace(/^총\s*/, '').replace(/\s+/g, ' ').slice(0, 20) : '';
+    var gTitle = gTag
+      ? gTag + ' ' + label + (gBits.length ? ' · ' + gBits.join(' · ') : (excerpt ? ' · ' + excerpt.replace(/^단체\s*[·ㆍ]?\s*맞춤\s*문의\s*/, '').slice(0, 46) : ''))
+      : label + (excerpt ? ' · ' + excerpt : '');
     return {
       src: 'inquiry', kind: 'inquiry', id: q.id, inqKind: kind,
-      no: no, biz: biz, scope: biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : '', title: label + (excerpt ? ' · ' + excerpt : ''),
-      date: dateStr(q.created_at), pax: '-', party: q.name || '-', pcode: q.agent_code || '',
+      no: no, biz: biz, scope: biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : '', title: gTitle,
+      date: dateStr(q.created_at), pax: gPax || '-', party: q.name || '-', pcode: q.agent_code || '',
       status: st, rawStatus: q.status || 'new', cur: 'KRW', amount: amount, fx: 1, cost: 0, comm: 0, settle: '',
       g: gs.g, s: gs.s, note: q.message || '', site: q.site || '', created: q.created_at || '',
       phone: q.phone || '', email: q.email || '', product_code: q.product_code || ''
@@ -3093,7 +3106,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     });
     (DATA.inquiries || []).forEach(function (q) {
       var msg = String(q.message || '(내용 없음)');
-      th.push({ id: 'inq:' + q.id, kind: 'inquiry', inqId: q.id, name: q.name || '문의', tag: '문의 · ' + (q.kind || 'general') + ' · ' + dateStr(q.created_at), msgs: [{ me: false, t: msg, at: q.created_at || '' }], unread: 0 });
+      /* 2026-12-18 — 단체·맞춤 문의 첫 줄 [지역] 태그를 알림(Mtalk) 목록 이름·태그에도 표시 */
+      var tTagM = null;
+      if ((q.kind || 'general') === 'general') {
+        var tFirst = String(msg.split('\n')[0] || '');
+        if (/단체\s*[·ㆍ]?\s*맞춤\s*문의/.test(tFirst) || /\n\s*지역\s*[:：]/.test(msg)) tTagM = msg.match(/^\s*\[([^\]\n]{1,40})\]/);
+      }
+      var tTag = tTagM ? '[' + tTagM[1] + ']' : '';
+      th.push({ id: 'inq:' + q.id, kind: 'inquiry', inqId: q.id, name: (tTag ? tTag + ' ' : '') + (q.name || '문의'), tag: '문의 · ' + (q.kind || 'general') + (tTag ? ' · ' + tTag : '') + ' · ' + dateStr(q.created_at), msgs: [{ me: false, t: msg, at: q.created_at || '' }], unread: 0 });
     });
     var seen = DATA.seen || {};
     th.forEach(function (x) {
