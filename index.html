@@ -1567,6 +1567,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <select id="orderRegion" class="inp inp-sm" aria-label="지역 필터">
         <option value="all">모든 지역</option>
       </select>
+      <select id="orderSeller" class="inp inp-sm" aria-label="판매사 코드 필터">
+        <option value="all">모든 판매사 코드</option>
+      </select>
       <button type="button" class="mini-btn" id="orderRouteGo" title="거래처·판매사 화면의 지역별 문의 알림·담당 배정으로 이동">🌏 지역별 담당 배정</button>
       <span class="cnt" id="orderCount"></span>
     </div>
@@ -1625,7 +1628,46 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           <option value="지급완료">지급완료</option>
         </select>
       </label>
+      <label class="fld"><span class="fl">판매사 코드 (AGT-)</span>
+        <select id="settleSeller" class="inp" aria-label="정산 판매사 코드 필터">
+          <option value="all">모든 판매사 코드</option>
+        </select>
+      </label>
     </div>
+
+    <!-- 🏷️ 판매사 코드별 정산 — 커미션(Com) · 입금 확인 · 환불 · 패널티 차감 후 최종 정산액 (2026-12-18) -->
+    <style id="ss-css">
+      .ss-wrap{display:grid;gap:8px}
+      .ss-row{border:1px solid var(--line,#e2e8ec);border-radius:12px;padding:10px 12px;background:#fff}
+      .ss-head{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;margin-bottom:8px}
+      .ss-cells{display:grid;grid-template-columns:repeat(9,minmax(86px,1fr));gap:6px 8px}
+      .ss-cell{min-width:0}
+      .ss-cell .lbl{display:block;font-size:9.5px;font-weight:700;color:var(--muted,#63728A);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .ss-cell b{display:block;font-size:12.5px;color:var(--ink,#16202C);letter-spacing:-.02em;white-space:nowrap}
+      .ss-cell .ss-in{width:100%;height:32px;border:1px solid var(--line,#d7e0e6);border-radius:8px;padding:0 6px;font:inherit;font-size:12px;text-align:right;background:#fff;box-sizing:border-box}
+      .ss-cell.ss-final b{color:#0B7F7A}
+      .ss-sum{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;border:1px solid var(--line,#e2e8ec);border-radius:12px;padding:10px 12px;background:#fff;font-size:12px}
+      .ss-sum span{color:var(--muted,#63728A)}
+      .ss-sum span b{color:var(--ink,#16202C)}
+      .ss-sum .ss-final b{color:#0B7F7A}
+      @media(max-width:900px){.ss-cells{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      @media(max-width:520px){.ss-cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style>
+    <section class="card" id="sellerSettleCard" aria-labelledby="sellerSettleTitle">
+      <div class="ledger-top">
+        <h2 class="h2s" id="sellerSettleTitle">🏷️ 판매사 코드별 정산 — 커미션(Com) · 입금 · 환불 · 패널티</h2>
+        <span class="cnt" id="sellerSettleCount"></span>
+      </div>
+      <p class="hint" style="margin:2px 0 10px">AGT- 코드가 붙은 예약·문의(화이트라벨 홈페이지·판매사 전용 링크)를 코드별로 모아 <b>커미션(Com) · 입금 확인 · 환불 · 패널티(취소수수료)</b>를 반영한 <b>최종 정산액</b>을 계산합니다.</p>
+      <div class="fbar" style="margin:0 0 10px">
+        <label class="fld"><span class="fl">판매사 코드</span><select id="sellerSettleCode" class="inp" aria-label="판매사 코드 선택"></select></label>
+        <label class="fld"><span class="fl">기본 커미션율 (%)</span><input id="sellerSettleRate" class="inp" type="number" min="0" max="50" step="0.5" value="10" style="max-width:120px" aria-label="기본 커미션율"></label>
+        <button type="button" class="mini-btn" id="sellerSettleCsv">📋 정산표 복사</button>
+      </div>
+      <div class="kpis" id="sellerSettleKpis" style="margin:2px 0 12px"></div>
+      <div id="sellerSettleList" class="ss-wrap"></div>
+      <p class="hint">계산식 · 커미션(Com) = 판매가 × 커미션율 % · 입금 대상액 = 판매가 − 커미션 · <b>최종 정산액 = 입금 확인액 − (환불액 − 패널티)</b> (입금 전에는 입금 대상액 기준 예상). 패널티는 취소수수료로 환불에서 공제해 본사가 남기는 금액입니다. 값은 이 브라우저에 저장되며, Supabase <code>seller_settlements</code> 표가 생기면 서버에도 함께 저장됩니다.</p>
+    </section>
 
     <section class="card ledger-card" aria-labelledby="ledgerTitle">
       <div class="ledger-top">
@@ -2855,18 +2897,54 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     });
   }
 
+  /* 🏷️ 판매사(AGT-) 코드 — 화이트라벨·판매사 전용 링크로 들어온 예약·문의에 붙는 코드 (2026-12-16 · 화이트라벨 2026-12-18)
+     · inquiries.agent_code / bookings.agent_code 열, 또는 메모의 「[판매사: AGT-XXXX · 회사명]」 태그에서 읽습니다. */
+  var AGENT_REG = {
+    'AGT-AMEN': { name: '에이맨컴퍼니', nameEn: 'AMEN COMPANY', site: 'mantomankorea.com/amen/', home: 'https://mantomankorea.com/amen/', com: 10 }
+  };
+  function sellerTagOf(txt) {
+    var s = String(txt || '');
+    var m = s.match(/\[판매사\s*[:：]?\s*(AGT-[A-Z0-9]{4,10})\s*(?:·\s*([^\]\n]{1,40}))?\]/);
+    if (m) return { code: m[1].toUpperCase(), name: (m[2] || '').trim() };
+    var m2 = s.match(/\b(AGT-[A-Z0-9]{4,10})\b/);
+    return m2 ? { code: m2[1].toUpperCase(), name: '' } : null;
+  }
+  function agentName(code) {
+    code = String(code || '').toUpperCase();
+    if (!code) return '';
+    if (AGENT_REG[code]) return AGENT_REG[code].name;
+    for (var i = 0; i < (DATA.sellers || []).length; i++) if (String(DATA.sellers[i].code || '').toUpperCase() === code) return DATA.sellers[i].company || code;
+    for (var j = 0; j < (DATA.partners || []).length; j++) if (String(DATA.partners[j].code || '').toUpperCase() === code) return DATA.partners[j].name || code;
+    return '';
+  }
+  function agentLabel(code) { var n = agentName(code); return code + (n ? ' · ' + n : ''); }
+  function rebuildAgentFilter(selId, list) {
+    var sel = $(selId); if (!sel) return;
+    var cur = sel.value || 'all';
+    var codes = [];
+    (list || []).forEach(function (o) { if (o && /^AGT-/.test(String(o.pcode || '')) && codes.indexOf(o.pcode) < 0) codes.push(String(o.pcode).toUpperCase()); });
+    (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (/^AGT-/.test(c) && codes.indexOf(c) < 0) codes.push(c); });
+    Object.keys(AGENT_REG).forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); });
+    codes.sort();
+    var h = '<option value="all">' + (selId === 'orderSeller' ? '모든 판매사 코드' : '모든 판매사 코드') + '</option>';
+    codes.forEach(function (c) { var n = agentName(c); h += '<option value="' + esc(c) + '">🏷️ ' + esc(c + (n ? ' · ' + n : '')) + '</option>'; });
+    sel.innerHTML = h;
+    sel.value = (cur === 'all' || codes.indexOf(cur) >= 0) ? cur : 'all';
+  }
+
   function mapBooking(b) {
     var p = null;
     for (var i = 0; i < DATA.products.length; i++) if (DATA.products[i].code === b.product_code) { p = DATA.products[i]; break; }
     var g = p ? p.g : '', s = p ? p.s : '';
     var stMap = { pending: '접수', confirmed: '확정', paid: '완료', cancelled: '취소' };
+    var stg = sellerTagOf(b.note);
     return {
       src: 'booking', kind: 'booking', id: b.id,
       no: b.code || ('BK-' + String(b.id || '').slice(0, 8)),
       biz: 'travel', scope: g === 'korea' ? '인바운드' : (g ? '해외' : ''),
       title: b.product_title || (p && p.name) || '예약 상품',
       date: dateStr(b.tour_date) || dateStr(b.created_at),
-      pax: (b.pax || 1) + '명', party: b.customer_name || '-', pcode: b.agent_code || '',
+      pax: (b.pax || 1) + '명', party: b.customer_name || '-', pcode: (b.agent_code || (stg && stg.code) || '').toUpperCase(),
       status: stMap[b.status] || b.status || '접수',
       rawStatus: b.status || '', cur: 'KRW', amount: Number(b.amount) || 0, fx: 1,
       cost: 0, comm: 0,
@@ -2901,6 +2979,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       if (/단체\s*[·ㆍ]?\s*맞춤\s*문의/.test(gFirst) || /\n\s*지역\s*[:：]/.test(raw)) gTagM = raw.match(/^\s*\[([^\]\n]{1,40})\]/);
     }
     var gTag = gTagM ? '[' + gTagM[1] + ']' : '';
+    var stgI = sellerTagOf(raw);
     var gLine = function (k) { var m = raw.match(new RegExp('(?:^|\\n)\\s*' + k + '\\s*[:：]\\s*([^\\n]{1,60})')); return m ? m[1].trim() : ''; };
     var gBits = gTag ? [gLine('행사 유형'), gLine('인원'), gLine('기간')].filter(Boolean) : [];
     var gPax = gTag ? String(gLine('인원')).replace(/^총\s*/, '').replace(/\s+/g, ' ').slice(0, 20) : '';
@@ -2910,7 +2989,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     return {
       src: 'inquiry', kind: 'inquiry', id: q.id, inqKind: kind,
       no: no, biz: biz, scope: biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : '', title: gTitle,
-      date: dateStr(q.created_at), pax: gPax || '-', party: q.name || '-', pcode: q.agent_code || '',
+      date: dateStr(q.created_at), pax: gPax || '-', party: q.name || '-', pcode: (q.agent_code || (stgI && stgI.code) || '').toUpperCase(),
       status: st, rawStatus: q.status || 'new', cur: 'KRW', amount: amount, fx: 1, cost: 0, comm: 0, settle: '',
       g: gs.g, s: gs.s, note: q.message || '', site: q.site || '', created: q.created_at || '',
       phone: q.phone || '', email: q.email || '', product_code: q.product_code || ''
@@ -2947,9 +3026,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   var TRY_MART = false;
   function loadOrders() {
     var jobs = [];
-    jobs.push(sbGet('bookings?select=id,code,product_code,product_title,customer_name,tour_date,pax,note,lang,amount,status,site,created_at,updated_at&order=created_at.desc&limit=300')
-      .then(function (r) { DATA.bookings = r || []; DATA.sources.bookings = 'ok'; })
-      .catch(function (e) { DATA.sources.bookings = 'err'; DATA.sources.bookingsMsg = e.message; }));
+    jobs.push(sbGet('bookings?select=id,code,product_code,product_title,customer_name,tour_date,pax,note,lang,amount,status,site,created_at,updated_at,agent_code&order=created_at.desc&limit=300')
+      .then(function (r) { DATA.bookings = r || []; DATA.sources.bookings = 'ok'; DATA.sources.bookingsAgentCol = true; })
+      .catch(function () {
+        /* 🏷️ bookings.agent_code 열이 아직 없으면(화이트라벨 SQL 전) 그 열만 빼고 다시 — 메모의 [판매사: AGT-…] 태그로 읽습니다 */
+        return sbGet('bookings?select=id,code,product_code,product_title,customer_name,tour_date,pax,note,lang,amount,status,site,created_at,updated_at&order=created_at.desc&limit=300')
+          .then(function (r) { DATA.bookings = r || []; DATA.sources.bookings = 'ok'; DATA.sources.bookingsAgentCol = false; })
+          .catch(function (e) { DATA.sources.bookings = 'err'; DATA.sources.bookingsMsg = e.message; });
+      }));
     jobs.push(sbGet('inquiries?select=id,kind,product_code,name,phone,email,message,lang,status,site,created_at,agent_code&order=created_at.desc&limit=300')
       .then(function (r) { DATA.inquiries = r || []; DATA.sources.inquiries = 'ok'; })
       .catch(function (e) { DATA.sources.inquiries = 'err'; DATA.sources.inquiriesMsg = e.message; }));
@@ -4618,14 +4702,18 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var listEl = $('orderList'); if (!listEl) return;
     if (!DATA.loaded && !DATA.orders.length) { listEl.innerHTML = '<div class="loading-row" style="grid-column:1/-1"><i></i>' + esc(t('common.loading')) + '</div>'; return; }
     rebuildOrderRegionFilter();
+    var O = DATA.orders;
+    rebuildAgentFilter('orderSeller', O);
     var st = $('orderStatus').value || 'all';
     var rsel = $('orderRegion');
     var rk = rsel ? (rsel.value || 'all') : 'all';
+    var asel = $('orderSeller');
+    var ak = asel ? (asel.value || 'all') : 'all';
     var q = $('orderSearch').value.trim().toLowerCase();
-    var O = DATA.orders;
     var list = O.filter(function (o) {
       if (!matchScope(orderBiz, o.biz, o.g)) return false;
       if (rk !== 'all') { var ri = routeInfoOf(o); if (!ri || ri.key !== rk) return false; }
+      if (ak !== 'all' && String(o.pcode || '').toUpperCase() !== ak) return false;
       if (st !== 'all' && o.status !== st) return false;
       if (q) { var hay = (o.no + ' ' + o.title + ' ' + o.party + ' ' + o.pcode).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       return true;
@@ -4635,7 +4723,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var active = O.filter(function (o) { return ['확정', '진행중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
     var plan = O.filter(function (o) { return o.settle === '정산예정'; }).length;
     $('oN').textContent = O.length + '건';
-    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length;
+    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사 ' + O.filter(function (o) { return /^AGT-/.test(String(o.pcode || '')); }).length;
     $('oActive').textContent = active + '건';
     $('oActiveSub').textContent = '확정·진행·방송·배송';
     $('oPlan').textContent = plan + '건';
@@ -4655,13 +4743,15 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function orderCard(o) {
     var krwTxt = o.cur === 'KRW' ? '' : '≈ ' + krw(Math.round(o.amount * o.fx));
+    var seller = /^AGT-/.test(String(o.pcode || '')) ? (agentName(o.pcode) || '') : '';
     var docs = o.amount > 0 ? (
       '<button type="button" class="docbtn" data-doc="voucher" data-no="' + esc(o.no) + '">🧾 바우처</button>' +
       '<button type="button" class="docbtn" data-doc="invoice" data-no="' + esc(o.no) + '">📄 인보이스</button>' +
       '<button type="button" class="docbtn" data-doc="tax" data-no="' + esc(o.no) + '">🧮 세금계산서</button>'
     ) : '<span class="chip chip-dom">' + (o.src === 'inquiry' ? '문의' : '금액 미정') + '</span>';
-    return '<article class="ocard">' +
-      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) + '</div>' +
+    return '<article class="ocard"' + (seller !== null && /^AGT-/.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + '>' +
+      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) +
+      (/^AGT-/.test(String(o.pcode || '')) ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="판매사 코드">🏷️ ' + esc(o.pcode + (seller ? ' · ' + seller : '')) + '</span>' : '') + '</div>' +
       '<h3 class="oc-title">' + esc(o.title) + '</h3>' +
       '<div class="oc-meta"><span>출발 ' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>' + esc(o.party || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span></div>' +
       routeBadgeHtml(o) + routeActsHtml(o) +
@@ -4746,6 +4836,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function renderSettle() {
     var all = DATA.ledgers || [];
+    rebuildAgentFilter('settleSeller', DATA.orders);
     if (!settleAuto && DATA.loaded && all.length) {
       settleAuto = true;
       var nIn = all.filter(function (o) { return matchScope('in', o.biz, o.g); }).length;
@@ -4777,12 +4868,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var g = $('settleGroup') ? ($('settleGroup').value || 'all') : 'all';
     var s = $('settleSub') ? ($('settleSub').value || 'all') : 'all';
     var st = $('settleStatus') ? ($('settleStatus').value || 'all') : 'all';
+    var sAg = $('settleSeller') ? ($('settleSeller').value || 'all') : 'all';
     var list = all.filter(function (o) {
       if (!matchScope(settleBiz, o.biz, o.g)) return false;
       if (g !== 'all' && o.g !== g) return false;
       if (s !== 'all' && o.s !== s) return false;
       if (settleCur !== 'all' && o.cur !== settleCur) return false;
       if (st !== 'all' && o.settle !== st) return false;
+      if (sAg !== 'all' && String(o.pcode || '').toUpperCase() !== sAg) return false;
       return true;
     });
     renderChipCounts('sc-', all, function (o) { return o.biz; }, function (o) { return o.g; });
@@ -4802,6 +4895,170 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         note.className = 'srcnote';
       } else { note.textContent = '정산·ERP 원장은 최고관리자 전용입니다 (erp_* RLS: x-erp-pin).'; note.className = 'srcnote'; }
     }
+    renderSellerSettle();
+  }
+
+  /* ================================================================ 🏷️ 판매사 코드별 정산 (2026-12-18)
+     AGT- 코드가 붙은 예약(bookings)·예약 접수 문의(cart_booking 등)를 코드별로 모아
+     커미션(Com) · 입금 확인 · 환불 · 패널티(취소수수료) 차감 후 최종 정산액을 계산합니다.
+       커미션(Com)   = 판매가 × 커미션율 %
+       입금 대상액    = 판매가 − 커미션        (판매사가 본사로 입금할 금액)
+       실환불        = 환불액 − 패널티         (패널티 = 취소수수료 — 환불에서 공제해 본사가 남김)
+       최종 정산액    = 입금 확인액 − 실환불    (입금 전에는 입금 대상액 기준 예상) */
+  var SS_KEY = 'mta_seller_settle_v1', SS_DEF_KEY = 'mta_seller_settle_def_v1';
+  var ssInit = false, ssSel = '';
+  function ssAll() { try { return JSON.parse(localStorage.getItem(SS_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function ssPut(all) { try { localStorage.setItem(SS_KEY, JSON.stringify(all)); } catch (e) { } }
+  function ssDefs() { try { return JSON.parse(localStorage.getItem(SS_DEF_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function ssDefPut(o) { try { localStorage.setItem(SS_DEF_KEY, JSON.stringify(o)); } catch (e) { } }
+  function ssKey(o) { return String(o.no || ('ID-' + o.id)); }
+  function ssFind(key) { var O = DATA.orders || []; for (var i = 0; i < O.length; i++) if (ssKey(O[i]) === String(key)) return O[i]; return null; }
+  function ssOrders(code) {
+    return (DATA.orders || []).filter(function (o) {
+      return String(o.pcode || '').toUpperCase() === code && o.biz === 'travel';
+    }).sort(function (a, b) { return String(b.created || b.date).localeCompare(String(a.created || a.date)); });
+  }
+  function ssCodes() {
+    var codes = [];
+    (DATA.orders || []).forEach(function (o) { var c = String(o.pcode || '').toUpperCase(); if (/^AGT-/.test(c) && codes.indexOf(c) < 0) codes.push(c); });
+    (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (/^AGT-/.test(c) && codes.indexOf(c) < 0) codes.push(c); });
+    Object.keys(AGENT_REG).forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); });
+    codes.sort(); return codes;
+  }
+  function ssRateFor(o, rec, defs) {
+    if (rec && rec.rate != null) return Number(rec.rate);
+    var c = String(o.pcode || '').toUpperCase();
+    if (defs && defs[c] != null) return Number(defs[c]);
+    if (AGENT_REG[c] && AGENT_REG[c].com != null) return Number(AGENT_REG[c].com);
+    return 10;
+  }
+  function ssCalc(o, rec, defs) {
+    var amount = Number(o.amount) || 0;
+    var rate = ssRateFor(o, rec, defs);
+    var com = Math.round(amount * rate / 100);
+    var due = amount - com;
+    var depositOk = !!(rec && rec.depositOk);
+    var deposit = (rec && rec.deposit != null) ? Number(rec.deposit) : (depositOk ? due : 0);
+    var refund = (rec && rec.refund != null) ? Number(rec.refund) : 0;
+    var penalty = (rec && rec.penalty != null) ? Number(rec.penalty) : 0;
+    var netRefund = Math.max(0, refund - penalty);
+    var base = depositOk ? deposit : due;
+    var finalAmt = Math.max(0, base - netRefund);
+    return { amount: amount, rate: rate, com: com, due: due, depositOk: depositOk, deposit: deposit, depositAt: (rec && rec.depositAt) || '', refund: refund, penalty: penalty, netRefund: netRefund, finalAmt: finalAmt };
+  }
+  function ssRowHtml(o, rec, defs) {
+    var c = ssCalc(o, rec, defs);
+    var key = ssKey(o);
+    var srcTag = o.src === 'inquiry' ? '<span class="biztag" style="background:#EEF2F6;color:#334155">문의</span>' : '<span class="biztag">예약</span>';
+    return '<div class="ss-row" data-ss="' + esc(key) + '">' +
+      '<div class="ss-head"><code class="oc-no">' + esc(o.no || key) + '</code>' + srcTag + badge(o.status) +
+        '<b style="font-size:12.5px">' + esc(o.title || '') + '</b>' +
+        '<span style="font-size:11.5px;color:var(--muted)">' + esc(o.party || '-') + ' · ' + esc(o.date || '-') + ' · ' + esc(o.pax || '-') + ' · 🏷️ ' + esc(agentLabel(o.pcode)) + '</span></div>' +
+      '<div class="ss-cells">' +
+        '<div class="ss-cell"><span class="lbl">판매가</span><b>' + krw(c.amount) + '</b></div>' +
+        '<div class="ss-cell"><span class="lbl">커미션율 (Com %)</span><input class="ss-in" type="number" min="0" max="50" step="0.5" data-ssf="rate" value="' + esc(c.rate) + '" aria-label="커미션율"></div>' +
+        '<div class="ss-cell"><span class="lbl">커미션 (Com)</span><b>' + krw(c.com) + '</b></div>' +
+        '<div class="ss-cell"><span class="lbl">입금 대상액 (판매가−Com)</span><b>' + krw(c.due) + '</b></div>' +
+        '<div class="ss-cell"><span class="lbl">입금 확인액</span>' + (c.depositOk ? '<input class="ss-in" type="number" min="0" step="1000" data-ssf="deposit" value="' + esc(c.deposit) + '" aria-label="입금 확인액">' : '<b>' + krw(0) + '</b>') +
+          '<button type="button" class="mini-btn" data-ssact="deposit" style="margin-top:4px;font-size:10.5px;padding:4px 7px">' + (c.depositOk ? '✅ 입금완료' + (c.depositAt ? ' ' + esc(String(c.depositAt).slice(5, 10)) : '') + ' · 취소' : '💳 입금 확인') + '</button></div>' +
+        '<div class="ss-cell"><span class="lbl">환불액 (공제 전)</span><input class="ss-in" type="number" min="0" step="1000" data-ssf="refund" value="' + esc(c.refund) + '" aria-label="환불액"></div>' +
+        '<div class="ss-cell"><span class="lbl">패널티 (취소수수료)</span><input class="ss-in" type="number" min="0" step="1000" data-ssf="penalty" value="' + esc(c.penalty) + '" aria-label="패널티"></div>' +
+        '<div class="ss-cell"><span class="lbl">실환불 (환불−패널티)</span><b>' + krw(c.netRefund) + '</b></div>' +
+        '<div class="ss-cell ss-final"><span class="lbl">최종 정산액' + (c.depositOk ? '' : ' (입금 전 예상)') + '</span><b>' + krw(c.finalAmt) + '</b></div>' +
+      '</div></div>';
+  }
+  function ssKpi(label, val, sub, color) {
+    return '<div class="kpi' + (color ? ' ' + color : '') + '"><span>' + esc(label) + '</span><b>' + esc(val) + '</b><small>' + esc(sub || '') + '</small></div>';
+  }
+  function renderSellerSettle() {
+    var sel = $('sellerSettleCode'), box = $('sellerSettleList');
+    if (!sel || !box) return;
+    var codes = ssCodes();
+    var all = ssAll(), defs = ssDefs();
+    var cur = sel.value || ssSel || 'all';
+    var withOrd = codes.filter(function (c) { return ssOrders(c).length > 0; });
+    if (!ssInit) { ssInit = true; if (withOrd.length) cur = (withOrd.indexOf('AGT-AMEN') >= 0 ? 'AGT-AMEN' : withOrd[0]); }
+    var h = '<option value="all">모든 판매사 코드 (AGT-)</option>';
+    codes.forEach(function (c) { h += '<option value="' + esc(c) + '">🏷️ ' + esc(agentLabel(c)) + ' · ' + ssOrders(c).length + '건</option>'; });
+    sel.innerHTML = h;
+    if (cur !== 'all' && codes.indexOf(cur) < 0) cur = 'all';
+    sel.value = cur; ssSel = cur;
+
+    var kbox = $('sellerSettleKpis'), cnt = $('sellerSettleCount');
+    if (cur === 'all') {
+      /* 전체 — 코드별 한 줄 요약 */
+      var rows = withOrd.map(function (c) {
+        var os = ssOrders(c), amt = 0, com = 0, dep = 0, rf = 0, pen = 0, fin = 0, okN = 0;
+        os.forEach(function (o) { var rec = all[ssKey(o)]; var k = ssCalc(o, rec, defs); amt += k.amount; com += k.com; dep += (k.depositOk ? k.deposit : 0); rf += k.refund; pen += k.penalty; fin += k.finalAmt; if (k.depositOk) okN++; });
+        return '<div class="ss-sum" data-ss-code="' + esc(c) + '" role="button" tabindex="0" style="cursor:pointer">' +
+          '<b style="font-size:13px">🏷️ ' + esc(agentLabel(c)) + '</b>' +
+          '<span>예약 <b>' + os.length + '건</b></span><span>판매가 <b>' + krw(amt) + '</b></span><span>커미션 <b>' + krw(com) + '</b></span>' +
+          '<span>입금확인 <b>' + krw(dep) + '</b> (' + okN + '/' + os.length + ')</span><span>환불 <b>' + krw(rf) + '</b></span><span>패널티 <b>' + krw(pen) + '</b></span><span class="ss-final">최종 정산액 <b>' + krw(fin) + '</b></span></div>';
+      }).join('');
+      if (kbox) kbox.innerHTML = ssKpi('판매사 코드', String(withOrd.length) + '개', 'AGT- 코드', '') + ssKpi('코드별 예약', String(withOrd.reduce(function (a, c) { return a + ssOrders(c).length; }, 0)) + '건', '예약·접수 문의', '') + ssKpi('최종 정산액 합계', krw(withOrd.reduce(function (a, c) { return a + ssOrders(c).reduce(function (b, o) { return b + ssCalc(o, all[ssKey(o)], defs).finalAmt; }, 0); }, 0)), '모든 코드', 'gold');
+      box.innerHTML = rows || '<div class="empty">아직 AGT- 판매사 코드가 붙은 예약·문의가 없습니다.</div>';
+      if (cnt) cnt.textContent = '코드 ' + withOrd.length + '개';
+      var rt0 = $('sellerSettleRate'); if (rt0) rt0.disabled = true;
+      return;
+    }
+    var rt = $('sellerSettleRate'); if (rt) { rt.disabled = false; rt.value = (defs[cur] != null ? defs[cur] : (AGENT_REG[cur] && AGENT_REG[cur].com != null ? AGENT_REG[cur].com : 10)); }
+    var os = ssOrders(cur);
+    var amt = 0, com = 0, due = 0, dep = 0, depOkN = 0, rf = 0, pen = 0, fin = 0;
+    os.forEach(function (o) { var k = ssCalc(o, all[ssKey(o)], defs); amt += k.amount; com += k.com; due += k.due; if (k.depositOk) { dep += k.deposit; depOkN++; } rf += k.refund; pen += k.penalty; fin += k.finalAmt; });
+    if (kbox) kbox.innerHTML =
+      ssKpi('예약 (판매)', String(os.length) + '건', '판매가 ' + krw(amt), '') +
+      ssKpi('커미션 (Com)', krw(com), '입금 대상액 ' + krw(due), '') +
+      ssKpi('입금 확인', krw(dep), depOkN + ' / ' + os.length + '건 확인', 'teal') +
+      ssKpi('환불 · 패널티', krw(rf) + ' · ' + krw(pen), '실환불 ' + krw(Math.max(0, rf - pen)), 'amber') +
+      ssKpi('최종 정산액', krw(fin), '입금 확인액 − (환불 − 패널티)', 'gold');
+    box.innerHTML = os.length ? os.map(function (o) { return ssRowHtml(o, all[ssKey(o)], defs); }).join('') : '<div class="empty">' + esc(agentLabel(cur)) + ' 코드가 붙은 예약·문의가 아직 없습니다.<br><span style="font-size:11px">화이트라벨 홈페이지(예: mantomankorea.com/amen/)나 ?agent=AGT-XXXX 링크로 들어온 예약·문의가 여기에 자동으로 모입니다.</span></div>';
+    if (cnt) cnt.textContent = cur + ' · ' + os.length + '건';
+  }
+  function ssEdit(key, field, val) {
+    var all = ssAll(), rec = all[key] || (all[key] = {});
+    var v = Number(val); if (isNaN(v) || v < 0) v = 0;
+    if (field === 'rate') rec.rate = Math.max(0, Math.min(100, v));
+    else if (field === 'deposit') { rec.deposit = Math.round(v); rec.depositOk = true; }
+    else if (field === 'refund') rec.refund = Math.round(v);
+    else if (field === 'penalty') rec.penalty = Math.round(v);
+    rec.updatedAt = new Date().toISOString();
+    all[key] = rec; ssPut(all); ssSync(key, rec); renderSellerSettle();
+  }
+  function ssToggleDeposit(key) {
+    var o = ssFind(key); if (!o) return;
+    var all = ssAll(), rec = all[key] || (all[key] = {});
+    if (rec.depositOk) { rec.depositOk = false; rec.deposit = 0; rec.depositAt = ''; }
+    else { var k = ssCalc(o, rec, ssDefs()); rec.depositOk = true; rec.deposit = k.due; rec.depositAt = new Date().toISOString().slice(0, 10); }
+    rec.updatedAt = new Date().toISOString();
+    all[key] = rec; ssPut(all); ssSync(key, rec); renderSellerSettle();
+    toast(rec.depositOk ? '💳 입금 확인 — ' + krw(rec.deposit) + (rec.depositAt ? ' (' + rec.depositAt + ')' : '') : '입금 확인을 취소했습니다.');
+  }
+  function ssSync(key, rec) {
+    var o = ssFind(key); if (!o || !/^AGT-/.test(String(o.pcode || ''))) return;
+    var k = ssCalc(o, rec, ssDefs());
+    var row = { no: key, agent_code: o.pcode, title: o.title || '', party: o.party || '', amount: k.amount, com_rate: k.rate, com: k.com, deposit: k.deposit, deposit_ok: k.depositOk, deposit_at: rec.depositAt ? rec.depositAt : null, refund: k.refund, penalty: k.penalty, net_refund: k.netRefund, final_amount: k.finalAmt, updated_at: new Date().toISOString() };
+    try {
+      sbSend('POST', 'seller_settlements?on_conflict=no', row, { erp: true, prefer: 'resolution=merge-duplicates,return=minimal' })
+        .then(function () { DATA.sources.sellerSettle = 'ok'; })
+        .catch(function () { DATA.sources.sellerSettle = 'local'; });
+    } catch (e) { }
+  }
+  function ssCopyCsv() {
+    var code = $('sellerSettleCode') ? $('sellerSettleCode').value : 'all';
+    var all = ssAll(), defs = ssDefs();
+    var cs = code === 'all' ? ssCodes().filter(function (c) { return ssOrders(c).length; }) : [code];
+    var lines = ['판매사코드,예약번호,상품,고객,출발일,판매가,커미션율%,커미션,입금확인,입금확인일,환불,패널티,실환불,최종정산액'];
+    cs.forEach(function (c) {
+      ssOrders(c).forEach(function (o) {
+        var rec = all[ssKey(o)], k = ssCalc(o, rec, defs);
+        lines.push([c, o.no || '', String(o.title || '').replace(/,/g, ' '), String(o.party || '').replace(/,/g, ' '), o.date || '', k.amount, k.rate, k.com, k.depositOk ? k.deposit : 0, k.depositAt || '', k.refund, k.penalty, k.netRefund, k.finalAmt].join(','));
+      });
+    });
+    var txt = lines.join('\n');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast('📋 판매사 정산표를 복사했습니다.'); }, function () { window.prompt('복사해 주세요 (Ctrl+C)', txt); });
+      else window.prompt('복사해 주세요 (Ctrl+C)', txt);
+    } catch (e) { window.prompt('복사해 주세요 (Ctrl+C)', txt); }
   }
   function ledgerRow(o) {
     var gg = o.g && o.g !== 'travel' ? groupByKey(o.g) : null;
@@ -5714,6 +5971,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     });
     $('orderSearch').addEventListener('input', renderOrders);
     $('orderStatus').addEventListener('change', renderOrders);
+    if ($('orderSeller')) $('orderSeller').addEventListener('change', renderOrders);
     $('orderList').addEventListener('click', function (e) { var b = e.target.closest('button[data-doc]'); if (!b) return; openDoc(b.getAttribute('data-doc'), b.getAttribute('data-no')); });
     $('docIssue').addEventListener('click', function () { if (!docCur) return; try { window.print(); } catch (e) {} });
   }
@@ -5726,6 +5984,35 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     });
     $('settleSub').addEventListener('change', renderSettle);
     $('settleStatus').addEventListener('change', renderSettle);
+    if ($('settleSeller')) $('settleSeller').addEventListener('change', renderSettle);
+    /* 🏷️ 판매사 코드별 정산 (2026-12-18) */
+    if ($('sellerSettleCode')) $('sellerSettleCode').addEventListener('change', function () { ssSel = this.value; renderSellerSettle(); });
+    if ($('sellerSettleRate')) $('sellerSettleRate').addEventListener('change', function () {
+      var code = $('sellerSettleCode') ? $('sellerSettleCode').value : 'all'; if (code === 'all') return;
+      var v = Number(this.value); if (isNaN(v) || v < 0) v = 0;
+      var defs = ssDefs(); defs[code] = v; ssDefPut(defs);
+      /* 기본율만 바꾼 경우 — 이 코드 행 중 커미션율을 따로 저장하지 않은 행에 그대로 적용됩니다 */
+      renderSellerSettle(); toast('🏷️ ' + code + ' 기본 커미션율 ' + v + '%');
+    });
+    if ($('sellerSettleList')) {
+      $('sellerSettleList').addEventListener('change', function (e) {
+        var inp = e.target.closest ? e.target.closest('input[data-ssf]') : null; if (!inp) return;
+        var row = inp.closest('[data-ss]'); if (!row) return;
+        ssEdit(row.getAttribute('data-ss'), inp.getAttribute('data-ssf'), inp.value);
+      });
+      $('sellerSettleList').addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-ssact]') : null;
+        if (btn) { var row = btn.closest('[data-ss]'); if (row) ssToggleDeposit(row.getAttribute('data-ss')); return; }
+        var sum = e.target.closest ? e.target.closest('[data-ss-code]') : null;
+        if (sum) { var c = sum.getAttribute('data-ss-code'); var s2 = $('sellerSettleCode'); if (s2) { s2.value = c; ssSel = c; renderSellerSettle(); } }
+      });
+      $('sellerSettleList').addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var sum = e.target.closest ? e.target.closest('[data-ss-code]') : null;
+        if (sum) { e.preventDefault(); var c = sum.getAttribute('data-ss-code'); var s2 = $('sellerSettleCode'); if (s2) { s2.value = c; ssSel = c; renderSellerSettle(); } }
+      });
+    }
+    if ($('sellerSettleCsv')) $('sellerSettleCsv').addEventListener('click', ssCopyCsv);
     Array.prototype.forEach.call(document.querySelectorAll('[data-sbiz]'), function (b) {
       b.addEventListener('click', function () { setSettleBiz(b.getAttribute('data-sbiz')); renderSettle(); });
     });
