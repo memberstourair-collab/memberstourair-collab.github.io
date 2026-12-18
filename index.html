@@ -310,6 +310,11 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .two + .fld,.two + .three,.fld + .two,.fld + .three,.two + .two,.fld + .fld,.three + .three,.three + .two{margin-top:10px}
 .hint{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.live-up-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.live-up{font-size:11.5px;font-weight:800;color:#0A6A5F;line-height:1.4;min-width:0;word-break:keep-all}
+.live-up.err{color:var(--danger)}
+.live-upbar{height:6px;border-radius:999px;background:#E3EEF2;overflow:hidden;margin-top:6px}
+.live-upbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#12A89B,#0E7C5B);transition:width .18s}
 
 .shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .shot{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#E7EEF2}
@@ -1532,14 +1537,21 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           <label class="fld"><span class="fl">상품 소개 <em>요약 · 맨투맨 카드에 표시</em></span>
             <textarea id="fSummary" class="inp" rows="2" placeholder="예: 도톤보리 야경, 후시미 이나리, 나라 사슴공원까지 한 번에." aria-label="상품 소개"></textarea>
           </label>
-          <!-- 🎬 엠라이브(M-Live) 전용 — 유튜브 · 인스타 릴스 · 틱톡 영상 URL (2026-12-19). 사업부를 엠라이브로 고르면 열립니다.
+          <!-- 🎬 엠라이브(M-Live) 전용 — 유튜브 · 인스타 릴스 · 틱톡 영상 URL + 직접 올린 영상 파일(.mp4/.mov/.webm) (2026-12-19). 사업부를 엠라이브로 고르면 열립니다.
                products 테이블에 video_url 컬럼이 없어서 summary_ko 끝에 [[mlive:URL]] 표식으로 저장하고,
-               맨투맨(mantomankorea.com) 엠라이브 쇼핑관이 이 표식을 읽어 플랫폼별 embed(유튜브 16:9 · 인스타 릴스 · 틱톡 9:16)로 재생합니다. -->
+               맨투맨(mantomankorea.com) 엠라이브 쇼핑관이 이 표식을 읽어 플랫폼별 embed(유튜브 16:9 · 인스타 릴스 · 틱톡 9:16) 또는 HTML5 <video> 로 재생합니다.
+               직접 올린 영상 파일은 Supabase Storage 공개 버킷 mlive-videos 에 저장하고, 공개 URL 을 #fVideoUrl 에 자동으로 채웁니다. -->
           <div id="liveVideoWrap" hidden>
-            <label class="fld"><span class="fl">🎬 유튜브 · 인스타 릴스 · 틱톡 영상 URL <em>엠라이브 · 엠튜브</em></span>
-              <input id="fVideoUrl" class="inp" type="url" inputmode="url" maxlength="300" value="" placeholder="youtube.com/watch?v=… · instagram.com/reel/… · tiktok.com/@…/video/…" aria-label="유튜브 · 인스타 릴스 · 틱톡 영상 URL">
+            <label class="fld"><span class="fl">🎬 유튜브 · 인스타 릴스 · 틱톡 · 일반 영상 파일 URL <em>엠라이브 · 엠튜브</em></span>
+              <input id="fVideoUrl" class="inp" type="url" inputmode="url" maxlength="300" value="" placeholder="youtube.com/watch?v=… · instagram.com/reel/… · tiktok.com/@…/video/… · 영상 파일 주소(.mp4/.mov/.webm)" aria-label="유튜브 · 인스타 릴스 · 틱톡 · 일반 영상 파일 URL">
             </label>
-            <div class="hint" id="fVideoHint">유튜브 영상·Shorts·라이브, 인스타그램 릴스·게시물, 틱톡 영상 주소를 그대로 붙여넣으세요 (틱톡 단축 주소 vt.tiktok.com · vm.tiktok.com 도 됩니다). 최고관리자 승인 후 맨투맨 엠라이브(M-Live) 쇼핑관에 영상과 함께 바로 예약·장바구니 버튼이 붙습니다.</div>
+            <div class="live-up-row">
+              <button type="button" id="fVideoPick" class="btn btn-teal btn-sm">📁 영상 파일 직접 올리기 (.mp4 / .mov / .webm)</button>
+              <input id="fVideoFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" hidden aria-label="영상 파일 직접 올리기">
+              <span class="live-up" id="fVideoUp" role="status" aria-live="polite"></span>
+            </div>
+            <div class="live-upbar" id="fVideoBar" hidden><i id="fVideoBarFill"></i></div>
+            <div class="hint" id="fVideoHint">유튜브 영상·Shorts·라이브, 인스타그램 릴스·게시물, 틱톡 영상 주소를 그대로 붙여넣거나, 내 휴대폰·컴퓨터의 영상 파일(.mp4 / .mov / .webm · 50MB까지)을 직접 올려 주세요 (틱톡 단축 주소 vt.tiktok.com · vm.tiktok.com 도 됩니다). 최고관리자 승인 후 맨투맨 엠라이브(M-Live) 쇼핑관에 영상과 함께 바로 예약·장바구니 버튼이 붙습니다.</div>
           </div>
           <div class="two">
             <label class="fld"><span class="fl">상품 코드 <em>자동 생성</em></span>
@@ -3675,7 +3687,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
                  → https://www.instagram.com/{reel|p|tv}/CODE/  (쿼리 스트링 ?igsh=… 제거)
        - 틱톡: tiktok.com/@{user}/video/ID → https://www.tiktok.com/@{user}/video/ID (쿼리 제거)
                tiktok.com/video/ID → https://www.tiktok.com/video/ID
-               단축 vt.tiktok.com/CODE · vm.tiktok.com/CODE → https://vt.tiktok.com/CODE/ */
+               단축 vt.tiktok.com/CODE · vm.tiktok.com/CODE → https://vt.tiktok.com/CODE/
+       - 일반 영상 파일: http(s)://…/파일.mp4 · .mov · .webm → 주소 그대로(해시 제거)
+               Supabase Storage 공개 영상 경로(/storage/v1/object/public/mlive-videos/…) 도 허용
+               「📁 영상 파일 직접 올리기」 버튼이 이 버킷에 올리고 공개 주소를 #fVideoUrl 에 채움 */
   var LIVE_TAG = /\[\[mlive:([^\]\s]+)\]\]/;
   var LIVE_TAG_G = /\s*\[\[mlive:[^\]\s]+\]\]\s*/g;
   var YT_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -3686,10 +3701,40 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var m = s.match(/(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
     return m ? m[1] : '';
   }
+  /* 📁 일반 영상 파일(.mp4 / .mov / .webm) — 직접 올린 영상 · Supabase Storage 공개 영상 경로 (2026-12-19)
+     · liveVideoIsFile(url): http(s) 주소이면서 경로가 .mp4/.mov/.webm 로 끝나거나
+       Supabase Storage 공개 버킷 mlive-videos 의 영상 경로면 true.
+     · 「영상 파일 직접 올리기」 버튼(fVideoPick)이 공개 버킷 mlive-videos 로 올리고
+       돌려받은 공개 주소를 #fVideoUrl 에 채웁니다 (버킷·정책은 Supabase SQL 1회: mlive_videos_bucket.sql). */
+  var LIVE_BUCKET = 'mlive-videos';
+  var LIVE_FILE_MAX = 50 * 1024 * 1024; /* 50MB — Supabase 무료 플랜 파일당 한도와 같은 값 */
+  var LIVE_FILE_MIME = { mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm' };
+  var LIVE_FILE_EXT = /\.(mp4|mov|webm)$/i;
+  function liveFileExtOf(name) {
+    var m = String(name || '').toLowerCase().match(/\.([a-z0-9]+)$/);
+    return m ? m[1] : '';
+  }
+  function liveFileMB(n) { return (Number(n || 0) / 1048576).toFixed(n >= 10 * 1048576 ? 0 : 1); }
+  function liveVideoIsFile(url) {
+    var s = String(url || '').trim();
+    if (!s) return false;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(s) && !/^https?:/i.test(s)) return false; /* ftp: · javascript: 등 다른 스킴은 막음 */
+    var u;
+    try { u = new URL(/^https?:\/\//i.test(s) ? s : ('https://' + s)); } catch (e) { return false; }
+    if (!/^https?:$/.test(u.protocol)) return false;
+    if (LIVE_FILE_EXT.test(u.pathname)) return true;
+    return new RegExp('/storage/v1/object/(?:public|sign)/' + LIVE_BUCKET + '/').test(u.pathname);
+  }
   /* 영상 주소 1개 → 정규화된 주소 (지원하지 않는 주소면 '') */
   function liveVideoNorm(raw) {
     var s = String(raw || '').trim();
     if (!s) return '';
+    if (liveVideoIsFile(s)) {
+      try {
+        var fu = new URL(/^https?:\/\//i.test(s) ? s : ('https://' + s));
+        return fu.origin + fu.pathname + fu.search;
+      } catch (e) { /* 아래 플랫폼 검사로 넘어감 */ }
+    }
     var yt = ytVideoId(s);
     if (yt) return 'https://www.youtube.com/watch?v=' + yt;
     var ig = s.match(/instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]{5,})/i);
@@ -3708,25 +3753,109 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   /* 자유 텍스트(붙여넣은 원문·문서) 안에 든 첫 영상 주소를 찾아 정규화 */
   function liveVideoFromText(text) {
     var s = String(text || '');
-    var m = s.match(/(?:https?:\/\/)?(?:[\w-]+\.)*(?:youtube\.com\/(?:watch\?[^\s"'<>]*v=|shorts\/|live\/|embed\/)[A-Za-z0-9_-]{11}[^\s"'<>]*|youtu\.be\/[A-Za-z0-9_-]{11}[^\s"'<>]*|instagram\.com\/(?:[^\s"'<>\/]+\/)?(?:reel|reels|p|tv)\/[A-Za-z0-9_-]{5,}[^\s"'<>]*|tiktok\.com\/@[A-Za-z0-9_.]+\/video\/\d{8,}[^\s"'<>]*|tiktok\.com\/(?:video|v)\/\d{8,}[^\s"'<>]*|(?:vt|vm)\.tiktok\.com\/[A-Za-z0-9]+[^\s"'<>]*)/i);
+    var m = s.match(/(?:https?:\/\/)?(?:[\w-]+\.)*(?:youtube\.com\/(?:watch\?[^\s"'<>]*v=|shorts\/|live\/|embed\/)[A-Za-z0-9_-]{11}[^\s"'<>]*|youtu\.be\/[A-Za-z0-9_-]{11}[^\s"'<>]*|instagram\.com\/(?:[^\s"'<>\/]+\/)?(?:reel|reels|p|tv)\/[A-Za-z0-9_-]{5,}[^\s"'<>]*|tiktok\.com\/@[A-Za-z0-9_.]+\/video\/\d{8,}[^\s"'<>]*|tiktok\.com\/(?:video|v)\/\d{8,}[^\s"'<>]*|(?:vt|vm)\.tiktok\.com\/[A-Za-z0-9]+[^\s"'<>]*|(?:https?:\/\/)?[\w-]+(?:\.[\w-]+)+\/[^\s"'<>]*\.(?:mp4|mov|webm)(?:\?[^\s"'<>]*)?)/i);
     if (!m) return '';
     return liveVideoNorm(m[0]);
   }
   function liveVideoPlatform(url) {
     var u = liveVideoNorm(url);
     if (!u) return '';
+    if (liveVideoIsFile(u)) return 'file';
     if (/^https:\/\/www\.youtube\.com\//.test(u)) return 'youtube';
     if (/^https:\/\/www\.instagram\.com\//.test(u)) return 'instagram';
     if (/tiktok\.com\//.test(u)) return 'tiktok';
     return '';
   }
-  var LIVE_VIDEO_NAME = { youtube: '유튜브', instagram: '인스타', tiktok: '틱톡' };
+  var LIVE_VIDEO_NAME = { youtube: '유튜브', instagram: '인스타', tiktok: '틱톡', file: '영상 파일' };
   function liveVideoOf(summary) {
     var m = String(summary || '').match(LIVE_TAG);
     return m ? m[1] : '';
   }
   function liveCleanSummary(summary) {
     return String(summary || '').replace(LIVE_TAG_G, '').replace(/[ \t]+$/gm, '').replace(/^\s+|\s+$/g, '');
+  }
+  /* ---- 📁 영상 파일 직접 올리기 → Supabase Storage 공개 버킷 mlive-videos (2026-12-19)
+     · 진행률(%·MB)을 버튼·상태줄·막대로 표시하고, 끝나면 공개 주소를 #fVideoUrl 에 자동으로 채웁니다.
+     · 실패는 원인별로 친절하게: 버킷 없음(SQL 필요) · 권한 없음(SQL 필요) · 50MB 초과 · 형식 · 네트워크. */
+  var videoUploading = false;
+  function liveUpStat(txt, isErr) {
+    var el = $('fVideoUp'); if (!el) return;
+    el.textContent = txt || '';
+    el.classList.toggle('err', !!isErr);
+  }
+  function liveUpBar(pct) {
+    var bar = $('fVideoBar'), fill = $('fVideoBarFill');
+    if (!bar || !fill) return;
+    if (pct == null) { bar.hidden = true; fill.style.width = '0'; return; }
+    bar.hidden = false; fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  }
+  function liveUpErrText(status, body) {
+    var m = '';
+    try { var j = JSON.parse(body || '{}'); m = j.message || j.error || j.msg || ''; } catch (e) { m = String(body || '').slice(0, 120); }
+    m = String(m || '');
+    if (status === 404 || /bucket not found/i.test(m)) return '영상 저장소(mlive-videos 버킷)가 아직 만들어지지 않았어요 — 안내드린 Supabase SQL을 한 번 실행해 주세요';
+    if (status === 403 || /row-level security|not authorized|unauthorized|accessdenied/i.test(m)) return '영상 저장소에 업로드 권한이 없어요 — 안내드린 Supabase SQL(업로드 허용 정책)을 실행해 주세요';
+    if (status === 413 || /too large|exceeded the maximum|payload/i.test(m)) return '50MB를 넘는 영상이라 올릴 수 없어요 — 더 큰 영상은 유튜브에 올려 링크(URL)로 붙여 주세요';
+    if (/mime type|invalid mime|not supported/i.test(m)) return '지원하지 않는 영상 형식이에요 — .mp4 · .mov · .webm 만 올릴 수 있어요';
+    return '업로드에 실패했어요' + (m ? (' (' + m.slice(0, 90) + ')') : '') + ' — 잠시 후 다시 시도해 주세요';
+  }
+  function liveUploadFile(file) {
+    if (videoUploading) { toast('영상 업로드 중이에요 — 잠시만 기다려 주세요'); return; }
+    var name = file.name || 'video';
+    var ext = liveFileExtOf(name);
+    if (!LIVE_FILE_MIME[ext]) {
+      toast('영상 파일은 .mp4 · .mov · .webm 형식만 올릴 수 있어요 (선택한 파일: ' + name + ')');
+      liveUpStat('지원하지 않는 형식(' + (ext ? '.' + ext : '확장자 없음') + ') — .mp4 · .mov · .webm 만 올릴 수 있어요', true);
+      liveUpBar(null); return;
+    }
+    if (!(file.size > 0)) { toast('빈 파일이에요 — 영상 파일을 다시 선택해 주세요'); return; }
+    if (file.size > LIVE_FILE_MAX) {
+      var over = '영상 파일은 50MB까지 올릴 수 있어요 (이 파일 ' + liveFileMB(file.size) + 'MB) — 더 큰 영상은 유튜브에 올려 링크(URL)로 붙여 주세요';
+      toast(over); liveUpStat(over, true); liveUpBar(null); return;
+    }
+    var mime = LIVE_FILE_MIME[ext];
+    var code = String(($('fCode') && $('fCode').value) || 'LIV').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'LIV';
+    var rnd = Math.random().toString(36).slice(2, 8);
+    var path = 'mlive/' + code + '-' + Date.now().toString(36) + '-' + rnd + '.' + ext;
+    var encPath = path.split('/').map(encodeURIComponent).join('/');
+    var pick = $('fVideoPick');
+    videoUploading = true;
+    if (pick) { pick.disabled = true; pick.textContent = '⏳ 업로드 중… 0%'; }
+    liveUpStat('⏳ 업로드 중… 0% (0 / ' + liveFileMB(file.size) + 'MB)'); liveUpBar(0);
+    function finish(ok, txt, isErr) {
+      videoUploading = false;
+      if (pick) { pick.disabled = false; pick.textContent = '📁 영상 파일 직접 올리기 (.mp4 / .mov / .webm)'; }
+      liveUpStat(txt, isErr);
+      if (!ok) { liveUpBar(null); toast(txt); }
+    }
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', SB.url + '/storage/v1/object/' + LIVE_BUCKET + '/' + encPath, true);
+    xhr.setRequestHeader('apikey', SB.key);
+    xhr.setRequestHeader('Authorization', 'Bearer ' + SB.key);
+    xhr.setRequestHeader('Content-Type', mime);
+    xhr.upload.onprogress = function (ev) {
+      if (!ev.lengthComputable) return;
+      var p = Math.round(ev.loaded / ev.total * 100);
+      if (pick) pick.textContent = '⏳ 업로드 중… ' + p + '%';
+      liveUpStat('⏳ 업로드 중… ' + p + '% (' + liveFileMB(ev.loaded) + ' / ' + liveFileMB(ev.total) + 'MB)');
+      liveUpBar(p);
+    };
+    xhr.onerror = function () { finish(false, '업로드 실패 — 인터넷 연결을 확인하고 다시 시도해 주세요', true); };
+    xhr.ontimeout = function () { finish(false, '업로드 시간이 너무 길어요 — 연결을 확인하고 다시 시도해 주세요', true); };
+    xhr.onload = function () {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        var pub = SB.url + '/storage/v1/object/public/' + LIVE_BUCKET + '/' + encPath;
+        var inp = $('fVideoUrl');
+        if (inp) { inp.value = pub; inp.classList.remove('err'); }
+        try { syncPreview(); } catch (e) { }
+        liveUpBar(100);
+        finish(true, '✅ 업로드 완료 · ' + liveFileMB(file.size) + 'MB — 위 영상 URL 칸에 자동으로 채웠어요');
+        toast('영상 업로드 완료 (' + liveFileMB(file.size) + 'MB) — 영상 URL 칸에 자동으로 채웠어요');
+      } else {
+        finish(false, liveUpErrText(xhr.status, xhr.responseText), true);
+      }
+    };
+    xhr.send(file);
   }
   function onBizChange() {
     var biz = $('fBiz').value;
@@ -3830,6 +3959,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     $('classTravel').hidden = false; $('classOther').hidden = true;
     if ($('liveVideoWrap')) $('liveVideoWrap').hidden = true;
     if ($('fVideoUrl')) $('fVideoUrl').value = '';
+    try { liveUpStat(''); liveUpBar(null); } catch (e) { }
     $('fCat').value = '';
     $('fScope').value = '해외';
     $('fGroup').value = 'japan';
@@ -4820,7 +4950,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     /* 결과 요약 · 비어 있는 항목 안내 */
     var g = groupByKey($('fGroup').value);
     var bits = ['<b>' + esc((aiLive ? '📺 엠라이브 (M-Live)' : g.label + ' › ' + subLabelOf($('fGroup').value, $('fSub').value))) + '</b>'];
-    if (aiVideo) bits.push('🎬 ' + (LIVE_VIDEO_NAME[liveVideoPlatform(aiVideo)] || '영상') + ' 영상 링크 추출');
+    if (aiVideo) { var vp = liveVideoPlatform(aiVideo); bits.push('🎬 ' + (vp === 'file' ? '영상 파일 링크' : ((LIVE_VIDEO_NAME[vp] || '영상') + ' 영상 링크')) + ' 추출'); }
     bits.push(esc($('fNights').value));
     bits.push('일정 ' + (dayList.length ? dayList.length + '일' : '0일'));
     bits.push(P.b2b != null ? ('B2B ' + krw(P.b2b)) : 'B2B 가격 미검출');
@@ -4930,7 +5060,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (!name) { titleEl.classList.add('err'); titleEl.focus(); toast('상품명을 입력해 주세요'); return; }
     if ($('fBiz').value === 'live' && $('fVideoUrl') && $('fVideoUrl').value.trim() && !liveVideoNorm($('fVideoUrl').value)) {
       $('fVideoUrl').classList.add('err'); $('fVideoUrl').focus();
-      toast('영상 주소를 확인해 주세요 — 유튜브 · 인스타 릴스 · 틱톡 주소를 붙여넣어 주세요 (youtu.be/… · instagram.com/reel/… · tiktok.com/@…/video/…)');
+      toast('영상 주소를 확인해 주세요 — 유튜브 · 인스타 릴스 · 틱톡 주소 또는 영상 파일(.mp4 / .mov / .webm)을 올리거나 붙여넣어 주세요 (youtu.be/… · instagram.com/reel/… · tiktok.com/@…/video/…)');
       return;
     }
     var row = formToRow();
@@ -6415,6 +6545,16 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     $('fSub').addEventListener('change', function () { updateCode(); syncPreview(); });
     $('fCat').addEventListener('input', syncPreview);
     if ($('fVideoUrl')) $('fVideoUrl').addEventListener('input', function () { this.classList.remove('err'); syncPreview(); });
+    /* 📁 영상 파일 직접 올리기 버튼 → 숨은 file input → Supabase Storage 업로드 */
+    if ($('fVideoPick')) $('fVideoPick').addEventListener('click', function () {
+      if (videoUploading) { toast('영상 업로드 중이에요 — 잠시만 기다려 주세요'); return; }
+      if ($('fVideoFile')) $('fVideoFile').click();
+    });
+    if ($('fVideoFile')) $('fVideoFile').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (f) liveUploadFile(f);
+    });
     ['fTitle', 'fB2b', 'fB2c', 'fComm'].forEach(function (id) {
       $(id).addEventListener('input', function () { if (id === 'fTitle') $('fTitle').classList.remove('err'); syncPreview(); });
     });
