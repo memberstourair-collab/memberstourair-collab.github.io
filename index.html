@@ -5024,7 +5024,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     else if (field === 'refund') rec.refund = Math.round(v);
     else if (field === 'penalty') rec.penalty = Math.round(v);
     rec.updatedAt = new Date().toISOString();
-    all[key] = rec; ssPut(all); ssSync(key, rec); buildLedger(); renderSettle();
+    all[key] = rec; ssPut(all); ssSync(key, rec);
+    /* change 이벤트(포커스 이동)가 끝난 뒤에 다시 그림 — 입력 중 innerHTML 교체로 blur가 끊기는 오류 방지 */
+    setTimeout(function () { buildLedger(); renderSettle(); }, 40);
   }
   function ssToggleDeposit(key) {
     var o = ssFind(key); if (!o) return;
@@ -5032,7 +5034,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (rec.depositOk) { rec.depositOk = false; rec.deposit = 0; rec.depositAt = ''; }
     else { var k = ssCalc(o, rec, ssDefs()); rec.depositOk = true; rec.deposit = k.due; rec.depositAt = new Date().toISOString().slice(0, 10); }
     rec.updatedAt = new Date().toISOString();
-    all[key] = rec; ssPut(all); ssSync(key, rec); buildLedger(); renderSettle();
+    all[key] = rec; ssPut(all); ssSync(key, rec);
+    setTimeout(function () { buildLedger(); renderSettle(); }, 40);
     toast(rec.depositOk ? '💳 입금 확인 — ' + krw(rec.deposit) + (rec.depositAt ? ' (' + rec.depositAt + ')' : '') : '입금 확인을 취소했습니다.');
   }
   function ssSync(key, rec) {
