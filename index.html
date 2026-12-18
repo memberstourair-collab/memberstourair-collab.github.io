@@ -1018,6 +1018,70 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .rtbtn.rt-primary{background:#EAF5F3;border-color:#CDE6E1;color:#0A6A5F}
 .rtmod-to{font-size:11.5px;font-weight:700;color:var(--navy);background:#F3F8FA;border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin-bottom:7px;line-height:1.5;word-break:break-word}
 .notify-text{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;line-height:1.55;color:var(--ink);background:#FBFDFE;border:1px solid var(--line);border-radius:10px;padding:10px 11px;max-height:46vh;overflow:auto;margin:0}
+
+/* ---------- 🛡️ KYB 2트랙 입점 신청 · 5단계 실사 게이트 (2026-12-19) ---------- */
+.kyb-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:4px;margin:0 0 12px}
+.kyb-tab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:6px 5px;border-radius:9px;background:transparent;border:0;color:rgba(255,255,255,.76);font-size:11px;font-weight:800;line-height:1.25;letter-spacing:-.02em;text-align:center;word-break:keep-all;transition:background .15s,color .15s;cursor:pointer}
+.kyb-tab:hover{color:#fff}
+.kyb-tab.on{background:#fff;color:#123F50;box-shadow:0 3px 10px -4px rgba(0,0,0,.45)}
+.kyb-tab:focus-visible{outline:2px solid #7BD6C9;outline-offset:1px}
+.kyb-pane[hidden]{display:none!important}
+.kyb-pane{animation:enIn .22s ease both}
+.kyb-docs{margin:4px 0 2px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.2)}
+.kyb-docs-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11.5px;font-weight:800;color:#fff}
+.kyb-docs-h small{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.58)}
+.en-file .en-file-meta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.en-file .en-file-name{display:block;font-size:10px;font-weight:600;color:rgba(255,255,255,.55);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.en-file .en-file-name.has{color:#BDF3EA;font-weight:800}
+.en-file .en-file-badge{display:none;flex:0 0 auto;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#2AA195;color:#fff;font-size:9.5px;font-weight:800;white-space:nowrap;box-shadow:0 4px 10px -5px rgba(0,0,0,.5)}
+.en-file.is-attached{border-style:solid;border-color:rgba(123,214,201,.78);background:rgba(56,163,157,.2)}
+.en-file.is-attached .en-file-badge{display:inline-flex}
+.en-file:focus-within{border-color:#7BD6C9}
+@media(max-width:420px){.en-file{gap:6px;padding:8px 9px}.en-file .en-file-pick{padding:5px 7px}}
+.ddsec{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px}
+.dd-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.dd-h b{font-size:11.5px;font-weight:800;color:var(--navy-d);letter-spacing:-.01em}
+.dd-h small{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.dd-h small.done{color:#0A6B52}
+.ddchk{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;padding:7px 9px;margin-bottom:5px;border:1px solid var(--line);border-radius:10px;background:#FBFDFE;font-size:11.5px;font-weight:700;line-height:1.4;color:var(--ink);transition:background .15s,border-color .15s;cursor:pointer}
+.ddchk:hover{border-color:var(--line-2)}
+.ddchk .box{flex:0 0 18px;width:18px;height:18px;margin-top:1px;border-radius:6px;border:1.5px solid var(--line-2);background:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1;color:transparent}
+.ddchk.on{border-color:#8BCBB8;background:#EAF7F3;color:#0A5C46}
+.ddchk.on .box{border-color:#0E7C5B;background:#0E7C5B;color:#fff}
+.ddchk span:last-child{min-width:0;flex:1 1 auto}
+.dd-gate{margin:2px 0 8px;padding:7px 10px;border-radius:9px;font-size:11px;font-weight:800;line-height:1.4;background:#FDF3DC;border:1px solid #EBD79E;color:#7A5B10}
+.dd-gate.ok{background:#EAF7F3;border-color:#BFE0D3;color:#0A5C46}
+.rev-note{display:flex;flex-direction:column;gap:4px;margin:2px 0 8px}
+.rev-note span{font-size:11px;font-weight:800;color:var(--navy-d)}
+.review-note{width:100%;min-height:56px;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:var(--ink);background:#FBFDFE;outline:none;resize:vertical;font-family:inherit}
+.review-note:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.16);background:#fff}
+.docsum{margin:8px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#FBFDFE}
+.docsum-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;background:#F1F6F8;border-bottom:1px solid var(--line)}
+.docsum-h b{font-size:11.5px;font-weight:800;color:var(--navy-d)}
+.docsum-h small{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.docsum ul{display:flex;flex-direction:column}
+.docsum li{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px dashed var(--line);font-size:11px;min-width:0}
+.docsum li:last-child{border-bottom:0}
+.docsum .dm{flex:0 0 auto;font-weight:800;color:var(--navy-d);white-space:nowrap}
+.docsum .dv{flex:1 1 auto;min-width:0;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-badge{flex:0 0 auto;display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:800;white-space:nowrap}
+.doc-badge.att{background:#EAF7F3;color:#0A6B52;border:1px solid #BFE0D3}
+.doc-badge.miss{background:#FDF3DC;color:#8A5A00;border:1px solid #E3CB8F}
+.kyb-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin:8px 0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#FBFDFE}
+.kyb-info div{min-width:0}
+.kyb-info span{display:block;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kyb-info b{display:block;font-size:11.5px;font-weight:800;color:var(--navy-d);word-break:break-all;line-height:1.4}
+@media(max-width:560px){.kyb-info{grid-template-columns:minmax(0,1fr)}.docsum .dm{white-space:normal}.docsum li{flex-wrap:wrap}}
+.ap-acts .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ap-acts .btn[disabled]:active{transform:none}
+.hist-wrap{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.hist-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hist-h b{font-size:12.5px;font-weight:800;color:var(--navy-d)}
+.hist-h small{font-size:10px;font-weight:700;color:var(--muted)}
+.apdone{background:#FAFCFD}
+.hist-note{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:8px 10px;border-radius:10px;background:#F1F6F8;border:1px solid var(--line);font-size:11.5px;line-height:1.5}
+.hist-note b{font-size:10.5px;font-weight:800;color:var(--muted)}
+.hist-note span{color:var(--ink);white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
 <body data-view="partner">
@@ -1070,7 +1134,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
       <button type="button" class="en-btn en-kyb" id="enKyb">
         <span class="en-ic" aria-hidden="true">⬆</span>
-        <span class="en-tx"><b>신규 파트너 입점 신청 (KYB)</b><small>사업자등록증·관광사업자 번호·담당자 입력 → 본사 심사 → 승인 후 판매 개시</small></span>
+        <span class="en-tx"><b>신규 파트너 입점 신청 (KYB)</b><small>국내·해외 2트랙 · 증빙 제출 → 본사 심사 → 승인 후 판매 개시</small></span>
       </button>
 
       <a class="en-link" href="https://mantomankorea.com" target="_blank" rel="noopener">↗ 맨투맨(B2C) 상품창 열기</a>
@@ -1085,47 +1149,161 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <h2>신규 파트너 입점 신청</h2>
       <p class="en-sub">증빙 제출 → 본사 심사 → 승인 후 판매 개시. 접수 즉시 승인센터 대기열에 오릅니다.</p>
       <form id="kybFormEl" autocomplete="off" novalidate>
-        <label class="en-fld"><span>파트너사명 <em>*</em></span>
+        <div class="kyb-tabs" role="tablist" aria-label="파트너 유형 선택">
+          <button type="button" class="kyb-tab on" data-kyb-tab="domestic" role="tab" aria-selected="true">🇰🇷 국내 여행사 · 공급사</button>
+          <button type="button" class="kyb-tab" data-kyb-tab="global" role="tab" aria-selected="false">🌍 해외 글로벌 파트너 · 랜드사</button>
+        </div>
+        <input type="hidden" id="kybTrack" value="domestic">
+        <label class="en-fld"><span>상호 (법인명) <em>*</em></span>
           <input class="en-inp" id="kybCompany" type="text" maxlength="60" placeholder="예: (주)제주여행공작소">
         </label>
         <div class="en-two">
-          <label class="en-fld"><span>사업자등록번호 <em>*</em></span>
-            <input class="en-inp" id="kybBizNo" type="text" inputmode="numeric" maxlength="20" placeholder="123-45-67890">
+          <label class="en-fld"><span>대표자 <em>*</em></span>
+            <input class="en-inp" id="kybCeo" type="text" maxlength="30" placeholder="예: 김민수">
           </label>
-          <label class="en-fld"><span>관광사업자 등록번호</span>
-            <input class="en-inp" id="kybTourNo" type="text" maxlength="40" placeholder="제2019-000075호">
-          </label>
-        </div>
-        <div class="en-two">
-          <label class="en-fld"><span>담당자 이름 <em>*</em></span>
-            <input class="en-inp" id="kybManager" type="text" maxlength="30" placeholder="예: 김민수">
-          </label>
-          <label class="en-fld"><span>담당자 연락처 <em>*</em></span>
+          <label class="en-fld"><span>대표자 연락처 <em>*</em></span>
             <input class="en-inp" id="kybPhone" type="text" maxlength="30" placeholder="010-0000-0000">
           </label>
         </div>
         <div class="en-two">
-          <label class="en-fld"><span>담당자 이메일 <em>*</em></span>
+          <label class="en-fld"><span>이메일 <em>*</em></span>
             <input class="en-inp" id="kybEmail" type="email" maxlength="80" placeholder="partner@company.com">
           </label>
-          <label class="en-fld"><span>파트너 구분</span>
-            <select class="en-inp" id="kybKind">
-              <option value="국내 파트너">국내 파트너 (인바운드)</option>
-              <option value="해외 파트너">해외 파트너 (아웃바운드)</option>
-              <option value="유통·마트">유통·마트</option>
-              <option value="라이브방송">엠라이브 (M-Live)</option>
-              <option value="생활관">생활관</option>
+          <label class="en-fld"><span>정산 통화</span>
+            <select class="en-inp" id="kybCurrency">
+              <option value="KRW" selected>KRW — 대한민국 원</option>
+              <option value="USD">USD — 미국 달러</option>
+              <option value="EUR">EUR — 유로</option>
+              <option value="JPY">JPY — 일본 엔</option>
+              <option value="CNY">CNY — 중국 위안</option>
+              <option value="SGD">SGD — 싱가포르 달러</option>
             </select>
           </label>
         </div>
-        <label class="en-fld"><span>주력 지역 · 취급 상품 <em>선택</em></span>
-          <input class="en-inp" id="kybRegion" type="text" maxlength="60" placeholder="예: 서울·경기 / 일본·동남아 / K-FOOD">
+        <label class="en-fld"><span>공식 홈페이지 · 실적 레퍼런스</span>
+          <input class="en-inp" id="kybWebsite" type="text" maxlength="120" placeholder="https://company.com · 주요 실적">
         </label>
-        <label class="en-file" for="kybFile">
-          <span><b>📎 사업자등록증 첨부</b><small id="kybFileN">PDF·JPG·PNG · 선택했을 때 파일명이 기록됩니다</small></span>
-          <span class="en-file-pick">파일 선택</span>
-          <input id="kybFile" type="file" accept="image/*,.pdf">
-        </label>
+
+        <!-- 🇰🇷 국내 트랙 -->
+        <div class="kyb-pane" id="kybPaneDomestic" role="tabpanel" aria-label="국내 여행사 · 공급사">
+          <div class="en-two">
+            <label class="en-fld"><span>사업자등록번호 <em>*</em></span>
+              <input class="en-inp" id="kybBizNo" type="text" inputmode="numeric" maxlength="20" placeholder="123-45-67890">
+            </label>
+            <label class="en-fld"><span>관광사업등록증 번호</span>
+              <input class="en-inp" id="kybTourNo" type="text" maxlength="40" placeholder="제2019-000075호">
+            </label>
+          </div>
+          <div class="en-two">
+            <label class="en-fld"><span>통신판매업신고번호</span>
+              <input class="en-inp" id="kybMailOrderNo" type="text" maxlength="40" placeholder="2020-제주-0001호">
+            </label>
+            <label class="en-fld"><span>영업보증보험 · 공제증서 번호</span>
+              <input class="en-inp" id="kybInsuranceNo" type="text" maxlength="60" placeholder="보증번호 · 공제번호">
+            </label>
+          </div>
+          <div class="en-two">
+            <label class="en-fld"><span>파트너 구분</span>
+              <select class="en-inp" id="kybKind">
+                <option value="국내 파트너 (인바운드)">국내 파트너 (인바운드)</option>
+                <option value="해외 파트너 (아웃바운드)">해외 파트너 (아웃바운드)</option>
+                <option value="유통·마트">유통·마트</option>
+                <option value="라이브방송">엠라이브 (M-Live)</option>
+                <option value="생활관">생활관</option>
+              </select>
+            </label>
+            <label class="en-fld"><span>주력 지역 · 취급 상품 <em>선택</em></span>
+              <input class="en-inp" id="kybRegion" type="text" maxlength="60" placeholder="예: 서울·경기 / K-FOOD">
+            </label>
+          </div>
+          <div class="kyb-docs">
+            <div class="kyb-docs-h"><span>📎 증빙 첨부</span><small>5종 · PDF · JPG · PNG</small></div>
+            <label class="en-file" for="kybDoc_d_bizcert" data-doc-slot="d_bizcert">
+              <span class="en-file-meta"><b>📎 사업자등록증</b><small class="en-file-name" id="kybDocName_d_bizcert">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_d_bizcert" data-kyb-doc="d_bizcert" type="file" accept="image/*,.pdf">
+            </label>
+            <label class="en-file" for="kybDoc_d_tourism" data-doc-slot="d_tourism">
+              <span class="en-file-meta"><b>📎 관광사업등록증</b><small class="en-file-name" id="kybDocName_d_tourism">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_d_tourism" data-kyb-doc="d_tourism" type="file" accept="image/*,.pdf">
+            </label>
+            <label class="en-file" for="kybDoc_d_mailorder" data-doc-slot="d_mailorder">
+              <span class="en-file-meta"><b>📎 통신판매업신고증</b><small class="en-file-name" id="kybDocName_d_mailorder">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_d_mailorder" data-kyb-doc="d_mailorder" type="file" accept="image/*,.pdf">
+            </label>
+            <label class="en-file" for="kybDoc_d_insurance" data-doc-slot="d_insurance">
+              <span class="en-file-meta"><b>📎 영업보증보험·공제증서</b><small class="en-file-name" id="kybDocName_d_insurance">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_d_insurance" data-kyb-doc="d_insurance" type="file" accept="image/*,.pdf">
+            </label>
+            <label class="en-file" for="kybDoc_d_bankcopy" data-doc-slot="d_bankcopy">
+              <span class="en-file-meta"><b>📎 법인·대표 통장사본</b><small class="en-file-name" id="kybDocName_d_bankcopy">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_d_bankcopy" data-kyb-doc="d_bankcopy" type="file" accept="image/*,.pdf">
+            </label>
+          </div>
+        </div>
+
+        <!-- 🌍 해외 트랙 -->
+        <div class="kyb-pane" id="kybPaneGlobal" role="tabpanel" aria-label="해외 글로벌 파트너 · 랜드사" hidden>
+          <div class="en-two">
+            <label class="en-fld"><span>국가 · 지역 <em>*</em></span>
+              <input class="en-inp" id="kybCountry" type="text" maxlength="40" placeholder="예: 태국 · 베트남 · 일본">
+            </label>
+            <label class="en-fld"><span>현지 법인등록번호 <em>*</em></span>
+              <input class="en-inp" id="kybBizNoGlobal" type="text" maxlength="40" placeholder="예: ID 9120.4488.772">
+            </label>
+          </div>
+          <div class="en-two">
+            <label class="en-fld"><span>인바운드 · 여행업 라이선스 번호</span>
+              <input class="en-inp" id="kybLicenseNo" type="text" maxlength="50" placeholder="예: NIB 8120119022345">
+            </label>
+            <label class="en-fld"><span>SWIFT 코드</span>
+              <input class="en-inp" id="kybSwift" type="text" maxlength="20" placeholder="예: CENAIDJA">
+            </label>
+          </div>
+          <label class="en-fld"><span>해외계좌 (IBAN · 계좌번호)</span>
+            <input class="en-inp" id="kybIban" type="text" maxlength="60" placeholder="IBAN 또는 해외 계좌번호">
+          </label>
+          <label class="en-fld"><span>주력 지역 · 취급 상품 <em>선택</em></span>
+            <input class="en-inp" id="kybRegionGlobal" type="text" maxlength="60" placeholder="예: 동남아 / 유럽 / 인바운드 랜드">
+          </label>
+          <div class="kyb-docs">
+            <div class="kyb-docs-h"><span>📎 증빙 첨부</span><small>4종 · PDF · JPG · PNG</small></div>
+            <label class="en-file" for="kybDoc_g_incorporation" data-doc-slot="g_incorporation">
+              <span class="en-file-meta"><b>📎 현지 법인등록증</b><small class="en-file-name" id="kybDocName_g_incorporation">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_g_incorporation" data-kyb-doc="g_incorporation" type="file" accept="image/*,.pdf">
+            </label>
+            <label class="en-file" for="kybDoc_g_license" data-doc-slot="g_license">
+              <span class="en-file-meta"><b>📎 인바운드·여행업 라이선스</b><small class="en-file-name" id="kybDocName_g_license">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_g_license" data-kyb-doc="g_license" type="file" accept="image/*,.pdf">
+            </label>
+            <label class="en-file" for="kybDoc_g_refs" data-doc-slot="g_refs">
+              <span class="en-file-meta"><b>📎 공식 홈페이지·실적 레퍼런스</b><small class="en-file-name" id="kybDocName_g_refs">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_g_refs" data-kyb-doc="g_refs" type="file" accept="image/*,.pdf">
+            </label>
+            <label class="en-file" for="kybDoc_g_swift" data-doc-slot="g_swift">
+              <span class="en-file-meta"><b>📎 SWIFT 확인서</b><small class="en-file-name" id="kybDocName_g_swift">PDF·JPG·PNG · 파일을 선택해 주세요</small></span>
+              <span class="en-file-badge">✓ 첨부</span>
+              <span class="en-file-pick">파일 선택</span>
+              <input id="kybDoc_g_swift" data-kyb-doc="g_swift" type="file" accept="image/*,.pdf">
+            </label>
+          </div>
+        </div>
+
         <p class="en-err" id="kybErr" role="alert"></p>
         <div class="en-acts">
           <button type="button" class="en-btn en-ghost" id="kybBack">← 입장 화면</button>
@@ -2332,6 +2510,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if ($('kybForm')) $('kybForm').hidden = false;
     if ($('kybDone')) $('kybDone').hidden = true;
     var e = $('kybErr'); if (e) e.textContent = '';
+    setKybTrack(kybState.track || 'domestic');
     setTimeout(function () { try { $('kybCompany').focus({ preventScroll: true }); } catch (x) {} }, 60);
   }
   function entryOpen() {
@@ -2421,49 +2600,160 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function whenDocReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fn(); }, { once: true }); else fn(); }
 
-  /* ---------- KYB (신규 파트너 입점 신청) ---------- */
+  /* ---------- KYB (신규 파트너 입점 신청 — 🇰🇷 국내 / 🌍 해외 2트랙) ---------- */
+  var KYB_TRACK = { domestic: '국내 여행사 · 공급사', global: '해외 글로벌 파트너 · 랜드사' };
+  var KYB_CURRENCIES = ['KRW', 'USD', 'EUR', 'JPY', 'CNY', 'SGD'];
+  var KYB_DOCS = {
+    domestic: [
+      { key: 'd_bizcert', label: '사업자등록증' },
+      { key: 'd_tourism', label: '관광사업등록증' },
+      { key: 'd_mailorder', label: '통신판매업신고증' },
+      { key: 'd_insurance', label: '영업보증보험·공제증서' },
+      { key: 'd_bankcopy', label: '법인·대표 통장사본' }
+    ],
+    global: [
+      { key: 'g_incorporation', label: '현지 법인등록증' },
+      { key: 'g_license', label: '인바운드·여행업 라이선스' },
+      { key: 'g_refs', label: '공식 홈페이지·실적 레퍼런스' },
+      { key: 'g_swift', label: 'SWIFT 확인서' }
+    ]
+  };
+  var KYB_DD_CHECKS = [
+    '국세청/현지 사업자 상태 확인 (계속사업자 / 휴폐업)',
+    '관광사업·여행업 등록증 진위·대조 확인',
+    '영업보증보험·공제증서 (또는 해외 라이선스) 확인',
+    '법인·대표 정산계좌(통장사본 / SWIFT·IBAN) 확인',
+    '대표자 연락·현장/레퍼런스 실사 확인'
+  ];
+  var kybState = { track: 'domestic' };
+
   function kybCode() { var d = new Date(); var r = Math.random().toString(36).slice(2, 6).toUpperCase(); return 'KYB-' + d.getFullYear() + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + '-' + r; }
   function kybAgentCode() {
     var used = {}; (DATA.sellers || []).forEach(function (s) { used[s.code] = 1; });
-    var n = 1, code;
-    do { code = 'AGT-GL' + pad(900 + n, 3); n++; } while (used[code] && n < 99);
+    /* 기존 AGT-GL9xx 코드와 겹치지 않도록 임의의 4자리 숫자로 발급 (AGT- 판매사 코드 체계 유지) */
+    var code, n = 0;
+    do { code = 'AGT-GL' + pad(1000 + Math.floor(Math.random() * 9000), 4); n++; } while (used[code] && n < 80);
     return code;
   }
+  function kybVal(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
+  function kybTrackLabel(track) { return KYB_TRACK[track === 'global' ? 'global' : 'domestic']; }
+  function kybPaintDocSlot(inp) {
+    if (!inp) return;
+    var key = inp.getAttribute('data-kyb-doc'); if (!key) return;
+    var label = inp.closest ? inp.closest('.en-file') : null;
+    var nameEl = $('kybDocName_' + key);
+    var f = inp.files && inp.files[0];
+    if (label) label.classList.toggle('is-attached', !!f);
+    if (nameEl) {
+      if (f) { nameEl.textContent = '📎 ' + f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB'; nameEl.classList.add('has'); }
+      else { nameEl.textContent = 'PDF·JPG·PNG · 파일을 선택해 주세요'; nameEl.classList.remove('has'); }
+    }
+  }
+  function kybResetDocs() {
+    Array.prototype.forEach.call(document.querySelectorAll('#kybFormEl input[data-kyb-doc]'), function (inp) { kybPaintDocSlot(inp); });
+  }
+  function setKybTrack(track) {
+    kybState.track = (track === 'global') ? 'global' : 'domestic';
+    var t = kybState.track;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-kyb-tab]'), function (b) {
+      var on = b.getAttribute('data-kyb-tab') === t;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if ($('kybPaneDomestic')) $('kybPaneDomestic').hidden = (t !== 'domestic');
+    if ($('kybPaneGlobal')) $('kybPaneGlobal').hidden = (t !== 'global');
+    if ($('kybTrack')) $('kybTrack').value = t;
+    if ($('kybCurrency')) $('kybCurrency').value = (t === 'global') ? 'USD' : 'KRW';
+    if ($('kybKind')) $('kybKind').value = (t === 'global') ? '해외 파트너 (아웃바운드)' : '국내 파트너 (인바운드)';
+    var e = $('kybErr'); if (e) e.textContent = '';
+  }
+  function kybCollectDocs(track) {
+    var defs = KYB_DOCS[track === 'global' ? 'global' : 'domestic'];
+    return defs.map(function (d) {
+      var el = $('kybDoc_' + d.key);
+      var f = el && el.files && el.files[0];
+      return { key: d.key, label: d.label, attached: !!f, file: f ? (f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB') : '' };
+    });
+  }
   function submitKyb() {
-    var company = ($('kybCompany').value || '').trim();
-    var bizno = ($('kybBizNo').value || '').trim();
-    var tourno = ($('kybTourNo').value || '').trim();
-    var mgr = ($('kybManager').value || '').trim();
-    var phone = ($('kybPhone').value || '').trim();
-    var email = ($('kybEmail').value || '').trim();
-    var kind = $('kybKind') ? $('kybKind').value : '국내 파트너';
-    var region = ($('kybRegion').value || '').trim();
-    var fileEl = $('kybFile'); var f = fileEl && fileEl.files && fileEl.files[0];
+    var track = kybState.track === 'global' ? 'global' : 'domestic';
+    var isG = track === 'global';
+    var company = kybVal('kybCompany');
+    var ceo = kybVal('kybCeo');
+    var phone = kybVal('kybPhone');
+    var email = kybVal('kybEmail');
+    var currency = kybVal('kybCurrency') || (isG ? 'USD' : 'KRW');
+    if (KYB_CURRENCIES.indexOf(currency) < 0) currency = isG ? 'USD' : 'KRW';
+    var website = kybVal('kybWebsite');
+    var kind = isG ? '해외 파트너 (아웃바운드)' : (kybVal('kybKind') || '국내 파트너 (인바운드)');
+    var region = isG ? kybVal('kybRegionGlobal') : kybVal('kybRegion');
+    var bizno = isG ? kybVal('kybBizNoGlobal') : kybVal('kybBizNo');
+    var tourno = isG ? kybVal('kybLicenseNo') : kybVal('kybTourNo');
+    var mailorder = kybVal('kybMailOrderNo');
+    var insurance = kybVal('kybInsuranceNo');
+    var country = kybVal('kybCountry');
+    var swift = kybVal('kybSwift');
+    var iban = kybVal('kybIban');
+    var docs = kybCollectDocs(track);
     var errEl = $('kybErr');
-    function fail(msg) { if (errEl) errEl.textContent = msg; }
-    if (!company) { fail('파트너사명을 입력해 주세요.'); try { $('kybCompany').focus(); } catch (e) {} return; }
-    if (!bizno) { fail('사업자등록번호를 입력해 주세요.'); try { $('kybBizNo').focus(); } catch (e) {} return; }
-    if (!mgr) { fail('담당자 이름을 입력해 주세요.'); try { $('kybManager').focus(); } catch (e) {} return; }
-    if (!phone && !email) { fail('담당자 연락처(전화 또는 이메일)를 입력해 주세요.'); try { $('kybPhone').focus(); } catch (e) {} return; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('이메일 형식을 확인해 주세요.'); return; }
+    function fail(msg, fid) { if (errEl) errEl.textContent = msg; if (fid) { try { $(fid).focus(); } catch (e) {} } }
+    if (!company) { fail('상호 (법인명)을 입력해 주세요.', 'kybCompany'); return; }
+    if (!ceo) { fail('대표자 성명을 입력해 주세요.', 'kybCeo'); return; }
+    if (!phone) { fail('대표자 연락처를 입력해 주세요.', 'kybPhone'); return; }
+    if (!email) { fail('이메일을 입력해 주세요.', 'kybEmail'); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('이메일 형식을 확인해 주세요.', 'kybEmail'); return; }
+    if (isG) {
+      if (!country) { fail('국가 · 지역을 입력해 주세요.', 'kybCountry'); return; }
+      if (!bizno) { fail('현지 법인등록번호를 입력해 주세요.', 'kybBizNoGlobal'); return; }
+    } else {
+      if (!bizno) { fail('사업자등록번호를 입력해 주세요.', 'kybBizNo'); return; }
+    }
     if (errEl) errEl.textContent = '';
     var ref = kybCode();
-    var fileTxt = f ? (f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB') : '미첨부 (심사 시 별도 요청)';
+    var trackLabel = kybTrackLabel(track);
     var lines = [
       '[신규 파트너 입점 신청 · KYB] ' + ref,
-      '파트너사명 : ' + company,
-      '사업자등록번호 : ' + bizno,
-      '관광사업자 등록번호 : ' + (tourno || '-'),
-      '담당자 : ' + mgr + ' · ' + (phone || '-') + ' · ' + (email || '-'),
+      '파트너 트랙 : ' + trackLabel,
       '파트너 구분 : ' + kind,
-      '주력 지역 : ' + (region || '-'),
-      '사업자등록증 : ' + fileTxt,
-      '증빙 제출 → 본사 심사 → 승인 후 판매 개시'
+      '상호 (법인명) : ' + company,
+      '대표자 : ' + ceo,
+      '대표자 연락처 : ' + phone,
+      '이메일 : ' + email
     ];
+    if (isG) {
+      lines.push('국가·지역 : ' + country);
+      lines.push('현지 법인등록번호 : ' + bizno);
+      lines.push('인바운드·여행업 라이선스 번호 : ' + (tourno || '-'));
+      lines.push('SWIFT 코드 : ' + (swift || '-'));
+      lines.push('해외계좌 (IBAN·계좌번호) : ' + (iban || '-'));
+      lines.push('공식 홈페이지·실적 레퍼런스 : ' + (website || '-'));
+      lines.push('정산 통화 : ' + currency);
+      lines.push('주력 지역 : ' + (region || '-'));
+    } else {
+      lines.push('사업자등록번호 : ' + bizno);
+      lines.push('관광사업등록증 번호 : ' + (tourno || '-'));
+      lines.push('통신판매업신고번호 : ' + (mailorder || '-'));
+      lines.push('영업보증보험·공제증서 번호 : ' + (insurance || '-'));
+      lines.push('공식 홈페이지·실적 레퍼런스 : ' + (website || '-'));
+      lines.push('정산 통화 : ' + currency);
+      lines.push('주력 지역 : ' + (region || '-'));
+    }
+    docs.forEach(function (d) { lines.push('증빙 · ' + d.label + ' : ' + (d.attached ? d.file : '미첨부')); });
+    var att = docs.filter(function (d) { return d.attached; });
+    lines.push('증빙 ' + att.length + '/' + docs.length + '종 첨부 → 본사 심사 → 승인 후 판매 개시');
     var msg = lines.join('\n');
     var inq = { kind: 'partner_application', name: company, phone: phone, email: email, message: msg, lang: 'ko', status: 'new', site: 'memberstour' };
     var agentCode = kybAgentCode();
-    var vend = { code: agentCode, company: company, manager: mgr, phone: phone, email: email, region: region || kind, bank: '', site: 'mt', lang: 'ko', status: 'pending', note: '[KYB ' + ref + '] 사업자등록번호 ' + bizno + ' · 관광사업자 ' + (tourno || '-') + ' · ' + kind + ' · 사업자등록증 ' + fileTxt, created_at: new Date().toISOString() };
+    var noteParts = [
+      '[KYB ' + ref + ']',
+      trackLabel,
+      (isG ? '현지 법인등록번호 ' : '사업자등록번호 ') + bizno,
+      (isG ? '라이선스 ' : '관광사업자 ') + (tourno || '-'),
+      (isG ? ('SWIFT ' + (swift || '-') + (iban ? ' · IBAN ' + iban : '')) : '정산계좌 승인 시 등록'),
+      kind,
+      '정산 통화 ' + currency,
+      '증빙 ' + att.length + '/' + docs.length + (att.length ? ' (' + att.map(function (d) { return d.label; }).join(', ') + ')' : '')
+    ];
+    var vend = { code: agentCode, company: company, manager: ceo, phone: phone, email: email, region: region || kind, bank: isG ? ((swift ? 'SWIFT ' + swift : '') + (iban ? (swift ? ' · ' : '') + iban : '')) : '', site: 'mt', lang: 'ko', status: 'pending', note: noteParts.join(' · '), created_at: new Date().toISOString() };
     var btn = $('kybSubmit'); if (btn) btn.disabled = true;
     var vendorOk = false;
     var pVendor = sbSend('POST', 'seller_agents', vend, { prefer: 'return=minimal' }).then(function () { vendorOk = true; }).catch(function () { return null; });
@@ -2478,7 +2768,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       if ($('kybForm')) $('kybForm').hidden = true;
       if ($('kybDone')) $('kybDone').hidden = false;
       try { $('kybFormEl').reset(); } catch (e) {}
-      if ($('kybFileN')) $('kybFileN').textContent = 'PDF·JPG·PNG · 선택했을 때 파일명이 기록됩니다';
+      setKybTrack('domestic');
+      kybResetDocs();
       toast('입점 신청 접수 완료 — ' + ref);
     }).catch(function (e) { if (errEl) errEl.textContent = '접수에 실패했습니다: ' + (e && e.message ? e.message : e) + ' — 잠시 후 다시 시도해 주세요.'; })
       .then(function () { if (btn) btn.disabled = false; });
@@ -2490,7 +2781,13 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if ($('kybBack')) $('kybBack').addEventListener('click', entryShowMain);
     if ($('kybDoneBtn')) $('kybDoneBtn').addEventListener('click', entryShowMain);
     if ($('kybFormEl')) $('kybFormEl').addEventListener('submit', function (e) { e.preventDefault(); submitKyb(); });
-    if ($('kybFile')) $('kybFile').addEventListener('change', function () { var f = this.files && this.files[0]; if ($('kybFileN')) $('kybFileN').textContent = f ? ('📎 ' + f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + 'KB') : 'PDF·JPG·PNG · 선택했을 때 파일명이 기록됩니다'; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-kyb-tab]'), function (b) {
+      b.addEventListener('click', function () { setKybTrack(b.getAttribute('data-kyb-tab')); });
+    });
+    if ($('kybFormEl')) $('kybFormEl').addEventListener('change', function (e) {
+      var inp = e.target;
+      if (inp && inp.getAttribute && inp.getAttribute('data-kyb-doc')) kybPaintDocSlot(inp);
+    });
     if ($('acctSwitch')) $('acctSwitch').addEventListener('click', entrySwitchAccount);
     if ($('acctSwitchSide')) $('acctSwitchSide').addEventListener('click', entrySwitchAccount);
   }
@@ -3107,6 +3404,71 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
 
   /* approval queue: inquiries asking to join + pending seller_agents + account/payout notes */
+  var APP_REVIEW_KEY = 'mta_app_review_v1';
+  var appReviewStore = {};
+  function loadAppReviews() {
+    try { var v = JSON.parse(localStorage.getItem(APP_REVIEW_KEY) || '{}'); appReviewStore = (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; } catch (e) { appReviewStore = {}; }
+  }
+  function saveAppReviews() { try { localStorage.setItem(APP_REVIEW_KEY, JSON.stringify(appReviewStore)); } catch (e) {} }
+  function reviewOf(appId) {
+    var r = appReviewStore[appId];
+    if (!r || typeof r !== 'object') r = appReviewStore[appId] = {};
+    var c = [false, false, false, false, false];
+    if (Array.isArray(r.checks)) r.checks.forEach(function (v, i) { if (i < 5) c[i] = !!v; });
+    r.checks = c;
+    if (typeof r.note !== 'string') r.note = '';
+    return r;
+  }
+  function reviewAllChecked(r) { return !!(r && r.checks && r.checks.length === 5 && r.checks[0] && r.checks[1] && r.checks[2] && r.checks[3] && r.checks[4]); }
+  function kybFieldMap(msg) {
+    var map = {};
+    String(msg || '').split('\n').forEach(function (line) {
+      var m = line.match(/^\s*([^:：]{1,48}?)\s*[:：]\s*(.*)$/);
+      if (!m) return;
+      var k = m[1].trim();
+      if (!(k in map)) map[k] = m[2].trim();
+    });
+    return map;
+  }
+  function isKybMessage(msg) { return /\[신규 파트너 입점 신청 · KYB\]/.test(msg) || /사업자등록번호\s*:/.test(msg) || /현지 법인등록번호\s*:/.test(msg); }
+  function kybParse(q, msg) {
+    var f = kybFieldMap(msg);
+    var legacyMgrRaw = f['담당자'] || '';
+    var legacyParts = legacyMgrRaw ? legacyMgrRaw.split('·').map(function (x) { return x.trim(); }) : [];
+    var isGlobal = /해외|global|랜드사/i.test(f['파트너 트랙'] || '') || !!f['현지 법인등록번호'] || !!f['국가·지역'];
+    var track = isGlobal ? 'global' : 'domestic';
+    var g = function (k) { var v = f[k]; return v == null ? '' : String(v).trim(); };
+    var clean = function (v) { v = String(v == null ? '' : v).trim(); return (v && v !== '-') ? v : ''; };
+    var info = {
+      track: track, legacy: !('파트너 트랙' in f),
+      company: g('상호 (법인명)') || g('파트너사명') || q.name || '',
+      ceo: clean(g('대표자')) || clean(legacyParts[0]) || clean(g('담당자')),
+      phone: clean(g('대표자 연락처')) || clean(legacyParts[1]) || clean(q.phone),
+      email: clean(g('이메일')) || clean(legacyParts[2]) || clean(q.email),
+      bizno: clean(g(isGlobal ? '현지 법인등록번호' : '사업자등록번호')),
+      tourno: clean(g(isGlobal ? '인바운드·여행업 라이선스 번호' : '관광사업등록증 번호')) || clean(g('관광사업자 등록번호')),
+      mailorder: clean(g('통신판매업신고번호')),
+      insurance: clean(g('영업보증보험·공제증서 번호')),
+      country: clean(g('국가·지역')),
+      swift: clean(g('SWIFT 코드')),
+      iban: clean(g('해외계좌 (IBAN·계좌번호)')),
+      website: clean(g('공식 홈페이지·실적 레퍼런스')),
+      currency: clean(g('정산 통화')) || (isGlobal ? 'USD' : 'KRW'),
+      region: clean(g('주력 지역')),
+      kind: clean(g('파트너 구분'))
+    };
+    var defs = KYB_DOCS[track];
+    info.docs = defs.map(function (d) {
+      var v = clean(g('증빙 · ' + d.label));
+      if (!v && track === 'domestic' && d.key === 'd_bizcert') {
+        var lv = g('사업자등록증');
+        if (lv && !/^미첨부/.test(lv)) v = lv;
+      }
+      var attached = !!v && !/^미첨부/.test(v);
+      return { key: d.key, label: d.label, attached: attached, value: attached ? v.replace(/^[✓📎]\s*/, '') : '' };
+    });
+    return info;
+  }
   function buildApps() {
     var out = [];
     (DATA.inquiries || []).forEach(function (q) {
@@ -3116,12 +3478,16 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       if (st !== 'pending') return;
       var msg = String(q.message || '');
       var checks = appChecksFromInquiry(q, msg);
+      var kp = isKybMessage(msg) ? kybParse(q, msg) : null;
+      var rm = msg.match(/주력 지역\s*:\s*([^\n]+)/);
       out.push({
-        id: 'inq:' + q.id, src: 'inquiry', inqId: q.id,
-        name: q.name || '(이름 없음)', biz: 'travel', kind: isSeller ? '판매사 등록' : '파트너 입점 신청',
-        region: (msg.match(/주력 지역\s*:\s*(.+)/) || [])[1] ? (msg.match(/주력 지역\s*:\s*(.+)/) || [])[1].trim() : '-',
+        id: 'inq:' + q.id, src: 'inquiry', inqId: q.id, msg: msg, kyb: kp,
+        name: q.name || (kp && kp.company) || '(이름 없음)', biz: 'travel',
+        kind: isSeller ? '판매사 등록' : (kp ? (kp.track === 'global' ? '🌍 해외 글로벌 파트너 · 랜드사' : '🇰🇷 국내 여행사 · 공급사') : '파트너 입점 신청'),
+        region: kp ? (kp.region || '-') : (rm ? rm[1].trim() : '-'),
+        mgr: kp ? (kp.ceo || '-') : (q.name || '-'),
         code: (msg.match(/\[판매사 무료 등록\]\s*([A-Z0-9-]+)/) || [])[1] || (msg.match(/\[신규 파트너 입점 신청 · KYB\]\s*([A-Z0-9-]+)/) || [])[1] || ('INQ-' + String(q.id || '').slice(0, 6).toUpperCase()),
-        mgr: q.name || '-', at: (q.created_at || '').slice(0, 16).replace('T', ' '),
+        at: (q.created_at || '').slice(0, 16).replace('T', ' '),
         ai: aiCheckOf(checks), checks: checks
       });
     });
@@ -3140,31 +3506,30 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       out.push({
         id: 'sa:' + s.code, src: 'seller', code: s.code, name: s.company || s.code,
         biz: 'travel', kind: '판매사', region: s.region || '-', mgr: '-', at: (s.created_at || '').slice(0, 16).replace('T', ' '),
-        ai: aiCheckOf(checks), checks: checks
+        ai: aiCheckOf(checks), checks: checks, kyb: null
       });
     });
     DATA.apps = out;
   }
   function appChecksFromInquiry(q, msg) {
     var hasPhone = !!String(q.phone || '').trim();
-    var hasRegion = /주력 지역\s*:/.test(msg);
     var hasBank = /정산 계좌은행\s*:\s*\S/.test(msg);
-    var isKyb = /\[신규 파트너 입점 신청 · KYB\]/.test(msg) || /사업자등록번호\s*:/.test(msg);
-    if (isKyb) {
-      var bizM = msg.match(/사업자등록번호\s*:\s*([^\n]+)/); var bizVal = bizM ? bizM[1].trim() : '';
-      var tourM = msg.match(/관광사업자 등록번호\s*:\s*([^\n]+)/); var tourVal = tourM ? tourM[1].trim() : '';
-      var fileM = msg.match(/사업자등록증\s*:\s*([^\n]+)/); var fileVal = fileM ? fileM[1].trim() : '';
-      var mgrM = msg.match(/담당자\s*:\s*([^\n]+)/); var mgrVal = mgrM ? mgrM[1].trim() : '';
-      var hasBiz = !!bizVal && bizVal !== '-';
-      var hasTour = !!tourVal && tourVal !== '-';
-      var hasFile = !!fileVal && fileVal.indexOf('미첨부') !== 0;
-      var hasContact = hasPhone || !!String(q.email || '').trim();
+    if (isKybMessage(msg)) {
+      var k = kybParse(q, msg);
+      var isG = k.track === 'global';
+      var docOf = function (key) { for (var i = 0; i < k.docs.length; i++) if (k.docs[i].key === key) return k.docs[i]; return null; };
+      var docMain = docOf(isG ? 'g_incorporation' : 'd_bizcert');
+      var docBank = docOf('d_bankcopy');
+      var hasBiz = !!k.bizno;
+      var hasTour = !!k.tourno;
+      var hasContact = !!(k.ceo && (k.phone || k.email));
+      var hasBankInfo = isG ? (!!k.swift || !!k.iban) : !!(docBank && docBank.attached);
       return [
-        { k: '사업자등록증', v: hasFile ? '첨부됨 — 원문 대조 대기' : '미첨부 — 보완 요청 필요', ok: hasFile ? null : false },
-        { k: '사업자등록번호', v: hasBiz ? (bizVal + ' — 국세청 진위확인 대기') : '미입력 — 보완 요청 필요', ok: hasBiz ? null : false },
-        { k: '관광사업자등록증 (인허가)', v: hasTour ? (tourVal + ' — 원문 대조 대기') : '미입력 — 보완 요청 필요', ok: hasTour ? null : false },
-        { k: '정산계좌 (법인/대표자 명의)', v: hasBank ? '계좌은행 입력됨 — 명의 대조 대기' : '미입력 — 승인 시 등록', ok: hasBank ? null : false },
-        { k: '담당자 실명·연락처', v: (mgrVal && hasContact) ? '입력됨 — ' + mgrVal.slice(0, 30) : '연락처 없음', ok: (!!mgrVal && hasContact) }
+        { k: isG ? '현지 법인등록증' : '사업자등록증', v: (docMain && docMain.attached) ? '첨부됨 — 원문 대조 대기' : '미첨부 — 보완 요청 필요', ok: (docMain && docMain.attached) ? null : false },
+        { k: isG ? '현지 법인등록번호' : '사업자등록번호', v: hasBiz ? (k.bizno + ' — ' + (isG ? '현지 등록 진위확인 대기' : '국세청 진위확인 대기')) : '미입력 — 보완 요청 필요', ok: hasBiz ? null : false },
+        { k: isG ? '인바운드·여행업 라이선스' : '관광사업등록증 (인허가)', v: hasTour ? (k.tourno + ' — 원문 대조 대기') : '미입력 — 보완 요청 필요', ok: hasTour ? null : false },
+        { k: isG ? '정산계좌 (SWIFT·IBAN)' : '정산계좌 (법인/대표자 명의)', v: hasBankInfo ? '입력됨 — 명의 대조 대기' : '미입력 — 승인 시 등록', ok: hasBankInfo ? null : false },
+        { k: '대표자 실명·연락처', v: hasContact ? '입력됨 — ' + String(k.ceo || '').slice(0, 30) : '연락처 없음', ok: hasContact }
       ];
     }
     return [
@@ -5403,10 +5768,49 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if ($('appBadge')) $('appBadge').textContent = String(DATA.apps.length);
     if ($('prodBadge')) $('prodBadge').textContent = String(pendProds);
   }
+  function appDocsSummary(a) {
+    var kp = a.kyb;
+    var docs = kp ? kp.docs : KYB_DOCS.domestic.map(function (d) { return { label: d.label, attached: false, value: '' }; });
+    var att = docs.filter(function (d) { return d.attached; }).length;
+    return '<div class="docsum"><div class="docsum-h"><b>📄 제출 증빙 요약</b><small>' + att + ' / ' + docs.length + ' 첨부</small></div><ul>' +
+      docs.map(function (d) {
+        return '<li><span class="dm">' + esc(d.label) + '</span><span class="dv">' + esc(d.attached ? d.value : '제출 파일 없음') + '</span>' +
+          '<span class="doc-badge ' + (d.attached ? 'att' : 'miss') + '">' + (d.attached ? '✓ 첨부' : '미첨부') + '</span></li>';
+      }).join('') + '</ul></div>';
+  }
+  function kybInfoHtml(kp) {
+    if (!kp) return '';
+    var isG = kp.track === 'global';
+    var rows = [];
+    rows.push(['파트너 트랙', isG ? '🌍 해외 글로벌 파트너 · 랜드사' : '🇰🇷 국내 여행사 · 공급사']);
+    rows.push(['대표자', kp.ceo || '-']);
+    rows.push(['대표자 연락처', kp.phone || '-']);
+    rows.push(['이메일', kp.email || '-']);
+    if (isG) {
+      rows.push(['국가·지역', kp.country || '-']);
+      rows.push(['현지 법인등록번호', kp.bizno || '-']);
+      rows.push(['인바운드·여행업 라이선스', kp.tourno || '-']);
+      rows.push(['SWIFT 코드', kp.swift || '-']);
+      rows.push(['해외계좌 (IBAN·계좌번호)', kp.iban || '-']);
+    } else {
+      rows.push(['사업자등록번호', kp.bizno || '-']);
+      rows.push(['관광사업등록증 번호', kp.tourno || '-']);
+      rows.push(['통신판매업신고번호', kp.mailorder || '-']);
+      rows.push(['영업보증보험·공제증서 번호', kp.insurance || '-']);
+    }
+    rows.push(['홈페이지·실적 레퍼런스', kp.website || '-']);
+    rows.push(['정산 통화', kp.currency || '-']);
+    rows.push(['주력 지역', kp.region || '-']);
+    if (kp.kind) rows.push(['파트너 구분', kp.kind]);
+    return '<div class="kyb-info">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') + '</div>';
+  }
   function appCard(a) {
     var okc = a.ai && a.ai.ok === true ? 'ok' : a.ai && a.ai.ok === false ? 'warn' : 'idle';
     var head = okc === 'ok' ? '🤖 AI 1차 서류 사전검증 · 통과' : okc === 'warn' ? '🤖 AI 1차 서류 사전검증 · 보완 필요' : '🤖 AI 1차 서류 사전검증 · 대기';
     var init = String(a.name || '?').trim().charAt(0);
+    var rev = reviewOf(a.id);
+    var allOn = reviewAllChecked(rev);
+    var onN = rev.checks.filter(Boolean).length;
     return '<article class="apcard" data-id="' + esc(a.id) + '">' +
       '<div class="ap-top">' +
         '<div class="sc-av" aria-hidden="true">' + esc(init) + '</div>' +
@@ -5414,18 +5818,50 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           '<div class="sc-sub"><code>' + esc(a.code) + '</code><span>' + esc(a.region) + '</span><span>담당 ' + esc(a.mgr || '-') + '</span><span>' + esc(a.at) + '</span></div></div>' +
         '<span class="badge b-info">심사 대기</span>' +
       '</div>' +
+      kybInfoHtml(a.kyb) +
+      appDocsSummary(a) +
       '<div class="ai-chk ' + okc + '"><b>' + head + '</b><span>' + esc(a.ai ? a.ai.note : '') + '</span></div>' +
       '<ul class="cklist">' + a.checks.map(function (c) {
         var cls = c.ok === true ? 'ok' : (c.ok === false ? 'bad' : 'wait');
         var mark = c.ok === true ? '✓' : (c.ok === false ? '!' : '…');
         return '<li class="' + cls + '"><i>' + mark + '</i><span>' + esc(c.k) + '</span><b>' + esc(c.v) + '</b></li>';
       }).join('') + '</ul>' +
+      '<div class="ddsec">' +
+        '<div class="dd-h"><b>🔎 실사 체크리스트 5단계</b><small class="' + (allOn ? 'done' : '') + '">' + onN + ' / 5 확인</small></div>' +
+        KYB_DD_CHECKS.map(function (t, i) {
+          var on = !!rev.checks[i];
+          return '<button type="button" class="ddchk' + (on ? ' on' : '') + '" data-dd-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+            '<span class="box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span>' + (i + 1) + '. ' + esc(t) + '</span></button>';
+        }).join('') +
+        '<label class="rev-note"><span>심사 메모</span>' +
+          '<textarea class="review-note" data-rev-note="' + esc(a.id) + '" rows="2" placeholder="실사 확인 내용 · 보완 요청 사유 · 반려 사유를 적어 주세요">' + esc(rev.note || '') + '</textarea></label>' +
+        '<div class="dd-gate' + (allOn ? ' ok' : '') + '">' + (allOn ? '✓ 체크리스트 5가지 확인 완료 — 최종 승인할 수 있습니다' : '체크리스트 5가지를 모두 확인해야 최종 승인할 수 있습니다') + '</div>' +
+      '</div>' +
       '<div class="ap-acts">' +
-        '<button type="button" class="btn btn-ok" data-app-act="ok">✓ 승인</button>' +
-        '<button type="button" class="btn btn-warn" data-app-act="fix">보완요청</button>' +
-        '<button type="button" class="btn btn-danger" data-app-act="rej">반려</button>' +
+        '<button type="button" class="btn btn-ok" data-app-act="ok"' + (allOn ? '' : ' disabled aria-disabled="true"') + '>✓ 최종 승인 (활성화)</button>' +
+        '<button type="button" class="btn btn-warn" data-app-act="fix">서류 보완 요청</button>' +
+        '<button type="button" class="btn btn-danger" data-app-act="rej">반려 · 차단</button>' +
       '</div>' +
     '</article>';
+  }
+  function appHistoryHtml() {
+    var keys = Object.keys(appReviewStore).filter(function (k) { var r = appReviewStore[k]; return r && (r.status === 'approved' || r.status === 'fix' || r.status === 'reject'); });
+    if (!keys.length) return '';
+    keys.sort(function (x, y) { return String(appReviewStore[y].at || '').localeCompare(String(appReviewStore[x].at || '')); });
+    var MAP = { approved: ['b-ok', '✓ 최종 승인 완료'], fix: ['b-warn', '서류 보완 요청'], reject: ['b-danger', '반려 · 차단'] };
+    var cards = keys.slice(0, 12).map(function (k) {
+      var r = appReviewStore[k]; var m = MAP[r.status] || ['b-muted', r.status];
+      var at = String(r.at || '').slice(0, 16).replace('T', ' ');
+      return '<article class="apcard apdone" data-hist="' + esc(k) + '">' +
+        '<div class="ap-top">' +
+          '<div class="sc-id"><div class="sc-name"><b>' + esc(r.name || k) + '</b><span class="chip chip-dom">' + esc(r.kind || '파트너 입점 신청') + '</span></div>' +
+            '<div class="sc-sub"><code>' + esc(r.code || '') + '</code>' + (r.track ? '<span>' + esc(r.track) + '</span>' : '') + '<span>처리 ' + esc(at) + '</span></div></div>' +
+          '<span class="badge ' + m[0] + '">' + m[1] + '</span>' +
+        '</div>' +
+        '<div class="hist-note"><b>심사 메모</b><span>' + esc(r.note || '(메모 없음)') + '</span></div>' +
+      '</article>';
+    }).join('');
+    return '<div class="hist-wrap"><div class="hist-h"><b>🗂 최근 심사 처리</b><small>상태·심사 메모 저장 내역</small></div>' + cards + '</div>';
   }
   function aiReviewOfProduct(p) {
     var notes = [], ok = true;
@@ -5472,7 +5908,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       sv.innerHTML = '🔐 심사 대기 <b>' + DATA.apps.length + '건</b> · 🤖 AI 통과 <b>' + okC + '</b> · 보완·대기 <b>' + warnC + '</b> · 📦 게시 대기 <b>' + pendProds.length + '건</b>';
     }
     if ($('appsCount')) $('appsCount').textContent = '가입·입점 심사 대기 ' + DATA.apps.length + '건';
-    if ($('appsList')) $('appsList').innerHTML = DATA.apps.length ? DATA.apps.map(appCard).join('') : '<div class="card"><div class="empty">심사 대기 중인 가입·입점 신청이 없습니다. 판매사 등록(seller_agents · inquiries)이 들어오면 여기에 자동으로 표시됩니다.</div></div>';
+    if ($('appsList')) $('appsList').innerHTML = (DATA.apps.length ? DATA.apps.map(appCard).join('') : '<div class="card"><div class="empty">심사 대기 중인 가입·입점 신청이 없습니다. 판매사 등록(seller_agents · inquiries)이 들어오면 여기에 자동으로 표시됩니다.</div></div>') + appHistoryHtml();
     if ($('prodsCount')) $('prodsCount').textContent = '상품 게시 승인 대기 ' + pendProds.length + '건';
     if ($('prodsList')) $('prodsList').innerHTML = pendProds.length ? pendProds.map(appProductCard).join('') : '<div class="card"><div class="empty">게시 승인 대기 중인 상품이 없습니다. 상품·AI 제작에서 상품을 등록하면 여기에 올라옵니다.</div></div>';
     renderDash();
@@ -5486,25 +5922,57 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if ($('apPanel-apps')) $('apPanel-apps').hidden = (apTab !== 'apps');
     if ($('apPanel-prods')) $('apPanel-prods').hidden = (apTab !== 'prods');
   }
+  function appendReviewMemo(orig, stLabel, note) {
+    var base = String(orig || '').replace(/\n{2}---\n\[심사 결과[^\n]*\][\s\S]*$/, '');
+    var d = new Date();
+    var p2 = function (n) { return ('0' + n).slice(-2); };
+    var at = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    return base + '\n\n---\n[심사 결과 ' + at + ' · ' + stLabel + ']\n' + (note || '(메모 없음)');
+  }
   function appAction(appId, act) {
     if (!isAdmin()) { requestAdmin(); return; }
     var idx = -1; for (var i = 0; i < DATA.apps.length; i++) if (DATA.apps[i].id === appId) idx = i;
     if (idx < 0) return;
     var a = DATA.apps[idx];
-    function after() {
+    var rev = reviewOf(appId);
+    if (act === 'ok' && !reviewAllChecked(rev)) {
+      toast('체크리스트 5가지를 모두 확인해야 최종 승인할 수 있습니다');
+      return;
+    }
+    var stLabel = act === 'ok' ? '승인 완료' : (act === 'fix' ? '서류 보완 요청' : '반려 · 차단');
+    var note = String(rev.note || '').trim();
+    if (!note && act === 'fix') note = '제출하신 증빙의 보완이 필요합니다. 보완 후 다시 신청해 주세요.';
+    if (!note && act === 'rej') note = '입점 심사 기준에 부합하지 않아 반려되었습니다.';
+    var status = act === 'ok' ? 'answered' : (act === 'fix' ? 'pending' : 'closed');
+    var finish = function () {
+      rev.status = act === 'ok' ? 'approved' : act;
+      rev.at = new Date().toISOString();
+      rev.note = note;
+      rev.name = a.name; rev.code = a.code; rev.kind = a.kind;
+      rev.track = a.kyb ? (a.kyb.track === 'global' ? '🌍 해외' : '🇰🇷 국내') : '';
+      saveAppReviews();
       DATA.apps.splice(idx, 1);
       renderApprovals(); renderPartners();
-    }
+      toast('‘' + a.name + '’ ' + stLabel + (note ? ' — 심사 메모 저장' : '') + (act === 'ok' ? ' — 거래처가 정상 상태로 전환됐어요' : ''));
+    };
     if (a.src === 'inquiry' && a.inqId) {
-      var status = act === 'ok' ? 'answered' : (act === 'fix' ? 'pending' : 'closed');
-      sbSend('PATCH', 'inquiries?id=eq.' + encodeURIComponent(a.inqId), { status: status }, { prefer: 'return=minimal' })
-        .then(after).catch(function (e) { toast('처리 실패: ' + (e.message || e)); });
+      var patch = { status: status };
+      if (note) patch.message = appendReviewMemo(a.msg || '', stLabel, note);
+      var patchStatusOnly = function () {
+        return sbSend('PATCH', 'inquiries?id=eq.' + encodeURIComponent(a.inqId), { status: status }, { prefer: 'return=minimal' });
+      };
+      sbSend('PATCH', 'inquiries?id=eq.' + encodeURIComponent(a.inqId), patch, { prefer: 'return=minimal' })
+        .then(finish)
+        .catch(function (e) {
+          /* 메모 저장(PATCH message)이 거부되면 상태만 먼저 반영 — 메모는 이 브라우저에 남습니다 */
+          if (patch.message) {
+            patchStatusOnly().then(finish).catch(function (e2) { toast('처리 실패: ' + (e2.message || e2)); });
+          } else toast('처리 실패: ' + (e.message || e));
+        });
     } else {
-      /* seller_agents 는 anon UPDATE 권한이 없어 상태 변경을 서버에 저장하지 못합니다 — 안내만 합니다. */
-      after();
-      toast('‘' + a.name + '’ ' + (act === 'ok' ? '승인' : act === 'fix' ? '보완요청' : '반려') + ' 처리 (seller_agents 상태 변경은 관리자 SQL 필요)');
+      finish();
+      if (act !== 'ok') toast('‘' + a.name + '’ ' + stLabel + ' 처리 (seller_agents 상태 변경은 관리자 SQL 필요)');
     }
-    if (act === 'ok') toast('‘' + a.name + '’ 승인 완료 — 거래처가 정상 상태로 전환됐어요');
   }
   function prodAction(pid, act) {
     if (!isAdmin()) { requestAdmin(); return; }
@@ -6047,7 +6515,30 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function initApprovalsUI() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'), function (b) { b.addEventListener('click', function () { setApTab(b.getAttribute('data-ap')); }); });
-    $('appsList').addEventListener('click', function (e) { var b = e.target.closest('button[data-app-act]'); if (!b) return; var card = b.closest('.apcard'); if (!card) return; appAction(card.getAttribute('data-id'), b.getAttribute('data-app-act')); });
+    $('appsList').addEventListener('click', function (e) {
+      var card = e.target.closest('.apcard'); if (!card) return;
+      var id = card.getAttribute('data-id'); if (!id) return;
+      var dd = e.target.closest('[data-dd-i]');
+      if (dd) {
+        var i = parseInt(dd.getAttribute('data-dd-i'), 10);
+        if (isNaN(i) || i < 0 || i > 4) return;
+        var rev = reviewOf(id);
+        rev.checks[i] = !rev.checks[i];
+        saveAppReviews();
+        renderApprovals();
+        return;
+      }
+      var b = e.target.closest('button[data-app-act]'); if (!b || b.disabled) return;
+      appAction(id, b.getAttribute('data-app-act'));
+    });
+    $('appsList').addEventListener('input', function (e) {
+      var ta = e.target && e.target.closest ? e.target.closest('textarea[data-rev-note]') : null;
+      if (!ta) return;
+      var card = ta.closest('.apcard'); var id = card && card.getAttribute('data-id');
+      if (!id) return;
+      reviewOf(id).note = ta.value;
+      saveAppReviews();
+    });
     $('prodsList').addEventListener('click', function (e) { var b = e.target.closest('button[data-prod-act]'); if (!b) return; var card = b.closest('.apcard'); if (!card) return; prodAction(card.getAttribute('data-id'), b.getAttribute('data-prod-act')); });
     $('goAdmin').addEventListener('click', requestAdmin);
     setApTab('apps');
@@ -6105,6 +6596,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
   /* ================================================================ boot */
   function boot() {
+    loadAppReviews();
     /* language from ?lang= or localStorage */
     var qlang = ''; try { qlang = new URL(location.href).searchParams.get('lang') || ''; } catch (e) {}
     var saved = ''; try { saved = localStorage.getItem('mta_portal_lang') || ''; } catch (e) {}
