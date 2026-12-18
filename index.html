@@ -1532,6 +1532,15 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           <label class="fld"><span class="fl">상품 소개 <em>요약 · 맨투맨 카드에 표시</em></span>
             <textarea id="fSummary" class="inp" rows="2" placeholder="예: 도톤보리 야경, 후시미 이나리, 나라 사슴공원까지 한 번에." aria-label="상품 소개"></textarea>
           </label>
+          <!-- 🎬 엠라이브(M-Live) 전용 — 유튜브 · 라이브 영상 URL (2026-12-19). 사업부를 엠라이브로 고르면 열립니다.
+               products 테이블에 video_url 컬럼이 없어서 summary_ko 끝에 [[mlive:URL]] 표식으로 저장하고,
+               맨투맨(mantomankorea.com) 엠라이브 쇼핑관이 이 표식을 읽어 youtube.com/embed/{id} 로 재생합니다. -->
+          <div id="liveVideoWrap" hidden>
+            <label class="fld"><span class="fl">🎬 유튜브 · 라이브 영상 URL <em>엠라이브 · 엠튜브</em></span>
+              <input id="fVideoUrl" class="inp" type="url" inputmode="url" maxlength="300" value="" placeholder="https://www.youtube.com/watch?v=… · youtu.be/… · youtube.com/shorts/… · /live/…" aria-label="유튜브 · 라이브 영상 URL">
+            </label>
+            <div class="hint" id="fVideoHint">유튜브 일반 영상 · Shorts · 라이브 주소를 그대로 붙여넣으세요. 최고관리자 승인 후 맨투맨 엠라이브(M-Live) 쇼핑관에 영상과 함께 바로 예약·장바구니 버튼이 붙습니다.</div>
+          </div>
           <div class="two">
             <label class="fld"><span class="fl">상품 코드 <em>자동 생성</em></span>
               <input id="fCode" class="inp" type="text" readonly value="MTA-OB-KIX" aria-label="상품 코드">
@@ -1650,7 +1659,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           </div>
           <div class="pv-body">
             <h3 id="pvTitle">상품명을 입력하세요</h3>
-            <div class="pv-meta"><span id="pvNights">3박 4일</span><span>최소 2인</span><span id="pvLangs">🌐 15개 국어</span></div>
+            <div class="pv-meta"><span id="pvNights">3박 4일</span><span>최소 2인</span><span id="pvLangs">🌐 15개 국어</span><span id="pvVideo" hidden>🎬 영상 연결</span></div>
             <div class="pv-price"><b id="pvPrice">미정</b><span>1인 기준</span></div>
             <div class="pv-day"><span>Day 1</span><p id="pvDay1">Day 1 일정을 입력하세요</p></div>
             <div class="pv-chips"><i>상세일정</i><i>호텔</i><i>식사</i><i>포함·불포함</i></div>
@@ -3151,7 +3160,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var pm = (commRow && Number(commRow.value)) ? commRow : null;
     return {
       id: r.code, code: r.code, name: r.title_ko || r.title_en || r.code,
-      title_en: r.title_en || '', summary: r.summary_ko || '',
+      title_en: r.title_en || '', summary: liveCleanSummary(r.summary_ko || ''), videoUrl: liveVideoOf(r.summary_ko || ''),
       biz: bizKey, g: isTravel ? tx.g : '', s: isTravel ? tx.s : '', cat: '',
       b2b: b2bVal != null ? Number(b2bVal) || 0 : 0,
       b2c: Number(r.price_b2c) || 0,
@@ -3655,10 +3664,40 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (biz === 'travel') $('fCode').value = codeFor($('fGroup').value, $('fSub').value);
     else $('fCode').value = codeForBiz(biz);
   }
+  /* 🎬 엠라이브(M-Live) 유튜브 · 라이브 영상 URL (2026-12-19)
+     · products 테이블에는 video_url 컬럼이 없습니다(실제 스키마 확인).
+     · 그래서 상품 소개(summary_ko) 끝에 [[mlive:URL]] 표식으로 저장하고, 읽을 때는 떼어 냅니다.
+       기존 컬럼·기존 화면에는 표식이 보이지 않습니다(맨투맨도 같은 표식을 읽어 strip).
+     · 지원 주소: youtube.com/watch?v=ID · youtu.be/ID · youtube.com/shorts/ID · youtube.com/live/ID · youtube.com/embed/ID */
+  var LIVE_TAG = /\[\[mlive:([^\]\s]+)\]\]/;
+  var LIVE_TAG_G = /\s*\[\[mlive:[^\]\s]+\]\]\s*/g;
+  var YT_ID = /^[A-Za-z0-9_-]{11}$/;
+  function ytVideoId(url) {
+    var s = String(url || '').trim();
+    if (!s) return '';
+    if (YT_ID.test(s)) return s;
+    var m = s.match(/(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+    return m ? m[1] : '';
+  }
+  function youTubeUrlOf(text) {
+    var s = String(text || '');
+    var m = s.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?[^\s"'<>]*v=|shorts\/|live\/|embed\/)[A-Za-z0-9_-]{11}[^\s"'<>]*|youtu\.be\/[A-Za-z0-9_-]{11}[^\s"'<>]*)/i);
+    if (!m) return '';
+    var id = ytVideoId(m[0]);
+    return id ? ('https://www.youtube.com/watch?v=' + id) : '';
+  }
+  function liveVideoOf(summary) {
+    var m = String(summary || '').match(LIVE_TAG);
+    return m ? m[1] : '';
+  }
+  function liveCleanSummary(summary) {
+    return String(summary || '').replace(LIVE_TAG_G, '').replace(/[ \t]+$/gm, '').replace(/^\s+|\s+$/g, '');
+  }
   function onBizChange() {
     var biz = $('fBiz').value;
     $('classTravel').hidden = (biz !== 'travel');
     $('classOther').hidden = (biz === 'travel');
+    if ($('liveVideoWrap')) $('liveVideoWrap').hidden = (biz !== 'live');
     updateCode(); syncPreview();
   }
   function previewCat() {
@@ -3686,6 +3725,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     chip.textContent = on ? 'B2C 노출 ON' : 'B2B 전용';
     chip.classList.toggle('off', !on);
     $('pvLangs').textContent = $('fLangs').checked ? '🌐 15개 국어' : '한국어만';
+    var pvV = $('pvVideo');
+    if (pvV) pvV.hidden = !($('fBiz').value === 'live' && $('fVideoUrl') && youTubeUrlOf($('fVideoUrl').value));
   }
   function commLabel(p) { return p.commKind === 'amount' ? ('₩' + (Number(p.comm) || 0).toLocaleString('ko-KR') + '/인') : ((Number(p.comm) || 0) + '%'); }
   function productRow(p) {
@@ -3696,7 +3737,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         '<img class="pthumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
         '<div class="ptx">' +
           '<b class="pname">' + esc(p.name) + '</b>' +
-          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + sBadge + '</div>' +
+          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + sBadge + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
@@ -3752,6 +3793,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     $('pbSubmit').textContent = '📦 상품 등록 → 승인 요청';
     $('fBiz').value = 'travel';
     $('classTravel').hidden = false; $('classOther').hidden = true;
+    if ($('liveVideoWrap')) $('liveVideoWrap').hidden = true;
+    if ($('fVideoUrl')) $('fVideoUrl').value = '';
+    $('fCat').value = '';
     $('fScope').value = '해외';
     $('fGroup').value = 'japan';
     fillSubOptions($('fSub'), 'japan', 'kansai');
@@ -3781,8 +3825,12 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function fillFormFromProduct(p) {
     editingId = p.code;
-    $('fBiz').value = 'travel';
-    $('classTravel').hidden = false; $('classOther').hidden = true;
+    var biz0 = p.biz || 'travel';
+    $('fBiz').value = biz0;
+    $('classTravel').hidden = (biz0 !== 'travel'); $('classOther').hidden = (biz0 === 'travel');
+    if (biz0 !== 'travel') $('fCat').value = p.cat || '';
+    if ($('liveVideoWrap')) $('liveVideoWrap').hidden = (biz0 !== 'live');
+    if ($('fVideoUrl')) $('fVideoUrl').value = p.videoUrl || '';
     var g = p.g && p.g !== 'travel' ? p.g : 'japan';
     if (!GROUPS.some(function (x) { return x.key === g; })) g = 'japan';
     $('fScope').value = g === 'korea' ? '인바운드' : '해외';
@@ -4697,9 +4745,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var tx = String(text || '').replace(/\r/g, '');
     var P = parseTourDoc(tx);
     var pick = aiGuessTax(P.title, tx);
-    /* 분류 */
-    $('fBiz').value = 'travel';
-    $('classTravel').hidden = false; $('classOther').hidden = true;
+    /* 분류 — 원문에 유튜브 영상 URL 이 있으면 자동 추출해 채우고,
+       엠라이브(M-Live) 상품 글이면 사업부를 엠라이브로 올립니다 (2026-12-19). */
+    var aiVideo = youTubeUrlOf(tx);
+    var aiLive = /엠라이브|M[\s-]?Live|라이브\s*(?:쇼핑|커머스|방송|특가)|엠튜브/i.test(tx);
+    $('fBiz').value = aiLive ? 'live' : 'travel';
+    $('classTravel').hidden = aiLive; $('classOther').hidden = !aiLive;
+    if ($('liveVideoWrap')) $('liveVideoWrap').hidden = !aiLive;
+    if ($('fVideoUrl')) { $('fVideoUrl').value = aiVideo || ''; $('fVideoUrl').classList.remove('err'); }
     var hasG = Array.prototype.some.call($('fGroup').options, function (o) { return o.value === pick.g; });
     $('fGroup').value = hasG ? pick.g : 'japan';
     fillSubOptions($('fSub'), $('fGroup').value, pick.s);
@@ -4731,7 +4784,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
     /* 결과 요약 · 비어 있는 항목 안내 */
     var g = groupByKey($('fGroup').value);
-    var bits = ['<b>' + esc(g.label + ' › ' + subLabelOf($('fGroup').value, $('fSub').value)) + '</b>'];
+    var bits = ['<b>' + esc((aiLive ? '📺 엠라이브 (M-Live)' : g.label + ' › ' + subLabelOf($('fGroup').value, $('fSub').value))) + '</b>'];
+    if (aiVideo) bits.push('🎬 유튜브 영상 링크 추출');
     bits.push(esc($('fNights').value));
     bits.push('일정 ' + (dayList.length ? dayList.length + '일' : '0일'));
     bits.push(P.b2b != null ? ('B2B ' + krw(P.b2b)) : 'B2B 가격 미검출');
@@ -4744,6 +4798,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     else if (P.b2c == null) miss.push('B2C 판매가는 찾지 못했어요 — 확인 후 입력해 주세요');
     if (!dayList.length) miss.push('일차별 일정 표기(1일차·제1일·Day 1…)를 찾지 못했어요 — 일정을 확인해 주세요');
     if (!P.includes.length && !P.excludes.length) miss.push('포함·불포함 내역을 찾지 못했어요 — 확인 후 입력해 주세요');
+    if (aiLive && !aiVideo) miss.push('유튜브 · 라이브 영상 URL을 찾지 못했어요 — 직접 입력해 주세요');
+    else if (aiVideo && !aiLive) miss.push('영상 링크를 채워 두었어요 — 엠라이브(M-Live) 상품이면 사업부를 엠라이브로 바꿔 주세요');
     $('aiRes').innerHTML = '✅ AI 자동 세팅 완료 — ' + bits.join(' · ') + (miss.length ? '<br><span style="color:#8A6A00">⚠️ ' + esc(miss.join(' · ')) + '</span>' : '');
     $('aiRes').classList.add('on');
     toast('AI 자동 세팅 완료 — 분류·일정 ' + dayList.length + '일·가격이 채워졌어요');
@@ -4810,9 +4866,13 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (mb || ml || md) days.push('식사: ' + [mb ? '조식 ' + mb : '', ml ? '중식 ' + ml : '', md ? '석식 ' + md : ''].filter(Boolean).join(' · '));
     var sync = $('fSync').checked;
     var region = biz === 'travel' ? regionFor(g, s) : (biz === 'dist' ? 'dist' : biz === 'live' ? 'live' : 'living');
+    /* 🎬 엠라이브 영상 URL → summary_ko 끝의 [[mlive:URL]] 표식으로 저장 (별도 컬럼 없음) */
+    var videoUrl = biz === 'live' ? youTubeUrlOf($('fVideoUrl') ? $('fVideoUrl').value : '') : '';
+    var summaryKo = ($('fSummary') ? $('fSummary').value.trim() : '');
+    if (videoUrl) summaryKo = summaryKo ? (summaryKo + '\n[[mlive:' + videoUrl + ']]') : ('[[mlive:' + videoUrl + ']]');
     return {
       code: $('fCode').value || (biz === 'travel' ? codeFor(g, s) : codeForBiz(biz)),
-      title_ko: $('fTitle').value.trim(), title_en: '', summary_ko: ($('fSummary') ? $('fSummary').value.trim() : ''),
+      title_ko: $('fTitle').value.trim(), title_en: '', summary_ko: summaryKo,
       region: region, days: nd.days, nights: nd.nights,
       price_b2b: $('fB2b').value === '' ? null : Number($('fB2b').value) || null,
       price_b2c: $('fB2c').value === '' ? null : Number($('fB2c').value) || null,
@@ -4821,7 +4881,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       min_pax: 2, seats_booked: 0,
       is_hidden: false, is_active: false /* ← 승인 대기 (pending_approval) */,
       sort: 900, site: sync ? 'both' : 'members',
-      _biz: biz, _g: g, _s: s, _cat: cat, _comm: Number($('fComm').value) || 0, _sync: sync
+      _biz: biz, _g: g, _s: s, _cat: cat, _comm: Number($('fComm').value) || 0, _sync: sync, _video: videoUrl
     };
   }
   function saveCommission(code, value) {
@@ -4833,6 +4893,11 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var titleEl = $('fTitle');
     var name = titleEl.value.trim();
     if (!name) { titleEl.classList.add('err'); titleEl.focus(); toast('상품명을 입력해 주세요'); return; }
+    if ($('fBiz').value === 'live' && $('fVideoUrl') && $('fVideoUrl').value.trim() && !ytVideoId($('fVideoUrl').value)) {
+      $('fVideoUrl').classList.add('err'); $('fVideoUrl').focus();
+      toast('유튜브 주소를 확인해 주세요 — youtube.com/watch · youtu.be · /shorts/ · /live/ 주소를 붙여넣어 주세요');
+      return;
+    }
     var row = formToRow();
     var saveScope = scopeOf(row._biz, row._g);
     var btn = $('pbSubmit');
@@ -6314,6 +6379,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     $('fGroup').addEventListener('change', function () { fillSubOptions($('fSub'), this.value, null); updateCode(); syncPreview(); });
     $('fSub').addEventListener('change', function () { updateCode(); syncPreview(); });
     $('fCat').addEventListener('input', syncPreview);
+    if ($('fVideoUrl')) $('fVideoUrl').addEventListener('input', function () { this.classList.remove('err'); syncPreview(); });
     ['fTitle', 'fB2b', 'fB2c', 'fComm'].forEach(function (id) {
       $(id).addEventListener('input', function () { if (id === 'fTitle') $('fTitle').classList.remove('err'); syncPreview(); });
     });
