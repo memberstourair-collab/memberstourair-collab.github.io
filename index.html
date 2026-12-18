@@ -5844,14 +5844,20 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       '</div>' +
     '</article>';
   }
+  function localStamp(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso || '').slice(0, 16).replace('T', ' ');
+    var p2 = function (n) { return ('0' + n).slice(-2); };
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
   function appHistoryHtml() {
-    var keys = Object.keys(appReviewStore).filter(function (k) { var r = appReviewStore[k]; return r && (r.status === 'approved' || r.status === 'fix' || r.status === 'reject'); });
+    var keys = Object.keys(appReviewStore).filter(function (k) { var r = appReviewStore[k]; return r && (r.status === 'approved' || r.status === 'fix' || r.status === 'reject' || r.status === 'rej'); });
     if (!keys.length) return '';
     keys.sort(function (x, y) { return String(appReviewStore[y].at || '').localeCompare(String(appReviewStore[x].at || '')); });
-    var MAP = { approved: ['b-ok', '✓ 최종 승인 완료'], fix: ['b-warn', '서류 보완 요청'], reject: ['b-danger', '반려 · 차단'] };
+    var MAP = { approved: ['b-ok', '✓ 최종 승인 완료'], fix: ['b-warn', '서류 보완 요청'], reject: ['b-danger', '반려 · 차단'], rej: ['b-danger', '반려 · 차단'] };
     var cards = keys.slice(0, 12).map(function (k) {
       var r = appReviewStore[k]; var m = MAP[r.status] || ['b-muted', r.status];
-      var at = String(r.at || '').slice(0, 16).replace('T', ' ');
+      var at = localStamp(r.at);
       return '<article class="apcard apdone" data-hist="' + esc(k) + '">' +
         '<div class="ap-top">' +
           '<div class="sc-id"><div class="sc-name"><b>' + esc(r.name || k) + '</b><span class="chip chip-dom">' + esc(r.kind || '파트너 입점 신청') + '</span></div>' +
@@ -5945,7 +5951,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (!note && act === 'rej') note = '입점 심사 기준에 부합하지 않아 반려되었습니다.';
     var status = act === 'ok' ? 'answered' : (act === 'fix' ? 'pending' : 'closed');
     var finish = function () {
-      rev.status = act === 'ok' ? 'approved' : act;
+      rev.status = act === 'ok' ? 'approved' : (act === 'rej' ? 'reject' : act);
       rev.at = new Date().toISOString();
       rev.note = note;
       rev.name = a.name; rev.code = a.code; rev.kind = a.kind;
