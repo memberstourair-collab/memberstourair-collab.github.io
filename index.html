@@ -3247,10 +3247,12 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     (DATA.bookings || []).forEach(function (b) {
       var o = mapBooking(b);
       if (!o.amount) return;
+      var sComm = 0;
+      if (/^AGT-/.test(String(o.pcode || ''))) { try { sComm = ssCalc(o, ssAll()[o.no], ssDefs()).com; } catch (e) { sComm = 0; } }
       rows.push({
         no: o.no, src: 'booking', id: o.id, biz: 'travel', direction: 'in',
         title: o.title, party: o.party, pcode: o.pcode, date: o.date, cur: 'KRW', amount: o.amount, fx: 1,
-        cost: 0, comm: 0, settle: o.settle || '정산예정', g: o.g, s: o.s, memo: o.note || ''
+        cost: 0, comm: sComm, settle: o.settle || '정산예정', g: o.g, s: o.s, memo: o.note || ''
       });
     });
     DATA.ledgers = rows;
@@ -4977,7 +4979,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var all = ssAll(), defs = ssDefs();
     var cur = sel.value || ssSel || 'all';
     var withOrd = codes.filter(function (c) { return ssOrders(c).length > 0; });
-    if (!ssInit) { ssInit = true; if (withOrd.length) cur = (withOrd.indexOf('AGT-AMEN') >= 0 ? 'AGT-AMEN' : withOrd[0]); }
+    if (!ssInit && withOrd.length) { ssInit = true; cur = (withOrd.indexOf('AGT-AMEN') >= 0 ? 'AGT-AMEN' : withOrd[0]); }
     var h = '<option value="all">모든 판매사 코드 (AGT-)</option>';
     codes.forEach(function (c) { h += '<option value="' + esc(c) + '">🏷️ ' + esc(agentLabel(c)) + ' · ' + ssOrders(c).length + '건</option>'; });
     sel.innerHTML = h;
@@ -5022,7 +5024,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     else if (field === 'refund') rec.refund = Math.round(v);
     else if (field === 'penalty') rec.penalty = Math.round(v);
     rec.updatedAt = new Date().toISOString();
-    all[key] = rec; ssPut(all); ssSync(key, rec); renderSellerSettle();
+    all[key] = rec; ssPut(all); ssSync(key, rec); buildLedger(); renderSettle();
   }
   function ssToggleDeposit(key) {
     var o = ssFind(key); if (!o) return;
@@ -5030,7 +5032,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (rec.depositOk) { rec.depositOk = false; rec.deposit = 0; rec.depositAt = ''; }
     else { var k = ssCalc(o, rec, ssDefs()); rec.depositOk = true; rec.deposit = k.due; rec.depositAt = new Date().toISOString().slice(0, 10); }
     rec.updatedAt = new Date().toISOString();
-    all[key] = rec; ssPut(all); ssSync(key, rec); renderSellerSettle();
+    all[key] = rec; ssPut(all); ssSync(key, rec); buildLedger(); renderSettle();
     toast(rec.depositOk ? '💳 입금 확인 — ' + krw(rec.deposit) + (rec.depositAt ? ' (' + rec.depositAt + ')' : '') : '입금 확인을 취소했습니다.');
   }
   function ssSync(key, rec) {
