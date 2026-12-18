@@ -128,15 +128,12 @@ html.mt-gate-held #mtGate{display:flex}
 @media (min-width:760px){.mt-lock-btn{display:inline-flex}}
 </style>
 <script id="mt-gate-early">
-/* 잠금 여부는 첫 페인트 전에 정합니다 — 본문이 잠깐이라도 보이는 일이 없도록.
-   2026-12-18 — 앱·창을 껐다 켤 때마다 다시 묻도록 sessionStorage만 봅니다.
-   예전 localStorage에 남아 있던 통과 토큰은 여기서 지웁니다. */
+/* 잠금 여부는 첫 페인트 전에 정합니다 — 본문이 잠깐이라도 보이는 일이 없도록. */
 (function () {
   var HASH = '0fbd54a489a40d09c951e7f5620d89028618d07beeb2caca9d2ecc114e519895';
   var open = false;
-  try { localStorage.removeItem('mta_site_gate_v1'); } catch (e) { }
   try {
-    var v = JSON.parse(sessionStorage.getItem('mta_site_gate_v1') || 'null');
+    var v = JSON.parse(localStorage.getItem('mta_site_gate_v1') || 'null');
     open = !!(v && v.ok === true && v.h === HASH);
   } catch (e) { open = false; }
   if (!open) document.documentElement.className += ' mt-gate-held';
@@ -6207,20 +6204,17 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   var busy = false;
   var held = [];   /* [element, 잠금 전 aria-hidden 값] */
 
-  /* 2026-12-18 — 앱·창을 껐다 켤 때마다 다시 묻도록 sessionStorage만 사용합니다.
-     예전 localStorage에 남아 있던 통과 토큰은 지우고 다시는 저장하지 않습니다. */
-  try { localStorage.removeItem(STORE); } catch (e) {}
   function readToken() {
     try {
-      var v = JSON.parse(sessionStorage.getItem(STORE) || 'null');
+      var v = JSON.parse(localStorage.getItem(STORE) || 'null');
       return !!(v && v.ok === true && v.h === GATE_HASH);
     } catch (e) { return false; }
   }
   function writeToken() {
-    try { sessionStorage.setItem(STORE, JSON.stringify({ ok: true, h: GATE_HASH, at: Date.now() })); }
+    try { localStorage.setItem(STORE, JSON.stringify({ ok: true, h: GATE_HASH, at: Date.now() })); }
     catch (e) { /* 사생활 보호 모드 — 이번 방문에서만 열립니다 */ }
   }
-  function clearToken() { try { sessionStorage.removeItem(STORE); } catch (e) {} }
+  function clearToken() { try { localStorage.removeItem(STORE); } catch (e) {} }
 
   function setErr(html) {
     if (!html) { err.hidden = true; err.innerHTML = ''; input.classList.remove('is-bad'); return; }
