@@ -1827,9 +1827,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           <option value="지급완료">지급완료</option>
         </select>
       </label>
-      <label class="fld"><span class="fl">판매사 코드 (AGT-)</span>
-        <select id="settleSeller" class="inp" aria-label="정산 판매사 코드 필터">
-          <option value="all">모든 판매사 코드</option>
+      <label class="fld"><span class="fl">판매사 · 기업 코드 (AGT- / CORP-)</span>
+        <select id="settleSeller" class="inp" aria-label="정산 판매사·기업 코드 필터">
+          <option value="all">모든 판매사·기업 코드</option>
         </select>
       </label>
     </div>
@@ -1857,9 +1857,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <h2 class="h2s" id="sellerSettleTitle">🏷️ 판매사 코드별 정산 — 커미션(Com) · 입금 · 환불 · 패널티</h2>
         <span class="cnt" id="sellerSettleCount"></span>
       </div>
-      <p class="hint" style="margin:2px 0 10px">AGT- 코드가 붙은 예약·문의(화이트라벨 홈페이지·판매사 전용 링크)를 코드별로 모아 <b>커미션(Com) · 입금 확인 · 환불 · 패널티(취소수수료)</b>를 반영한 <b>최종 정산액</b>을 계산합니다.</p>
+      <p class="hint" style="margin:2px 0 10px">AGT-·CORP- 코드가 붙은 예약·문의(화이트라벨 홈페이지·기업 전용 링크)를 코드별로 모아 <b>커미션(Com) · 입금 확인 · 환불 · 패널티(취소수수료)</b>를 반영한 <b>최종 정산액</b>을 계산합니다.</p>
       <div class="fbar" style="margin:0 0 10px">
-        <label class="fld"><span class="fl">판매사 코드</span><select id="sellerSettleCode" class="inp" aria-label="판매사 코드 선택"></select></label>
+        <label class="fld"><span class="fl">판매사 · 기업 코드</span><select id="sellerSettleCode" class="inp" aria-label="판매사·기업 코드 선택"></select></label>
         <label class="fld"><span class="fl">기본 커미션율 (%)</span><input id="sellerSettleRate" class="inp" type="number" min="0" max="50" step="0.5" value="10" style="max-width:120px" aria-label="기본 커미션율"></label>
         <button type="button" class="mini-btn" id="sellerSettleCsv">📋 정산표 복사</button>
       </div>
@@ -3218,13 +3218,18 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   /* 🏷️ 판매사(AGT-) 코드 — 화이트라벨·판매사 전용 링크로 들어온 예약·문의에 붙는 코드 (2026-12-16 · 화이트라벨 2026-12-18)
      · inquiries.agent_code / bookings.agent_code 열, 또는 메모의 「[판매사: AGT-XXXX · 회사명]」 태그에서 읽습니다. */
   var AGENT_REG = {
-    'AGT-AMEN': { name: '에이맨컴퍼니', nameEn: 'AMEN COMPANY', site: 'mantomankorea.com/amen/', home: 'https://mantomankorea.com/amen/', com: 10 }
+    'AGT-AMEN': { name: '에이맨컴퍼니', nameEn: 'AMEN COMPANY', site: 'mantomankorea.com/amen/', home: 'https://mantomankorea.com/amen/', com: 10 },
+    /* 🏢 기업 전용(B2E) 샘플 — mantomankorea.com/corp/ (2026-12-20) */
+    'CORP-DEMO': { name: '(주)에이맨테크', nameEn: 'AMEN TECH', site: 'mantomankorea.com/corp/', home: 'https://mantomankorea.com/corp/', com: 10, corp: true }
   };
+  /* 판매사 코드 AGT- · 기업 전용 코드 CORP- (2026-12-20) */
+  var SC_RE = /^(?:AGT|CORP)-/;
+  function isCorpCode(c) { return /^CORP-/.test(String(c || '').toUpperCase()); }
   function sellerTagOf(txt) {
     var s = String(txt || '');
-    var m = s.match(/\[판매사\s*[:：]?\s*(AGT-[A-Z0-9]{4,10})\s*(?:·\s*([^\]\n]{1,40}))?\]/);
+    var m = s.match(/\[(?:판매사|기업)\s*[:：]?\s*((?:AGT|CORP)-[A-Z0-9]{4,10})\s*(?:·\s*([^\]\n]{1,40}))?\]/);
     if (m) return { code: m[1].toUpperCase(), name: (m[2] || '').trim() };
-    var m2 = s.match(/\b(AGT-[A-Z0-9]{4,10})\b/);
+    var m2 = s.match(/\b((?:AGT|CORP)-[A-Z0-9]{4,10})\b/);
     return m2 ? { code: m2[1].toUpperCase(), name: '' } : null;
   }
   function agentName(code) {
@@ -3240,12 +3245,12 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var sel = $(selId); if (!sel) return;
     var cur = sel.value || 'all';
     var codes = [];
-    (list || []).forEach(function (o) { if (o && /^AGT-/.test(String(o.pcode || '')) && codes.indexOf(o.pcode) < 0) codes.push(String(o.pcode).toUpperCase()); });
-    (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (/^AGT-/.test(c) && codes.indexOf(c) < 0) codes.push(c); });
+    (list || []).forEach(function (o) { if (o && SC_RE.test(String(o.pcode || '')) && codes.indexOf(o.pcode) < 0) codes.push(String(o.pcode).toUpperCase()); });
+    (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     Object.keys(AGENT_REG).forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); });
     codes.sort();
-    var h = '<option value="all">' + (selId === 'orderSeller' ? '모든 판매사 코드' : '모든 판매사 코드') + '</option>';
-    codes.forEach(function (c) { var n = agentName(c); h += '<option value="' + esc(c) + '">🏷️ ' + esc(c + (n ? ' · ' + n : '')) + '</option>'; });
+    var h = '<option value="all">' + (selId === 'orderSeller' ? '모든 판매사·기업 코드' : '모든 판매사·기업 코드') + '</option>';
+    codes.forEach(function (c) { var n = agentName(c); h += '<option value="' + esc(c) + '">' + (isCorpCode(c) ? '🏢 ' : '🏷️ ') + esc(c + (n ? ' · ' + n : '')) + '</option>'; });
     sel.innerHTML = h;
     sel.value = (cur === 'all' || codes.indexOf(cur) >= 0) ? cur : 'all';
   }
@@ -3276,7 +3281,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var kind = q.kind || 'general';
     var raw = String(q.message || '');
     /* 「[판매사: AGT-XXX · 회사명]」 태그는 제목·요약에서 빼고 보여 줍니다 (pcode 배지로 따로 표시) */
-    var flat = raw.replace(/[\판매사\s*[:：]?\s*AGT-[A-Z0-9]{4,10}\s*(?:·[^\]]*)?\]/g, '').replace(/\s+/g, ' ').trim();
+    var flat = raw.replace(/[\판매사\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9]{4,10}\s*(?:·[^\]]*)?\]|[\기업\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9]{4,10}\s*(?:·[^\]]*)?\]/g, '').replace(/\s+/g, ' ').trim();
     var biz = KIND_BIZ[kind] || (kind === 'living' ? 'living' : (kind === 'dist' ? 'dist' : (kind === 'live' ? 'live' : 'travel')));
     var st = q.status === 'new' ? '접수' : '완료';
     var no = 'INQ-' + String(q.id || '').replace(/-/g, '').slice(0, 6).toUpperCase();
@@ -3635,7 +3640,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       var o = mapBooking(b);
       if (!o.amount) return;
       var sComm = 0;
-      if (/^AGT-/.test(String(o.pcode || ''))) { try { sComm = ssCalc(o, ssAll()[o.no], ssDefs()).com; } catch (e) { sComm = 0; } }
+      if (SC_RE.test(String(o.pcode || ''))) { try { sComm = ssCalc(o, ssAll()[o.no], ssDefs()).com; } catch (e) { sComm = 0; } }
       rows.push({
         no: o.no, src: 'booking', id: o.id, biz: 'travel', direction: 'in',
         title: o.title, party: o.party, pcode: o.pcode, date: o.date, cur: 'KRW', amount: o.amount, fx: 1,
@@ -5321,7 +5326,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var active = O.filter(function (o) { return ['확정', '진행중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
     var plan = O.filter(function (o) { return o.settle === '정산예정'; }).length;
     $('oN').textContent = O.length + '건';
-    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사 ' + O.filter(function (o) { return /^AGT-/.test(String(o.pcode || '')); }).length;
+    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사·기업 ' + O.filter(function (o) { return SC_RE.test(String(o.pcode || '')); }).length;
     $('oActive').textContent = active + '건';
     $('oActiveSub').textContent = '확정·진행·방송·배송';
     $('oPlan').textContent = plan + '건';
@@ -5341,15 +5346,15 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function orderCard(o) {
     var krwTxt = o.cur === 'KRW' ? '' : '≈ ' + krw(Math.round(o.amount * o.fx));
-    var seller = /^AGT-/.test(String(o.pcode || '')) ? (agentName(o.pcode) || '') : '';
+    var seller = SC_RE.test(String(o.pcode || '')) ? (agentName(o.pcode) || '') : '';
     var docs = o.amount > 0 ? (
       '<button type="button" class="docbtn" data-doc="voucher" data-no="' + esc(o.no) + '">🧾 바우처</button>' +
       '<button type="button" class="docbtn" data-doc="invoice" data-no="' + esc(o.no) + '">📄 인보이스</button>' +
       '<button type="button" class="docbtn" data-doc="tax" data-no="' + esc(o.no) + '">🧮 세금계산서</button>'
     ) : '<span class="chip chip-dom">' + (o.src === 'inquiry' ? '문의' : '금액 미정') + '</span>';
-    return '<article class="ocard"' + (seller !== null && /^AGT-/.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + '>' +
+    return '<article class="ocard"' + (seller !== null && SC_RE.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + '>' +
       '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) +
-      (/^AGT-/.test(String(o.pcode || '')) ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="판매사 코드">🏷️ ' + esc(o.pcode + (seller ? ' · ' + seller : '')) + '</span>' : '') + '</div>' +
+      (SC_RE.test(String(o.pcode || '')) ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="' + (isCorpCode(o.pcode) ? '기업 코드' : '판매사 코드') + '">' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode + (seller ? ' · ' + seller : '')) + '</span>' : '') + '</div>' +
       '<h3 class="oc-title">' + esc(o.title) + '</h3>' +
       '<div class="oc-meta"><span>출발 ' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>' + esc(o.party || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span></div>' +
       routeBadgeHtml(o) + routeActsHtml(o) +
@@ -5524,8 +5529,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
   function ssCodes() {
     var codes = [];
-    (DATA.orders || []).forEach(function (o) { var c = String(o.pcode || '').toUpperCase(); if (/^AGT-/.test(c) && codes.indexOf(c) < 0) codes.push(c); });
-    (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (/^AGT-/.test(c) && codes.indexOf(c) < 0) codes.push(c); });
+    (DATA.orders || []).forEach(function (o) { var c = String(o.pcode || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
+    (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     Object.keys(AGENT_REG).forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); });
     codes.sort(); return codes;
   }
@@ -5557,7 +5562,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     return '<div class="ss-row" data-ss="' + esc(key) + '">' +
       '<div class="ss-head"><code class="oc-no">' + esc(o.no || key) + '</code>' + srcTag + badge(o.status) +
         '<b style="font-size:12.5px">' + esc(o.title || '') + '</b>' +
-        '<span style="font-size:11.5px;color:var(--muted)">' + esc(o.party || '-') + ' · ' + esc(o.date || '-') + ' · ' + esc(o.pax || '-') + ' · 🏷️ ' + esc(agentLabel(o.pcode)) + '</span></div>' +
+        '<span style="font-size:11.5px;color:var(--muted)">' + esc(o.party || '-') + ' · ' + esc(o.date || '-') + ' · ' + esc(o.pax || '-') + ' · ' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(agentLabel(o.pcode)) + '</span></div>' +
       '<div class="ss-cells">' +
         '<div class="ss-cell"><span class="lbl">판매가</span><b>' + krw(c.amount) + '</b></div>' +
         '<div class="ss-cell"><span class="lbl">커미션율 (Com %)</span><input class="ss-in" type="number" min="0" max="50" step="0.5" data-ssf="rate" value="' + esc(c.rate) + '" aria-label="커미션율"></div>' +
@@ -5582,8 +5587,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var cur = sel.value || ssSel || 'all';
     var withOrd = codes.filter(function (c) { return ssOrders(c).length > 0; });
     if (!ssInit && withOrd.length) { ssInit = true; cur = (withOrd.indexOf('AGT-AMEN') >= 0 ? 'AGT-AMEN' : withOrd[0]); }
-    var h = '<option value="all">모든 판매사 코드 (AGT-)</option>';
-    codes.forEach(function (c) { h += '<option value="' + esc(c) + '">🏷️ ' + esc(agentLabel(c)) + ' · ' + ssOrders(c).length + '건</option>'; });
+    var h = '<option value="all">모든 판매사·기업 코드 (AGT- · CORP-)</option>';
+    codes.forEach(function (c) { h += '<option value="' + esc(c) + '">' + (isCorpCode(c) ? '🏢 ' : '🏷️ ') + esc(agentLabel(c)) + ' · ' + ssOrders(c).length + '건</option>'; });
     sel.innerHTML = h;
     if (cur !== 'all' && codes.indexOf(cur) < 0) cur = 'all';
     sel.value = cur; ssSel = cur;
@@ -5595,12 +5600,12 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         var os = ssOrders(c), amt = 0, com = 0, dep = 0, rf = 0, pen = 0, fin = 0, okN = 0;
         os.forEach(function (o) { var rec = all[ssKey(o)]; var k = ssCalc(o, rec, defs); amt += k.amount; com += k.com; dep += (k.depositOk ? k.deposit : 0); rf += k.refund; pen += k.penalty; fin += k.finalAmt; if (k.depositOk) okN++; });
         return '<div class="ss-sum" data-ss-code="' + esc(c) + '" role="button" tabindex="0" style="cursor:pointer">' +
-          '<b style="font-size:13px">🏷️ ' + esc(agentLabel(c)) + '</b>' +
+          '<b style="font-size:13px">' + (isCorpCode(c) ? '🏢 ' : '🏷️ ') + esc(agentLabel(c)) + '</b>' +
           '<span>예약 <b>' + os.length + '건</b></span><span>판매가 <b>' + krw(amt) + '</b></span><span>커미션 <b>' + krw(com) + '</b></span>' +
           '<span>입금확인 <b>' + krw(dep) + '</b> (' + okN + '/' + os.length + ')</span><span>환불 <b>' + krw(rf) + '</b></span><span>패널티 <b>' + krw(pen) + '</b></span><span class="ss-final">최종 정산액 <b>' + krw(fin) + '</b></span></div>';
       }).join('');
       if (kbox) kbox.innerHTML = ssKpi('판매사 코드', String(withOrd.length) + '개', 'AGT- 코드', '') + ssKpi('코드별 예약', String(withOrd.reduce(function (a, c) { return a + ssOrders(c).length; }, 0)) + '건', '예약·접수 문의', '') + ssKpi('최종 정산액 합계', krw(withOrd.reduce(function (a, c) { return a + ssOrders(c).reduce(function (b, o) { return b + ssCalc(o, all[ssKey(o)], defs).finalAmt; }, 0); }, 0)), '모든 코드', 'gold');
-      box.innerHTML = rows || '<div class="empty">아직 AGT- 판매사 코드가 붙은 예약·문의가 없습니다.</div>';
+      box.innerHTML = rows || '<div class="empty">아직 AGT-·CORP- 코드가 붙은 예약·문의가 없습니다.</div>';
       if (cnt) cnt.textContent = '코드 ' + withOrd.length + '개';
       var rt0 = $('sellerSettleRate'); if (rt0) rt0.disabled = true;
       return;
@@ -5615,7 +5620,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       ssKpi('입금 확인', krw(dep), depOkN + ' / ' + os.length + '건 확인', 'teal') +
       ssKpi('환불 · 패널티', krw(rf) + ' · ' + krw(pen), '실환불 ' + krw(Math.max(0, rf - pen)), 'amber') +
       ssKpi('최종 정산액', krw(fin), '입금 확인액 − (환불 − 패널티)', 'gold');
-    box.innerHTML = os.length ? os.map(function (o) { return ssRowHtml(o, all[ssKey(o)], defs); }).join('') : '<div class="empty">' + esc(agentLabel(cur)) + ' 코드가 붙은 예약·문의가 아직 없습니다.<br><span style="font-size:11px">화이트라벨 홈페이지(예: mantomankorea.com/amen/)나 ?agent=AGT-XXXX 링크로 들어온 예약·문의가 여기에 자동으로 모입니다.</span></div>';
+    box.innerHTML = os.length ? os.map(function (o) { return ssRowHtml(o, all[ssKey(o)], defs); }).join('') : '<div class="empty">' + esc(agentLabel(cur)) + ' 코드가 붙은 예약·문의가 아직 없습니다.<br><span style="font-size:11px">화이트라벨 홈페이지(예: mantomankorea.com/amen/)·기업 전용 링크(mantomankorea.com/corp/)로 들어온 예약·문의가 여기에 자동으로 모입니다.</span></div>';
     if (cnt) cnt.textContent = cur + ' · ' + os.length + '건' + (ssInqCount(cur) ? ' · 금액 미정 문의 ' + ssInqCount(cur) + '건 제외' : '');
   }
   function ssEdit(key, field, val) {
@@ -5641,7 +5646,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     toast(rec.depositOk ? '💳 입금 확인 — ' + krw(rec.deposit) + (rec.depositAt ? ' (' + rec.depositAt + ')' : '') : '입금 확인을 취소했습니다.');
   }
   function ssSync(key, rec) {
-    var o = ssFind(key); if (!o || !/^AGT-/.test(String(o.pcode || ''))) return;
+    var o = ssFind(key); if (!o || !SC_RE.test(String(o.pcode || ''))) return;
     var k = ssCalc(o, rec, ssDefs());
     var row = { no: key, agent_code: o.pcode, title: o.title || '', party: o.party || '', amount: k.amount, com_rate: k.rate, com: k.com, deposit: k.deposit, deposit_ok: k.depositOk, deposit_at: rec.depositAt ? rec.depositAt : null, refund: k.refund, penalty: k.penalty, net_refund: k.netRefund, final_amount: k.finalAmt, updated_at: new Date().toISOString() };
     try {
