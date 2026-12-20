@@ -3633,9 +3633,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function isCorpCode(c) { return /^CORP-/.test(String(c || '').toUpperCase()); }
   function sellerTagOf(txt) {
     var s = String(txt || '');
-    var m = s.match(/\[(?:판매사|기업)\s*[:：]?\s*((?:AGT|CORP)-[A-Z0-9]{4,10})\s*(?:·\s*([^\]\n]{1,40}))?\]/);
+    var m = s.match(/\[(?:판매사|기업)\s*[:：]?\s*((?:AGT|CORP)-[A-Z0-9][A-Z0-9-]{2,14})\s*(?:·\s*([^\]\n]{1,40}))?\]/);
     if (m) return { code: m[1].toUpperCase(), name: (m[2] || '').trim() };
-    var m2 = s.match(/\b((?:AGT|CORP)-[A-Z0-9]{4,10})\b/);
+    var m2 = s.match(/\b((?:AGT|CORP)-[A-Z0-9][A-Z0-9-]{2,14})\b/);
     return m2 ? { code: m2[1].toUpperCase(), name: '' } : null;
   }
   function agentName(code) {
@@ -3689,7 +3689,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var kind = q.kind || 'general';
     var raw = String(q.message || '');
     /* 「[판매사: AGT-XXX · 회사명]」 태그는 제목·요약에서 빼고 보여 줍니다 (pcode 배지로 따로 표시) */
-    var flat = raw.replace(/[\판매사\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9]{4,10}\s*(?:·[^\]]*)?\]|[\기업\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9]{4,10}\s*(?:·[^\]]*)?\]/g, '').replace(/\s+/g, ' ').trim();
+    var flat = raw.replace(/[\판매사\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9][A-Z0-9-]{2,14}\s*(?:·[^\]]*)?\]|[\기업\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9][A-Z0-9-]{2,14}\s*(?:·[^\]]*)?\]/g, '').replace(/\s+/g, ' ').trim();
     var biz = KIND_BIZ[kind] || (kind === 'living' ? 'living' : (kind === 'dist' ? 'dist' : (kind === 'live' ? 'live' : 'travel')));
     var st = q.status === 'new' ? '접수' : '완료';
     var no = 'INQ-' + String(q.id || '').replace(/-/g, '').slice(0, 6).toUpperCase();
@@ -8085,7 +8085,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (b.corp_meta && typeof b.corp_meta === 'object') return b.corp_meta;
     var code = String(b.agent_code || '').toUpperCase();
     if (!/^CORP-/.test(code)) {
-      var t = note.match(/\[기업\s*[:：]\s*(CORP-[A-Z0-9]{2,12})/);
+      var t = note.match(/\[기업\s*[:：]\s*(CORP-[A-Z0-9-]{2,16})/);
       if (t) code = t[1].toUpperCase(); else return null;
     }
     return {
@@ -8517,7 +8517,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if (e) e.preventDefault();
     var err = $('cfErr'); if (err) err.textContent = '';
     var code = String($('cfCode').value || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
-    if (!/^CORP-[A-Z0-9]{2,10}$/.test(code)) { if (err) err.textContent = '기업 코드는 CORP-XXXX 형식이어야 합니다 (영문·숫자 2~10자).'; return; }
+    if (!/^CORP-[A-Z0-9][A-Z0-9-]{1,14}$/.test(code)) { if (err) err.textContent = '기업 코드는 CORP-XXXX 형식이어야 합니다 (영문·숫자 2~10자).'; return; }
     var name = String($('cfName').value || '').trim();
     if (!name) { if (err) err.textContent = '회사명을 입력해 주세요.'; return; }
     if (!corpEditCode && corpFind(code)) { if (err) err.textContent = '이미 있는 기업 코드입니다 — 다른 코드를 쓰거나 수정으로 여세요.'; return; }
