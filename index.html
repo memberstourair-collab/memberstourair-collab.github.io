@@ -237,7 +237,7 @@ body[data-view="admin"] .partner-only{display:none !important}
 
 /* ---------- module tabs ---------- */
 .tabs{background:rgba(242,246,248,.96);border-bottom:1px solid var(--line)}
-.tabs-in{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:8px 12px}
+.tabs-in{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:8px 12px}
 .tab{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:8px 4px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;transition:background .15s,color .15s,box-shadow .15s}
 .tab:hover{border-color:var(--line-2)}
 .tab-ic{font-size:15px;line-height:1;flex:0 0 auto}
@@ -1374,6 +1374,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     <button type="button" class="snav-i" data-stab="partners"><span class="snav-ic" aria-hidden="true">🤝</span><span class="snav-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span></button>
     <button type="button" class="snav-i" data-stab="approvals"><span class="snav-ic" aria-hidden="true">👑</span><span class="snav-tx"><b data-i18n="tab.approvals">승인센터</b><small>Super Admin</small></span><span class="snav-badge" id="snavBadgeAp" hidden>0</span></button>
     <button type="button" class="snav-i" data-stab="mtalk"><span class="snav-ic" aria-hidden="true">✈️</span><span class="snav-tx"><b data-i18n="tab.mtalk">전세기·Mtalk</b><small>Charter · Chat</small></span><span class="snav-badge" id="snavBadgeMt" hidden>0</span></button>
+    <button type="button" class="snav-i" data-stab="notify"><span class="snav-ic" aria-hidden="true">🔔</span><span class="snav-tx"><b data-i18n="tab.notify">알림·메시징</b><small>Notifications</small></span></button>
   </nav>
   <div class="snav-foot">
     <a class="snav-link" href="https://mantomankorea.com" target="_blank" rel="noopener">↗ 맨투맨(B2C) 상품창</a>
@@ -1414,6 +1415,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <span class="tab-ic" aria-hidden="true">✈️</span>
       <span class="tab-tx"><b data-i18n="tab.mtalk">전세기·Mtalk</b><small>Charter · Chat</small></span>
       <span class="tab-badge" id="mtBadge" hidden>0</span>
+    </button>
+    <button type="button" role="tab" class="tab" id="tab-notify" aria-controls="panel-notify" aria-selected="false" data-tab="notify">
+      <span class="tab-ic" aria-hidden="true">🔔</span>
+      <span class="tab-tx"><b data-i18n="tab.notify">알림·메시징</b><small>Notifications</small></span>
     </button>
   </div>
 </nav>
@@ -2040,6 +2045,152 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       </div>
     </div>
   </section>
+  <!-- =====================================================================
+       7 · 🔔 알림 · 메시징 (Notification · Messaging Center · 2026-12-20)
+       실제 오더 선택 → 7단계(6단계 + 정산) 알림 미리보기(dry_run) / 실발송
+       카카오 알림톡(Solapi) + 다국어 이메일(Resend) · 발송 로그(notification_logs)
+       ===================================================================== -->
+  <section class="panel" id="panel-notify" role="tabpanel" aria-labelledby="tab-notify" data-panel="notify" hidden>
+    <style id="nc-css">
+#panel-notify .nc-top-act{margin-left:auto}
+#panel-notify .nc-kpis{margin-top:4px}
+#panel-notify .nc-kpis .kpi small{white-space:normal;line-height:1.3}
+#panel-notify .nc-card{margin-top:12px;padding:14px}
+#panel-notify .nc-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
+#panel-notify .nc-hd b{font-size:13.5px;letter-spacing:-.02em}
+#panel-notify .nc-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#EEF4F7;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+#panel-notify .nc-chip.ok{background:var(--ok-bg);color:var(--ok);border-color:#BFE3D5}
+#panel-notify .nc-chip.warn{background:var(--warn-bg);color:var(--warn);border-color:#E8D49E}
+#panel-notify .nc-chip.bad{background:var(--danger-bg);color:var(--danger);border-color:#EBC2BC}
+#panel-notify .nc-chip.info{background:var(--info-bg);color:var(--info);border-color:#C7DCF0}
+#panel-notify .nc-chip.teal{background:#E7F6F4;color:#0B6B67;border-color:#BFE3DD}
+#panel-notify .nc-chip.green{background:#E4F4EE;color:#0E7C5B;border-color:#BFE3D5}
+#panel-notify .nc-chip.amber{background:#FBF3DD;color:#7E6119;border-color:#E8D49E}
+#panel-notify .nc-chip.red{background:#FBEAE7;color:#B4413A;border-color:#EBC2BC}
+#panel-notify .nc-chip.violet{background:#EFEAFB;color:#5B3EA8;border-color:#D6CBF3}
+#panel-notify .nc-chip.navy{background:#E8EEF4;color:#164E63;border-color:#C7D6E3}
+#panel-notify .nc-chip.gold{background:#FBF3DD;color:#7E6119;border-color:#E8D49E}
+#panel-notify .nc-tpls{display:grid;gap:6px}
+#panel-notify .nc-tpl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#FBFDFE}
+#panel-notify .nc-tpl b{font-size:12.5px}
+#panel-notify .nc-tpl code{font-size:11px;font-weight:800;color:#0B6B67;background:#E7F6F4;border:1px solid #BFE3DD;border-radius:6px;padding:1px 6px}
+#panel-notify .nc-tpl .nc-vars{display:flex;flex-wrap:wrap;gap:3px;width:100%}
+#panel-notify .nc-vars span{font-size:10px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+#panel-notify .nc-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:8px}
+#panel-notify .nc-fld-grow{flex:1 1 260px}
+#panel-notify .nc-obox{display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px;color:var(--muted);margin:2px 0 10px}
+#panel-notify .nc-obox b{color:var(--ink)}
+#panel-notify .nc-obox span{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:8px;padding:2px 7px;background:#fff}
+#panel-notify .nc-fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#panel-notify .nc-fgrid .fld span.fl{font-size:10px;font-weight:800;color:var(--muted)}
+#panel-notify .nc-evfields{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2)}
+#panel-notify .nc-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#panel-notify .nc-step{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line-2);border-radius:12px;background:#fff;padding:8px 9px;min-width:0;transition:border-color .15s,box-shadow .15s}
+#panel-notify .nc-step:hover{border-color:var(--teal)}
+#panel-notify .nc-step.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(42,140,130,.18);background:#F4FBFA}
+#panel-notify .nc-step-top{display:flex;align-items:center;gap:4px;width:100%}
+#panel-notify .nc-step-no{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;font-weight:900}
+#panel-notify .nc-step-c{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted)}
+#panel-notify .nc-step b{font-size:12px;letter-spacing:-.02em;line-height:1.25}
+#panel-notify .nc-step-d{font-size:10px;color:var(--muted);line-height:1.35}
+#panel-notify .nc-step-a{font-size:9.5px;font-weight:700;color:var(--teal);margin-top:2px}
+#panel-notify .nc-btns{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:11px}
+#panel-notify .nc-mode{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer}
+#panel-notify .nc-mode input{width:16px;height:16px;accent-color:#0B6B67}
+#panel-notify .nc-hint{font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+#panel-notify .nc-prev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#panel-notify .nc-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+#panel-notify .nc-col-h{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;color:var(--navy-d)}
+#panel-notify .nc-kakao{border-radius:14px;background:#FEE500;border:1px solid #E8CF00;overflow:hidden;box-shadow:0 4px 12px rgba(120,100,0,.12)}
+#panel-notify .nc-kk-h{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#F7DF00;font-size:10.5px}
+#panel-notify .nc-kk-tag{font-weight:900;letter-spacing:.06em;font-size:9px;background:#111;color:#FEE500;border-radius:4px;padding:1px 4px}
+#panel-notify .nc-kk-h b{font-size:11px}
+#panel-notify .nc-kk-v{margin-left:auto;font-size:9px;font-weight:800;color:#5B4A00;background:rgba(255,255,255,.55);border-radius:999px;padding:1px 6px;white-space:nowrap}
+#panel-notify .nc-kk-b{padding:10px 11px;font-size:11.5px;line-height:1.55;color:#1F1A00;white-space:pre-wrap;word-break:break-word}
+#panel-notify .nc-kk-f{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:space-between;padding:6px 10px;background:#F7DF00;font-size:9.5px;font-weight:700;color:#5B4A00}
+#panel-notify .nc-mail{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+#panel-notify .nc-ml-h{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;padding:8px 10px;background:#F4F9F9;border-bottom:1px solid var(--line)}
+#panel-notify .nc-ml-h b{font-size:11.5px;letter-spacing:-.01em}
+#panel-notify .nc-ml-to{font-size:9.5px;color:var(--muted);width:100%;word-break:break-all}
+#panel-notify .nc-ml-b{padding:9px 10px;font-size:11px;line-height:1.55;color:#33424F;white-space:pre-wrap;word-break:break-word}
+#panel-notify .nc-ml-f{padding:6px 10px;border-top:1px solid var(--line);font-size:9.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between}
+#panel-notify .nc-empty{font-size:11.5px;color:var(--muted);border:1px dashed var(--line-2);border-radius:10px;padding:10px;text-align:center}
+#panel-notify .nc-res{margin-top:10px;border-top:1px dashed var(--line-2);padding-top:9px;font-size:11px;color:var(--muted);line-height:1.55}
+#panel-notify .nc-res b{color:var(--ink)}
+#panel-notify .nc-res code{font-size:10.5px;background:#EEF4F7;border-radius:5px;padding:1px 5px;margin-right:4px}
+#panel-notify .nc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+#panel-notify .nc-pick2{border:1px solid var(--line);border-radius:999px;background:#fff;font-size:10.5px;font-weight:800;color:var(--muted);padding:4px 9px;white-space:nowrap}
+#panel-notify .nc-pick2.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#panel-notify .nc-log{display:grid;gap:5px}
+#panel-notify .nc-lrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;border:1px solid var(--line);border-radius:11px;padding:7px 9px;background:#fff;font-size:11px;min-width:0}
+#panel-notify .nc-lrow .nc-lt{font-size:10px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#panel-notify .nc-lrow .nc-lto{font-weight:800;color:var(--ink);word-break:break-all}
+#panel-notify .nc-lrow .nc-lsub{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;flex:1 1 120px}
+#panel-notify .nc-partner-note{font-size:11px;color:var(--muted);background:#F4F8FA;border:1px dashed var(--line-2);border-radius:10px;padding:8px 10px;margin-top:8px}
+@media(max-width:900px){
+  #panel-notify .nc-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #panel-notify .nc-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #panel-notify .nc-prev{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  #panel-notify .nc-fgrid{grid-template-columns:1fr}
+  #panel-notify .nc-card{padding:12px}
+}
+    </style>
+    <div class="phead">
+      <div>
+        <div class="eyebrow">NOTIFICATION · MESSAGING CENTER</div>
+        <h1 data-i18n="notify.h1">🔔 알림 · 메시징</h1>
+        <p data-i18n="notify.lead">예약 접수 → 예약금 입금 → 잔액 완납 → 최종 확정 → D-1 리마인드 → 취소·환불 → 정산 완료까지 단계별 알림을 실제 오더로 미리 보고 발송합니다. 카카오 알림톡(Solapi) + 다국어 이메일(Resend).</p>
+        <div class="srcnote" id="ncSrc"></div>
+      </div>
+      <div class="nc-top-act admin-only">
+        <button type="button" class="btn btn-out btn-sm" id="ncHealthBtn">🩺 채널 상태 확인</button>
+      </div>
+    </div>
+
+    <div class="kpis nc-kpis" id="ncKpis" role="group" aria-label="알림 발송 KPI"></div>
+
+    <div class="card nc-card" id="ncTplCard">
+      <div class="nc-hd"><b>📡 발송 채널 · 알림톡 템플릿 검수 상태</b><span class="nc-chip" id="ncChanChip">확인 중…</span></div>
+      <div id="ncTemplates" class="nc-tpls"></div>
+    </div>
+
+    <div class="card nc-card admin-only" id="ncPickCard">
+      <div class="nc-hd"><b>① 대상 오더 선택</b><span class="nc-chip">실제 오더(예약·문의) 기준</span></div>
+      <div class="nc-pick">
+        <label class="fld"><span class="fl">오더 검색</span><input id="ncOrderSearch" class="inp inp-sm" type="search" placeholder="예약번호·상품·고객" aria-label="오더 검색"></label>
+        <label class="fld nc-fld-grow"><span class="fl">알림 대상 오더</span><select id="ncOrderSel" class="inp" aria-label="알림 대상 오더 선택"></select></label>
+      </div>
+      <div id="ncOrderBox" class="nc-obox"></div>
+      <div class="nc-fgrid" id="ncBaseFields"></div>
+      <div id="ncEvFields" class="nc-fgrid nc-evfields"></div>
+    </div>
+
+    <div class="card nc-card" id="ncStepsCard">
+      <div class="nc-hd"><b>⚡ 알림 트리거 — 6단계 + 정산 완료</b><span class="nc-chip teal" id="ncEvChip">① 예약 접수</span></div>
+      <div id="ncSteps" class="nc-steps"></div>
+      <div class="nc-btns">
+        <button type="button" class="btn btn-ai btn-sm" id="ncDryBtn">🧪 미리보기 (dry_run)</button>
+        <button type="button" class="btn btn-primary btn-sm admin-only" id="ncSendBtn">📤 실발송</button>
+        <label class="nc-mode admin-only" title="켜 두면 정산 화면의 입금 확인·환불 완료·정산 완료 버튼이 실제 발송을 호출합니다"><input type="checkbox" id="ncLiveMode"> <span>실발송 모드 — 정산 버튼 자동 연동 시 실제 발송</span></label>
+      </div>
+      <p class="nc-hint">· <b>미리보기(dry_run)</b>는 실제 발송 없이 수신처·문구만 확인합니다. · <b>실발송</b>은 Resend 이메일 + Solapi 알림톡으로 나갑니다. 알림톡 템플릿이 아직 검수중이거나 미등록이면 알림톡은 건너뛰고 이메일만 발송됩니다. · 실발송 모드가 꺼져 있으면 정산 화면의 입금 확인·환불·정산 완료 버튼은 <b>미리보기(dry_run)</b>만 기록합니다.</p>
+      <div class="partner-only nc-partner-note">테스트 발송은 <b>👑 최고관리자</b> 화면에서만 가능합니다. 아래 미리보기·템플릿·발송 로그는 파트너·판매사 화면에서도 볼 수 있습니다.</div>
+    </div>
+
+    <div class="card nc-card" id="ncPreviewCard">
+      <div class="nc-hd"><b>📨 발송 미리보기</b><span class="nc-chip" id="ncPreviewChip">노란 카톡 · 이메일 카드</span></div>
+      <div id="ncPreview" class="nc-prev"></div>
+      <div id="ncRes" class="nc-res" hidden></div>
+    </div>
+
+    <div class="card nc-card" id="ncLogCard">
+      <div class="nc-hd"><b>🧾 발송 로그</b><span class="nc-chip" id="ncLogCnt">0건</span><span class="nc-chip" id="ncLogSrc">—</span></div>
+      <div id="ncLogFilters" class="nc-chips"></div>
+      <div id="ncLog" class="nc-log"></div>
+    </div>
+  </section>
 </main>
 
 <footer class="ft">
@@ -2368,6 +2519,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     'tab.partners': ['거래처·판매사', 'Partners · Sellers', '合作方·销售商', '合作夥伴·銷售商', '取引先・販売店', 'Партнёры · продавцы', 'Socios · vendedores', 'Đối tác · Nhà bán', 'พาร์ทเนอร์ · ผู้ขาย', 'Mitra · Penjual', 'Partenaires · vendeurs', 'الشركاء · البائعون', 'पार्टनर · विक्रेता', 'Συνεργάτες · πωλητές', 'שותפים · מוכרים'],
     'tab.approvals': ['승인센터', 'Approvals', '审批中心', '審批中心', '承認センター', 'Центр одобрений', 'Aprobaciones', 'Trung tâm duyệt', 'ศูนย์อนุมัติ', 'Pusat persetujuan', 'Validations', 'مركز الموافقات', 'स्वीकृति केंद्र', 'Κέντρο εγκρίσεων', 'מרכז אישורים'],
     'tab.mtalk': ['전세기·Mtalk', 'Charter · Mtalk', '包机·Mtalk', '包機·Mtalk', 'チャーター・Mtalk', 'Чартер · Mtalk', 'Chárter · Mtalk', 'Chuyến bay thuê · Mtalk', 'เช่าเหมาลำ · Mtalk', 'Sewa pesawat · Mtalk', 'Vol charter · Mtalk', 'رحلات خاصة · Mtalk', 'चार्टर · Mtalk', 'Ναυλωμένες πτήσεις · Mtalk', 'מטוסים שכורים · Mtalk'],
+    'tab.notify': ['알림·메시징', 'Notifications · Messaging', '通知·消息', '通知·訊息', '通知・メッセージ', 'Уведомления · сообщения', 'Notificaciones · mensajería', 'Thông báo · Tin nhắn', 'การแจ้งเตือน · ข้อความ', 'Notifikasi · Pesan', 'Notifications · messagerie', 'الإشعارات · الرسائل', 'सूचनाएँ · संदेश', 'Ειδοποιήσεις · μηνύματα', 'התראות · הודעות'],
+    'notify.h1': ['🔔 알림 · 메시징', '🔔 Notifications · Messaging', '🔔 通知 · 消息', '🔔 通知 · 訊息', '🔔 通知・メッセージ', '🔔 Уведомления · сообщения', '🔔 Notificaciones · mensajería', '🔔 Thông báo · Tin nhắn', '🔔 การแจ้งเตือน · ข้อความ', '🔔 Notifikasi · Pesan', '🔔 Notifications · messagerie', '🔔 الإشعارات · الرسائل', '🔔 सूचनाएँ · संदेश', '🔔 Ειδοποιήσεις · μηνύματα', '🔔 התראות · הודעות'],
+    'notify.lead': ['예약 접수 → 예약금 입금 → 잔액 완납 → 최종 확정 → D-1 리마인드 → 취소·환불 → 정산 완료까지 단계별 알림을 실제 오더로 미리 보고 발송합니다. 카카오 알림톡(Solapi) + 다국어 이메일(Resend).', 'Preview and send step-by-step notices on real orders — booking received → deposit → balance → final confirmation → D-1 reminder → refund → settlement. Kakao Alimtalk (Solapi) + multilingual email (Resend).', '在实际订单上预览并发送分阶段通知 — 预订受理 → 定金 → 尾款 → 最终确认 → D-1 提醒 → 退款 → 结算完成。Kakao 通知 Talk (Solapi) + 多语言邮件 (Resend)。', '在實際訂單上預覽並發送分階段通知 — 預訂受理 → 定金 → 尾款 → 最終確認 → D-1 提醒 → 退款 → 結算完成。Kakao 通知 Talk (Solapi) + 多語言郵件 (Resend)。', '実際のオーダーで予約受付 → 予約金 → 残金 → 最終確定 → D-1 リマインド → 返金 → 精算完了まで段階ごとの通知をプレビュー・送信します。Kakao アリムトーク (Solapi) + 多言語メール (Resend)。', 'Предпросмотр и отправка пошаговых уведомлений по реальным заказам. Kakao Alimtalk (Solapi) + многоязычные письма (Resend).', 'Previsualiza y envía avisos paso a paso sobre pedidos reales. Kakao Alimtalk (Solapi) + correo multilingüe (Resend).', 'Xem trước và gửi thông báo từng bước trên đơn thật. Kakao Alimtalk (Solapi) + email đa ngôn ngữ (Resend).', 'ดูตัวอย่างและส่งการแจ้งเตือนทีละขั้นตอนบนออเดอร์จริง Kakao Alimtalk (Solapi) + อีเมลหลายภาษา (Resend)', 'Pratinjau dan kirim notifikasi bertahap pada pesanan nyata. Kakao Alimtalk (Solapi) + email multibahasa (Resend).', 'Prévisualisez et envoyez des notifications étape par étape sur de vraies commandes. Kakao Alimtalk (Solapi) + e-mail multilingue (Resend).', 'معاينة وإرسال الإشعارات خطوة بخطوة على الطلبات الفعلية. Kakao Alimtalk (Solapi) + بريد متعدد اللغات (Resend).', 'वास्तविक ऑर्डर पर चरण-दर-चरण सूचनाएँ देखें और भेजें। Kakao Alimtalk (Solapi) + बहुभाषी ईमेल (Resend)।', 'Προεπισκόπηση και αποστολή βήμα-βήμα ειδοποιήσεων σε πραγματικές παραγγελίες. Kakao Alimtalk (Solapi) + πολυγλωσσικό email (Resend).', 'תצוגה מקדימה ושליחת התראות שלב-אחר-שלב על הזמנות אמיתיות. Kakao Alimtalk (Solapi) + דוא"ל רב-לשוני (Resend).'],
+
     'product.h1': ['상품 등록·제작', 'Register · build products', '登记·制作商品', '登記·製作商品', '商品の登録・制作', 'Регистрация и создание товаров', 'Registrar · crear productos', 'Đăng ký · tạo sản phẩm', 'ลงทะเบียน · สร้างสินค้า', 'Daftar · buat produk', 'Créer · enregistrer un produit', 'تسجيل · إنشاء المنتجات', 'उत्पाद पंजीकरण · निर्माण', 'Καταχώριση · δημιουργία προϊόντων', 'רישום · יצירת מוצרים'],
     'product.lead': ['일정·분류·가격을 입력해 상품을 만들고, 최고관리자 승인 후 맨투맨(B2C) 판매 화면에 바로 게시됩니다.', 'Build a product with itinerary, classification and rates — after super-admin approval it goes live on Mantoman (B2C).', '填写行程、分类与价格制作商品，经最高管理员审批后立即发布到 Mantoman (B2C) 销售页。', '填寫行程、分類與價格製作商品，經最高管理員審批後立即發布到 Mantoman (B2C) 銷售頁。', '日程・分類・料金を入力して商品を作成。最高管理者の承認後、Mantoman(B2C) に即時公開されます。', 'Создайте товар с программой, классификацией и ценами — после одобрения он сразу появится на витрине Mantoman (B2C).', 'Cree el producto con itinerario, clasificación y tarifas; tras la aprobación se publica en Mantoman (B2C).', 'Tạo sản phẩm với lịch trình, phân loại và giá; sau khi quản trị duyệt, sản phẩm lên Mantoman (B2C) ngay.', 'สร้างสินค้าด้วยตารางเดินทาง หมวดหมู่ และราคา หลังผู้ดูแลสูงสุดอนุมัติจะขึ้นหน้า Mantoman (B2C) ทันที', 'Buat produk dengan itinerari, klasifikasi dan tarif; setelah disetujui admin, produk tayang di Mantoman (B2C).', 'Créez un produit (itinéraire, classification, tarifs) ; après validation, il est publié sur Mantoman (B2C).', 'أنشئ المنتج بجدول الرحلة والتصنيف والأسعار، وبعد موافقة المشرف الأعلى يُنشر على Mantoman (B2C) مباشرة.', 'यात्रा-क्रम, वर्गीकरण व दरें भरकर उत्पाद बनाएँ; सुपर एडमिन मंज़ूरी के बाद यह Mantoman (B2C) पर तुरंत प्रकाशित होता है।', 'Δημιουργήστε προϊόν με διαδρομή, κατηγορία και τιμές — μετά την έγκριση δημοσιεύεται άμεσα στο Mantoman (B2C).', 'צרו מוצר עם מסלול, סיווג ומחירים — לאחר אישור מנהל-העל הוא מתפרסם מיד ב-Mantoman (B2C).'],
     'product.studio': ['🗂 일정표·문서 스튜디오', '🗂 Itinerary · document studio', '🗂 行程表·文档工作室', '🗂 行程表·文件工作室', '🗂 日程表・文書スタジオ', '🗂 Студия программ и документов', '🗂 Estudio de itinerarios y documentos', '🗂 Studio lịch trình · tài liệu', '🗂 สตูดิโอตารางเดินทาง · เอกสาร', '🗂 Studio itinerari · dokumen', '🗂 Studio itinéraires · documents', '🗂 استوديو جداول الرحلة والمستندات', '🗂 यात्रा-क्रम · दस्तावेज़ स्टूडियो', '🗂 Στούντιο προγραμμάτων · εγγράφων', '🗂 סטודיו למסלולים ומסמכים'],
@@ -2423,7 +2578,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function hasLang(code) { return langIdx[code] != null; }
 
   /* ================================================================ constants */
-  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'approvals', 'mtalk'];
+  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'approvals', 'mtalk', 'notify'];
   var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '생활관' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
@@ -5347,11 +5502,11 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function orderCard(o) {
     var krwTxt = o.cur === 'KRW' ? '' : '≈ ' + krw(Math.round(o.amount * o.fx));
     var seller = SC_RE.test(String(o.pcode || '')) ? (agentName(o.pcode) || '') : '';
-    var docs = o.amount > 0 ? (
+    var docs = '<button type="button" class="docbtn" data-nc-order="' + esc(o.no) + '">🔔 알림</button>' + (o.amount > 0 ? (
       '<button type="button" class="docbtn" data-doc="voucher" data-no="' + esc(o.no) + '">🧾 바우처</button>' +
       '<button type="button" class="docbtn" data-doc="invoice" data-no="' + esc(o.no) + '">📄 인보이스</button>' +
       '<button type="button" class="docbtn" data-doc="tax" data-no="' + esc(o.no) + '">🧮 세금계산서</button>'
-    ) : '<span class="chip chip-dom">' + (o.src === 'inquiry' ? '문의' : '금액 미정') + '</span>';
+    ) : '<span class="chip chip-dom">' + (o.src === 'inquiry' ? '문의' : '금액 미정') + '</span>');
     return '<article class="ocard"' + (seller !== null && SC_RE.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + '>' +
       '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) +
       (SC_RE.test(String(o.pcode || '')) ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="' + (isCorpCode(o.pcode) ? '기업 코드' : '판매사 코드') + '">' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode + (seller ? ' · ' + seller : '')) + '</span>' : '') + '</div>' +
@@ -5562,7 +5717,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     return '<div class="ss-row" data-ss="' + esc(key) + '">' +
       '<div class="ss-head"><code class="oc-no">' + esc(o.no || key) + '</code>' + srcTag + badge(o.status) +
         '<b style="font-size:12.5px">' + esc(o.title || '') + '</b>' +
-        '<span style="font-size:11.5px;color:var(--muted)">' + esc(o.party || '-') + ' · ' + esc(o.date || '-') + ' · ' + esc(o.pax || '-') + ' · ' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(agentLabel(o.pcode)) + '</span></div>' +
+        '<span style="font-size:11.5px;color:var(--muted)">' + esc(o.party || '-') + ' · ' + esc(o.date || '-') + ' · ' + esc(o.pax || '-') + ' · ' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(agentLabel(o.pcode)) + '</span>' +
+        '<span style="margin-left:auto;display:flex;gap:4px;flex-wrap:wrap"><button type="button" class="mini-btn" data-ssact="refund" title="⑥ 환불 처리 완료 알림 보내기">↩️ 환불 완료 알림</button><button type="button" class="mini-btn" data-ssact="settle" title="⑦ 파트너·판매사 정산 완료 알림 보내기">💸 정산 완료 알림</button></span></div>' +
       '<div class="ss-cells">' +
         '<div class="ss-cell"><span class="lbl">판매가</span><b>' + krw(c.amount) + '</b></div>' +
         '<div class="ss-cell"><span class="lbl">커미션율 (Com %)</span><input class="ss-in" type="number" min="0" max="50" step="0.5" data-ssf="rate" value="' + esc(c.rate) + '" aria-label="커미션율"></div>' +
@@ -5642,6 +5798,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     else { var k = ssCalc(o, rec, ssDefs()); rec.depositOk = true; rec.deposit = k.due; rec.depositAt = new Date().toISOString().slice(0, 10); }
     rec.updatedAt = new Date().toISOString();
     all[key] = rec; ssPut(all); ssSync(key, rec);
+    /* 🔔 알림 자동 연동 — 입금 확인 시 ② 예약금 입금 확인 알림 (실발송 모드 ON 이면 실발송, OFF 면 dry_run) */
+    if (rec.depositOk) { try { var kd = ssCalc(o, rec, ssDefs()); ncAutoFire('deposit_confirmed', o, { deposit_amount: rec.deposit, balance: Math.max(0, kd.due - (rec.deposit || 0)), paid_at: rec.depositAt || '' }); } catch (e) {} }
     setTimeout(function () { buildLedger(); renderSettle(); }, 40);
     toast(rec.depositOk ? '💳 입금 확인 — ' + krw(rec.deposit) + (rec.depositAt ? ' (' + rec.depositAt + ')' : '') : '입금 확인을 취소했습니다.');
   }
@@ -6704,7 +6862,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     $('orderSearch').addEventListener('input', renderOrders);
     $('orderStatus').addEventListener('change', renderOrders);
     if ($('orderSeller')) $('orderSeller').addEventListener('change', renderOrders);
-    $('orderList').addEventListener('click', function (e) { var b = e.target.closest('button[data-doc]'); if (!b) return; openDoc(b.getAttribute('data-doc'), b.getAttribute('data-no')); });
+    $('orderList').addEventListener('click', function (e) {
+      var nb = e.target.closest('button[data-nc-order]'); if (nb) { ncOpenForOrder(nb.getAttribute('data-nc-order')); return; }
+      var b = e.target.closest('button[data-doc]'); if (!b) return; openDoc(b.getAttribute('data-doc'), b.getAttribute('data-no'));
+    });
     $('docIssue').addEventListener('click', function () { if (!docCur) return; try { window.print(); } catch (e) {} });
   }
   function initSettleUI() {
@@ -6734,7 +6895,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       });
       $('sellerSettleList').addEventListener('click', function (e) {
         var btn = e.target.closest ? e.target.closest('button[data-ssact]') : null;
-        if (btn) { var row = btn.closest('[data-ss]'); if (row) ssToggleDeposit(row.getAttribute('data-ss')); return; }
+        if (btn) {
+          var row = btn.closest('[data-ss]'); if (!row) return;
+          var act = btn.getAttribute('data-ssact'), ky = row.getAttribute('data-ss');
+          if (act === 'deposit') ssToggleDeposit(ky);
+          else if (act === 'refund') { try { var orf = ssFind(ky); if (orf) { var krf = ssCalc(orf, ssAll()[ky] || {}, ssDefs()); ncAutoFire('refund_completed', orf, { refund_amount: krf.refund || krf.netRefund || 0, refund_status: '환불 완료' }); } } catch (er) {} }
+          else if (act === 'settle') { try { var ost = ssFind(ky); if (ost) { var kst = ssCalc(ost, ssAll()[ky] || {}, ssDefs()); ncAutoFire('settlement_completed', ost, { settlement_partner: agentName(ost.pcode) || ost.pcode, settlement_period: ncMonth(), settlement_amount: kst.finalAmt || kst.due || kst.amount, settlement_paid_at: ncNowKst(), order_no: ost.no }); } } catch (es) {} }
+          return;
+        }
         var sum = e.target.closest ? e.target.closest('[data-ss-code]') : null;
         if (sum) { var c = sum.getAttribute('data-ss-code'); var s2 = $('sellerSettleCode'); if (s2) { s2.value = c; ssSel = c; renderSellerSettle(); } }
       });
@@ -6837,6 +7005,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
   function renderAll() {
     renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash(); renderRouting();
+    try { ncRenderNotify(); } catch (e) { /* 알림 센터 렌더 실패가 다른 탭을 막지 않게 */ }
   }
   function updateSyncBadge() {
     var b = $('syncBadge'); if (!b) return;
@@ -6845,6 +7014,652 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     else if (DATA.sources.products === 'err') { b.textContent = '● 연결 오류'; b.className = 'who bad'; }
     else { b.textContent = '● 불러오는 중…'; b.className = 'who'; }
   }
+
+  /* ================================================================ 🔔 알림 · 메시징 센터 (2026-12-20)
+     예약 접수 → 예약금 입금 → 잔액 완납 → 최종 확정 → D-1 리마인드 → 취소·환불 → 정산 완료 7종 알림을
+     genie-api POST /api/notify-booking (event_type) 으로 보내고 발송 로그를 남깁니다.
+       · dry_run:true → 실제 발송 없이 수신처·문구 미리보기만 (기본)
+       · 실발송 모드(localStorage mta_nc_live_v1) — 정산 화면의 입금 확인·환불 완료·정산 완료 버튼과 자동 연동
+       · 발송 로그: Supabase notification_logs(관리자 전용 RLS · x-erp-pin) ↔ localStorage 폴백
+     템플릿 6종: vplfpa1Ntf(접수) · 4acgIR3ioT(예약금 입금) · fjk9sTrK6U(잔액 완납) · 63K0uWImrf(환불 완료)
+                 Rtpv6DtqFX(파트너 새 예약) · L3OcHlcSXQ(파트너 정산 완료) — 추가 2종(최종 확정·D-1)은 검수 후 등록 */
+  var NC_WORKER = 'https://genie-api.memberstourair.workers.dev';
+  var NC_LOG_KEY = 'mta_nc_logs_v1', NC_LIVE_KEY = 'mta_nc_live_v1', NC_MAX = 300;
+  var NC_EVENTS = [
+    { id: 'booking_received', no: '①', label: '예약 접수', desc: '접수 확인 · 새 예약 알림', aud: '고객(알림톡) · 파트너·판매사(알림톡·메일) · 본사(메일)', tplC: 'vplfpa1Ntf', tplP: 'Rtpv6DtqFX' },
+    { id: 'deposit_confirmed', no: '②', label: '예약금 입금 확인', desc: '입금금액 · 남은 잔액', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: '4acgIR3ioT', tplP: '' },
+    { id: 'balance_paid', no: '③', label: '잔액 완납 · 결제 완료', desc: '결제금액 · 상태', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: 'fjk9sTrK6U', tplP: '' },
+    { id: 'final_confirmed', no: '④', label: '최종 확정 · 집합 안내', desc: '집합 장소 · 시간 · 담당자', aud: '고객(알림톡*) · 파트너·본사(메일)', tplC: '', tplP: '', pending: true },
+    { id: 'd1_reminder', no: '⑤', label: '출발 1일 전(D-1) 리마인드', desc: '집합 재확인 · 담당자 연락처', aud: '고객(알림톡*) · 파트너·본사(메일)', tplC: '', tplP: '', pending: true },
+    { id: 'refund_completed', no: '⑥', label: '취소 · 환불 처리 완료', desc: '환불금액 · 상태', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: '63K0uWImrf', tplP: '' },
+    { id: 'settlement_completed', no: '⑦', label: '파트너 · 판매사 정산 완료', desc: '파트너명 · 기간 · 주문번호 · 금액', aud: '파트너·판매사(알림톡) · 본사(메일)', tplC: '', tplP: 'L3OcHlcSXQ' }
+  ];
+  var NC_TPL_LIST = [
+    { id: 'vplfpa1Ntf', no: '①', aud: '고객', title: '예약·문의 접수 확인', st: '검수 진행중', vars: ['이름', '사이트', '구분', '예약번호', '상품', '날짜', '인원', '금액'] },
+    { id: '4acgIR3ioT', no: '②', aud: '고객', title: '예약금 입금 확인', st: '검수 진행중', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '입금금액', '잔액'] },
+    { id: 'fjk9sTrK6U', no: '③', aud: '고객', title: '잔액 완납·결제 완료', st: '검수 진행중', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '금액', '상태'] },
+    { id: '63K0uWImrf', no: '⑥', aud: '고객', title: '환불 처리 완료', st: '검수 진행중', vars: ['이름', '사이트', '예약번호', '상품', '환불금액', '상태'] },
+    { id: 'Rtpv6DtqFX', no: '①', aud: '파트너·판매사', title: '새 예약 접수 알림', st: '검수 진행중', vars: ['사이트', '구분', '예약번호', '지역', '상품', '날짜', '인원', '이름', '금액'] },
+    { id: 'L3OcHlcSXQ', no: '⑦', aud: '파트너·판매사', title: '정산 완료·입금 안내', st: '검수 진행중', vars: ['파트너명', '정산기간', '주문번호', '정산금액', '입금일시'] },
+    { id: '', no: '④', aud: '고객', title: '최종 확정·집합 안내 (추가 등록 예정)', st: '미등록', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '집합장소', '집합시간', '담당자'] },
+    { id: '', no: '⑤', aud: '고객', title: '출발 1일 전(D-1) 리마인드 (추가 등록 예정)', st: '미등록', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '집합장소', '집합시간', '담당자'] }
+  ];
+  var NC_TPL_TEXT = {
+    booking_received: {
+      customer: '[#{사이트}] #{이름}님, #{구분} #{예약번호} 접수되었습니다.\n\n■ 상품: #{상품}\n■ 일정: #{날짜}\n■ 인원: #{인원}명\n■ 금액: #{금액}\n\n담당자가 확인 후 24시간 안에 연락드립니다.\n문의: 070-7547-5947',
+      partner: '[MEMBERS Tour] 새 #{구분} #{예약번호}\n■ 지역: #{지역}\n■ 고객: #{이름}\n■ 상품: #{상품}\n■ 일정: #{날짜} · #{인원}명\n■ 금액: #{금액}\n회신 부탁드립니다. (본사 070-7547-5947)'
+    },
+    deposit_confirmed: { customer: '[#{사이트}] #{이름}님, 예약금 입금이 확인되었습니다.\n\n■ 예약번호: #{예약번호}\n■ 상품: #{상품}\n■ 일정: #{날짜}\n■ 입금금액: #{입금금액}\n■ 남은 잔액: #{잔액}\n\n잔액은 안내된 기한 안에 입금해 주세요.\n문의: 070-7547-5947' },
+    balance_paid: { customer: '[#{사이트}] #{이름}님, 예약 잔액 결제가 완료되었습니다.\n\n■ 예약번호: #{예약번호}\n■ 상품: #{상품}\n■ 일정: #{날짜}\n■ 결제금액: #{금액}\n■ 상태: #{상태}\n\n최종 확정·집합 안내를 곧 보내드립니다.\n문의: 070-7547-5947' },
+    final_confirmed: { customer: '[#{사이트}] #{이름}님, 예약이 최종 확정되었습니다. 🎉\n\n■ 예약번호: #{예약번호}\n■ 상품: #{상품}\n■ 일정: #{날짜}\n■ 집합 장소: #{집합장소}\n■ 집합 시간: #{집합시간}\n■ 담당자: #{담당자}\n\n문의: 070-7547-5947' },
+    d1_reminder: { customer: '[#{사이트}] #{이름}님, 내일 출발입니다! ⏰\n\n■ 예약번호: #{예약번호}\n■ 상품: #{상품}\n■ 일정: #{날짜}\n■ 집합 장소: #{집합장소}\n■ 집합 시간: #{집합시간}\n■ 담당자: #{담당자}\n\n신분증과 바우처를 꼭 챙겨 주세요.' },
+    refund_completed: { customer: '[#{사이트}] #{이름}님, 환불 처리가 완료되었습니다.\n\n■ 예약번호: #{예약번호}\n■ 상품: #{상품}\n■ 환불금액: #{환불금액}\n■ 상태: #{상태}\n\n문의: 070-7547-5947' },
+    settlement_completed: { partner: '[MEMBERS Tour] 정산이 완료되었습니다.\n\n■ 파트너명: #{파트너명}\n■ 정산기간: #{정산기간}\n■ 주문번호: #{주문번호}\n■ 정산금액: #{정산금액}\n■ 입금일시: #{입금일시}\n\n문의: 070-7547-5947' }
+  };
+  /* 이메일 미리보기 문구 — 워커 v2.4.0 N_EV 와 같은 내용 (ko·en·ja·zh) */
+  var NC_EV_TR = {
+    ko: {
+      book: '예약 문의가 접수되었습니다', inq: '문의가 접수되었습니다', bookLead: '접수 내용을 확인해 주세요. 담당자가 확인 후 24시간 안에 연락드립니다.', note: '이 메일은 예약·문의 접수 확인용 자동 발송입니다. · 070-7547-5947 · memberstour@kakao.com',
+      code: '예약번호', product: '상품', date: '출발일·희망일', status: '상태',
+      deposit: { title: '예약금 입금이 확인되었습니다', lead: '예약금 입금을 확인했습니다. 남은 잔액은 안내된 기한 안에 입금해 주세요.', note: '잔액 입금 기한과 입금 계좌는 담당자 안내를 확인해 주세요. 취소·환불 규정은 사이트 이용약관을 따릅니다.' },
+      balance: { title: '잔액 결제가 완료되었습니다', lead: '예약 잔액 결제가 완료되었습니다. 최종 확정·집합 안내를 곧 보내드립니다.', note: '잔액이 모두 결제되었습니다. 확정 바우처와 집합 안내를 곧 보내드립니다.' },
+      final: { title: '예약이 최종 확정되었습니다', lead: '예약이 최종 확정되었습니다. 아래 집합 장소·시간과 담당자 연락처를 확인해 주세요.', note: '신분증과 예약 확인서(바우처)를 현장에 꼭 지참해 주세요.' },
+      d1: { title: '내일 출발입니다 — 출발 1일 전 안내', lead: '내일 출발입니다. 아래 집합 장소·시간과 담당자 연락처를 다시 확인해 주세요.', note: '신분증과 예약 확인서(바우처)를 꼭 챙겨 주세요. 즐거운 여행 되세요!' },
+      refund: { title: '환불 처리가 완료되었습니다', lead: '요청하신 환불 처리가 완료되었습니다. 아래 내용을 확인해 주세요.', note: '환불은 카드사·은행 사정에 따라 영업일 기준 3~5일이 더 걸릴 수 있습니다.' },
+      lblDeposit: '입금금액', lblBalance: '잔액', lblPaid: '결제금액', lblRefund: '환불금액', lblMeeting: '집합 장소', lblMeetingTime: '집합 시간', lblContact: '담당 / 가이드',
+      stDeposit: '예약금 입금 확인', stBalance: '잔액 완납 · 결제 완료', stRefund: '환불 완료'
+    },
+    en: {
+      book: 'Your booking request has been received', inq: 'We have received your inquiry', bookLead: 'Here is a copy of your request. Our team will review it and reply within 24 hours.', note: 'This is an automatic confirmation of your request. · +82 70-7547-5947 · memberstour@kakao.com',
+      code: 'Booking No.', product: 'Product', date: 'Travel date', status: 'Status',
+      deposit: { title: 'Your deposit has been received', lead: 'We have received your deposit. Please pay the remaining balance by the due date.', note: 'Please check the balance deadline and bank details in our team\'s message.' },
+      balance: { title: 'Your balance payment is complete', lead: 'Your remaining balance has been paid. We will send your final confirmation and meeting details shortly.', note: 'Your booking is now fully paid. Your confirmation voucher and meeting guide will follow shortly.' },
+      final: { title: 'Your booking is confirmed', lead: 'Your booking is now confirmed. Please check the meeting point, time and your guide\'s contact below.', note: 'Please bring your ID and booking voucher (QR) on the day.' },
+      d1: { title: 'See you tomorrow — Day-before reminder', lead: 'Your trip departs tomorrow. Please check the meeting point, time and contact below once more.', note: 'Please remember to bring your ID and booking voucher. Have a wonderful trip!' },
+      refund: { title: 'Your refund has been completed', lead: 'The refund you requested has been processed. Please check the details below.', note: 'Refunds may take an additional 3–5 business days depending on your card issuer or bank.' },
+      lblDeposit: 'Deposit', lblBalance: 'Balance due', lblPaid: 'Amount paid', lblRefund: 'Refund amount', lblMeeting: 'Meeting point', lblMeetingTime: 'Meeting time', lblContact: 'Guide / contact',
+      stDeposit: 'Deposit received', stBalance: 'Paid in full', stRefund: 'Refunded'
+    },
+    ja: {
+      book: '予約リクエストを受け付けました', inq: 'お問い合わせを受け付けました', bookLead: 'ご依頼内容は以下のとおりです。担当者が確認のうえ、24時間以内にご連絡します。', note: 'このメールは予約・お問い合わせ受付の自動送信です。 · +82 70-7547-5947 · memberstour@kakao.com',
+      code: '予約番号', product: '商品', date: '旅行日', status: 'ステータス',
+      deposit: { title: 'ご予約金のご入金を確認いたしました', lead: 'ご予約金のご入金を確認しました。残金は案内された期限までにお支払いください。', note: '残金の期限・振込先は担当者のご案内をご確認ください。' },
+      balance: { title: '残金のお支払いが完了しました', lead: 'ご予約残金のお支払いが完了しました。最終確定・集合のご案内をまもなくお送りします。', note: 'お支払いが完了しました。確定バウチャーと集合案内をまもなくお送りします。' },
+      final: { title: 'ご予約が確定いたしました', lead: 'ご予約が確定しました。集合場所・時間および担当者の連絡先をご確認ください。', note: '当日は身分証明書と予約確認書（バウチャー）をご持参ください。' },
+      d1: { title: '明日はいよいよご出発です — 前日リマインダー', lead: '明日ご出発です。集合場所・時間および担当者の連絡先をもう一度ご確認ください。', note: '身分証明書と予約確認書（バウチャー）を忘れずにお持ちください。' },
+      refund: { title: '返金手続きが完了しました', lead: 'ご依頼の返金手続きが完了しました。以下の内容をご確認ください。', note: '返金はカード会社・銀行の手続きにより、営業日で3〜5日ほど追加でかかる場合があります。' },
+      lblDeposit: '入金済み予約金', lblBalance: '残金', lblPaid: 'お支払い金額', lblRefund: '返金額', lblMeeting: '集合場所', lblMeetingTime: '集合時間', lblContact: '担当 / ガイド',
+      stDeposit: '予約金入金確認', stBalance: '残金完済・お支払い完了', stRefund: '返金完了'
+    },
+    zh: {
+      book: '您的预订申请已收到', inq: '我们已收到您的咨询', bookLead: '以下是您的申请内容。我们的工作人员会在24小时内与您联系。', note: '本邮件为预订·咨询受理的自动发送邮件。 · +82 70-7547-5947 · memberstour@kakao.com',
+      code: '预订编号', product: '产品', date: '出行日期', status: '状态',
+      deposit: { title: '您的定金已到账', lead: '我们已确认您的定金到账。请在告知的期限内支付剩余尾款。', note: '尾款期限与收款账户请查看负责人发来的说明。' },
+      balance: { title: '尾款支付已完成', lead: '尾款已全部付清。我们很快会发送最终确认与集合信息。', note: '已全额付款。确认凭证与集合指南将很快发送给您。' },
+      final: { title: '您的预订已最终确认', lead: '您的预订已最终确认。请查看下方的集合地点、时间和联系人。', note: '当天请务必携带身份证件与预订确认凭证（二维码）。' },
+      d1: { title: '明天出发 — 出行前一天提醒', lead: '明天就要出发了。请再次确认集合地点、时间与联系人。', note: '请务必带好身份证件与预订凭证。祝您旅途愉快！' },
+      refund: { title: '退款已完成', lead: '您申请的退款已处理完毕。请查看以下内容。', note: '退款根据发卡行或银行的处理，可能还需3–5个工作日。' },
+      lblDeposit: '定金金额', lblBalance: '尾款', lblPaid: '支付金额', lblRefund: '退款金额', lblMeeting: '集合地点', lblMeetingTime: '集合时间', lblContact: '负责人 / 导游',
+      stDeposit: '定金已确认', stBalance: '尾款结清 · 支付完成', stRefund: '退款完成'
+    }
+  };
+  var NC_REGION_KO = { korea: '국내(인바운드)', japan: '일본', china: '중국', sea: '동남아', europe: '유럽', america: '미주', oceania: '대양주', russia_ca: '러시아·중앙아', taiwan: '대만·홍콩', africa: '아프리카', cruise: '크루즈', golf: '골프', world: '세계일주', other: '기타·미분류' };
+  var NC_AUD_LABEL = { customer: '고객', partner: '지역 파트너', region: '지역 파트너', agency: '판매사', corp: '기업', hq: '본사' };
+  var NC_ST_LABEL = { sent: ['✓ 발송 성공', 'ok'], failed: ['✕ 발송 실패', 'bad'], dry_run: ['🧪 미리보기', 'info'], planned: ['예정', 'info'], not_configured: ['채널 미설정', 'warn'], skipped: ['건너뜀', 'warn'] };
+  var NC = { orderNo: '', event: 'booking_received', f: {}, log: [], sb: '', lastRes: null, lastPayload: null, busy: false, loaded: false, filter: 'all', health: null };
+
+  function ncEvOf(id) { for (var i = 0; i < NC_EVENTS.length; i++) if (NC_EVENTS[i].id === id) return NC_EVENTS[i]; return NC_EVENTS[0]; }
+  function ncLive() { try { return localStorage.getItem(NC_LIVE_KEY) === '1'; } catch (e) { return false; } }
+  function ncNowKst() { var d = new Date(Date.now() + 9 * 3600 * 1000); var p = function (n) { return ('0' + n).slice(-2); }; return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ' KST'; }
+  function ncMonth() { var d = new Date(Date.now() + 9 * 3600 * 1000); return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2); }
+  function ncNum(v) { var n = Number(v); return (isFinite(n) && n > 0) ? n : 0; }
+  function ncWon(v) { var n = Number(v) || 0; return n ? n.toLocaleString('ko-KR') + '원' : '-'; }
+  function ncFmtAt(ts) { var d = new Date(Number(ts) || Date.now()); var p = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function ncOrderByNo(no) { for (var i = 0; i < (DATA.orders || []).length; i++) if (DATA.orders[i].no === no) return DATA.orders[i]; return null; }
+  function ncOrder() { return ncOrderByNo(NC.orderNo) || (DATA.orders || [])[0] || null; }
+  function ncRegionKo(k) { return NC_REGION_KO[k] || k || '-'; }
+  function ncRawBooking(no) { for (var i = 0; i < (DATA.bookings || []).length; i++) if (DATA.bookings[i].code === no) return DATA.bookings[i]; return null; }
+  function ncBaseFields(o) {
+    o = o || {};
+    var raw = String(o.note || '');
+    var v = {};
+    v.name = (o.party && o.party !== '-') ? o.party : '';
+    v.email = (o.email || (raw.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/) || [''])[0] || '').trim();
+    v.phone = (o.phone || (raw.match(/01[016789][-. ]?\d{3,4}[-. ]?\d{4}/) || [''])[0] || '').trim();
+    v.date = o.date || '';
+    v.pax = parseInt(String(o.pax || '').replace(/[^0-9]/g, ''), 10) || '';
+    v.amount = Number(o.amount) || 0;
+    v.title = o.title || '';
+    v.site = (o.site && String(o.site).indexOf('manto') >= 0) ? 'mantoman' : 'memberstour';
+    var lang = 'ko';
+    var rb = ncRawBooking(o.no);
+    if (rb && rb.lang) lang = String(rb.lang).slice(0, 2).toLowerCase();
+    v.lang = (['ko', 'en', 'ja', 'zh'].indexOf(lang) >= 0) ? lang : 'en';
+    v.deposit_amount = v.amount ? Math.min(v.amount, Math.max(10000, Math.round(v.amount * 0.1 / 1000) * 1000)) : 0;
+    v.balance = Math.max(0, v.amount - v.deposit_amount);
+    v.paid_amount = v.amount;
+    v.pay_status = '잔액 완납 · 결제 완료';
+    v.refund_amount = v.deposit_amount;
+    v.refund_status = '환불 완료';
+    v.meeting_place = '';
+    v.meeting_time = '09:00';
+    v.contact = '';
+    v.settlement_partner = o.pcode ? (agentName(o.pcode) || o.pcode) : '';
+    v.settlement_period = ncMonth();
+    v.settlement_amount = v.amount;
+    v.settlement_paid_at = ncNowKst();
+    v.order_no = o.no || '';
+    return v;
+  }
+  function ncVars(p) {
+    var f = p.data || {}, e = p.event || {};
+    var siteName = p.site === 'mantoman' ? '맨투맨코리아' : '멤버스 투어';
+    var kind = f.kind ? (KIND_LABEL[f.kind] || '문의') : (p.type === 'inquiry' ? '문의' : '예약 문의');
+    return {
+      '이름': f.customer_name || f.name || '고객', '사이트': siteName, '구분': kind, '예약번호': p.code || '-',
+      '상품': f.product_title || kind, '날짜': f.tour_date || '-', '인원': f.pax ? String(f.pax) : '-',
+      '금액': Number(f.amount) ? Number(f.amount).toLocaleString('ko-KR') + '원' : '-',
+      '지역': ncRegionKo(p.region),
+      '입금금액': Number(e.deposit_amount) ? Number(e.deposit_amount).toLocaleString('ko-KR') + '원' : '-',
+      '잔액': (e.balance === 0 || e.balance) ? (Number(e.balance) || 0).toLocaleString('ko-KR') + '원' : '-',
+      '상태': p.event_type === 'balance_paid' ? (e.pay_status || '잔액 완납 · 결제 완료') : (e.refund_status || '환불 완료'),
+      '환불금액': Number(e.refund_amount) ? Number(e.refund_amount).toLocaleString('ko-KR') + '원' : '-',
+      '파트너명': e.settlement_partner || '-', '정산기간': e.settlement_period || '-', '주문번호': e.order_no || p.code || '-',
+      '정산금액': Number(e.settlement_amount) ? Number(e.settlement_amount).toLocaleString('ko-KR') + '원' : '-', '입금일시': e.settlement_paid_at || '-',
+      '집합장소': e.meeting_place || '-', '집합시간': e.meeting_time || '-', '담당자': e.contact || '-'
+    };
+  }
+  function ncFillTpl(text, vars) { return String(text || '').replace(/#\{([^}]+)\}/g, function (m, k) { var v = vars && vars[k]; return v == null ? '—' : String(v); }); }
+  function ncPayload(dry, ref) {
+    var o = ncOrder();
+    var f = NC.f || {};
+    var ev = NC.event;
+    var p = {
+      event_type: ev,
+      type: (o && o.src === 'inquiry') ? 'inquiry' : 'booking',
+      code: o ? o.no : '',
+      ref: ref || ('NC-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 46656).toString(36).toUpperCase()),
+      lang: f.lang || 'ko', site: f.site || 'memberstour',
+      region: o ? (o.g || '') : '',
+      agent_code: (o && o.pcode) ? o.pcode : '',
+      dry_run: !!dry,
+      data: {
+        code: o ? o.no : '',
+        kind: o && o.inqKind ? o.inqKind : '',
+        product_title: f.title || '', name: f.name || '', customer_name: f.name || '',
+        phone: f.phone || '', email: f.email || '', tour_date: f.date || '',
+        pax: Number(f.pax) || '', amount: Number(f.amount) || 0,
+        note: (o && o.note ? String(o.note).slice(0, 600) : ''),
+        site: f.site || 'memberstour', lang: f.lang || 'ko', region: o ? (o.g || '') : ''
+      },
+      event: {
+        deposit_amount: Number(f.deposit_amount) || 0, balance: Number(f.balance) || 0, paid_at: f.paid_at || '',
+        paid_amount: Number(f.paid_amount) || 0, pay_status: f.pay_status || '',
+        refund_amount: Number(f.refund_amount) || 0, refund_status: f.refund_status || '',
+        meeting_place: f.meeting_place || '', meeting_time: f.meeting_time || '', contact: f.contact || '',
+        settlement_partner: f.settlement_partner || '', settlement_period: f.settlement_period || '',
+        settlement_amount: Number(f.settlement_amount) || 0, settlement_paid_at: f.settlement_paid_at || '',
+        order_no: f.order_no || (o ? o.no : '')
+      }
+    };
+    return p;
+  }
+
+  /* ------------------------------------------------------------ 발송 로그 저장소 */
+  function ncLogLocal() { try { var a = JSON.parse(localStorage.getItem(NC_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function ncLogSaveLocal(list) { try { localStorage.setItem(NC_LOG_KEY, JSON.stringify((list || []).slice(0, NC_MAX))); } catch (e) {} }
+  function ncMapRow(r) {
+    return { id: r.id, group_id: r.group_id, at: Date.parse(r.created_at) || Date.now(), event_type: r.event_type, audience: r.audience, channel: r.channel, status: r.status,
+      order_no: r.order_no, order_title: r.order_title, site: r.site, to_addr: r.to_addr, subject: r.subject, body: r.body, template_code: r.template_code, lang: r.lang, dry_run: !!r.dry_run, detail: r.detail || {}, source: r.source || '', created_at: r.created_at, _server: true };
+  }
+  function ncLoadLogs() {
+    var local = ncLogLocal();
+    NC.log = local.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    if (!isAdmin()) { NC.sb = 'local'; return; }
+    sbGet('notification_logs?select=*&order=created_at.desc&limit=200', { erp: true }).then(function (rows) {
+      NC.sb = 'ok';
+      var mapped = (rows || []).map(ncMapRow);
+      var seenG = {}; mapped.forEach(function (m) { seenG[m.group_id] = 1; });
+      var extra = local.filter(function (x) { return !seenG[x.group_id]; });
+      NC.log = mapped.concat(extra).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).slice(0, NC_MAX);
+      ncRenderNotify();
+    }).catch(function () {
+      NC.sb = 'none';
+      NC.log = local.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      ncRenderNotify();
+    });
+  }
+  function ncLogSync(items) {
+    if (!items || !items.length) return;
+    if (!isAdmin()) { NC.sb = NC.sb || 'local'; return; }
+    if (NC.sb === 'none') return;
+    var rows = items.map(function (x) {
+      return { group_id: x.group_id, event_type: x.event_type, channel: x.channel, audience: x.audience, status: x.status,
+        order_no: x.order_no || '', order_title: String(x.order_title || '').slice(0, 200), site: x.site || '',
+        to_addr: String(x.to_addr || '').slice(0, 120), subject: String(x.subject || '').slice(0, 300), body: String(x.body || '').slice(0, 4000),
+        template_code: x.template_code || '', lang: x.lang || 'ko', dry_run: !!x.dry_run, detail: x.detail || {}, source: x.source || 'center' };
+    });
+    sbSend('POST', 'notification_logs', rows, { erp: true, prefer: 'return=minimal' }).then(function () { NC.sb = 'ok'; ncRenderLogMeta(); }).catch(function () { NC.sb = 'none'; ncRenderLogMeta(); });
+  }
+  function ncAppendLog(p, res, dry, source) {
+    var items = [], ts = Date.now();
+    function push(role, channel, status, it, tpl) {
+      items.push({ id: p.ref + '_' + items.length, group_id: p.ref, at: ts, event_type: p.event_type,
+        audience: role, channel: channel, status: status, order_no: p.code, order_title: p.data.product_title || '',
+        site: p.site, to_addr: (it && it.to) || '', subject: (it && it.subject) || '', body: (it && (it.text || '')) || '',
+        template_code: tpl || '', lang: (it && it.lang) || p.lang || 'ko', dry_run: !!dry,
+        detail: { reason: (it && it.reason) || '', mode: (it && it.mode) || '' }, source: source || 'center', created_at: new Date(ts).toISOString() });
+    }
+    var em = res.email || {}, sm = res.sms || {};
+    var emReal = (em.sent && em.sent.length) || (em.failed && em.failed.length);
+    if (emReal) {
+      (em.sent || []).forEach(function (e) { push(e.role, 'email', 'sent', e, ''); });
+      (em.failed || []).forEach(function (e) { push(e.role, 'email', 'failed', e, ''); });
+    } else {
+      (em.planned || []).forEach(function (e) { push(e.role, 'email', dry ? 'dry_run' : (em.not_configured ? 'not_configured' : 'planned'), e, ''); });
+    }
+    var smReal = (sm.sent && sm.sent.length) || (sm.failed && sm.failed.length);
+    if (smReal) {
+      (sm.sent || []).forEach(function (s) { push(s.role, s.mode === 'alimtalk' ? 'alimtalk' : 'sms', 'sent', s, s.template_id); });
+      (sm.failed || []).forEach(function (s) { push(s.role, s.mode === 'alimtalk' ? 'alimtalk' : 'sms', 'failed', s, s.template_id); });
+    } else {
+      (sm.planned || []).forEach(function (s) { push(s.role, s.mode === 'alimtalk' ? 'alimtalk' : 'sms', dry ? 'dry_run' : (sm.not_configured ? 'not_configured' : 'planned'), s, s.template_id); });
+    }
+    (sm.skipped || []).forEach(function (s) { push(s.role, 'alimtalk', 'skipped', s, ''); });
+    if (!items.length) return;
+    NC.log = items.concat(NC.log || []).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).slice(0, NC_MAX);
+    ncLogSaveLocal(NC.log.filter(function (x) { return !x._server; }));
+    ncLogSync(items);
+  }
+
+  /* ------------------------------------------------------------ 발송 */
+  function ncSend(dry, source) {
+    if (NC.busy) return;
+    var p = ncPayload(!!dry);
+    if (!p.code) { toast('알림을 보낼 오더를 먼저 선택해 주세요.'); return; }
+    NC.busy = true;
+    ncRenderBtns();
+    var auto = source === 'auto';
+    fetch(NC_WORKER + '/api/notify-booking', { method: 'POST', mode: 'cors', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { return { status: r.status, body: j }; }); })
+      .then(function (x) {
+        NC.busy = false;
+        if (!x.body) { toast('⚠️ 알림 서버 응답이 없습니다.'); ncRenderBtns(); return; }
+        NC.lastRes = x.body; NC.lastPayload = p;
+        if (!x.body.ok) {
+          toast('⚠️ 알림 서버 오류: ' + (x.body.error || x.status));
+          ncRenderNotify();
+          return;
+        }
+        ncAppendLog(p, x.body, dry, source || 'center');
+        var dm = x.body.delivered || {};
+        var nEm = x.body.email && x.body.email.planned ? x.body.email.planned.length : 0;
+        var nSm = x.body.sms && x.body.sms.planned ? x.body.sms.planned.length : 0;
+        if (dry) toast((auto ? '🔔 자동 연동(미리보기): ' : '🧪 미리보기: ') + '메일 ' + nEm + '통 · 알림톡 ' + nSm + '건 예정 — 실제 발송 없음');
+        else toast((auto ? '🔔 자동 발송: ' : '📤 발송 결과: ') + '성공 ' + ((dm.email || 0) + (dm.sms || 0)) + ' · 실패 ' + (dm.failed || 0) + (x.body.not_configured ? ' · 채널 미설정' : ''));
+        ncRenderNotify();
+      })
+      .catch(function (e) {
+        NC.busy = false;
+        toast('⚠️ 알림 서버 연결 실패: ' + String((e && e.message) || e));
+        ncRenderBtns();
+      });
+  }
+  function ncAutoFire(eventId, o, extra) {
+    if (!o) return;
+    NC.event = eventId;
+    if (NC.orderNo !== o.no) { NC.orderNo = o.no; NC.f = ncBaseFields(o); }
+    if (!NC.f || !NC.f.name) NC.f = ncBaseFields(o);
+    if (extra) { Object.keys(extra).forEach(function (k) { if (extra[k] != null && extra[k] !== '') NC.f[k] = extra[k]; }); }
+    if (typeof NC.f.balance !== 'number') NC.f.balance = Math.max(0, (Number(NC.f.amount) || 0) - (Number(NC.f.deposit_amount) || 0));
+    ncSend(!ncLive(), 'auto');
+  }
+  function ncOpenForOrder(no) {
+    var o = ncOrderByNo(no);
+    if (!o) return;
+    NC.orderNo = no; NC.f = ncBaseFields(o);
+    setTab('notify');
+    ncRenderNotify();
+  }
+
+  /* ------------------------------------------------------------ 렌더 */
+  function ncKpi(label, val, sub, cls) { return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b>' + esc(val) + '</b><small>' + esc(sub || '') + '</small></div>'; }
+  function ncRenderKpis() {
+    var box = $('ncKpis'); if (!box) return;
+    var L = NC.log || [];
+    var sent = L.filter(function (x) { return x.status === 'sent'; }).length;
+    var dry = L.filter(function (x) { return x.status === 'dry_run'; }).length;
+    var failed = L.filter(function (x) { return x.status === 'failed'; }).length;
+    var skip = L.filter(function (x) { return x.status === 'skipped'; }).length;
+    var emails = L.filter(function (x) { return x.channel === 'email'; }).length;
+    var kakao = L.filter(function (x) { return x.channel === 'alimtalk'; }).length;
+    var apprN = NC_TPL_LIST.filter(function (t) { return t.id; }).length;
+    box.innerHTML =
+      ncKpi('누적 발송 기록', L.length + '건', '성공 ' + sent + ' · 미리보기 ' + dry + ' · 실패 ' + failed + ' · 건너뜀 ' + skip, '') +
+      ncKpi('이메일 (Resend)', emails + '건', '다국어 메일 · 건당 0원', 'teal') +
+      ncKpi('알림톡 (Solapi)', kakao + '건', '카카오 채널 「멤버스투어」 · 알림톡', 'gold') +
+      ncKpi('템플릿 검수 상태', apprN + ' / ' + NC_TPL_LIST.length, '6종 검수 신청 · 최종확정·D-1 2종 추가 예정', '');
+  }
+  function ncRenderChan() {
+    var chip = $('ncChanChip'); if (!chip) return;
+    var h = NC.health;
+    if (!h) return;
+    if (h.error) { chip.textContent = '⚠️ 워커 연결 실패'; chip.className = 'nc-chip bad'; return; }
+    var bits = ['genie-api v' + (h.version || '?')];
+    bits.push(h.has_resend ? '✉️ 이메일 ✓' : '✉️ 이메일 미설정');
+    bits.push(h.has_solapi_kakao ? '💬 알림톡 ✓' : '💬 알림톡 미설정');
+    if (h.notify_events) bits.push('이벤트 ' + h.notify_events.length + '종');
+    chip.textContent = bits.join(' · ');
+    chip.className = 'nc-chip ' + ((h.has_resend && h.has_solapi_kakao) ? 'ok' : 'warn');
+  }
+  function ncHealth() {
+    var chip = $('ncChanChip'); if (chip) { chip.textContent = '확인 중…'; chip.className = 'nc-chip'; }
+    fetch(NC_WORKER + '/api/health', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { NC.health = h; ncRenderChan(); ncRenderTpls(); })
+      .catch(function (e) { NC.health = { error: String((e && e.message) || e) }; ncRenderChan(); });
+  }
+  function ncRenderTpls() {
+    var box = $('ncTemplates'); if (!box) return;
+    var h = NC.health || {};
+    var live = (h.notify_templates && typeof h.notify_templates === 'object') ? h.notify_templates : null;
+    box.innerHTML = NC_TPL_LIST.map(function (t) {
+      var stCls = t.id ? 'amber' : 'info';
+      var stTxt = t.st;
+      if (live) {
+        if (t.id && h.version && h.version >= '2.4.0') { stTxt = '등록됨 · 카카오 검수 진행중(1~3영업일)'; stCls = 'amber'; }
+        if (!t.id) { var need = t.no === '④' ? 'final_confirmed' : 'd1_reminder'; stTxt = (live[need] && live[need].customer) ? '등록됨(env)' : '미등록 — 추가 등록 필요'; stCls = (live[need] && live[need].customer) ? 'ok' : 'info'; }
+      }
+      return '<div class="nc-tpl"><span class="nc-chip teal">' + esc(t.no) + '</span><span class="nc-chip ' + (t.aud.indexOf('파트너') >= 0 ? 'violet' : 'green') + '">' + esc(t.aud) + '</span><b>' + esc(t.title) + '</b>' +
+        (t.id ? '<code>' + esc(t.id) + '</code>' : '') + '<span class="nc-chip ' + stCls + '">' + esc(stTxt) + '</span>' +
+        '<div class="nc-vars">' + t.vars.map(function (v) { return '<span>#{' + esc(v) + '}</span>'; }).join('') + '</div></div>';
+    }).join('');
+  }
+  function ncRenderOrderSelect() {
+    var sel = $('ncOrderSel'); if (!sel) return;
+    var q = (($('ncOrderSearch') && $('ncOrderSearch').value) || '').trim().toLowerCase();
+    var list = (DATA.orders || []).slice().sort(function (a, b) { return String(b.created || b.date || '').localeCompare(String(a.created || a.date || '')); });
+    if (q) list = list.filter(function (o) { return (((o.no || '') + ' ' + (o.title || '') + ' ' + (o.party || '') + ' ' + (o.pcode || '')).toLowerCase()).indexOf(q) >= 0; });
+    list = list.slice(0, 120);
+    if (!NC.orderNo && list.length) { NC.orderNo = list[0].no; NC.f = ncBaseFields(list[0]); }
+    sel.innerHTML = list.length ? list.map(function (o) {
+      return '<option value="' + esc(o.no) + '">' + esc(o.no + ' · ' + (o.title || '').slice(0, 30) + ' · ' + (o.party || '-') + (o.amount ? ' · ' + krw(o.amount) : ' · 금액 미정')) + '</option>';
+    }).join('') : '<option value="">' + (DATA.loaded ? '오더가 없습니다' : '불러오는 중…') + '</option>';
+    var ok = false; for (var i = 0; i < list.length; i++) if (list[i].no === NC.orderNo) ok = true;
+    if (ok) sel.value = NC.orderNo;
+    else if (list.length) { NC.orderNo = list[0].no; sel.value = NC.orderNo; NC.f = ncBaseFields(list[0]); }
+  }
+  function ncRenderOrderBox() {
+    var box = $('ncOrderBox'); if (!box) return;
+    var o = ncOrder();
+    if (!o) { box.innerHTML = '<span>오더를 불러오는 중이거나 오더가 없습니다.</span>'; return; }
+    var bits = [];
+    bits.push('예약번호 <b>' + esc(o.no) + '</b>');
+    bits.push(esc(o.title || '-'));
+    bits.push('고객 <b>' + esc(o.party || '-') + '</b>');
+    bits.push('출발 ' + esc(o.date || '-'));
+    bits.push(esc(o.pax || '-'));
+    bits.push(o.amount ? krw(o.amount) : '금액 미정');
+    bits.push(o.src === 'inquiry' ? '문의' : '예약');
+    if (o.pcode) bits.push((isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode));
+    if (o.g) bits.push('🌏 ' + esc(ncRegionKo(o.g)));
+    if (o.site) bits.push(esc(o.site));
+    box.innerHTML = bits.map(function (b) { return '<span>' + b + '</span>'; }).join('');
+  }
+  function ncFieldHtml(k, lbl, type, datasetKey) {
+    var f = NC.f || {};
+    var v = f[k] == null ? '' : f[k];
+    return '<label class="fld"><span class="fl">' + esc(lbl) + '</span><input class="inp" type="' + (type || 'text') + '" ' + datasetKey + '="' + esc(k) + '" value="' + esc(v) + '" aria-label="' + esc(lbl) + '"></label>';
+  }
+  function ncSelectHtml(k, lbl, val, opts) {
+    return '<label class="fld"><span class="fl">' + esc(lbl) + '</span><select class="inp" data-ncf="' + esc(k) + '" aria-label="' + esc(lbl) + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(val) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>';
+  }
+  function ncRenderFields() {
+    var box = $('ncBaseFields'); if (!box) return;
+    var f = NC.f || {};
+    box.innerHTML =
+      ncFieldHtml('name', '고객 이름', 'text', 'data-ncf') +
+      ncFieldHtml('email', '이메일 (Resend)', 'email', 'data-ncf') +
+      ncFieldHtml('phone', '휴대폰 (한국 010만 알림톡)', 'text', 'data-ncf') +
+      ncFieldHtml('date', '출발일·희망일', 'text', 'data-ncf') +
+      ncFieldHtml('pax', '인원', 'number', 'data-ncf') +
+      ncFieldHtml('amount', '금액 (원)', 'number', 'data-ncf') +
+      ncFieldHtml('title', '상품명', 'text', 'data-ncf') +
+      ncSelectHtml('site', '사이트', f.site, [['memberstour', '멤버스투어 (memberstourkorea.com)'], ['mantoman', '맨투맨코리아 (mantomankorea.com)']]) +
+      ncSelectHtml('lang', '고객 언어', f.lang, [['ko', '한국어 (KO)'], ['en', 'English (EN)'], ['ja', '日本語 (JA)'], ['zh', '中文 (ZH)']]);
+    ncRenderEvFields();
+  }
+  function ncRenderEvFields() {
+    var box = $('ncEvFields'); if (!box) return;
+    var e = NC.event;
+    if (e === 'deposit_confirmed') {
+      box.innerHTML = ncFieldHtml('deposit_amount', '예약금 입금액 (원)', 'number', 'data-nce') + ncFieldHtml('balance', '남은 잔액 (원)', 'number', 'data-nce') + ncFieldHtml('paid_at', '입금일 (예: 2026-12-20)', 'text', 'data-nce');
+    } else if (e === 'balance_paid') {
+      box.innerHTML = ncFieldHtml('paid_amount', '결제금액 (원)', 'number', 'data-nce') + ncFieldHtml('pay_status', '상태 문구', 'text', 'data-nce');
+    } else if (e === 'final_confirmed' || e === 'd1_reminder') {
+      box.innerHTML = ncFieldHtml('meeting_place', '집합 장소', 'text', 'data-nce') + ncFieldHtml('meeting_time', '집합 시간', 'text', 'data-nce') + ncFieldHtml('contact', '담당자 · 가이드 연락처', 'text', 'data-nce');
+    } else if (e === 'refund_completed') {
+      box.innerHTML = ncFieldHtml('refund_amount', '환불금액 (원)', 'number', 'data-nce') + ncFieldHtml('refund_status', '상태 문구', 'text', 'data-nce');
+    } else if (e === 'settlement_completed') {
+      box.innerHTML = ncFieldHtml('settlement_partner', '파트너명', 'text', 'data-nce') + ncFieldHtml('settlement_period', '정산기간 (예: 2026-12)', 'text', 'data-nce') + ncFieldHtml('settlement_amount', '정산금액 (원)', 'number', 'data-nce') + ncFieldHtml('settlement_paid_at', '입금일시', 'text', 'data-nce') + ncFieldHtml('order_no', '주문번호', 'text', 'data-nce');
+    } else {
+      box.innerHTML = '<p class="nc-hint" style="grid-column:1/-1;margin:0">① 예약 접수는 추가 입력 없이 위 오더 정보(이름·상품·일정·인원·금액)로 발송합니다.</p>';
+    }
+  }
+  function ncRenderSteps() {
+    var box = $('ncSteps'); if (!box) return;
+    var L = NC.log || [];
+    box.innerHTML = NC_EVENTS.map(function (e) {
+      var cnt = L.filter(function (x) { return x.event_type === e.id; }).length;
+      return '<button type="button" class="nc-step' + (NC.event === e.id ? ' on' : '') + '" data-ncev="' + e.id + '" aria-pressed="' + (NC.event === e.id ? 'true' : 'false') + '">' +
+        '<span class="nc-step-top"><span class="nc-step-no">' + e.no + '</span>' + (e.pending ? '<span class="nc-chip warn">템플릿 검수 전</span>' : '') + '<span class="nc-step-c">' + cnt + '건</span></span>' +
+        '<b>' + esc(e.label) + '</b><span class="nc-step-d">' + esc(e.desc) + '</span><span class="nc-step-a">' + esc(e.aud) + '</span></button>';
+    }).join('');
+    var chip = $('ncEvChip'); if (chip) chip.textContent = ncEvOf(NC.event).no + ' ' + ncEvOf(NC.event).label;
+  }
+  function ncRenderBtns() {
+    var dry = $('ncDryBtn'), snd = $('ncSendBtn');
+    if (dry) { dry.disabled = NC.busy; dry.textContent = NC.busy ? '⏳ 요청 중…' : '🧪 미리보기 (dry_run)'; }
+    if (snd) snd.disabled = NC.busy;
+  }
+  function ncEmailText(p, role) {
+    var L = (p.lang === 'en' || p.lang === 'ja' || p.lang === 'zh') ? p.lang : 'ko';
+    var tr = NC_EV_TR[L] || NC_EV_TR.ko;
+    var siteName = p.site === 'mantoman' ? '맨투맨코리아' : '멤버스 투어';
+    var f = p.data || {}, ev = p.event_type, v = ncVars(p);
+    var key = ev === 'deposit_confirmed' ? 'deposit' : ev === 'balance_paid' ? 'balance' : ev === 'final_confirmed' ? 'final' : ev === 'd1_reminder' ? 'd1' : ev === 'refund_completed' ? 'refund' : 'final';
+    if (role === 'customer') {
+      var title, lead, note;
+      if (ev === 'booking_received') { title = (p.type === 'inquiry') ? tr.inq : tr.book; lead = tr.bookLead; note = tr.note; }
+      else { var t = tr[key]; title = t.title; lead = t.lead; note = t.note; }
+      var lines = [title, lead, '', tr.code + ': ' + p.code, tr.product + ': ' + (f.product_title || '-'), tr.date + ': ' + (f.tour_date || '-')];
+      if (ev === 'deposit_confirmed') lines.push(tr.lblDeposit + ': ' + v['입금금액'], tr.lblBalance + ': ' + v['잔액'], tr.status + ': ' + tr.stDeposit);
+      else if (ev === 'balance_paid') lines.push(tr.lblPaid + ': ' + v['금액'], tr.status + ': ' + tr.stBalance);
+      else if (ev === 'refund_completed') lines.push(tr.lblRefund + ': ' + v['환불금액'], tr.status + ': ' + tr.stRefund);
+      else if (ev === 'final_confirmed' || ev === 'd1_reminder') lines.push(tr.lblMeeting + ': ' + v['집합장소'], tr.lblMeetingTime + ': ' + v['집합시간'], tr.lblContact + ': ' + v['담당자']);
+      return { subject: '[' + siteName + '] ' + title + ' · ' + p.code, body: lines.join('\n') + '\n\n' + note };
+    }
+    var evKo = { booking_received: '예약 접수', deposit_confirmed: '예약금 입금 확인', balance_paid: '잔액 완납·결제 완료', final_confirmed: '최종 확정·집합 안내', d1_reminder: '출발 1일 전(D-1) 리마인드', refund_completed: '환불 처리 완료', settlement_completed: '정산 완료·입금 안내' };
+    var evEn = { booking_received: 'Booking received', deposit_confirmed: 'Deposit confirmed', balance_paid: 'Balance paid', final_confirmed: 'Final confirmation', d1_reminder: 'D-1 reminder', refund_completed: 'Refund completed', settlement_completed: 'Settlement completed' };
+    if (role === 'partner') {
+      var isCorp = /^CORP-/.test(String(p.agent_code || ''));
+      var kindLbl = p.agent_code ? (isCorp ? '기업 전용관' : '판매사') : '지역 파트너';
+      var subject2 = '[MEMBERS Tour · ' + kindLbl + '] ' + evKo[ev] + ' · ' + ncRegionKo(p.region) + ' · ' + p.code;
+      var b2;
+      if (ev === 'settlement_completed') {
+        b2 = ['🇰🇷 ' + evKo[ev] + ' · ' + p.code, '파트너명: ' + v['파트너명'], '정산기간: ' + v['정산기간'], '주문번호: ' + v['주문번호'], '정산금액: ' + v['정산금액'], '입금일시: ' + v['입금일시']];
+      } else {
+        b2 = ['🇰🇷 ' + evKo[ev] + ' · ' + p.code, '지역: ' + ncRegionKo(p.region), '고객: ' + v['이름'] + (f.phone ? ' · ' + f.phone : '') + (f.email ? ' · ' + f.email : ''), '상품: ' + (f.product_title || '-'), '일정: ' + (f.tour_date || '-') + ' · ' + v['인원'] + '명', '금액: ' + v['금액']];
+        if (ev === 'deposit_confirmed') b2.push('입금금액: ' + v['입금금액'] + ' · 잔액: ' + v['잔액']);
+        if (ev === 'refund_completed') b2.push('환불금액: ' + v['환불금액']);
+        if (ev === 'final_confirmed' || ev === 'd1_reminder') b2.push('집합: ' + v['집합장소'] + ' · ' + v['집합시간'] + ' · ' + v['담당자']);
+      }
+      b2.push('', '🇬🇧 ' + evEn[ev] + ' — bilingual Korean + English notice (partner / seller)');
+      return { subject: subject2, body: b2.join('\n') };
+    }
+    return { subject: '[본사 알림] ' + ncRegionKo(p.region) + ' · ' + evKo[ev] + ' · ' + p.code, body: '🇰🇷 본사 요약 · ' + evKo[ev] + ' · ' + p.code + '\n고객: ' + v['이름'] + (f.phone ? ' · ' + f.phone : '') + (f.email ? ' · ' + f.email : '') + '\n상품: ' + (f.product_title || '-') + '\n일정: ' + (f.tour_date || '-') + ' · ' + v['인원'] + '명\n금액: ' + v['금액'] + '\n\n판매사·기업: ' + (p.agent_code ? agentLabel(p.agent_code) : '-') + '\n지역: ' + ncRegionKo(p.region) };
+  }
+  function ncKakaoCard(audLbl, tplCode, text, to, pending) {
+    return '<div class="nc-kakao"><div class="nc-kk-h"><span class="nc-kk-tag">TALK</span><b>멤버스투어</b>' +
+      (pending ? '<span class="nc-kk-v" style="background:#fff3cd;color:#7a5c00">템플릿 검수 전 · 이메일만</span>' : '<span class="nc-kk-v">✓ 카카오 알림톡</span>') + '</div>' +
+      '<div class="nc-kk-b">' + esc(text) + '</div>' +
+      '<div class="nc-kk-f"><span>' + esc(audLbl) + ' · ' + (tplCode ? '템플릿 ' + esc(tplCode) : '템플릿 미등록') + '</span><span>' + (to ? '수신 ' + esc(to) : '수신 번호 없음') + '</span></div></div>';
+  }
+  function ncMailCard(audLbl, mail, to, lang) {
+    return '<div class="nc-mail"><div class="nc-ml-h"><span class="nc-chip info">✉️ 이메일</span><b>' + esc(mail.subject) + '</b><span class="nc-ml-to">' + esc(audLbl) + ' → ' + (to ? esc(to) : '(이메일 없음 · 입력 시 발송)') + '</span></div>' +
+      '<div class="nc-ml-b">' + esc(mail.body) + '</div>' +
+      '<div class="nc-ml-f"><span>Resend 다국어 메일 · ' + esc((lang || 'ko').toUpperCase()) + '</span><span>건당 0원</span></div></div>';
+  }
+  function ncRenderPreview() {
+    var box = $('ncPreview'); if (!box) return;
+    var p = ncPayload(true, 'preview');
+    var e = ncEvOf(p.event_type);
+    var v = ncVars(p);
+    var tpl = NC_TPL_TEXT[p.event_type] || {};
+    var cols = [];
+    /* 고객 */
+    if (p.event_type !== 'settlement_completed') {
+      var km = ncEmailText(p, 'customer');
+      cols.push('<div class="nc-col"><div class="nc-col-h"><span class="nc-chip teal">👤 고객</span></div>' +
+        ncKakaoCard('고객', e.tplC || '', e.tplC ? ncFillTpl(tpl.customer, v) : ncFillTpl(tpl.customer, v), p.data.phone, !e.tplC) +
+        ncMailCard('고객', km, p.data.email, p.lang) + '</div>');
+    }
+    /* 판매사 · 지역 파트너 */
+    var pm = ncEmailText(p, 'partner');
+    var hasAgent = !!p.agent_code;
+    cols.push('<div class="nc-col"><div class="nc-col-h"><span class="nc-chip violet">🏢 ' + (hasAgent ? (/^CORP-/.test(p.agent_code) ? '기업 전용관' : '판매사') : '지역 파트너') + '</span></div>' +
+      (e.tplP ? ncKakaoCard(hasAgent ? '판매사' : '지역 파트너', e.tplP, ncFillTpl(tpl.partner, v), hasAgent ? '(판매사 전화)' : '(지역 담당 전화)', false) : '') +
+      ncMailCard('판매사·파트너', pm, hasAgent ? '(agencies.json 메일)' : '(지역 담당 메일 · region_routing)', 'ko+en') +
+      (hasAgent ? '' : '<div class="nc-empty">이 오더에는 판매사·기업 코드(AGT- · CORP-)가 없어 판매사 알림은 지역 파트너에게만 갑니다.</div>') + '</div>');
+    /* 본사 */
+    var hm = ncEmailText(p, 'hq');
+    cols.push('<div class="nc-col"><div class="nc-col-h"><span class="nc-chip navy">🏛 본사</span></div>' + ncMailCard('본사', hm, 'memberstourair@gmail.com', 'ko') + '</div>');
+    box.innerHTML = cols.join('');
+    /* 최근 워커 응답 요약 */
+    var resBox = $('ncRes');
+    var r = NC.lastRes;
+    if (resBox) {
+      var rOk = r && r.code === p.code && (r.event_type === p.event_type || (!r.event_type && p.event_type === 'booking_received'));
+      if (!rOk) { resBox.hidden = true; }
+      else {
+        resBox.hidden = false;
+        var bits = [];
+        bits.push('<b>최근 워커 응답</b> · ' + esc(r.event_label || r.event_type || '') + ' · v' + esc(r.version || '?') + (r.dry_run ? ' · <span class="nc-chip info">dry_run</span>' : '') + (r.duplicate ? ' · <span class="nc-chip warn">중복 차단</span>' : ''));
+        bits.push('수신 예정 메일: ' + (r.email && r.email.planned ? r.email.planned.map(function (x) { return esc(x.role) + '→' + esc(x.to) + '(' + esc(x.lang) + ')'; }).join(', ') : '—'));
+        bits.push('문자·알림톡: ' + (r.sms && r.sms.planned && r.sms.planned.length ? r.sms.planned.map(function (x) { return esc(x.role) + '→' + esc(x.to) + ' [' + esc(x.template_id || 'SMS') + ']'; }).join(', ') : '없음') +
+          (r.sms && r.sms.skipped && r.sms.skipped.length ? ' · 건너뜀: ' + r.sms.skipped.map(function (x) { return esc(x.role) + ':' + esc(x.reason); }).join(', ') : ''));
+        if (r.templates) bits.push('템플릿: 고객 <code>' + esc(r.templates.customer || '—') + '</code> 파트너 <code>' + esc(r.templates.partner || '—') + '</code>');
+        if (r.delivered) bits.push('발송 결과: 메일 ' + (r.email.sent ? r.email.sent.length : 0) + ' · 알림톡 ' + (r.sms.sent ? r.sms.sent.length : 0) + ' · 실패 ' + ((r.email.failed ? r.email.failed.length : 0) + (r.sms.failed ? r.sms.failed.length : 0)));
+        resBox.innerHTML = bits.join('<br>');
+      }
+    }
+  }
+  function ncRenderLogMeta() {
+    var src = $('ncLogSrc'); if (!src) return;
+    if (NC.sb === 'ok') { src.textContent = 'Supabase notification_logs 실연동'; src.className = 'nc-chip ok'; }
+    else if (NC.sb === 'none') { src.textContent = '이 브라우저 저장(localStorage) — notification_logs 테이블 없음 · SQL 실행 후 자동 동기화'; src.className = 'nc-chip warn'; }
+    else if (NC.sb === 'local') { src.textContent = 'localStorage (최고관리자에서 Supabase 동기화)'; src.className = 'nc-chip'; }
+    else { src.textContent = '확인 중…'; src.className = 'nc-chip'; }
+  }
+  function ncRenderLog() {
+    var box = $('ncLog'); if (!box) return;
+    var all = (NC.log || []).slice();
+    var f = NC.filter;
+    var list = all.filter(function (x) { return f === 'all' || x.event_type === f || x.status === f; });
+    var cnt = $('ncLogCnt'); if (cnt) cnt.textContent = list.length + '건' + (list.length !== all.length ? ' / 전체 ' + all.length : '');
+    var fb = $('ncLogFilters');
+    if (fb) {
+      var chips = [['all', '전체 ' + all.length]];
+      NC_EVENTS.forEach(function (e) { var c = all.filter(function (x) { return x.event_type === e.id; }).length; if (c) chips.push([e.id, e.no + ' ' + e.label + ' ' + c]); });
+      chips.push(['dry_run', '🧪 미리보기 ' + all.filter(function (x) { return x.status === 'dry_run'; }).length]);
+      chips.push(['sent', '✓ 성공 ' + all.filter(function (x) { return x.status === 'sent'; }).length]);
+      chips.push(['failed', '✕ 실패 ' + all.filter(function (x) { return x.status === 'failed'; }).length]);
+      fb.innerHTML = chips.map(function (c) { return '<button type="button" class="nc-pick2' + (f === c[0] ? ' on' : '') + '" data-ncfilter="' + esc(c[0]) + '">' + esc(c[1]) + '</button>'; }).join('');
+    }
+    if (!list.length) { box.innerHTML = '<div class="nc-empty">' + (all.length ? '조건에 맞는 발송 로그가 없습니다.' : '아직 발송 기록이 없습니다. 오더를 고르고 「🧪 미리보기」를 눌러 보세요.') + '</div>'; return; }
+    box.innerHTML = list.slice(0, 100).map(function (x) {
+      var ev = ncEvOf(x.event_type);
+      var st = NC_ST_LABEL[x.status] || [x.status, ''];
+      var chLbl = x.channel === 'email' ? '✉️ 이메일' : (x.channel === 'alimtalk' ? '💬 알림톡' : '💬 SMS');
+      var sub = x.subject || x.body || (x.detail && x.detail.reason) || '';
+      if (x.status === 'skipped' && x.detail && x.detail.reason) sub = '사유: ' + x.detail.reason;
+      return '<div class="nc-lrow">' +
+        '<span class="nc-lt">' + esc(ncFmtAt(x.at)) + '</span>' +
+        '<span class="nc-chip teal">' + esc(ev.no + ' ' + ev.label) + '</span>' +
+        '<span class="nc-chip violet">' + esc(NC_AUD_LABEL[x.audience] || x.audience) + '</span>' +
+        '<span class="nc-chip info">' + chLbl + (x.template_code ? ' ' + esc(x.template_code) : '') + '</span>' +
+        '<span class="nc-lto">' + esc(x.order_no || '-') + ' → ' + esc(x.to_addr || '-') + '</span>' +
+        '<span class="nc-lsub">' + esc(String(sub).replace(/\s+/g, ' ').slice(0, 110)) + '</span>' +
+        '<span class="nc-chip ' + st[1] + '">' + esc(st[0]) + '</span>' +
+        (x.source === 'auto' ? '<span class="nc-chip">자동 연동</span>' : '') +
+        '</div>';
+    }).join('') + (list.length > 100 ? '<div class="nc-hint">최근 100건만 표시합니다(총 ' + list.length + '건).</div>' : '');
+  }
+  function ncRenderSrc() {
+    var el = $('ncSrc'); if (!el) return;
+    var h = NC.health;
+    el.textContent = 'genie-api POST /api/notify-booking' + (h && h.version ? ' v' + h.version : '') + ' · Resend 이메일 + Solapi 카카오 알림톡(카카오 채널 「멤버스투어」) · 실발송 모드 ' + (ncLive() ? 'ON' : 'OFF(미리보기)');
+    el.className = 'srcnote';
+  }
+  function ncRenderNotify() {
+    if (!DATA.loaded && !NC.loaded) { ncRenderKpis(); return; }
+    if (!NC.loaded) {
+      NC.loaded = true;
+      var o = ncOrder(); if (o) { if (!NC.orderNo) NC.orderNo = o.no; if (!NC.f || !NC.f.name) NC.f = ncBaseFields(o); }
+      ncLoadLogs(); ncHealth();
+    }
+    ncRenderOrderSelect(); ncRenderOrderBox(); ncRenderFields(); ncRenderSteps(); ncRenderKpis(); ncRenderTpls(); ncRenderChan(); ncRenderPreview(); ncRenderLogMeta(); ncRenderLog(); ncRenderSrc();
+    var lm = $('ncLiveMode'); if (lm) lm.checked = ncLive();
+    ncRenderBtns();
+  }
+  function ncInitUI() {
+    var sel = $('ncOrderSel');
+    if (sel) sel.addEventListener('change', function () { NC.orderNo = this.value; NC.f = ncBaseFields(ncOrderByNo(NC.orderNo)); NC.lastRes = null; ncRenderNotify(); window.scrollTo(0, 0); });
+    var q = $('ncOrderSearch');
+    if (q) q.addEventListener('input', ncRenderOrderSelect);
+    var panel = $('panel-notify');
+    if (panel) panel.addEventListener('input', function (e) {
+      var t = e.target; if (!t) return;
+      var k = t.getAttribute && t.getAttribute('data-ncf');
+      if (k) {
+        NC.f[k] = (t.type === 'number') ? (Number(t.value) || 0) : t.value;
+        if (k === 'amount') { NC.f.balance = Math.max(0, (Number(NC.f.amount) || 0) - (Number(NC.f.deposit_amount) || 0)); NC.f.paid_amount = Number(NC.f.amount) || 0; if ($('ncEvFields')) ncRenderEvFields(); }
+        if (k === 'site' || k === 'lang') { /* keep */ }
+        ncRenderPreview(); return;
+      }
+      var k2 = t.getAttribute && t.getAttribute('data-nce');
+      if (k2) {
+        NC.f[k2] = (t.type === 'number') ? (Number(t.value) || 0) : t.value;
+        if (k2 === 'deposit_amount') {
+          NC.f.balance = Math.max(0, (Number(NC.f.amount) || 0) - (Number(NC.f.deposit_amount) || 0));
+          var bi = panel.querySelector('[data-nce="balance"]'); if (bi) bi.value = NC.f.balance;
+        }
+        ncRenderPreview();
+      }
+    });
+    var steps = $('ncSteps');
+    if (steps) steps.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-ncev]') : null; if (!b) return;
+      NC.event = b.getAttribute('data-ncev'); NC.lastRes = null;
+      ncRenderSteps(); ncRenderEvFields(); ncRenderPreview();
+      var ev = ncEvOf(NC.event);
+      var chip = $('ncEvChip'); if (chip) chip.textContent = ev.no + ' ' + ev.label;
+    });
+    var dryB = $('ncDryBtn'); if (dryB) dryB.addEventListener('click', function () { ncSend(true, 'center'); });
+    var sndB = $('ncSendBtn'); if (sndB) sndB.addEventListener('click', function () {
+      var p = ncPayload(false);
+      var ev = ncEvOf(p.event_type);
+      if (!window.confirm('📤 실제 발송합니다 — ' + p.code + ' · ' + ev.label + '\n\n고객·파트너·본사에게 Resend 이메일과 Solapi 알림톡이 발송됩니다.\n계속할까요?')) return;
+      ncSend(false, 'center');
+    });
+    var lm = $('ncLiveMode'); if (lm) lm.addEventListener('change', function () {
+      try { localStorage.setItem(NC_LIVE_KEY, this.checked ? '1' : '0'); } catch (e) {}
+      toast(this.checked ? '📤 실발송 모드 ON — 정산 화면의 입금 확인·환불 완료·정산 완료 버튼이 실제 발송을 호출합니다' : '🧪 실발송 모드 OFF — 정산 버튼 자동 연동은 미리보기(dry_run)만 기록합니다');
+      ncRenderSrc();
+    });
+    var hb = $('ncHealthBtn'); if (hb) hb.addEventListener('click', ncHealth);
+    var fb = $('ncLogFilters');
+    if (fb) fb.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-ncfilter]') : null; if (!b) return; NC.filter = b.getAttribute('data-ncfilter'); ncRenderLog(); });
+  }
+
 
   /* ================================================================ boot */
   function boot() {
@@ -6879,7 +7694,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     });
     document.addEventListener('input', function (e) { if (e.target && e.target.id === 'nsName') e.target.classList.remove('err'); });
 
-    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI();
+    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI(); ncInitUI();
     Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-stab')); }); });
     if ($('dashRecent')) $('dashRecent').addEventListener('click', function (e) { if (e.target.closest('[data-dash-go]')) setTab('orders'); });
 
