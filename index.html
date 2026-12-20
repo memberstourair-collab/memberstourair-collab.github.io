@@ -2227,7 +2227,18 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 #panel-notify .nc-top-act{margin-left:auto}
 #panel-notify .nc-kpis{margin-top:4px}
 #panel-notify .nc-kpis .kpi small{white-space:normal;line-height:1.3}
-#panel-notify .nc-card{margin-top:12px;padding:14px}
+#panel-notify .nc-card{margin-top:12px;padding:14px;scroll-margin-top:12px}
+@media(min-width:900px){#panel-notify .nc-card{scroll-margin-top:110px}}
+@media(min-width:1080px){#panel-notify .nc-card{scroll-margin-top:70px}}
+#panel-notify .nc-card.nc-jump{border-color:var(--teal);animation:ncJump 1.1s ease-out 1}
+@keyframes ncJump{0%{box-shadow:0 0 0 0 rgba(42,140,130,.55)}70%{box-shadow:0 0 0 10px rgba(42,140,130,0)}100%{box-shadow:var(--sh-sm)}}
+#panel-notify .nc-kpi-btn{display:block;width:100%;text-align:left;position:relative;padding:10px 28px 10px 12px;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s,transform .1s,background .15s}
+#panel-notify .nc-kpi-btn:hover{border-color:var(--teal);box-shadow:0 6px 16px rgba(22,78,99,.12);transform:translateY(-1px)}
+#panel-notify .nc-kpi-btn:hover b{color:var(--teal)}
+#panel-notify .nc-kpi-btn:active{transform:scale(.98);background:#F4FBFA;border-color:var(--teal)}
+#panel-notify .nc-kpi-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#panel-notify .nc-kpi-go{position:absolute;top:9px;right:9px;font-style:normal;font-size:10px;font-weight:900;line-height:1;width:18px;height:18px;border-radius:50%;background:#E7F6F4;color:#0B6B67;border:1px solid #BFE3DD;display:grid;place-items:center;transition:background .15s,color .15s,transform .15s}
+#panel-notify .nc-kpi-btn:hover .nc-kpi-go,#panel-notify .nc-kpi-btn:active .nc-kpi-go{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateY(1px)}
 #panel-notify .nc-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
 #panel-notify .nc-hd b{font-size:13.5px;letter-spacing:-.02em}
 #panel-notify .nc-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#EEF4F7;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
@@ -7585,7 +7596,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
 
   /* ------------------------------------------------------------ 렌더 */
-  function ncKpi(label, val, sub, cls) { return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b>' + esc(val) + '</b><small>' + esc(sub || '') + '</small></div>'; }
+  function ncKpi(label, val, sub, cls, go, hint) { return '<button type="button" class="kpi nc-kpi-btn' + (cls ? ' ' + cls : '') + '" data-ncgoto="' + esc(go || '') + '" title="' + esc(hint || '') + '" aria-label="' + esc(label + ' ' + val + ' — ' + (hint || '아래 섹션으로 이동')) + '"><span>' + esc(label) + '</span><i class="nc-kpi-go" aria-hidden="true">↓</i><b>' + esc(val) + '</b><small>' + esc(sub || '') + '</small></button>'; }
   function ncRenderKpis() {
     var box = $('ncKpis'); if (!box) return;
     var L = NC.log || [];
@@ -7597,10 +7608,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var kakao = L.filter(function (x) { return x.channel === 'alimtalk'; }).length;
     var apprN = NC_TPL_LIST.filter(function (t) { return t.id; }).length;
     box.innerHTML =
-      ncKpi('누적 발송 기록', L.length + '건', '성공 ' + sent + ' · 미리보기 ' + dry + ' · 실패 ' + failed + ' · 건너뜀 ' + skip, '') +
-      ncKpi('이메일 (Resend)', emails + '건', '다국어 메일 · 건당 0원', 'teal') +
-      ncKpi('알림톡 (Solapi)', kakao + '건', '카카오 채널 「멤버스투어」 · 알림톡', 'gold') +
-      ncKpi('템플릿 검수 상태', apprN + ' / ' + NC_TPL_LIST.length, '6종 검수 신청 · 최종확정·D-1 2종 추가 예정', '');
+      ncKpi('누적 발송 기록', L.length + '건', '성공 ' + sent + ' · 미리보기 ' + dry + ' · 실패 ' + failed + ' · 건너뜀 ' + skip, '', 'log:all', '발송 로그(전체)로 이동') +
+      ncKpi('이메일 (Resend)', emails + '건', '다국어 메일 · 건당 0원', 'teal', 'log:ch:email', '이메일 발송 로그로 이동') +
+      ncKpi('알림톡 (Solapi)', kakao + '건', '카카오 채널 「멤버스투어」 · 알림톡', 'gold', 'log:ch:alimtalk', '알림톡 발송 로그로 이동') +
+      ncKpi('템플릿 검수 상태', apprN + ' / ' + NC_TPL_LIST.length, '6종 검수 신청 · 최종확정·D-1 2종 추가 예정', '', 'tpl', '발송 채널·템플릿 검수 상태로 이동');
   }
   function ncRenderChan() {
     var chip = $('ncChanChip'); if (!chip) return;
@@ -7814,6 +7825,29 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       }
     }
   }
+  function ncLogMatch(x, f) {
+    if (!f || f === 'all') return true;
+    if (f.indexOf('ch:') === 0) return x.channel === f.slice(3);
+    return x.event_type === f || x.status === f;
+  }
+  /* KPI 카드 클릭 → 해당 섹션/필터로 부드럽게 스크롤 (누적 발송 기록→발송 로그 전체 · 이메일/알림톡→채널 필터 · 템플릿→템플릿 검수 카드) */
+  function ncKpiGo(target) {
+    if (!target) return;
+    var reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    var el = null;
+    if (target === 'tpl') el = $('ncTplCard');
+    else if (target.indexOf('log:') === 0) {
+      NC.filter = target.slice(4) || 'all';
+      ncRenderLog();
+      el = $('ncLogCard');
+    }
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+    catch (e) { try { el.scrollIntoView(true); } catch (x) {} }
+    el.classList.remove('nc-jump'); void el.offsetWidth; el.classList.add('nc-jump');
+    setTimeout(function () { el.classList.remove('nc-jump'); }, 1200);
+  }
   function ncRenderLogMeta() {
     var src = $('ncLogSrc'); if (!src) return;
     if (NC.sb === 'ok') { src.textContent = 'Supabase notification_logs 실연동'; src.className = 'nc-chip ok'; }
@@ -7825,11 +7859,15 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     var box = $('ncLog'); if (!box) return;
     var all = (NC.log || []).slice();
     var f = NC.filter;
-    var list = all.filter(function (x) { return f === 'all' || x.event_type === f || x.status === f; });
+    var list = all.filter(function (x) { return ncLogMatch(x, f); });
     var cnt = $('ncLogCnt'); if (cnt) cnt.textContent = list.length + '건' + (list.length !== all.length ? ' / 전체 ' + all.length : '');
     var fb = $('ncLogFilters');
     if (fb) {
+      var nEm = all.filter(function (x) { return x.channel === 'email'; }).length;
+      var nKk = all.filter(function (x) { return x.channel === 'alimtalk'; }).length;
       var chips = [['all', '전체 ' + all.length]];
+      chips.push(['ch:email', '✉️ 이메일 ' + nEm]);
+      chips.push(['ch:alimtalk', '💬 알림톡 ' + nKk]);
       NC_EVENTS.forEach(function (e) { var c = all.filter(function (x) { return x.event_type === e.id; }).length; if (c) chips.push([e.id, e.no + ' ' + e.label + ' ' + c]); });
       chips.push(['dry_run', '🧪 미리보기 ' + all.filter(function (x) { return x.status === 'dry_run'; }).length]);
       chips.push(['sent', '✓ 성공 ' + all.filter(function (x) { return x.status === 'sent'; }).length]);
@@ -7918,6 +7956,11 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       ncRenderSrc();
     });
     var hb = $('ncHealthBtn'); if (hb) hb.addEventListener('click', ncHealth);
+    var kb = $('ncKpis');
+    if (kb) kb.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-ncgoto]') : null; if (!b) return;
+      ncKpiGo(b.getAttribute('data-ncgoto'));
+    });
     var fb = $('ncLogFilters');
     if (fb) fb.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-ncfilter]') : null; if (!b) return; NC.filter = b.getAttribute('data-ncfilter'); ncRenderLog(); });
   }
