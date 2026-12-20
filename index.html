@@ -1372,6 +1372,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     <button type="button" class="snav-i" data-stab="orders"><span class="snav-ic" aria-hidden="true">📋</span><span class="snav-tx"><b data-i18n="tab.orders">예약·오더</b><small>Orders · Docs</small></span></button>
     <button type="button" class="snav-i" data-stab="settle"><span class="snav-ic" aria-hidden="true">💱</span><span class="snav-tx"><b data-i18n="tab.settle">정산·ERP</b><small>Multi-Currency</small></span></button>
     <button type="button" class="snav-i" data-stab="partners"><span class="snav-ic" aria-hidden="true">🤝</span><span class="snav-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span></button>
+    <button type="button" class="snav-i" data-stab="corp"><span class="snav-ic" aria-hidden="true">🏢</span><span class="snav-tx"><b>기업 전용관</b><small>B2E · Policy · Billing</small></span><span class="snav-badge" id="snavBadgeCorp" hidden>0</span></button>
     <button type="button" class="snav-i" data-stab="approvals"><span class="snav-ic" aria-hidden="true">👑</span><span class="snav-tx"><b data-i18n="tab.approvals">승인센터</b><small>Super Admin</small></span><span class="snav-badge" id="snavBadgeAp" hidden>0</span></button>
     <button type="button" class="snav-i" data-stab="mtalk"><span class="snav-ic" aria-hidden="true">✈️</span><span class="snav-tx"><b data-i18n="tab.mtalk">전세기·Mtalk</b><small>Charter · Chat</small></span><span class="snav-badge" id="snavBadgeMt" hidden>0</span></button>
     <button type="button" class="snav-i" data-stab="notify"><span class="snav-ic" aria-hidden="true">🔔</span><span class="snav-tx"><b data-i18n="tab.notify">알림·메시징</b><small>Notifications</small></span></button>
@@ -1405,6 +1406,11 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     <button type="button" role="tab" class="tab" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners">
       <span class="tab-ic" aria-hidden="true">🤝</span>
       <span class="tab-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span>
+    </button>
+    <button type="button" role="tab" class="tab" id="tab-corp" aria-controls="panel-corp" aria-selected="false" data-tab="corp">
+      <span class="tab-ic" aria-hidden="true">🏢</span>
+      <span class="tab-tx"><b>기업 전용관</b><small>B2E · Policy · Billing</small></span>
+      <span class="tab-badge" id="corpTabBadge" hidden>0</span>
     </button>
     <button type="button" role="tab" class="tab" id="tab-approvals" aria-controls="panel-approvals" aria-selected="false" data-tab="approvals">
       <span class="tab-ic" aria-hidden="true">👑</span>
@@ -1955,6 +1961,167 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   </section>
 
   <!-- =====================================================================
+       4-B · 🏢 기업 전용관 (B2E) — 기업 마스터 · 출장 규정 · 승인 큐 · 월말 통합 정산 (2026-12-21)
+       ===================================================================== -->
+  <section class="panel" id="panel-corp" role="tabpanel" aria-labelledby="tab-corp" data-panel="corp" hidden>
+    <style id="corp-css">
+#panel-corp .corp-list{display:grid;gap:8px}
+#panel-corp .corp-card{border:1px solid var(--line,#e2e8ec);border-radius:14px;padding:11px 12px;background:#fff}
+#panel-corp .cc-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+#panel-corp .cc-dot{width:14px;height:14px;border-radius:5px;border:1px solid rgba(0,0,0,.12);flex:0 0 auto}
+#panel-corp .cc-name{font-size:14px;font-weight:800;letter-spacing:-.02em}
+#panel-corp .cc-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:800;color:#0B6B67;background:#F1FBFA;border:1px solid #CFE9E6;border-radius:6px;padding:2px 6px}
+#panel-corp .cc-badge{font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;background:#E7F6F4;color:#0B6B67}
+#panel-corp .cc-badge.warn{background:#FFF4E5;color:#A4530B}
+#panel-corp .cc-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11.5px;color:var(--muted,#63728A);font-weight:600}
+#panel-corp .cc-meta b{color:var(--ink,#16202C);font-weight:800}
+#panel-corp .cc-meta code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;color:#0B6B67;background:#F1FBFA;border-radius:5px;padding:1px 5px;border:1px solid #CFE9E6}
+#panel-corp .cc-deps{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#panel-corp .cc-deps span{font-size:10.5px;font-weight:800;background:#F4F8FA;border:1px solid #E2E8EC;border-radius:999px;padding:2px 8px;color:#3d5560}
+#panel-corp .cc-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+#panel-corp .corp-linkbox{display:flex;align-items:stretch;gap:8px;border:1px dashed #BDE9E4;border-radius:12px;padding:9px 11px;background:#F7FCFB;margin:4px 0 10px}
+#panel-corp .corp-linkbox .lb{flex:0 0 auto;font-size:11px;font-weight:800;color:#0B6B67;display:flex;align-items:center;gap:4px;white-space:nowrap}
+#panel-corp .corp-linkbox code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;color:#0D3B3A;word-break:break-all;line-height:1.5}
+#panel-corp .corp-gen2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#panel-corp .cg-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:#45605f;margin-bottom:4px}
+#panel-corp .corp-code{width:100%;box-sizing:border-box;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.5;padding:8px 9px;border:1px solid var(--line,#d7e0e6);border-radius:10px;background:#FBFDFE;resize:vertical;color:#0D3B3A}
+#panel-corp .corp-q{display:grid;gap:8px}
+#panel-corp .cq-row{border:1px solid var(--line,#e2e8ec);border-radius:14px;padding:11px 12px;background:#fff}
+#panel-corp .cq-row.pending_approval{border-color:#F3D6A6;background:#FFFCF5}
+#panel-corp .cq-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+#panel-corp .cq-title{font-size:13.5px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+#panel-corp .cq-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted,#63728A);font-weight:600}
+#panel-corp .cq-meta b{color:var(--ink,#16202C);font-weight:800}
+#panel-corp .cq-flags{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}
+#panel-corp .cq-flags span{font-size:10.5px;font-weight:800;border-radius:8px;padding:3px 8px;background:#FFF4E5;color:#A4530B;border:1px solid #F3D6A6}
+#panel-corp .cq-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+#panel-corp .cq-amt{font-size:14px;font-weight:800;letter-spacing:-.02em}
+#panel-corp .cq-acts{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#panel-corp .cq-who{font-size:11px;font-weight:700;color:#0B6B67}
+#panel-corp .ap-badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+#panel-corp .ap-badge.auto_approved{background:#E7F8EF;color:#0B7A47}
+#panel-corp .ap-badge.pending_approval{background:#FFF4E5;color:#A4530B}
+#panel-corp .ap-badge.approved{background:#E4F4F1;color:#0B6B67}
+#panel-corp .ap-badge.rejected{background:#FDECEC;color:#B4231F}
+#panel-corp .corp-bill{display:grid;gap:10px}
+#panel-corp .cb-block{border:1px solid var(--line,#e2e8ec);border-radius:14px;padding:11px 12px;background:#fff;overflow-x:auto}
+#panel-corp .cb-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+#panel-corp .cb-top b{font-size:14px;letter-spacing:-.02em}
+#panel-corp .cb-sum{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted,#63728A);font-weight:600}
+#panel-corp .cb-sum b{color:var(--ink,#16202C);font-weight:800}
+#panel-corp .cb-sum .cb-strong{color:#0B7F7A}
+#panel-corp table.ct{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+#panel-corp table.ct th,#panel-corp table.ct td{border-bottom:1px solid #E8EEF2;padding:5px 6px;text-align:left;vertical-align:top}
+#panel-corp table.ct th{background:#F6FAFB;color:#45605f;font-size:10.5px;font-weight:800;white-space:nowrap}
+#panel-corp table.ct td.r,#panel-corp table.ct th.r{text-align:right;white-space:nowrap}
+#panel-corp .cf-inline{display:flex;gap:6px;align-items:center}
+#panel-corp .cf-inline .inp{flex:1;min-width:0}
+#panel-corp .cf-chks{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700;color:#334;padding:8px 0}
+#panel-corp .cf-chks label{display:inline-flex;align-items:center;gap:4px}
+#panel-corp .corp-polbox{border:1px dashed #CFE9E6;border-radius:12px;padding:10px 11px;background:#F8FCFB;margin:4px 0 8px}
+#panel-corp .cp-h{font-size:12px;font-weight:800;color:#0B6B67;margin-bottom:6px}
+#corpModal .sheet{max-width:660px}
+#corpModal input[type=color]{width:46px;height:40px;padding:2px;border:1px solid var(--line,#d7e0e6);border-radius:10px;background:#fff;flex:0 0 auto}
+#corpDocModal .sheet{max-width:760px}
+.corp-doc-t{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0 10px;border:1px solid #DDE7EC}
+.corp-doc-t th,.corp-doc-t td{border:1px solid #DDE7EC;padding:5px 6px;text-align:left;vertical-align:top}
+.corp-doc-t th{background:#F2F8F9;font-weight:800;color:#34505a;white-space:nowrap}
+.corp-doc-t td.r,.corp-doc-t th.r{text-align:right;white-space:nowrap}
+.corp-doc-h{font-size:12px;font-weight:800;color:#0B4B49;margin:12px 0 4px;padding-left:7px;border-left:3px solid #0FA3A0}
+.corp-doc-sec{margin-top:10px;padding-top:8px;border-top:1px solid #E2ECEF}
+@media(max-width:720px){#panel-corp .corp-gen2{grid-template-columns:1fr}}
+@media print{.modal[hidden]{display:none!important}}
+    </style>
+
+    <!-- 파트너 뷰에서는 잠금 안내 -->
+    <div class="partner-only">
+      <div class="card lockcard">
+        <div class="lk-ic" aria-hidden="true">🏢</div>
+        <h2>최고 관리자 전용 — 기업 전용관(B2E)</h2>
+        <p>기업 고객 마스터 · 출장 규정 · 팀장 승인 큐 · 법인 후불 월말 통합 정산은 <b>최고 관리자(본사)</b>만 열 수 있습니다.</p>
+        <button type="button" class="btn btn-primary" id="corpGoAdmin">👑 최고 관리자 뷰로 전환</button>
+      </div>
+    </div>
+
+    <!-- 최고 관리자 뷰 -->
+    <div class="admin-only">
+      <div class="phead">
+        <div>
+          <div class="eyebrow">CORPORATE B2E · MASTER · POLICY · MONTHLY BILLING</div>
+          <h1>🏢 기업 전용관 (B2E)</h1>
+          <p>기업 고객 마스터 → 원클릭 전용 링크·배너 → 직원 예약의 출장 규정 자동 판정 → 팀장 승인 큐 → 법인 후불 월말 통합 정산·세금계산서 1건까지 한 화면에서.</p>
+          <div class="srcnote" id="corpSrc"></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-auto" id="corpAdd">＋ 새 기업 1분 발급</button>
+      </div>
+
+      <div class="kpis" id="corpKpis"></div>
+
+      <!-- 1) 기업 고객 마스터 -->
+      <section class="card" id="corpMasterCard" aria-labelledby="corpMasterTitle">
+        <div class="ledger-top"><h2 class="h2s" id="corpMasterTitle">🏢 기업 고객 마스터</h2><span class="cnt" id="corpCount"></span></div>
+        <p class="hint" style="margin:2px 0 10px">새 기업을 <b>1분 만에 발급</b>합니다 — <code>CORP-</code> 코드 · 인증코드 · 사내 도메인 · 브랜드 컬러 · 부서 목록 · 출장 규정(허용 캐빈 · 호텔 1박 상한 · 자동승인 기준액 · 복지지원% · 월말 정산일).</p>
+        <div id="corpList" class="corp-list"></div>
+      </section>
+
+      <!-- 2) 원클릭 전용 링크 & 배너 생성기 -->
+      <section class="card" id="corpGenCard" aria-labelledby="corpGenTitle">
+        <div class="ledger-top"><h2 class="h2s" id="corpGenTitle">🔗 원클릭 전용 링크 &amp; 자사몰 배너 생성기</h2><span class="cnt" id="corpGenCnt"></span></div>
+        <div class="fbar" style="margin:2px 0 6px">
+          <label class="fld"><span class="fl">기업 선택</span><select id="corpGenSel" class="inp" aria-label="전용 링크를 만들 기업"></select></label>
+          <button type="button" class="mini-btn" id="corpGenLinkCopy">📋 전용 링크 복사</button>
+          <button type="button" class="mini-btn" id="corpGenPreview">👁 미리보기</button>
+        </div>
+        <div class="corp-linkbox"><span class="lb">🔗 임직원 전용 링크</span><code id="corpGenLink">—</code></div>
+        <div class="corp-gen2">
+          <div>
+            <div class="cg-h"><span>배너 링크 HTML — 사내 인트라넷·홈페이지에 붙여넣기</span><button type="button" class="mini-btn" id="corpGenBannerCopy">📋 복사</button></div>
+            <textarea id="corpGenBanner" class="corp-code" readonly rows="6" aria-label="배너 HTML 코드"></textarea>
+          </div>
+          <div>
+            <div class="cg-h"><span>전용관 iframe — 사내 페이지에 바로 박기</span><button type="button" class="mini-btn" id="corpGenIframeCopy">📋 복사</button></div>
+            <textarea id="corpGenIframe" class="corp-code" readonly rows="6" aria-label="iframe 코드"></textarea>
+          </div>
+        </div>
+        <p class="hint" id="corpGenHint">전용 링크로 들어온 임직원의 예약·문의는 자동으로 그 기업 코드(<code>CORP-…</code>)로 태깅되어 아래 승인 큐와 정산에 모입니다.</p>
+      </section>
+
+      <!-- 3) 기업 오더 & 승인 큐 -->
+      <section class="card" id="corpQueueCard" aria-labelledby="corpQueueTitle">
+        <div class="ledger-top"><h2 class="h2s" id="corpQueueTitle">📥 기업 오더 &amp; 승인 큐</h2><span class="cnt" id="corpQueueCnt"></span></div>
+        <div class="fbar" style="margin:2px 0 10px">
+          <label class="fld"><span class="fl">기업</span><select id="corpQCorp" class="inp" aria-label="기업 필터"></select></label>
+          <label class="fld"><span class="fl">부서</span><select id="corpQDept" class="inp" aria-label="부서 필터"><option value="all">모든 부서</option></select></label>
+          <label class="fld"><span class="fl">직원 · 예약번호 검색</span><input id="corpQEmp" class="inp inp-sm inp-search" type="search" placeholder="직원명 · 사번 · 예약번호" aria-label="직원 검색"></label>
+          <label class="fld"><span class="fl">승인 상태</span>
+            <select id="corpQAp" class="inp" aria-label="승인 상태 필터">
+              <option value="all">모든 상태</option>
+              <option value="pending_approval">⚠️ 팀장 승인 대기</option>
+              <option value="auto_approved">✓ 자동 승인</option>
+              <option value="approved">✅ 승인 완료</option>
+              <option value="rejected">⛔ 반려</option>
+            </select>
+          </label>
+        </div>
+        <div id="corpQueueList" class="corp-q"></div>
+      </section>
+
+      <!-- 4) 법인 후불 월말 통합 정산 · 세금계산서 1건 -->
+      <section class="card" id="corpBillCard" aria-labelledby="corpBillTitle">
+        <div class="ledger-top"><h2 class="h2s" id="corpBillTitle">🧾 법인 후불 월말 통합 정산 · 세금계산서 1건</h2><span class="cnt" id="corpBillCnt"></span></div>
+        <div class="fbar" style="margin:2px 0 8px">
+          <label class="fld"><span class="fl">정산월</span><select id="corpMonth" class="inp" aria-label="정산월"></select></label>
+          <button type="button" class="btn btn-primary btn-sm" id="corpDocOpen">🧾 기업 월말 통합 정산서 열기</button>
+          <button type="button" class="mini-btn" id="corpBillCopy">📋 정산표 복사</button>
+        </div>
+        <div class="kpis" id="corpBillKpis"></div>
+        <div id="corpBillList" class="corp-bill"></div>
+        <p class="hint">청구 대상 = ✓ 자동 승인 + ✅ 승인 완료 · ⚠️ 팀장 승인 대기 건은 다음 정산월로 이월 · ⛔ 반려·취소 건은 제외 · <b>공급가액 = 합계 ÷ 1.1</b>(원 단위 반올림), <b>부가세 = 합계 − 공급가액</b>.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- =====================================================================
        5 · 👑 승인센터 (Super Admin)
        ===================================================================== -->
   <section class="panel" id="panel-approvals" role="tabpanel" aria-labelledby="tab-approvals" data-panel="approvals" hidden>
@@ -2346,6 +2513,89 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   </div>
 </div>
 
+<!-- ===== 🏢 기업 고객 마스터 등록 · 수정 모달 (B2E) ===== -->
+<div class="modal" id="corpModal" hidden>
+  <div class="modal-bg" data-close="corpModal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="corpModalTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="corpModalTitle">🏢 새 기업 1분 발급</h2>
+        <p id="corpModalSub">기업 코드·인증코드·부서·출장 규정을 정하면 전용 링크와 배너가 바로 만들어집니다.</p>
+      </div>
+      <button type="button" class="x" data-close="corpModal" aria-label="닫기">×</button>
+    </div>
+    <form id="corpForm" novalidate autocomplete="off">
+      <div class="two">
+        <label class="fld"><span class="fl">기업 코드 (CORP-)</span>
+          <div class="cf-inline"><input id="cfCode" class="inp" type="text" maxlength="20" placeholder="CORP-XXXX" aria-label="기업 코드"><button type="button" class="mini-btn" id="cfCodeAuto">🔄 자동</button></div>
+        </label>
+        <label class="fld"><span class="fl">임직원 인증코드</span>
+          <div class="cf-inline"><input id="cfAuth" class="inp" type="text" maxlength="20" placeholder="예: A7K2QX" aria-label="인증코드"><button type="button" class="mini-btn" id="cfAuthAuto">🔄 자동</button></div>
+        </label>
+      </div>
+      <div class="two">
+        <label class="fld"><span class="fl">회사명 *</span><input id="cfName" class="inp" type="text" maxlength="60" placeholder="예: (주)테스트테크" aria-label="회사명"></label>
+        <label class="fld"><span class="fl">사내 메일 도메인</span><input id="cfDomain" class="inp" type="text" maxlength="60" placeholder="예: testtech.example" aria-label="사내 메일 도메인"></label>
+      </div>
+      <div class="two">
+        <label class="fld"><span class="fl">브랜드 컬러</span>
+          <div class="cf-inline"><input id="cfColorPick" type="color" value="#0F5B5A" aria-label="브랜드 컬러 선택"><input id="cfColor" class="inp" type="text" maxlength="7" value="#0F5B5A" placeholder="#0F5B5A" aria-label="브랜드 컬러 코드"></div>
+        </label>
+        <label class="fld"><span class="fl">부서 목록 (쉼표로 구분)</span><input id="cfDepts" class="inp" type="text" maxlength="200" placeholder="임원실, 경영지원팀, 영업팀, 기술팀" aria-label="부서 목록"></label>
+      </div>
+      <div class="two">
+        <label class="fld"><span class="fl">기업 담당자명</span><input id="cfMgr" class="inp" type="text" maxlength="40" placeholder="예: 김담당" aria-label="기업 담당자명"></label>
+        <label class="fld"><span class="fl">담당자 연락처</span><input id="cfMgrPhone" class="inp" type="text" maxlength="40" placeholder="예: 010-0000-0000" aria-label="담당자 연락처"></label>
+      </div>
+      <label class="fld"><span class="fl">담당자 이메일</span><input id="cfMgrEmail" class="inp" type="email" maxlength="80" placeholder="예: manager@company.com" aria-label="담당자 이메일"></label>
+
+      <div class="corp-polbox">
+        <div class="cp-h">✈️ 출장 규정 — 예약할 때마다 실시간으로 자동 승인 / 팀장 승인 필요를 판정합니다</div>
+        <div class="two">
+          <label class="fld"><span class="fl">허용 캐빈</span>
+            <span class="cf-chks"><label><input type="checkbox" id="cfCabinEco" checked> 이코노미</label><label><input type="checkbox" id="cfCabinBus"> 비즈니스</label><label><input type="checkbox" id="cfCabinFirst"> 퍼스트</label></span>
+          </label>
+          <label class="fld"><span class="fl">임원실 외 비즈니스·퍼스트</span>
+            <span class="cf-chks"><label><input type="checkbox" id="cfExecOnly" checked> 임원실만 자동 승인 (그 외 팀장 승인)</label></span>
+          </label>
+        </div>
+        <div class="two">
+          <label class="fld"><span class="fl">호텔 1박 상한 (원)</span><input id="cfHotelCap" class="inp" type="number" min="0" step="10000" value="200000" aria-label="호텔 1박 상한"></label>
+          <label class="fld"><span class="fl">자동 승인 기준액 (원)</span><input id="cfThreshold" class="inp" type="number" min="0" step="50000" value="500000" aria-label="자동 승인 기준액"></label>
+        </div>
+        <div class="two">
+          <label class="fld"><span class="fl">임직원 복지포인트 회사 지원 (%)</span><input id="cfWelfare" class="inp" type="number" min="0" max="100" step="5" value="50" aria-label="복지 지원 퍼센트"></label>
+          <label class="fld"><span class="fl">월말 정산일 (매월)</span><input id="cfSettleDay" class="inp" type="number" min="1" max="31" step="1" value="25" aria-label="월말 정산일"></label>
+        </div>
+      </div>
+      <p class="adm-err" id="cfErr" role="alert"></p>
+      <div class="sheet-ft">
+        <button type="submit" class="btn btn-primary" id="cfSubmit">🏢 기업 발급 · 저장</button>
+        <button type="button" class="btn btn-ghost" data-close="corpModal">취소</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== 🧾 기업 월말 통합 정산서 모달 (B2E) ===== -->
+<div class="modal" id="corpDocModal" hidden>
+  <div class="modal-bg" data-close="corpDocModal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="corpDocTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="corpDocTitle">🧾 기업 월말 통합 정산서</h2>
+        <p id="corpDocSub">—</p>
+      </div>
+      <button type="button" class="x" data-close="corpDocModal" aria-label="닫기">×</button>
+    </div>
+    <div class="docpaper" id="corpDocBody"></div>
+    <div class="sheet-ft">
+      <button type="button" class="btn btn-primary" id="corpDocPrint">🖨 인쇄 / PDF 저장</button>
+      <button type="button" class="btn btn-ghost" data-close="corpDocModal">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 최고 관리자 코드 인증 ===== -->
 <div class="modal" id="adminModal" hidden>
   <div class="modal-bg" data-close="adminModal"></div>
@@ -2578,7 +2828,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function hasLang(code) { return langIdx[code] != null; }
 
   /* ================================================================ constants */
-  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'approvals', 'mtalk', 'notify'];
+  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'approvals', 'mtalk', 'notify'];
   var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '생활관' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
@@ -2628,6 +2878,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     products: [], productRaw: {}, orders: [], ledgers: [], partners: [], apps: [], threads: [],
     inquiries: [], bookings: [], talks: [], talkMsgs: [], live: [], martOrders: [],
     erp: { vendors: [], channels: [], customers: [], settlements: [] },
+    corpClients: [], corpSource: '',
     sources: {}, errors: [], seen: {}
   };
 
@@ -3390,6 +3641,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function agentName(code) {
     code = String(code || '').toUpperCase();
     if (!code) return '';
+    for (var kc = 0; kc < (DATA.corpClients || []).length; kc++) if (String(DATA.corpClients[kc].corp_code || '').toUpperCase() === code) return DATA.corpClients[kc].company_name || code;
     if (AGENT_REG[code]) return AGENT_REG[code].name;
     for (var i = 0; i < (DATA.sellers || []).length; i++) if (String(DATA.sellers[i].code || '').toUpperCase() === code) return DATA.sellers[i].company || code;
     for (var j = 0; j < (DATA.partners || []).length; j++) if (String(DATA.partners[j].code || '').toUpperCase() === code) return DATA.partners[j].name || code;
@@ -3403,6 +3655,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     (list || []).forEach(function (o) { if (o && SC_RE.test(String(o.pcode || '')) && codes.indexOf(o.pcode) < 0) codes.push(String(o.pcode).toUpperCase()); });
     (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     Object.keys(AGENT_REG).forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); });
+    (DATA.corpClients || []).forEach(function (x) { var c = String(x.corp_code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     codes.sort();
     var h = '<option value="all">' + (selId === 'orderSeller' ? '모든 판매사·기업 코드' : '모든 판매사·기업 코드') + '</option>';
     codes.forEach(function (c) { var n = agentName(c); h += '<option value="' + esc(c) + '">' + (isCorpCode(c) ? '🏢 ' : '🏷️ ') + esc(c + (n ? ' · ' + n : '')) + '</option>'; });
@@ -5687,6 +5940,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     (DATA.orders || []).forEach(function (o) { var c = String(o.pcode || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     Object.keys(AGENT_REG).forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); });
+    (DATA.corpClients || []).forEach(function (x) { var c = String(x.corp_code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     codes.sort(); return codes;
   }
   function ssRateFor(o, rec, defs) {
@@ -6610,6 +6864,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if ($('roleNote')) $('roleNote').textContent = state.view === 'admin' ? t('role.admin') : entryRoleNote();
     if (state.view === 'admin' && routeSb === '') loadRouting().then(function () { renderRouting(); renderOrders(); });
     renderProducts(); renderApprovals(); renderPartners(); renderSettle(); renderRouting(); renderOrders();
+    try { renderCorpB2E(); } catch (e) { }
     if (!silent) toast(state.view === 'admin' ? '👑 최고 관리자 뷰로 전환했어요 — 승인센터·ERP가 열립니다' : '파트너·판매사 뷰로 전환했어요');
   }
   function requestAdmin() {
@@ -6634,6 +6889,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     if ($('roleNote')) $('roleNote').textContent = t('role.admin');
     loadRouting().then(function () { renderRouting(); renderOrders(); });
     loadErp().then(function () { renderAll(); });
+    loadCorpClients().then(function () { renderAll(); });
     renderAll();
     if (entryShowing()) entryEnterAdmin();
     toast('👑 최고 관리자 인증 완료 — 승인센터·ERP 원장이 열립니다');
@@ -7006,6 +7262,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   function renderAll() {
     renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash(); renderRouting();
     try { ncRenderNotify(); } catch (e) { /* 알림 센터 렌더 실패가 다른 탭을 막지 않게 */ }
+    try { renderCorpB2E(); } catch (e) { /* 기업 전용관 렌더 실패가 다른 탭을 막지 않게 */ }
   }
   function updateSyncBadge() {
     var b = $('syncBadge'); if (!b) return;
@@ -7661,6 +7918,679 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   }
 
 
+  /* ================================================================ 🏢 기업 전용관 (B2E) — 마스터 · 출장 규정 · 승인 큐 · 월말 통합 정산 (2026-12-21)
+     · 기업 고객 마스터 corp_clients (Supabase 표가 있으면 실DB, 없으면 localStorage 폴백)
+     · 출장 규정 policy: 허용 캐빈 · 호텔 1박 상한 · 자동승인 기준액 · 복지지원% · 월말 정산일
+     · 직원 예약은 mantomankorea.com/corp/?c=CORP-… 로 들어와 bookings.note 에
+       「[CORP_META] {…}」 (또는 corp_meta jsonb 열) 을 남깁니다 — 여기서 읽어
+       규정 초과 플래그 · 승인/반려 · 월말 통합 정산(공급가액/부가세 분리·부서별 지출)으로 이어집니다. */
+  var CORP_KEY = 'mta_corp_clients_v1', CORP_DEC_KEY = 'mta_corp_decisions_v1';
+  var CORP_CABINS = { economy: '이코노미', business: '비즈니스', first: '퍼스트' };
+  var CORP_PAY_SHORT = { corp: '법인후불', points: '복지포인트', card: '법인카드' };
+  var CORP_AP = { auto_approved: '✓ 자동 승인', pending_approval: '⚠️ 팀장 승인 대기', approved: '✅ 승인 완료', rejected: '⛔ 승인 반려' };
+  var CORP_POL_DEF = { cabins: ['economy'], hotelCap: 200000, approvalThreshold: 500000, welfarePct: 50, settleDay: 25, businessExecOnly: true };
+  var CORP_DEPTS_DEF = ['임원실', '경영지원팀', '영업팀', '기술팀'];
+  var corpSelGen = '', corpEditCode = '', corpBillMonth = '';
+
+  function corpDate(v) { return v ? String(v).slice(0, 10) : ''; }
+  function corpNowTxt() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function corpColor(c) { var h = String(c || '').trim(); if (/^#[0-9a-fA-F]{3}$/.test(h)) return '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3]; if (/^#[0-9a-fA-F]{6}$/.test(h)) return h; return '#0F5B5A'; }
+  function corpB64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+  function corpArr(v) { if (Array.isArray(v)) return v.slice(); if (typeof v === 'string') { try { var x = JSON.parse(v); return Array.isArray(x) ? x : String(v).split(/[,·\n]/); } catch (e) { return String(v).split(/[,·\n]/); } } return []; }
+  function corpObj(v) { if (v && typeof v === 'object') return v; if (typeof v === 'string') { try { var x = JSON.parse(v); return (x && typeof x === 'object') ? x : {}; } catch (e) { return {}; } } return {}; }
+  function corpNormPolicy(p) {
+    p = corpObj(p);
+    var cabins = corpArr(p.cabins).map(function (c) { return String(c).toLowerCase(); }).filter(function (c) { return CORP_CABINS[c]; });
+    return {
+      cabins: cabins.length ? cabins : ['economy'],
+      hotelCap: Math.max(0, Number(p.hotelCap != null ? p.hotelCap : CORP_POL_DEF.hotelCap) || 0),
+      approvalThreshold: Math.max(0, Number(p.approvalThreshold != null ? p.approvalThreshold : CORP_POL_DEF.approvalThreshold) || 0),
+      welfarePct: Math.max(0, Math.min(100, Number(p.welfarePct != null ? p.welfarePct : CORP_POL_DEF.welfarePct) || 0)),
+      settleDay: Math.max(1, Math.min(31, Number(p.settleDay != null ? p.settleDay : CORP_POL_DEF.settleDay) || 25)),
+      businessExecOnly: (p.businessExecOnly == null) ? true : !!p.businessExecOnly
+    };
+  }
+  function corpNorm(c, source) {
+    c = c || {};
+    var deps = corpArr(c.departments).map(function (d) { return String(typeof d === 'string' ? d : (d && (d.name || d.label)) || '').trim(); }).filter(Boolean);
+    return {
+      corp_code: String(c.corp_code || '').toUpperCase().trim(),
+      company_name: String(c.company_name || '').trim(),
+      auth_code: String(c.auth_code || '').trim(),
+      email_domain: String(c.email_domain || '').replace(/^@/, '').trim().toLowerCase(),
+      brand_color: corpColor(c.brand_color),
+      departments: deps.length ? deps : CORP_DEPTS_DEF.slice(),
+      manager_name: String(c.manager_name || '').trim(),
+      manager_email: String(c.manager_email || '').trim(),
+      manager_phone: String(c.manager_phone || '').trim(),
+      policy: corpNormPolicy(c.policy),
+      status: c.status || 'active',
+      created_at: c.created_at || new Date().toISOString(),
+      updated_at: c.updated_at || '',
+      source: source || c.source || 'local',
+      demo: !!c.demo
+    };
+  }
+  function corpDemo() {
+    return corpNorm({ corp_code: 'CORP-DEMO', company_name: '(주)에이맨테크', auth_code: 'DEMO-2027', email_domain: 'amentec.example', brand_color: '#0F5B5A', departments: ['임원실', '경영지원팀', '영업팀', '기술팀'], manager_name: '기업 담당자', policy: CORP_POL_DEF, status: 'active', demo: true }, 'local');
+  }
+  function corpLocalAll() { try { var a = JSON.parse(localStorage.getItem(CORP_KEY) || '[]'); return Array.isArray(a) ? a.map(function (x) { return corpNorm(x, 'local'); }) : []; } catch (e) { return []; } }
+  function corpLocalPut(list) { try { localStorage.setItem(CORP_KEY, JSON.stringify((list || []).map(function (c) { var x = Object.assign({}, c); delete x.source; return x; }))); } catch (e) { } }
+  function corpDecisions() { try { return JSON.parse(localStorage.getItem(CORP_DEC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function corpDecPut(o) { try { localStorage.setItem(CORP_DEC_KEY, JSON.stringify(o || {})); } catch (e) { } }
+  function corpRow(c) {
+    return {
+      corp_code: c.corp_code, company_name: c.company_name, auth_code: c.auth_code || '', email_domain: c.email_domain || '',
+      brand_color: c.brand_color || '#0F5B5A', departments: c.departments || [], manager_name: c.manager_name || '',
+      manager_email: c.manager_email || '', manager_phone: c.manager_phone || '', policy: c.policy || CORP_POL_DEF, status: c.status || 'active'
+    };
+  }
+  function corpFind(code) { code = String(code || '').toUpperCase(); var L = DATA.corpClients || []; for (var i = 0; i < L.length; i++) if (L[i].corp_code === code) return L[i]; return null; }
+  function corpNameOf(code) { var c = corpFind(code); if (c) return c.company_name; return agentName(code) || code || ''; }
+
+  function loadCorpClients() {
+    if (!isAdmin()) return Promise.resolve(false);
+    return sbGet('corp_clients?select=*&order=created_at.desc&limit=200')
+      .then(function (rows) {
+        var list = (rows || []).map(function (r) { return corpNorm(r, 'db'); });
+        var codes = {}; list.forEach(function (x) { codes[x.corp_code] = 1; });
+        var locals = corpLocalAll();
+        var toPush = locals.filter(function (x) { return x && x.corp_code && !codes[x.corp_code]; });
+        DATA.corpSource = 'db';
+        if (!list.length && !toPush.length) {
+          var d = corpDemo(); d.source = 'db'; list.push(d); corpLocalPut(list);
+          sbSend('POST', 'corp_clients?on_conflict=corp_code', corpRow(d), { prefer: 'resolution=merge-duplicates,return=minimal' }).catch(function () { });
+        }
+        toPush.forEach(function (x) {
+          var n = corpNorm(x, 'db'); list.push(n);
+          sbSend('POST', 'corp_clients?on_conflict=corp_code', corpRow(x), { prefer: 'resolution=merge-duplicates,return=minimal' }).catch(function () { });
+        });
+        DATA.corpClients = list;
+        corpLocalPut(list);
+        return true;
+      })
+      .catch(function () {
+        DATA.corpSource = 'local';
+        DATA.corpClients = corpLocalAll();
+        if (!DATA.corpClients.length) { DATA.corpClients = [corpDemo()]; corpLocalPut(DATA.corpClients); }
+        return false;
+      });
+  }
+  function corpPersist(c, done) {
+    c = corpNorm(c, DATA.corpSource === 'db' ? (c.source === 'local' ? 'local' : 'db') : 'local');
+    c.updated_at = new Date().toISOString();
+    var L = DATA.corpClients || (DATA.corpClients = []);
+    var idx = -1; for (var i = 0; i < L.length; i++) if (L[i].corp_code === c.corp_code) { idx = i; break; }
+    if (idx >= 0) L[idx] = c; else L.unshift(c);
+    corpLocalPut(L);
+    if (DATA.corpSource === 'db' && c.source === 'db') {
+      sbSend('POST', 'corp_clients?on_conflict=corp_code', corpRow(c), { prefer: 'resolution=merge-duplicates,return=minimal' })
+        .then(function () { if (done) done(true); })
+        .catch(function (e) { if (done) done(false, e); });
+    } else if (done) done(true);
+  }
+  function corpDelete(code) {
+    code = String(code || '').toUpperCase();
+    var c = corpFind(code);
+    if (!c) return;
+    if (!window.confirm('🏢 기업 마스터에서 「' + c.company_name + ' (' + code + ')」 을 삭제할까요?\n이 기업의 전용 링크는 더 이상 열리지 않습니다. (기존 예약은 남습니다)')) return;
+    var fin = function () {
+      DATA.corpClients = (DATA.corpClients || []).filter(function (x) { return x.corp_code !== code; });
+      corpLocalPut(DATA.corpClients);
+      if (corpSelGen === code) corpSelGen = '';
+      toast('🗑 ' + c.company_name + ' 기업을 삭제했습니다.');
+      renderCorpB2E();
+    };
+    if (DATA.corpSource === 'db' && c.source === 'db') {
+      sbSend('DELETE', 'corp_clients?corp_code=eq.' + encodeURIComponent(code), null, { prefer: 'return=minimal' })
+        .then(fin).catch(function (e) { toast('⚠️ 서버 삭제 실패 — 이 브라우저에서만 제거했습니다 (' + (e && e.message ? e.message : e) + ')'); fin(); });
+    } else fin();
+  }
+
+  /* ---------- 링크 · 배너 · iframe ---------- */
+  function corpPayload(c) { return { v: 1, corp_code: c.corp_code, company_name: c.company_name, brand_color: c.brand_color, email_domain: c.email_domain, departments: c.departments, policy: c.policy }; }
+  function corpLinkOf(c) {
+    if (!c) return '';
+    var u = 'https://mantomankorea.com/corp/?c=' + encodeURIComponent(c.corp_code);
+    if (!(DATA.corpSource === 'db' && c.source === 'db')) u += '&d=' + corpB64(JSON.stringify(corpPayload(c)));
+    return u;
+  }
+  function corpBannerHtml(c, link) {
+    var col = corpColor(c.brand_color);
+    return '<!-- ' + c.company_name + ' 임직원 전용 출장·복지 여행관 배너 -->\n' +
+      '<a href="' + link + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;padding:14px 18px;border-radius:14px;background:' + col + ';color:#fff;text-decoration:none;font-family:\'Malgun Gothic\',\'Apple SD Gothic Neo\',sans-serif;box-shadow:0 8px 20px -12px rgba(0,0,0,.45)">' +
+      '<span><b style="display:block;font-size:15px;font-weight:800;letter-spacing:-.02em">🏢 ' + c.company_name + ' 임직원 전용 출장·복지 여행관</b>' +
+      '<small style="display:block;font-size:11.5px;opacity:.92;margin-top:3px">항공 · 호텔 · 투어 · 출장 규정 자동 확인 · 법인 후불 월말 통합 정산</small></span>' +
+      '<span style="flex:0 0 auto;background:#fff;color:' + col + ';font-weight:800;font-size:12px;padding:8px 12px;border-radius:999px;white-space:nowrap">바로 이용 →</span></a>';
+  }
+  function corpIframeHtml(c, link) {
+    return '<iframe src="' + link + '" title="' + c.company_name + ' 임직원 전용 여행관" style="width:100%;max-width:1200px;height:900px;border:1px solid #CFE9E6;border-radius:14px;background:#fff" loading="lazy"></iframe>';
+  }
+  function corpCopy(txt, okMsg) {
+    txt = String(txt || '');
+    if (!txt) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(okMsg || '📋 복사했습니다.'); }, function () { window.prompt('복사해 주세요 (Ctrl+C)', txt); });
+      else window.prompt('복사해 주세요 (Ctrl+C)', txt);
+    } catch (e) { window.prompt('복사해 주세요 (Ctrl+C)', txt); }
+  }
+
+  /* ---------- 기업 예약 메타 읽기 (bookings.note [CORP_META] · corp_meta) ---------- */
+  var CORP_META_RE = /\[CORP_META\]\s*(\{[^\n]*\})/;
+  function corpMetaOf(b) {
+    if (!b) return null;
+    var note = String(b.note || '');
+    var m = note.match(CORP_META_RE);
+    if (m) { try { var o = JSON.parse(m[1]); if (o && typeof o === 'object') return o; } catch (e) { } }
+    if (b.corp_meta && typeof b.corp_meta === 'object') return b.corp_meta;
+    var code = String(b.agent_code || '').toUpperCase();
+    if (!/^CORP-/.test(code)) {
+      var t = note.match(/\[기업\s*[:：]\s*(CORP-[A-Z0-9]{2,12})/);
+      if (t) code = t[1].toUpperCase(); else return null;
+    }
+    return {
+      corp_code: code, company_name: agentName(code) || code, dept: '—', emp_name: b.customer_name || '', emp_no: '',
+      payment: 'corp', payment_label: '법인후불', cabin: 'economy', cabin_label: '이코노미', pax: b.pax || 1,
+      total: Number(b.amount) || 0, policy_ok: true, flags: [], approval: 'approved', legacy: true,
+      approved_by: '자동(구버전 예약)', approved_at: b.created_at || '', month: String(b.tour_date || b.created_at || '').slice(0, 7)
+    };
+  }
+  function corpNoteWithMeta(note, meta) {
+    var s = String(note || '');
+    s = s.replace(/\n?\[CORP_META\]\s*\{[^\n]*\}/g, '').replace(/\n?\[기업 승인\][^\n]*/g, '');
+    s = s.replace(/\s+$/, '');
+    var line = '';
+    if (meta.approval === 'approved') line = '[기업 승인] 승인 완료 · ' + (meta.approved_at_txt || corpNowTxt()) + ' · ' + (meta.approved_by || '');
+    else if (meta.approval === 'rejected') line = '[기업 승인] 반려 · ' + (meta.approved_at_txt || corpNowTxt()) + ' · ' + (meta.approved_by || '');
+    return (s ? s + '\n' : '') + (line ? line + '\n' : '') + '[CORP_META] ' + JSON.stringify(meta);
+  }
+  function corpOrders() {
+    var dmap = corpDecisions();
+    var out = [];
+    (DATA.bookings || []).forEach(function (b) {
+      var meta = corpMetaOf(b); if (!meta) return;
+      meta = Object.assign({}, meta);
+      if (meta.total == null) meta.total = Number(b.amount) || 0;
+      var key = b.code || b.id;
+      var dec = dmap[key];
+      if (dec && dec.approval) { meta.approval = dec.approval; meta.approved_by = dec.by || meta.approved_by; meta.approved_at = dec.at || meta.approved_at; meta.approved_at_txt = dec.at_txt || meta.approved_at_txt; }
+      var month = String(meta.month || '').slice(0, 7) || String(b.tour_date || b.created_at || '').slice(0, 7);
+      out.push({
+        id: b.id, no: b.code || ('BK-' + String(b.id || '').slice(0, 8)), b: b, meta: meta, month: month,
+        corp_code: String(meta.corp_code || b.agent_code || '').toUpperCase(), corp_name: corpNameOf(meta.corp_code || b.agent_code),
+        title: b.product_title || '예약 상품', product_code: b.product_code || '', date: b.tour_date || corpDate(b.created_at),
+        created: b.created_at || '', pax: b.pax || 1, amount: Number(b.amount) || 0, status: b.status || 'pending',
+        dept: meta.dept || '—', emp: meta.emp_name || b.customer_name || '-', empno: meta.emp_no || '', payment: meta.payment || 'corp'
+      });
+    });
+    out.sort(function (a, b) { return String(b.created || b.date).localeCompare(String(a.created || a.date)); });
+    return out;
+  }
+  function corpIsBillable(o) { return !!(o && o.meta && (o.meta.approval === 'approved' || o.meta.approval === 'auto_approved') && o.status !== 'cancelled'); }
+  function corpIsPending(o) { return !!(o && o.meta && o.meta.approval === 'pending_approval' && o.status !== 'cancelled'); }
+  function corpIsRejected(o) { return !!(o && ((o.meta && o.meta.approval === 'rejected') || o.status === 'cancelled')); }
+  function corpSplit(total) { var t = Math.round(Number(total) || 0); var s = Math.round(t / 1.1); return { total: t, supply: s, vat: t - s }; }
+
+  function corpDecide(id, decision) {
+    var b = null; (DATA.bookings || []).forEach(function (x) { if (String(x.id) === String(id) || String(x.code) === String(id)) b = x; });
+    if (!b) { toast('예약을 찾지 못했습니다.'); return; }
+    var meta = corpMetaOf(b); if (!meta) { toast('기업 예약 메타가 없습니다.'); return; }
+    if (meta.approval !== 'pending_approval') { toast('이미 처리된 건입니다 (' + (CORP_AP[meta.approval] || meta.approval) + ')'); return; }
+    var now = new Date();
+    var next = Object.assign({}, meta, {
+      approval: decision === 'approve' ? 'approved' : 'rejected',
+      approved_by: '멤버스투어 최고관리자', approved_at: now.toISOString(), approved_at_txt: corpNowTxt()
+    });
+    delete next.legacy;
+    var note = corpNoteWithMeta(b.note || '', next);
+    var row = { note: note };
+    if (DATA.corpSource === 'db') row.corp_meta = next;
+    var key = b.code || b.id;
+    var send = function (r) { return sbSend('PATCH', 'bookings?id=eq.' + encodeURIComponent(b.id), r, { prefer: 'return=minimal' }); };
+    send(row).catch(function (e) {
+      if (row.corp_meta) { delete row.corp_meta; return send(row); }
+      throw e;
+    }).then(function () {
+      b.note = note; if (row.corp_meta) b.corp_meta = next;
+      var dmap = corpDecisions(); if (dmap[key]) { delete dmap[key]; corpDecPut(dmap); }
+      toast(decision === 'approve' ? '✅ 승인 완료 — ' + key + ' 예약이 월말 통합 정산에 반영됩니다.' : '⛔ 반려 완료 — ' + key + ' 예약이 정산에서 제외됩니다.');
+      try { buildOrders(); renderOrders(); renderSettle(); } catch (e2) { }
+      renderCorpB2E();
+    }).catch(function (e) {
+      /* 서버 저장 실패 → 이 브라우저에 승인 결과 보관 (localStorage 폴백) */
+      var dmap = corpDecisions(); dmap[key] = { approval: next.approval, by: next.approved_by, at: next.approved_at, at_txt: next.approved_at_txt }; corpDecPut(dmap);
+      toast('⚠️ 서버 저장 실패 — 이 브라우저에 승인 결과를 보관했습니다 (' + (e && e.message ? e.message : e) + ')');
+      renderCorpB2E();
+    });
+  }
+  function corpDelOrder(id) {
+    var b = null; (DATA.bookings || []).forEach(function (x) { if (String(x.id) === String(id)) b = x; });
+    if (!b) return;
+    if (!window.confirm('🗑 기업 예약 ' + (b.code || '') + ' 을(를) DB에서 삭제할까요?\n(최고관리자 삭제 정책이 있어야 실제로 지워집니다)')) return;
+    sbSend('DELETE', 'bookings?id=eq.' + encodeURIComponent(b.id), null, { prefer: 'return=representation' })
+      .then(function (rows) {
+        if (Array.isArray(rows) && rows.length) {
+          DATA.bookings = (DATA.bookings || []).filter(function (x) { return String(x.id) !== String(b.id); });
+          try { buildOrders(); renderOrders(); renderSettle(); } catch (e) { }
+          toast('🗑 예약 ' + (b.code || '') + ' 을(를) 삭제했습니다.');
+          renderCorpB2E();
+        } else {
+          toast('⚠️ 삭제 권한이 없습니다 — SQL(supabase_corp_b2e_20261221.sql) 실행 후 삭제할 수 있습니다.');
+        }
+      })
+      .catch(function (e) { toast('⚠️ 삭제 실패 — ' + (e && e.message ? e.message : e)); });
+  }
+
+  /* ---------- 렌더 ---------- */
+  function corpApBadge(ap) { return '<span class="ap-badge ' + esc(ap || '') + '">' + esc(CORP_AP[ap] || ap || '-') + '</span>'; }
+  function corpPolSummary(c) {
+    var p = c.policy || corpNormPolicy({});
+    var cab = (p.cabins || ['economy']).map(function (x) { return CORP_CABINS[x] || x; }).join('·');
+    return '<span>✈️ 허용 캐빈 <b>' + esc(cab) + '</b>' + (p.businessExecOnly ? ' (임원실만)' : '') + '</span>' +
+      '<span>🏨 1박 상한 <b>' + krw(p.hotelCap) + '</b></span>' +
+      '<span>🧾 자동승인 기준액 <b>' + krw(p.approvalThreshold) + '</b></span>' +
+      '<span>💳 복지포인트 지원 <b>' + esc(p.welfarePct) + '%</b></span>' +
+      '<span>📅 월말 정산일 <b>매월 ' + esc(p.settleDay) + '일</b></span>';
+  }
+  function renderCorpB2E() {
+    if (!$('panel-corp')) return;
+    if (!isAdmin()) return;
+    corpRenderSrc(); corpRenderKpis(); corpRenderList(); corpRenderGen(); corpRenderQueue(); corpRenderBill(); corpRenderBadges();
+  }
+  function corpRenderSrc() {
+    var el = $('corpSrc'); if (!el) return;
+    var n = (DATA.corpClients || []).length;
+    if (DATA.corpSource === 'db') { el.textContent = 'Supabase corp_clients 실연동 · 기업 ' + n + '곳 · 승인 결과는 bookings.corp_meta(또는 note [CORP_META])에 저장'; el.className = 'srcnote'; }
+    else { el.textContent = '임시 저장(localStorage) 모드 · 기업 ' + n + '곳 — SQL(supabase_corp_b2e_20261221.sql)을 실행하면 Supabase corp_clients 실DB로 자동 전환됩니다' + ((DATA.bookings || []).length ? ' · 예약 ' + DATA.bookings.length + '건은 이미 실DB(bookings)에서 읽는 중' : ''); el.className = 'srcnote'; }
+  }
+  function corpRenderKpis() {
+    var box = $('corpKpis'); if (!box) return;
+    var os = corpOrders();
+    var pend = os.filter(corpIsPending), bill = os.filter(corpIsBillable);
+    var thisMonth = new Date().toISOString().slice(0, 7);
+    var curMonth = corpBillMonth || thisMonth;
+    var mBill = bill.filter(function (o) { return o.month === curMonth; });
+    var mSum = mBill.reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0);
+    box.innerHTML =
+      '<div class="kpi"><span>기업 고객</span><b>' + (DATA.corpClients || []).length + '곳</b><small>' + (DATA.corpSource === 'db' ? 'Supabase corp_clients' : 'localStorage (SQL 전)') + '</small></div>' +
+      '<div class="kpi' + (pend.length ? ' gold' : '') + '"><span>팀장 승인 대기</span><b>' + pend.length + '건</b><small>' + (pend.length ? krw(pend.reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0)) + ' · 규정 초과 대기' : '대기 중인 기업 예약 없음') + '</small></div>' +
+      '<div class="kpi"><span>기업 예약 (전체)</span><b>' + os.length + '건</b><small>자동승인 ' + os.filter(function (o) { return o.meta.approval === 'auto_approved'; }).length + ' · 승인 ' + os.filter(function (o) { return o.meta.approval === 'approved'; }).length + ' · 반려 ' + os.filter(corpIsRejected).length + '</small></div>' +
+      '<div class="kpi"><span>' + esc(curMonth) + ' 법인 후불 청구 대상</span><b>' + krw(mSum) + '</b><small>공급가액 ' + krw(corpSplit(mSum).supply) + ' · 부가세 ' + krw(corpSplit(mSum).vat) + '</small></div>';
+  }
+  function corpRenderBadges() {
+    var os = corpOrders(); var pend = os.filter(corpIsPending).length;
+    ['corpTabBadge', 'snavBadgeCorp'].forEach(function (id) { var b = $(id); if (b) { b.textContent = String(pend); b.hidden = (pend === 0); } });
+  }
+  function corpRenderList() {
+    var box = $('corpList'); if (!box) return;
+    var list = DATA.corpClients || [];
+    var os = corpOrders();
+    if ($('corpCount')) $('corpCount').textContent = '기업 ' + list.length + '곳';
+    if (!list.length) { box.innerHTML = '<div class="empty">아직 등록된 기업이 없습니다. 「＋ 새 기업 1분 발급」으로 시작하세요.</div>'; return; }
+    box.innerHTML = list.map(function (c) {
+      var mine = os.filter(function (o) { return o.corp_code === c.corp_code; });
+      var pend = mine.filter(corpIsPending).length;
+      var bill = mine.filter(corpIsBillable).reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0);
+      return '<div class="corp-card" data-corp-card="' + esc(c.corp_code) + '">' +
+        '<div class="cc-top">' +
+          '<span class="cc-dot" style="background:' + esc(corpColor(c.brand_color)) + '"></span>' +
+          '<span class="cc-name">' + esc(c.company_name) + '</span>' +
+          '<code class="cc-code">' + esc(c.corp_code) + '</code>' +
+          (c.demo ? '<span class="cc-badge">샘플</span>' : '') +
+          (c.source === 'local' && DATA.corpSource === 'db' ? '<span class="cc-badge warn">로컬 전용</span>' : '') +
+          (pend ? '<span class="cc-badge warn">⚠️ 승인 대기 ' + pend + '건</span>' : '') +
+          '<span class="cc-badge">예약 ' + mine.length + '건' + (bill ? ' · 청구 ' + krw(bill) : '') + '</span>' +
+        '</div>' +
+        '<div class="cc-meta">' +
+          '<span>인증코드 <code>' + esc(c.auth_code || '—') + '</code></span>' +
+          '<span>사내 도메인 <b>' + esc(c.email_domain || '—') + '</b></span>' +
+          '<span>브랜드 <b>' + esc(corpColor(c.brand_color)) + '</b></span>' +
+          '<span>담당자 <b>' + esc(c.manager_name || '—') + '</b>' + (c.manager_phone ? ' · ' + esc(c.manager_phone) : '') + (c.manager_email ? ' · ' + esc(c.manager_email) : '') + '</span>' +
+        '</div>' +
+        '<div class="cc-meta">' + corpPolSummary(c) + '</div>' +
+        '<div class="cc-deps">' + (c.departments || []).map(function (d) { return '<span>' + esc(d) + '</span>'; }).join('') + '</div>' +
+        '<div class="cc-acts">' +
+          '<button type="button" class="mini-btn" data-corp-act="gen" data-code="' + esc(c.corp_code) + '">🔗 전용 링크 · 배너</button>' +
+          '<button type="button" class="mini-btn" data-corp-act="preview" data-code="' + esc(c.corp_code) + '">👁 미리보기</button>' +
+          '<button type="button" class="mini-btn" data-corp-act="copy" data-code="' + esc(c.corp_code) + '">📋 링크 복사</button>' +
+          '<button type="button" class="mini-btn" data-corp-act="edit" data-code="' + esc(c.corp_code) + '">✏️ 수정</button>' +
+          '<button type="button" class="mini-btn" data-corp-act="del" data-code="' + esc(c.corp_code) + '">🗑 삭제</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  function corpRenderGen() {
+    var sel = $('corpGenSel'); if (!sel) return;
+    var list = DATA.corpClients || [];
+    if (!corpSelGen || !corpFind(corpSelGen)) corpSelGen = list.length ? list[0].corp_code : '';
+    sel.innerHTML = list.length ? list.map(function (c) { return '<option value="' + esc(c.corp_code) + '">' + esc(c.company_name) + ' · ' + esc(c.corp_code) + '</option>'; }).join('') : '<option value="">기업 없음</option>';
+    if (corpSelGen) sel.value = corpSelGen;
+    var c = corpFind(corpSelGen);
+    if (!c) { $('corpGenLink').textContent = '—'; $('corpGenBanner').value = ''; $('corpGenIframe').value = ''; return; }
+    var link = corpLinkOf(c);
+    $('corpGenLink').textContent = link;
+    $('corpGenBanner').value = corpBannerHtml(c, link);
+    $('corpGenIframe').value = corpIframeHtml(c, link);
+    if ($('corpGenCnt')) $('corpGenCnt').textContent = c.company_name + ' · ' + (DATA.corpSource === 'db' && c.source === 'db' ? 'DB 연동 링크' : '링크에 설정 포함(?c=&d=)');
+    if ($('corpGenHint')) $('corpGenHint').innerHTML = '전용 링크로 들어온 임직원의 예약·문의는 자동으로 기업 코드 <code>' + esc(c.corp_code) + '</code> 로 태깅되어 승인 큐·정산에 모입니다. ' + (DATA.corpSource === 'db' && c.source === 'db' ? '현재 Supabase <code>corp_clients</code> 실DB에서 기업 설정을 읽습니다.' : '지금은 임시 저장 모드라 링크 주소에 기업 설정을 함께 담습니다(<code>&amp;d=…</code>) — SQL 실행 후에는 짧은 주소로 다시 복사해 주세요.');
+  }
+  function corpFillQueueFilters(os) {
+    var qc = $('corpQCorp'); if (!qc) return;
+    var cur = qc.value || 'all';
+    var codes = []; os.forEach(function (o) { if (o.corp_code && codes.indexOf(o.corp_code) < 0) codes.push(o.corp_code); });
+    (DATA.corpClients || []).forEach(function (c) { if (codes.indexOf(c.corp_code) < 0) codes.push(c.corp_code); });
+    qc.innerHTML = '<option value="all">모든 기업</option>' + codes.map(function (k) { return '<option value="' + esc(k) + '">🏢 ' + esc(corpNameOf(k)) + ' · ' + esc(k) + '</option>'; }).join('');
+    qc.value = (cur === 'all' || codes.indexOf(cur) >= 0) ? cur : 'all';
+    var qd = $('corpQDept'); if (qd) {
+      var cd = qd.value || 'all'; var deps = [];
+      os.filter(function (o) { return qc.value === 'all' || o.corp_code === qc.value; }).forEach(function (o) { if (o.dept && o.dept !== '—' && deps.indexOf(o.dept) < 0) deps.push(o.dept); });
+      var cf = corpFind(qc.value); if (cf) (cf.departments || []).forEach(function (d) { if (deps.indexOf(d) < 0) deps.push(d); });
+      qd.innerHTML = '<option value="all">모든 부서</option>' + deps.map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + '</option>'; }).join('');
+      qd.value = (cd === 'all' || deps.indexOf(cd) >= 0) ? cd : 'all';
+    }
+  }
+  function corpRenderQueue() {
+    var box = $('corpQueueList'); if (!box) return;
+    var os = corpOrders();
+    corpFillQueueFilters(os);
+    var fc = $('corpQCorp') ? $('corpQCorp').value : 'all';
+    var fd = $('corpQDept') ? $('corpQDept').value : 'all';
+    var fe = $('corpQEmp') ? String($('corpQEmp').value || '').trim().toLowerCase() : '';
+    var fa = $('corpQAp') ? $('corpQAp').value : 'all';
+    var list = os.filter(function (o) {
+      if (fc !== 'all' && o.corp_code !== fc) return false;
+      if (fd !== 'all' && o.dept !== fd) return false;
+      if (fa !== 'all' && o.meta.approval !== fa) return false;
+      if (fe) { var hay = (o.no + ' ' + o.emp + ' ' + o.empno + ' ' + o.title + ' ' + o.dept + ' ' + o.corp_name).toLowerCase(); if (hay.indexOf(fe) < 0) return false; }
+      return true;
+    });
+    if ($('corpQueueCnt')) $('corpQueueCnt').textContent = '오더 ' + list.length + '건' + (list.length !== os.length ? ' · 전체 ' + os.length + '건' : '') + (os.filter(corpIsPending).length ? ' · ⚠️ 대기 ' + os.filter(corpIsPending).length + '건' : '');
+    if (!os.length) { box.innerHTML = '<div class="empty">아직 기업 전용관으로 들어온 예약이 없습니다.<br><span style="font-size:11px">위 전용 링크(mantomankorea.com/corp/?c=CORP-…)로 들어온 예약은 자동으로 여기에 모입니다.</span></div>'; return; }
+    if (!list.length) { box.innerHTML = '<div class="empty">조건에 맞는 기업 오더가 없습니다.</div>'; return; }
+    box.innerHTML = list.map(function (o) {
+      var m = o.meta, ap = m.approval || 'auto_approved';
+      var flags = (m.flags || []).map(function (f) { return '<span>⚠️ ' + esc(f.short || f.msg || f) + '</span>'; }).join('');
+      var acts = '';
+      if (ap === 'pending_approval') {
+        acts = '<button type="button" class="btn btn-primary btn-sm" data-corp-decide="approve" data-id="' + esc(o.id) + '">✅ 승인</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-corp-decide="reject" data-id="' + esc(o.id) + '">⛔ 반려</button>';
+      } else if (ap === 'approved' || ap === 'rejected') {
+        acts = '<span class="cq-who">' + esc(m.approved_by || '') + (m.approved_at_txt ? ' · ' + esc(m.approved_at_txt) : '') + '</span>';
+      } else if (m.legacy) {
+        acts = '<span class="cq-who">구버전 예약 — 규정 메타 없음</span>';
+      }
+      return '<div class="cq-row ' + esc(ap) + '" data-corp-order="' + esc(o.no) + '" data-corp-code="' + esc(o.corp_code) + '" data-dept="' + esc(o.dept) + '" data-ap="' + esc(ap) + '">' +
+        '<div class="cq-top"><code class="oc-no">' + esc(o.no) + '</code>' +
+          '<span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800">🏢 ' + esc(o.corp_name) + ' · ' + esc(o.corp_code) + '</span>' +
+          corpApBadge(ap) + badge(o.status === 'pending' ? '접수' : o.status === 'confirmed' ? '확정' : o.status === 'paid' ? '완료' : o.status === 'cancelled' ? '취소' : o.status) +
+        '</div>' +
+        '<div class="cq-title">' + esc(o.title) + '</div>' +
+        '<div class="cq-meta">' +
+          '<span>부서 <b>' + esc(o.dept) + '</b></span>' +
+          '<span>직원 <b>' + esc(o.emp || '-') + (o.empno ? ' (' + esc(o.empno) + ')' : '') + '</b></span>' +
+          '<span>출발 <b>' + esc(o.date || '-') + '</b></span>' +
+          '<span>인원 <b>' + esc(o.pax) + '명</b></span>' +
+          '<span>결제 <b>' + esc(CORP_PAY_SHORT[o.payment] || m.payment_label || o.payment) + '</b></span>' +
+          '<span>캐빈 <b>' + esc(CORP_CABINS[m.cabin] || m.cabin || '이코노미') + '</b></span>' +
+          (m.per_night ? '<span>1박 환산 <b>' + krw(m.per_night) + '</b></span>' : '') +
+          (o.payment === 'points' && m.welfare_amount ? '<span>복지지원 <b>' + krw(m.welfare_amount) + ' (' + esc(m.welfare_pct) + '%)</b></span>' : '') +
+        '</div>' +
+        (flags ? '<div class="cq-flags">' + flags + '</div>' : '') +
+        '<div class="cq-foot"><span class="cq-amt">' + krw(o.amount) + '</span>' +
+          '<div class="cq-acts">' + acts + '<button type="button" class="mini-btn" data-corp-del-order="' + esc(o.id) + '" title="예약 삭제(최고관리자)">🗑</button></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  function corpMonths() {
+    var set = {}; var nowM = new Date().toISOString().slice(0, 7); set[nowM] = 1;
+    corpOrders().forEach(function (o) { if (o.month) set[o.month] = 1; });
+    return Object.keys(set).sort().reverse();
+  }
+  function corpMonthly(month) {
+    var os = corpOrders().filter(function (o) { return o.month === month; });
+    var groups = {}, order = [];
+    var totals = { billable: 0, billableCount: 0, pending: 0, pendingCount: 0, rejected: 0, rejectedCount: 0, supply: 0, vat: 0 };
+    os.forEach(function (o) {
+      var g = groups[o.corp_code] || (groups[o.corp_code] = { code: o.corp_code, name: o.corp_name, corp: corpFind(o.corp_code), orders: [], billable: 0, billableCount: 0, pending: 0, pendingCount: 0, rejected: 0, rejectedCount: 0, byDept: {}, byPay: {}, list: [] });
+      if (!g.corp) g.corp = corpFind(o.corp_code);
+      g.orders.push(o); if (order.indexOf(o.corp_code) < 0) order.push(o.corp_code);
+      if (corpIsRejected(o)) { g.rejected += o.amount; g.rejectedCount++; totals.rejected += o.amount; totals.rejectedCount++; return; }
+      if (corpIsPending(o)) { g.pending += o.amount; g.pendingCount++; totals.pending += o.amount; totals.pendingCount++; return; }
+      if (!corpIsBillable(o)) return;
+      g.billable += o.amount; g.billableCount++; totals.billable += o.amount; totals.billableCount++;
+      var d = g.byDept[o.dept] || (g.byDept[o.dept] = { count: 0, total: 0 }); d.count++; d.total += o.amount;
+      var pay = o.payment || 'corp'; g.byPay[pay] = (g.byPay[pay] || 0) + o.amount;
+      g.list.push(o);
+    });
+    var out = order.map(function (k) {
+      var g = groups[k]; var sp = corpSplit(g.billable); g.supply = sp.supply; g.vat = sp.vat;
+      return g;
+    });
+    var ts = corpSplit(totals.billable); totals.supply = ts.supply; totals.vat = ts.vat;
+    return { month: month, groups: out, totals: totals, count: os.length };
+  }
+  function corpRenderBill() {
+    var sel = $('corpMonth'); if (!sel) return;
+    var months = corpMonths();
+    if (!corpBillMonth || months.indexOf(corpBillMonth) < 0) corpBillMonth = months[0];
+    sel.innerHTML = months.map(function (m) { return '<option value="' + esc(m) + '">' + esc(m.replace('-', '년 ')) + '월</option>'; }).join('');
+    sel.value = corpBillMonth;
+    var r = corpMonthly(corpBillMonth), t = r.totals;
+    var kb = $('corpBillKpis');
+    if (kb) kb.innerHTML =
+      '<div class="kpi gold"><span>' + esc(r.month.replace('-', '년 ')) + '월 청구 합계</span><b>' + krw(t.billable) + '</b><small>' + t.billableCount + '건 · 자동승인 + 승인 완료</small></div>' +
+      '<div class="kpi"><span>공급가액</span><b>' + krw(t.supply) + '</b><small>공급가액 = 합계 ÷ 1.1</small></div>' +
+      '<div class="kpi"><span>부가세 (10%)</span><b>' + krw(t.vat) + '</b><small>합계 − 공급가액</small></div>' +
+      '<div class="kpi' + (t.pendingCount ? ' gold' : '') + '"><span>승인 대기 (이월)</span><b>' + t.pendingCount + '건 · ' + krw(t.pending) + '</b><small>반려·취소 제외 ' + t.rejectedCount + '건 ' + krw(t.rejected) + '</small></div>';
+    var box = $('corpBillList'); if (!box) return;
+    if ($('corpBillCnt')) $('corpBillCnt').textContent = r.month + ' · 기업 ' + r.groups.length + '곳 · 오더 ' + r.count + '건';
+    if (!r.groups.length) { box.innerHTML = '<div class="empty">' + esc(r.month) + ' 에는 기업 예약이 없습니다.</div>'; return; }
+    box.innerHTML = r.groups.map(function (g) {
+      var deps = Object.keys(g.byDept);
+      var depRows = deps.map(function (d) { var x = g.byDept[d]; var sp = corpSplit(x.total); return '<tr><td>' + esc(d) + '</td><td class="r">' + x.count + '건</td><td class="r">' + krw(sp.supply) + '</td><td class="r">' + krw(sp.vat) + '</td><td class="r"><b>' + krw(sp.total) + '</b></td></tr>'; }).join('');
+      var pays = Object.keys(g.byPay).map(function (k) { return esc(CORP_PAY_SHORT[k] || k) + ' ' + krw(g.byPay[k]); }).join(' · ');
+      return '<div class="cb-block" data-cb-corp="' + esc(g.code) + '">' +
+        '<div class="cb-top"><span class="cc-dot" style="background:' + esc(corpColor(g.corp && g.corp.brand_color)) + '"></span><b>' + esc(g.name) + '</b><code class="cc-code">' + esc(g.code) + '</code>' +
+          (g.pendingCount ? '<span class="cc-badge warn">⚠️ 승인 대기 ' + g.pendingCount + '건 (' + krw(g.pending) + ') → 다음 정산월 이월</span>' : '') +
+          (g.rejectedCount ? '<span class="cc-badge">반려·취소 ' + g.rejectedCount + '건 제외</span>' : '') +
+        '</div>' +
+        '<div class="cb-sum"><span>청구 <b class="cb-strong">' + krw(g.billable) + '</b> (' + g.billableCount + '건)</span><span>공급가액 <b>' + krw(g.supply) + '</b></span><span>부가세 <b>' + krw(g.vat) + '</b></span>' + (pays ? '<span>결제수단별 ' + pays + '</span>' : '') + '</div>' +
+        (deps.length ? '<table class="ct"><thead><tr><th>부서별 지출</th><th class="r">건수</th><th class="r">공급가액</th><th class="r">부가세</th><th class="r">합계</th></tr></thead><tbody>' + depRows + '</tbody></table>' : '<div class="hint" style="margin-top:4px">이번 달 청구 대상이 없습니다.</div>') +
+      '</div>';
+    }).join('');
+  }
+  function corpDocHtml(r) {
+    var t = r.totals;
+    var hd = '<div class="docp-hd"><span class="docp-brand">MEMBERS TOUR</span><span class="docp-kind">기업 월말 통합 정산서 · TAX INVOICE</span></div>';
+    var issued = new Date().toISOString().slice(0, 10);
+    var row = function (k, v, cls) { return '<div class="docp-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>'; };
+    var html = hd +
+      '<div class="docp-no">정산월 <b>' + esc(r.month) + '</b> · 발행일 <b>' + issued + '</b> · 문서번호 <b>CORP-BILL-' + esc(r.month.replace('-', '')) + '</b></div>' +
+      row('공급자', '멤버스투어 · 이승우 · 사업자등록번호 209-06-64087') +
+      row('공급자 정보', '관광사업자 등록번호 제2019-000075호 · Tel 070-7547-5947') +
+      row('정산 방식', '법인 후불 월말 통합 정산 — 기업별 1건 세금계산서 발행') +
+      row('청구 합계 (공급가액 + 부가세)', krw(t.billable) + ' (' + t.billableCount + '건)', 'total') +
+      row('공급가액', krw(t.supply)) + row('부가세 (10%)', krw(t.vat)) +
+      (t.pendingCount ? row('승인 대기 (다음 정산월 이월)', t.pendingCount + '건 · ' + krw(t.pending)) : '') +
+      (t.rejectedCount ? row('반려·취소 제외', t.rejectedCount + '건 · ' + krw(t.rejected)) : '');
+    html += '<table class="corp-doc-t"><thead><tr><th>기업</th><th>기업 코드</th><th class="r">건수</th><th class="r">공급가액</th><th class="r">부가세</th><th class="r">청구 합계</th></tr></thead><tbody>' +
+      r.groups.map(function (g) {
+        return '<tr><td><b>' + esc(g.name) + '</b></td><td>' + esc(g.code) + '</td><td class="r">' + g.billableCount + '</td><td class="r">' + krw(g.supply) + '</td><td class="r">' + krw(g.vat) + '</td><td class="r"><b>' + krw(g.billable) + '</b></td></tr>';
+      }).join('') +
+      '<tr><td><b>합계</b></td><td></td><td class="r"><b>' + t.billableCount + '</b></td><td class="r"><b>' + krw(t.supply) + '</b></td><td class="r"><b>' + krw(t.vat) + '</b></td><td class="r"><b>' + krw(t.billable) + '</b></td></tr></tbody></table>';
+    r.groups.forEach(function (g) {
+      if (!g.billableCount && !g.pendingCount) return;
+      var c = g.corp || corpFind(g.code);
+      html += '<div class="corp-doc-sec"><div class="corp-doc-h">공급받는자 — ' + esc(g.name) + ' (' + esc(g.code) + ')</div>' +
+        row('담당자', (c && c.manager_name ? c.manager_name : '—') + (c && c.email_domain ? ' · ' + c.email_domain : '') + (c && c.manager_phone ? ' · ' + c.manager_phone : '') + (c && c.manager_email ? ' · ' + c.manager_email : '')) +
+        row('정산일 · 규정', '매월 ' + ((c && c.policy && c.policy.settleDay) || 25) + '일 · 호텔 1박 상한 ' + krw((c && c.policy && c.policy.hotelCap) || 0) + ' · 자동승인 기준액 ' + krw((c && c.policy && c.policy.approvalThreshold) || 0));
+      var deps = Object.keys(g.byDept);
+      if (deps.length) {
+        html += '<div class="corp-doc-h">부서별 지출</div><table class="corp-doc-t"><thead><tr><th>부서</th><th class="r">건수</th><th class="r">공급가액</th><th class="r">부가세</th><th class="r">합계</th></tr></thead><tbody>' +
+          deps.map(function (d) { var x = g.byDept[d]; var sp = corpSplit(x.total); return '<tr><td>' + esc(d) + '</td><td class="r">' + x.count + '</td><td class="r">' + krw(sp.supply) + '</td><td class="r">' + krw(sp.vat) + '</td><td class="r"><b>' + krw(sp.total) + '</b></td></tr>'; }).join('') +
+          '<tr><td><b>합계</b></td><td class="r"><b>' + g.billableCount + '</b></td><td class="r"><b>' + krw(g.supply) + '</b></td><td class="r"><b>' + krw(g.vat) + '</b></td><td class="r"><b>' + krw(g.billable) + '</b></td></tr></tbody></table>';
+      }
+      if (g.list.length) {
+        html += '<div class="corp-doc-h">상세 내역 (청구 대상)</div><table class="corp-doc-t"><thead><tr><th>예약번호</th><th>출발일</th><th>부서</th><th>직원(사번)</th><th>상품</th><th>결제</th><th>승인</th><th class="r">금액</th></tr></thead><tbody>' +
+          g.list.map(function (o) {
+            return '<tr><td>' + esc(o.no) + '</td><td>' + esc(o.date || '-') + '</td><td>' + esc(o.dept) + '</td><td>' + esc(o.emp || '-') + (o.empno ? ' (' + esc(o.empno) + ')' : '') + '</td><td>' + esc(o.title) + '</td><td>' + esc(CORP_PAY_SHORT[o.payment] || o.payment) + '</td><td>' + esc(CORP_AP[o.meta.approval] || o.meta.approval) + '</td><td class="r">' + krw(o.amount) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+      /* 승인 대기 (이월) */
+      var pend = g.orders.filter(corpIsPending);
+      if (pend.length) {
+        html += '<div class="corp-doc-h">⚠️ 팀장 승인 대기 — 다음 정산월로 이월</div><table class="corp-doc-t"><thead><tr><th>예약번호</th><th>부서</th><th>직원(사번)</th><th>상품</th><th>규정 초과 사유</th><th class="r">금액</th></tr></thead><tbody>' +
+          pend.map(function (o) {
+            var why = (o.meta.flags || []).map(function (f) { return f.short || f.msg || f; }).join(' / ') || '—';
+            return '<tr><td>' + esc(o.no) + '</td><td>' + esc(o.dept) + '</td><td>' + esc(o.emp || '-') + (o.empno ? ' (' + esc(o.empno) + ')' : '') + '</td><td>' + esc(o.title) + '</td><td>' + esc(why) + '</td><td class="r">' + krw(o.amount) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+      html += '</div>';
+    });
+    html += '<div class="docp-note">결제 조건: 법인 후불 월말 통합 정산 · 입금 계좌: 카카오뱅크 3333-26-9542662 (예금주 이승우(멤버스투어)) · 위 공급가액·부가세는 기업별 1건의 세금계산서 발행 내역이며, 국세청 전자세금계산서 발행은 홈택스에서 확인합니다. ⚠️ 팀장 승인 대기 건은 승인 후 다음 정산월로 이월됩니다.</div>' +
+      '<div class="docp-sign">MEMBERS TOUR · 멤버스투어 · 관광사업자 등록번호 제2019-000075호</div>';
+    return html;
+  }
+  function corpOpenDoc() {
+    var r = corpMonthly(corpBillMonth || corpMonths()[0]);
+    $('corpDocTitle').textContent = '🧾 기업 월말 통합 정산서 — ' + r.month;
+    $('corpDocSub').textContent = r.month + ' · 기업 ' + r.groups.length + '곳 · 청구 ' + krw(r.totals.billable) + ' (공급가액 ' + krw(r.totals.supply) + ' + 부가세 ' + krw(r.totals.vat) + ')';
+    $('corpDocBody').innerHTML = corpDocHtml(r);
+    openModal('corpDocModal');
+  }
+  function corpBillCopy() {
+    var r = corpMonthly(corpBillMonth || corpMonths()[0]);
+    var lines = ['기업 월말 통합 정산서,' + r.month, '기업코드,기업,부서,예약번호,출발일,직원,사번,상품,결제수단,승인상태,금액,공급가액,부가세'];
+    r.groups.forEach(function (g) {
+      g.orders.forEach(function (o) {
+        var sp = corpSplit(o.amount);
+        lines.push([g.code, g.name, o.dept, o.no, o.date, o.emp, o.empno, String(o.title).replace(/,/g, ' '), o.payment, o.meta.approval, o.amount, sp.supply, sp.vat].join(','));
+      });
+      lines.push([g.code, g.name, '소계', '', '', '', '', '', '', '', g.billable, g.supply, g.vat].join(','));
+    });
+    lines.push(['합계', '', '', '', '', '', '', '', '', '', r.totals.billable, r.totals.supply, r.totals.vat].join(','));
+    corpCopy(lines.join('\n'), '📋 ' + r.month + ' 기업 월말 통합 정산표를 복사했습니다.');
+  }
+
+  /* ---------- 기업 마스터 모달 ---------- */
+  function corpNewCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c;
+    for (var tries = 0; tries < 20; tries++) {
+      c = 'CORP-'; for (var i = 0; i < 4; i++) c += chars[Math.floor(Math.random() * chars.length)];
+      if (!corpFind(c)) return c;
+    }
+    return c;
+  }
+  function corpNewAuth() { var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = ''; for (var i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)]; return c.length > 3 ? c.slice(0, 3) + '-' + c.slice(3) : c; }
+  function corpOpenModal(code) {
+    corpEditCode = code ? String(code).toUpperCase() : '';
+    var c = corpEditCode ? corpFind(corpEditCode) : null;
+    var p = c ? (c.policy || corpNormPolicy({})) : corpNormPolicy(CORP_POL_DEF);
+    if ($('cfErr')) $('cfErr').textContent = '';
+    $('corpModalTitle').textContent = c ? '✏️ 기업 수정 — ' + c.company_name : '🏢 새 기업 1분 발급';
+    $('corpModalSub').textContent = c ? '기업 코드 ' + c.corp_code + ' · 설정을 바꾸면 전용 링크와 직원 화면에 바로 반영됩니다.' : '기업 코드·인증코드·부서·출장 규정을 정하면 전용 링크와 배너가 바로 만들어집니다.';
+    $('cfCode').value = c ? c.corp_code : corpNewCode();
+    $('cfCode').readOnly = !!c;
+    $('cfAuth').value = c ? (c.auth_code || '') : corpNewAuth();
+    $('cfName').value = c ? c.company_name : '';
+    $('cfDomain').value = c ? (c.email_domain || '') : '';
+    var col = c ? corpColor(c.brand_color) : '#0F5B5A';
+    $('cfColor').value = col; $('cfColorPick').value = col;
+    $('cfDepts').value = c ? (c.departments || []).join(', ') : CORP_DEPTS_DEF.join(', ');
+    $('cfMgr').value = c ? (c.manager_name || '') : '';
+    $('cfMgrEmail').value = c ? (c.manager_email || '') : '';
+    $('cfMgrPhone').value = c ? (c.manager_phone || '') : '';
+    $('cfCabinEco').checked = (p.cabins || ['economy']).indexOf('economy') >= 0;
+    $('cfCabinBus').checked = (p.cabins || []).indexOf('business') >= 0;
+    $('cfCabinFirst').checked = (p.cabins || []).indexOf('first') >= 0;
+    $('cfExecOnly').checked = !!p.businessExecOnly;
+    $('cfHotelCap').value = p.hotelCap;
+    $('cfThreshold').value = p.approvalThreshold;
+    $('cfWelfare').value = p.welfarePct;
+    $('cfSettleDay').value = p.settleDay;
+    $('cfSubmit').textContent = c ? '💾 기업 설정 저장' : '🏢 기업 발급 · 저장';
+    openModal('corpModal');
+    setTimeout(function () { try { (c ? $('cfName') : $('cfName')).focus(); } catch (e) { } }, 80);
+  }
+  function corpSaveForm(e) {
+    if (e) e.preventDefault();
+    var err = $('cfErr'); if (err) err.textContent = '';
+    var code = String($('cfCode').value || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (!/^CORP-[A-Z0-9]{2,10}$/.test(code)) { if (err) err.textContent = '기업 코드는 CORP-XXXX 형식이어야 합니다 (영문·숫자 2~10자).'; return; }
+    var name = String($('cfName').value || '').trim();
+    if (!name) { if (err) err.textContent = '회사명을 입력해 주세요.'; return; }
+    if (!corpEditCode && corpFind(code)) { if (err) err.textContent = '이미 있는 기업 코드입니다 — 다른 코드를 쓰거나 수정으로 여세요.'; return; }
+    var cabins = []; if ($('cfCabinEco').checked) cabins.push('economy'); if ($('cfCabinBus').checked) cabins.push('business'); if ($('cfCabinFirst').checked) cabins.push('first');
+    if (!cabins.length) cabins = ['economy'];
+    var deps = String($('cfDepts').value || '').split(/[,·\n]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!deps.length) deps = CORP_DEPTS_DEF.slice();
+    var col = corpColor($('cfColor').value);
+    var rec = corpNorm({
+      corp_code: code, company_name: name,
+      auth_code: String($('cfAuth').value || '').trim() || corpNewAuth(),
+      email_domain: String($('cfDomain').value || '').replace(/^@/, '').trim().toLowerCase(),
+      brand_color: col, departments: deps,
+      manager_name: String($('cfMgr').value || '').trim(), manager_email: String($('cfMgrEmail').value || '').trim(), manager_phone: String($('cfMgrPhone').value || '').trim(),
+      policy: { cabins: cabins, hotelCap: Number($('cfHotelCap').value) || 0, approvalThreshold: Number($('cfThreshold').value) || 0, welfarePct: Number($('cfWelfare').value) || 0, settleDay: Number($('cfSettleDay').value) || 25, businessExecOnly: !!$('cfExecOnly').checked },
+      status: 'active', created_at: (corpFind(code) || {}).created_at || new Date().toISOString(),
+      source: (corpFind(code) || {}).source || (DATA.corpSource === 'db' ? 'db' : 'local'),
+      demo: (corpFind(code) || {}).demo || false
+    });
+    var btn = $('cfSubmit'); if (btn) btn.disabled = true;
+    corpPersist(rec, function (ok, e2) {
+      if (btn) btn.disabled = false;
+      closeModal('corpModal');
+      corpSelGen = rec.corp_code;
+      toast(ok ? (corpEditCode ? '💾 기업 설정을 저장했습니다 — ' + rec.company_name : '🏢 기업 발급 완료 — ' + rec.corp_code + ' · 전용 링크가 바로 만들어졌습니다') : '⚠️ 서버 저장 실패 — 이 브라우저에 보관했습니다');
+      renderCorpB2E();
+      try { var g = $('corpGenCard'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e3) { }
+    });
+  }
+
+  function initCorpUI() {
+    var add = $('corpAdd'); if (add) add.addEventListener('click', function () { corpOpenModal(null); });
+    var ga = $('corpGoAdmin'); if (ga) ga.addEventListener('click', function () { requestAdmin(); });
+    var cl = $('corpList');
+    if (cl) cl.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-corp-act]') : null; if (!b) return;
+      var a = b.getAttribute('data-corp-act'), code = b.getAttribute('data-code');
+      var c = corpFind(code); if (!c) return;
+      if (a === 'gen') { corpSelGen = code; renderCorpGen(); var g = $('corpGenCard'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      else if (a === 'copy') corpCopy(corpLinkOf(c), '📋 ' + c.company_name + ' 전용 링크를 복사했습니다.');
+      else if (a === 'preview') window.open(corpLinkOf(c), '_blank', 'noopener');
+      else if (a === 'edit') corpOpenModal(code);
+      else if (a === 'del') corpDelete(code);
+    });
+    var sel = $('corpGenSel'); if (sel) sel.addEventListener('change', function () { corpSelGen = sel.value; renderCorpGen(); });
+    var lcop = $('corpGenLinkCopy'); if (lcop) lcop.addEventListener('click', function () { corpCopy($('corpGenLink').textContent, '📋 전용 링크를 복사했습니다.'); });
+    var prev = $('corpGenPreview'); if (prev) prev.addEventListener('click', function () { var u = $('corpGenLink').textContent; if (u && u.charAt(0) === 'h') window.open(u, '_blank', 'noopener'); });
+    var bcp = $('corpGenBannerCopy'); if (bcp) bcp.addEventListener('click', function () { corpCopy($('corpGenBanner').value, '📋 배너 HTML 코드를 복사했습니다.'); });
+    var icp = $('corpGenIframeCopy'); if (icp) icp.addEventListener('click', function () { corpCopy($('corpGenIframe').value, '📋 iframe 코드를 복사했습니다.'); });
+    ['corpQCorp', 'corpQDept', 'corpQAp'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () { if (id === 'corpQCorp') { var d = $('corpQDept'); if (d) d.value = 'all'; } corpRenderQueue(); }); });
+    var qe = $('corpQEmp'); if (qe) qe.addEventListener('input', function () { corpRenderQueue(); });
+    var ql = $('corpQueueList');
+    if (ql) ql.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-corp-decide]') : null;
+      if (b) { corpDecide(b.getAttribute('data-id'), b.getAttribute('data-corp-decide')); return; }
+      var d = e.target.closest ? e.target.closest('[data-corp-del-order]') : null;
+      if (d) corpDelOrder(d.getAttribute('data-corp-del-order'));
+    });
+    var mo = $('corpMonth'); if (mo) mo.addEventListener('change', function () { corpBillMonth = mo.value; corpRenderBill(); corpRenderKpis(); });
+    var dop = $('corpDocOpen'); if (dop) dop.addEventListener('click', corpOpenDoc);
+    var dpr = $('corpDocPrint'); if (dpr) dpr.addEventListener('click', function () { try { window.print(); } catch (e) { } });
+    var bcl = $('corpBillCopy'); if (bcl) bcl.addEventListener('click', corpBillCopy);
+    var cf = $('corpForm'); if (cf) cf.addEventListener('submit', corpSaveForm);
+    var cauto = $('cfCodeAuto'); if (cauto) cauto.addEventListener('click', function () { if (!$('cfCode').readOnly) $('cfCode').value = corpNewCode(); });
+    var aauto = $('cfAuthAuto'); if (aauto) aauto.addEventListener('click', function () { $('cfAuth').value = corpNewAuth(); });
+    var cp = $('cfColorPick'), ct = $('cfColor');
+    if (cp && ct) {
+      cp.addEventListener('input', function () { ct.value = cp.value.toUpperCase(); });
+      ct.addEventListener('input', function () { var v = ct.value.trim(); if (/^#[0-9a-fA-F]{6}$/.test(v)) cp.value = v; });
+    }
+  }
+
+
   /* ================================================================ boot */
   function boot() {
     loadAppReviews();
@@ -7694,7 +8624,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     });
     document.addEventListener('input', function (e) { if (e.target && e.target.id === 'nsName') e.target.classList.remove('err'); });
 
-    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI(); ncInitUI();
+    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI(); ncInitUI(); initCorpUI();
     Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-stab')); }); });
     if ($('dashRecent')) $('dashRecent').addEventListener('click', function (e) { if (e.target.closest('[data-dash-go]')) setTab('orders'); });
 
@@ -7717,14 +8647,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     DATA.loaded = false;
     Promise.allSettled([loadProducts(), loadOrders(), loadSellers(), loadTalk()]).then(function () {
       DATA.loaded = true;
-      if (isAdmin()) return Promise.all([loadErp(), loadRouting()]);
+      if (isAdmin()) return Promise.all([loadErp(), loadRouting(), loadCorpClients()]);
     }).then(function () {
       buildOrders(); buildPartners(); buildLedger(); buildApps();
       renderAll(); updateSyncBadge();
       if (entryShowing()) renderEntryPartners();
     }).catch(function (e) { DATA.loaded = true; renderAll(); updateSyncBadge(); try { console.warn('[portal] load:', e && e.message); } catch (x) {} });
     /* admin pin → reload erp on start */
-    if (isAdmin()) loadErp().then(function () { renderAll(); });
+    if (isAdmin()) { loadErp().then(function () { renderAll(); }); loadCorpClients().then(function () { renderAll(); }); }
   }
 
   /* 3-way entry screen handle (mta0330 gate script calls onGateOpen after unlock) */
