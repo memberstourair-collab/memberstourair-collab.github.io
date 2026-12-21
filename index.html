@@ -2262,6 +2262,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 #panel-notify .nc-tpl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#FBFDFE}
 #panel-notify .nc-tpl b{font-size:12.5px}
 #panel-notify .nc-tpl code{font-size:11px;font-weight:800;color:#0B6B67;background:#E7F6F4;border:1px solid #BFE3DD;border-radius:6px;padding:1px 6px}
+#panel-notify .nc-tpl-code{font-size:10px;font-weight:700;color:var(--muted)}
 #panel-notify .nc-tpl .nc-vars{display:flex;flex-wrap:wrap;gap:3px;width:100%}
 #panel-notify .nc-vars span{font-size:10px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
 #panel-notify .nc-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:8px}
@@ -2340,7 +2341,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     <div class="kpis nc-kpis" id="ncKpis" role="group" aria-label="알림 발송 KPI"></div>
 
     <div class="card nc-card" id="ncTplCard">
-      <div class="nc-hd"><b>📡 발송 채널 · 알림톡 템플릿 검수 상태</b><span class="nc-chip" id="ncChanChip">확인 중…</span></div>
+      <div class="nc-hd"><b>📡 발송 채널 · 알림톡 템플릿 승인 상태</b><span class="nc-chip ok" id="ncTplSummary">✓ 8종 전체 승인 완료</span><span class="nc-chip" id="ncChanChip">확인 중…</span></div>
       <div id="ncTemplates" class="nc-tpls"></div>
     </div>
 
@@ -2363,7 +2364,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <button type="button" class="btn btn-primary btn-sm admin-only" id="ncSendBtn">📤 실발송</button>
         <label class="nc-mode admin-only" title="켜 두면 정산 화면의 입금 확인·환불 완료·정산 완료 버튼이 실제 발송을 호출합니다"><input type="checkbox" id="ncLiveMode"> <span>실발송 모드 — 정산 버튼 자동 연동 시 실제 발송</span></label>
       </div>
-      <p class="nc-hint">· <b>미리보기(dry_run)</b>는 실제 발송 없이 수신처·문구만 확인합니다. · <b>실발송</b>은 Resend 이메일 + Solapi 알림톡으로 나갑니다. 알림톡 템플릿이 아직 검수중이거나 미등록이면 알림톡은 건너뛰고 이메일만 발송됩니다. · 실발송 모드가 꺼져 있으면 정산 화면의 입금 확인·환불·정산 완료 버튼은 <b>미리보기(dry_run)</b>만 기록합니다.</p>
+      <p class="nc-hint">· <b>미리보기(dry_run)</b>는 실제 발송 없이 수신처·문구만 확인합니다. · <b>실발송</b>은 Resend 이메일 + Solapi 알림톡으로 나갑니다. 알림톡 템플릿 <b>8종 모두 카카오 승인 완료</b>(승인 8 · 반려 0) — 고객·파트너 알림톡이 바로 발송됩니다. (미등록·미승인 템플릿이면 알림톡은 건너뛰고 이메일만 발송됩니다.) · 실발송 모드가 꺼져 있으면 정산 화면의 입금 확인·환불·정산 완료 버튼은 <b>미리보기(dry_run)</b>만 기록합니다.</p>
       <div class="partner-only nc-partner-note">테스트 발송은 <b>👑 최고관리자</b> 화면에서만 가능합니다. 아래 미리보기·템플릿·발송 로그는 파트너·판매사 화면에서도 볼 수 있습니다.</div>
     </div>
 
@@ -7830,28 +7831,30 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
        · dry_run:true → 실제 발송 없이 수신처·문구 미리보기만 (기본)
        · 실발송 모드(localStorage mta_nc_live_v1) — 정산 화면의 입금 확인·환불 완료·정산 완료 버튼과 자동 연동
        · 발송 로그: Supabase notification_logs(관리자 전용 RLS · x-erp-pin) ↔ localStorage 폴백
-     템플릿 6종: vplfpa1Ntf(접수) · 4acgIR3ioT(예약금 입금) · fjk9sTrK6U(잔액 완납) · 63K0uWImrf(환불 완료)
-                 Rtpv6DtqFX(파트너 새 예약) · L3OcHlcSXQ(파트너 정산 완료) — 추가 2종(최종 확정·D-1)은 검수 후 등록 */
+     템플릿 8종(2026-12-21 14:14 카카오 승인 완료 · 승인 8 · 반려 0) — 발송 API 에는 KA01TP… Template ID 사용:
+       고객 ① vplfpa1Ntf(예약·문의 접수) · ② 4acgIR3ioT(예약금 입금) · ③ fjk9sTrK6U(잔액 완납) · ④ lBVY2XXN8W(최종 확정·집합 안내)
+            ⑤ X9D49fRvsH(출발 1일 전 D-1) · ⑥ 63K0uWImrf(환불 완료)
+       파트너 ① Rtpv6DtqFX(새 예약 접수 알림) · ⑦ L3OcHlcSXQ(정산 완료·입금 안내) */
   var NC_WORKER = 'https://genie-api.memberstourair.workers.dev';
   var NC_LOG_KEY = 'mta_nc_logs_v1', NC_LIVE_KEY = 'mta_nc_live_v1', NC_MAX = 300;
   var NC_EVENTS = [
-    { id: 'booking_received', no: '①', label: '예약 접수', desc: '접수 확인 · 새 예약 알림', aud: '고객(알림톡) · 파트너·판매사(알림톡·메일) · 본사(메일)', tplC: 'vplfpa1Ntf', tplP: 'Rtpv6DtqFX' },
-    { id: 'deposit_confirmed', no: '②', label: '예약금 입금 확인', desc: '입금금액 · 남은 잔액', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: '4acgIR3ioT', tplP: '' },
-    { id: 'balance_paid', no: '③', label: '잔액 완납 · 결제 완료', desc: '결제금액 · 상태', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: 'fjk9sTrK6U', tplP: '' },
-    { id: 'final_confirmed', no: '④', label: '최종 확정 · 집합 안내', desc: '집합 장소 · 시간 · 담당자', aud: '고객(알림톡*) · 파트너·본사(메일)', tplC: '', tplP: '', pending: true },
-    { id: 'd1_reminder', no: '⑤', label: '출발 1일 전(D-1) 리마인드', desc: '집합 재확인 · 담당자 연락처', aud: '고객(알림톡*) · 파트너·본사(메일)', tplC: '', tplP: '', pending: true },
-    { id: 'refund_completed', no: '⑥', label: '취소 · 환불 처리 완료', desc: '환불금액 · 상태', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: '63K0uWImrf', tplP: '' },
-    { id: 'settlement_completed', no: '⑦', label: '파트너 · 판매사 정산 완료', desc: '파트너명 · 기간 · 주문번호 · 금액', aud: '파트너·판매사(알림톡) · 본사(메일)', tplC: '', tplP: 'L3OcHlcSXQ' }
+    { id: 'booking_received', no: '①', label: '예약 접수', desc: '접수 확인 · 새 예약 알림', aud: '고객(알림톡) · 파트너·판매사(알림톡·메일) · 본사(메일)', tplC: 'KA01TP261220004654847p1dYn8alvLC', tplP: 'KA01TP2612200054279660M1GD3N7xcQ' },
+    { id: 'deposit_confirmed', no: '②', label: '예약금 입금 확인', desc: '입금금액 · 남은 잔액', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: 'KA01TP261220004858515OVl1lxqOPhR', tplP: '' },
+    { id: 'balance_paid', no: '③', label: '잔액 완납 · 결제 완료', desc: '결제금액 · 상태', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: 'KA01TP261220005059587unKTTmdt69w', tplP: '' },
+    { id: 'final_confirmed', no: '④', label: '최종 확정 · 집합 안내', desc: '집합 장소 · 시간 · 담당자', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: 'KA01TP261220211211855Y64gVYMGtOm', tplP: '' },
+    { id: 'd1_reminder', no: '⑤', label: '출발 1일 전(D-1) 리마인드', desc: '집합 재확인 · 담당자 연락처', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: 'KA01TP261220211411509c63dNv3Jlfw', tplP: '' },
+    { id: 'refund_completed', no: '⑥', label: '취소 · 환불 처리 완료', desc: '환불금액 · 상태', aud: '고객(알림톡) · 파트너·본사(메일)', tplC: 'KA01TP261220005241078h9PRxT30ga9', tplP: '' },
+    { id: 'settlement_completed', no: '⑦', label: '파트너 · 판매사 정산 완료', desc: '파트너명 · 기간 · 주문번호 · 금액', aud: '파트너·판매사(알림톡) · 본사(메일)', tplC: '', tplP: 'KA01TP261220005613657fi19h1ieGyI' }
   ];
   var NC_TPL_LIST = [
-    { id: 'vplfpa1Ntf', no: '①', aud: '고객', title: '예약·문의 접수 확인', st: '검수 진행중', vars: ['이름', '사이트', '구분', '예약번호', '상품', '날짜', '인원', '금액'] },
-    { id: '4acgIR3ioT', no: '②', aud: '고객', title: '예약금 입금 확인', st: '검수 진행중', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '입금금액', '잔액'] },
-    { id: 'fjk9sTrK6U', no: '③', aud: '고객', title: '잔액 완납·결제 완료', st: '검수 진행중', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '금액', '상태'] },
-    { id: '63K0uWImrf', no: '⑥', aud: '고객', title: '환불 처리 완료', st: '검수 진행중', vars: ['이름', '사이트', '예약번호', '상품', '환불금액', '상태'] },
-    { id: 'Rtpv6DtqFX', no: '①', aud: '파트너·판매사', title: '새 예약 접수 알림', st: '검수 진행중', vars: ['사이트', '구분', '예약번호', '지역', '상품', '날짜', '인원', '이름', '금액'] },
-    { id: 'L3OcHlcSXQ', no: '⑦', aud: '파트너·판매사', title: '정산 완료·입금 안내', st: '검수 진행중', vars: ['파트너명', '정산기간', '주문번호', '정산금액', '입금일시'] },
-    { id: '', no: '④', aud: '고객', title: '최종 확정·집합 안내 (추가 등록 예정)', st: '미등록', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '집합장소', '집합시간', '담당자'] },
-    { id: '', no: '⑤', aud: '고객', title: '출발 1일 전(D-1) 리마인드 (추가 등록 예정)', st: '미등록', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '집합장소', '집합시간', '담당자'] }
+    { id: 'KA01TP261220004654847p1dYn8alvLC', code: 'vplfpa1Ntf', ev: 'booking_received', role: 'customer', no: '①', aud: '고객', title: '예약·문의 접수 확인', st: '승인 완료', vars: ['이름', '사이트', '구분', '예약번호', '상품', '날짜', '인원', '금액'] },
+    { id: 'KA01TP2612200054279660M1GD3N7xcQ', code: 'Rtpv6DtqFX', ev: 'booking_received', role: 'partner', no: '①', aud: '파트너·판매사', title: '새 예약 접수 알림', st: '승인 완료', vars: ['사이트', '구분', '예약번호', '지역', '상품', '날짜', '인원', '이름', '금액'] },
+    { id: 'KA01TP261220004858515OVl1lxqOPhR', code: '4acgIR3ioT', ev: 'deposit_confirmed', role: 'customer', no: '②', aud: '고객', title: '예약금 입금 확인', st: '승인 완료', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '입금금액', '잔액'] },
+    { id: 'KA01TP261220005059587unKTTmdt69w', code: 'fjk9sTrK6U', ev: 'balance_paid', role: 'customer', no: '③', aud: '고객', title: '잔액 완납·결제 완료', st: '승인 완료', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '금액', '상태'] },
+    { id: 'KA01TP261220211211855Y64gVYMGtOm', code: 'lBVY2XXN8W', ev: 'final_confirmed', role: 'customer', no: '④', aud: '고객', title: '최종 확정·집합 안내', st: '승인 완료', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '집합장소', '집합시간', '담당자'] },
+    { id: 'KA01TP261220211411509c63dNv3Jlfw', code: 'X9D49fRvsH', ev: 'd1_reminder', role: 'customer', no: '⑤', aud: '고객', title: '출발 1일 전(D-1) 안내', st: '승인 완료', vars: ['이름', '사이트', '예약번호', '상품', '날짜', '집합장소', '집합시간', '담당자'] },
+    { id: 'KA01TP261220005241078h9PRxT30ga9', code: '63K0uWImrf', ev: 'refund_completed', role: 'customer', no: '⑥', aud: '고객', title: '환불 처리 완료', st: '승인 완료', vars: ['이름', '사이트', '예약번호', '상품', '환불금액', '상태'] },
+    { id: 'KA01TP261220005613657fi19h1ieGyI', code: 'L3OcHlcSXQ', ev: 'settlement_completed', role: 'partner', no: '⑦', aud: '파트너·판매사', title: '정산 완료·입금 안내', st: '승인 완료', vars: ['파트너명', '정산기간', '주문번호', '정산금액', '입금일시'] }
   ];
   var NC_TPL_TEXT = {
     booking_received: {
@@ -8142,12 +8145,12 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var skip = L.filter(function (x) { return x.status === 'skipped'; }).length;
     var emails = L.filter(function (x) { return x.channel === 'email'; }).length;
     var kakao = L.filter(function (x) { return x.channel === 'alimtalk'; }).length;
-    var apprN = NC_TPL_LIST.filter(function (t) { return t.id; }).length;
+    var apprN = NC_TPL_LIST.filter(function (t) { return t.id && t.st === '승인 완료'; }).length;
     box.innerHTML =
       ncKpi('누적 발송 기록', L.length + '건', '성공 ' + sent + ' · 미리보기 ' + dry + ' · 실패 ' + failed + ' · 건너뜀 ' + skip, '', 'log:all', '발송 로그(전체)로 이동') +
       ncKpi('이메일 (Resend)', emails + '건', '다국어 메일 · 건당 0원', 'teal', 'log:ch:email', '이메일 발송 로그로 이동') +
       ncKpi('알림톡 (Solapi)', kakao + '건', '카카오 채널 「멤버스투어」 · 알림톡', 'gold', 'log:ch:alimtalk', '알림톡 발송 로그로 이동') +
-      ncKpi('템플릿 검수 상태', apprN + ' / ' + NC_TPL_LIST.length, '6종 검수 신청 · 최종확정·D-1 2종 추가 예정', '', 'tpl', '발송 채널·템플릿 검수 상태로 이동');
+      ncKpi('템플릿 승인 상태', apprN + ' / ' + NC_TPL_LIST.length, '8종 전체 승인 완료 · 카카오 검수 반려 0', '', 'tpl', '발송 채널·알림톡 템플릿 승인 상태로 이동');
   }
   function ncRenderChan() {
     var chip = $('ncChanChip'); if (!chip) return;
@@ -8166,19 +8169,22 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     fetch(NC_WORKER + '/api/health', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) { NC.health = h; ncRenderChan(); ncRenderTpls(); })
       .catch(function (e) { NC.health = { error: String((e && e.message) || e) }; ncRenderChan(); });
   }
+  function ncTplShort(id) { for (var i = 0; i < NC_TPL_LIST.length; i++) if (NC_TPL_LIST[i].id === id) return NC_TPL_LIST[i].code || id; return id || ''; }
   function ncRenderTpls() {
     var box = $('ncTemplates'); if (!box) return;
     var h = NC.health || {};
     var live = (h.notify_templates && typeof h.notify_templates === 'object') ? h.notify_templates : null;
     box.innerHTML = NC_TPL_LIST.map(function (t) {
-      var stCls = t.id ? 'amber' : 'info';
-      var stTxt = t.st;
-      if (live) {
-        if (t.id && h.version && h.version >= '2.4.0') { stTxt = '등록됨 · 카카오 검수 진행중(1~3영업일)'; stCls = 'amber'; }
-        if (!t.id) { var need = t.no === '④' ? 'final_confirmed' : 'd1_reminder'; stTxt = (live[need] && live[need].customer) ? '등록됨(env)' : '미등록 — 추가 등록 필요'; stCls = (live[need] && live[need].customer) ? 'ok' : 'info'; }
+      var stCls = 'ok';
+      var stTxt = t.st || '승인 완료';
+      if (live && t.ev) {
+        var fed = live[t.ev] && live[t.ev][t.role || 'customer'];
+        if (!fed) { stTxt = '미등록 — 워커 환경변수 확인'; stCls = 'warn'; }
+        else if (t.id && fed !== t.id) { stTxt = '승인 완료 · ID 불일치'; stCls = 'warn'; }
       }
       return '<div class="nc-tpl"><span class="nc-chip teal">' + esc(t.no) + '</span><span class="nc-chip ' + (t.aud.indexOf('파트너') >= 0 ? 'violet' : 'green') + '">' + esc(t.aud) + '</span><b>' + esc(t.title) + '</b>' +
-        (t.id ? '<code>' + esc(t.id) + '</code>' : '') + '<span class="nc-chip ' + stCls + '">' + esc(stTxt) + '</span>' +
+        (t.code ? '<span class="nc-tpl-code">코드 ' + esc(t.code) + '</span>' : '') +
+        (t.id ? '<code title="Solapi Template ID">' + esc(t.id) + '</code>' : '') + '<span class="nc-chip ' + stCls + '">' + esc(stTxt) + '</span>' +
         '<div class="nc-vars">' + t.vars.map(function (v) { return '<span>#{' + esc(v) + '}</span>'; }).join('') + '</div></div>';
     }).join('');
   }
@@ -8259,7 +8265,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     box.innerHTML = NC_EVENTS.map(function (e) {
       var cnt = L.filter(function (x) { return x.event_type === e.id; }).length;
       return '<button type="button" class="nc-step' + (NC.event === e.id ? ' on' : '') + '" data-ncev="' + e.id + '" aria-pressed="' + (NC.event === e.id ? 'true' : 'false') + '">' +
-        '<span class="nc-step-top"><span class="nc-step-no">' + e.no + '</span>' + (e.pending ? '<span class="nc-chip warn">템플릿 검수 전</span>' : '') + '<span class="nc-step-c">' + cnt + '건</span></span>' +
+        '<span class="nc-step-top"><span class="nc-step-no">' + e.no + '</span><span class="nc-step-c">' + cnt + '건</span></span>' +
         '<b>' + esc(e.label) + '</b><span class="nc-step-d">' + esc(e.desc) + '</span><span class="nc-step-a">' + esc(e.aud) + '</span></button>';
     }).join('');
     var chip = $('ncEvChip'); if (chip) chip.textContent = ncEvOf(NC.event).no + ' ' + ncEvOf(NC.event).label;
@@ -8308,9 +8314,9 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   function ncKakaoCard(audLbl, tplCode, text, to, pending) {
     return '<div class="nc-kakao"><div class="nc-kk-h"><span class="nc-kk-tag">TALK</span><b>멤버스투어</b>' +
-      (pending ? '<span class="nc-kk-v" style="background:#fff3cd;color:#7a5c00">템플릿 검수 전 · 이메일만</span>' : '<span class="nc-kk-v">✓ 카카오 알림톡</span>') + '</div>' +
+      (pending || !tplCode ? '<span class="nc-kk-v" style="background:#fff3cd;color:#7a5c00">템플릿 미등록 · 이메일만</span>' : '<span class="nc-kk-v">✓ 카카오 알림톡 · 승인 완료</span>') + '</div>' +
       '<div class="nc-kk-b">' + esc(text) + '</div>' +
-      '<div class="nc-kk-f"><span>' + esc(audLbl) + ' · ' + (tplCode ? '템플릿 ' + esc(tplCode) : '템플릿 미등록') + '</span><span>' + (to ? '수신 ' + esc(to) : '수신 번호 없음') + '</span></div></div>';
+      '<div class="nc-kk-f"><span title="Solapi Template ID ' + esc(tplCode || '') + '">' + esc(audLbl) + ' · ' + (tplCode ? '템플릿 ' + esc(ncTplShort(tplCode)) + ' · 승인 완료' : '템플릿 미등록') + '</span><span>' + (to ? '수신 ' + esc(to) : '수신 번호 없음') + '</span></div></div>';
   }
   function ncMailCard(audLbl, mail, to, lang) {
     return '<div class="nc-mail"><div class="nc-ml-h"><span class="nc-chip info">✉️ 이메일</span><b>' + esc(mail.subject) + '</b><span class="nc-ml-to">' + esc(audLbl) + ' → ' + (to ? esc(to) : '(이메일 없음 · 입력 시 발송)') + '</span></div>' +
@@ -8366,7 +8372,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     if (f.indexOf('ch:') === 0) return x.channel === f.slice(3);
     return x.event_type === f || x.status === f;
   }
-  /* KPI 카드 클릭 → 해당 섹션/필터로 부드럽게 스크롤 (누적 발송 기록→발송 로그 전체 · 이메일/알림톡→채널 필터 · 템플릿→템플릿 검수 카드) */
+  /* KPI 카드 클릭 → 해당 섹션/필터로 부드럽게 스크롤 (누적 발송 기록→발송 로그 전체 · 이메일/알림톡→채널 필터 · 템플릿→템플릿 승인 카드) */
   function ncKpiGo(target) {
     if (!target) return;
     var reduce = false;
