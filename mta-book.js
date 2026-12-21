@@ -32,7 +32,7 @@
   };
   var WORKER = 'https://genie-api.memberstourair.workers.dev';
   var TEL = '070-7547-5947';
-  var SOS = '010-6321-5945';
+  var KAKAO = 'https://pf.kakao.com/_Uxjjen';
   var MAIL = 'memberstour@kakao.com';
 
   /* ---------------------------------------------------------------- i18n */
@@ -82,19 +82,20 @@
     catLiving: ['생활관', 'Living', '生活馆', '生活館', 'Центр жизни', 'Vida', 'Đời sống', 'ไลฟ์วิ่ง', 'Hunian', '生活館', 'Vie', 'المعيشة', 'लिविंग'],
     catGround: ['지상·픽업', 'Ground', '地面·接送', '現地・送迎', 'Наземка', 'Tierra', 'Mặt đất', 'ภาคพื้น', 'Darat', '地面·接送', 'Terrestre', 'بري', 'ग्राउंड'],
     needWho: ['이름과 연락처를 적어 주세요.', 'Please enter your name and phone.', '请填写姓名和联系电话。', 'お名前とご連絡先を入力してください。', 'Укажите имя и телефон.', 'Escribe tu nombre y teléfono.', 'Vui lòng nhập tên và số điện thoại.', 'กรุณากรอกชื่อและเบอร์โทร', 'Isi nama dan nomor telepon.', '請填寫姓名與聯絡電話。', 'Indiquez votre nom et téléphone.', 'أدخل اسمك وهاتفك.', 'कृपया नाम और फ़ोन लिखें।'],
-    talkLine: ['담당자에게도 바로 전달해 두었습니다. 급하시면 070-7547-5947 · 긴급 SOS 010-6321-5945로 연락 주세요.',
-      'Your request has reached our team as well. If it is urgent, call 070-7547-5947 · emergency SOS 010-6321-5945.',
-      '已同步转达给负责人。如需紧急联系，请拨打 070-7547-5947 · 紧急 SOS 010-6321-5945。',
-      '担当者にもすぐ共有しました。お急ぎの場合は 070-7547-5947 · 緊急SOS 010-6321-5945 へ。',
-      'Заявка передана менеджеру. Срочно: 070-7547-5947 · SOS 010-6321-5945.',
-      'También se ha enviado a nuestro equipo. Si es urgente, llama al 070-7547-5947 · SOS 010-6321-5945.',
-      'Đã chuyển ngay cho phụ trách. Nếu gấp, gọi 070-7547-5947 · SOS 010-6321-5945.',
-      'ส่งต่อให้เจ้าหน้าที่แล้ว หากเร่งด่วนโทร 070-7547-5947 · SOS 010-6321-5945',
-      'Sudah diteruskan ke tim kami. Jika mendesak, hubungi 070-7547-5947 · SOS 010-6321-5945.',
-      '已同步轉達給負責人。如需緊急聯絡，請撥 070-7547-5947 · 緊急 SOS 010-6321-5945。',
-      'Transmis à notre équipe. Si urgent : 070-7547-5947 · SOS 010-6321-5945.',
-      'أُرسل إلى فريقنا أيضاً. للعاجل: 070-7547-5947 · SOS 010-6321-5945.',
-      'आपका अनुरोध टीम को भी भेज दिया गया। ज़रूरी हो तो 070-7547-5947 · SOS 010-6321-5945 पर कॉल करें।'],
+    talkLine: ['담당자에게도 바로 전달해 두었습니다. 급하시면 070-7547-5947 · 카카오톡 채널 「멤버스투어」(pf.kakao.com/_Uxjjen)로 연락 주세요.',
+      'Your request has reached our team as well. If it is urgent, call 070-7547-5947 or message our KakaoTalk channel “MEMBERS Tour” (pf.kakao.com/_Uxjjen).',
+      '已同步转达给负责人。如需紧急联系，请拨打 070-7547-5947 或通过 KakaoTalk 频道「MEMBERS Tour」（pf.kakao.com/_Uxjjen）联系。',
+      '担当者にもすぐ共有しました。お急ぎの場合は 070-7547-5947 · KakaoTalkチャンネル「MEMBERS Tour」（pf.kakao.com/_Uxjjen）へ。',
+      'Заявка передана менеджеру. Срочно: 070-7547-5947 · канал KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).',
+      'También se ha enviado a nuestro equipo. Si es urgente, llama al 070-7547-5947 · canal de KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).',
+      'Đã chuyển ngay cho phụ trách. Nếu gấp, gọi 070-7547-5947 · kênh KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).',
+      'ส่งต่อให้เจ้าหน้าที่แล้ว หากเร่งด่วนโทร 070-7547-5947 · ช่อง KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen)',
+      'Sudah diteruskan ke tim kami. Jika mendesak, hubungi 070-7547-5947 · channel KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).',
+      '已同步轉達給負責人。如需緊急聯絡，請撥 070-7547-5947 · KakaoTalk 頻道「MEMBERS Tour」（pf.kakao.com/_Uxjjen）。',
+      'Transmis à notre équipe. Si urgent : 070-7547-5947 · chaîne KakaoTalk « MEMBERS Tour » (pf.kakao.com/_Uxjjen).',
+      'أُرسل إلى فريقنا أيضاً. للعاجل: 070-7547-5947 · قناة KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).',
+      'आपका अनुरोध टीम को भी भेज दिया गया। ज़रूरी हो तो 070-7547-5947 · KakaoTalk चैनल «MEMBERS Tour» (pf.kakao.com/_Uxjjen) पर संपर्क करें।'],
+
     backCart: ['← 내 예약으로', '← Back to my bookings', '← 返回我的预订', '← 予約一覧へ', '← К моим броням', '← Volver', '← Quay lại', '← กลับ', '← Kembali', '← 返回我的預訂', '← Retour', '← رجوع', '← वापस'],
     statusNew: ['접수 완료 · 담당자 확인 중', 'Received · staff checking', '已受理 · 负责人确认中', '受付済 · 担当確認中', 'Принято · проверяем', 'Recibido · en revisión', 'Đã nhận · đang kiểm tra', 'รับแล้ว · กำลังตรวจสอบ', 'Diterima · ditinjau', '已受理 · 負責人確認中', 'Reçu · en cours', 'تم الاستلام · قيد المراجعة', 'प्राप्त · जाँच जारी'],
     langLabel: ['언어', 'Language', '语言', '言語', 'Язык', 'Idioma', 'Ngôn ngữ', 'ภาษา', 'Bahasa', '語言', 'Langue', 'اللغة', 'भाषा']
@@ -334,7 +335,7 @@
     if (who.memo) lines.push('', T('memo') + ': ' + who.memo);
     var ag = agentCode();
     if (ag) lines.push('', '판매사 코드: ' + ag + ' https://mantomankorea.com/?agent=' + ag);
-    lines.push('', TEL + ' · ' + MAIL + ' · SOS ' + SOS);
+    lines.push('', TEL + ' · ' + MAIL + ' · KakaoTalk ' + KAKAO);
     return lines.join('\n');
   }
   function total() {

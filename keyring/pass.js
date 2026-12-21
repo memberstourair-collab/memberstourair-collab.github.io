@@ -2347,7 +2347,7 @@
     {
       t: '충북 산악회 · 사파 4박5일', d: '', m: '07:30', x: 'sapa',
       a: '노이바이 국제공항 T2 1번 게이트 앞 (인솔자 깃발)',
-      g: '이승우', p: '010-6321-5945', e: EMERGENCY, c: 'VND',
+      g: '멤버스투어 인솔자', p: EMERGENCY, e: EMERGENCY, c: 'VND',
       s: ['07:30 인천공항 3층 출국장 집결 · 명단 확인',
         '09:10 OZ729 인천 → 하노이 (탑승 08:30)',
         '12:40 노이바이 공항 도착 → 전용 버스',
@@ -2359,7 +2359,7 @@
     {
       t: '행경20기 · 규슈 3박4일', d: '', m: '06:50', x: 'fukuoka',
       a: '인천공항 T1 3층 출국장 F 카운터 앞',
-      g: '김민수', p: '010-2481-7739', e: EMERGENCY, c: 'JPY',
+      g: '현지 가이드', p: EMERGENCY, e: EMERGENCY, c: 'JPY',
       s: ['06:50 인천공항 T1 집결 · 수하물 확인',
         '08:20 7C1302 인천 → 후쿠오카',
         '10:05 하카타 도착 → 전용 버스',
@@ -2654,7 +2654,7 @@
       '<a class="kp-contact go" href="tel:' + esc(String(p.p || '').replace(/[^+0-9]/g, '')) + '" aria-label="전화">📞</a>' +
       '<a class="kp-contact go" href="sms:' + esc(String(p.p || '').replace(/[^+0-9]/g, '')) + '?body=' + smsBody + '" aria-label="문자">💬</a></div>' +
       '<div class="kp-contact"><span class="av">☎</span>' +
-      '<div class="n">멤버스 투어 24시간<small>비상 연락 · ' + esc(p.e || EMERGENCY) + '</small></div>' +
+      '<div class="n">멤버스 투어 고객센터<small>비상 연락 · ' + esc(p.e || EMERGENCY) + '</small></div>' +
       '<a class="kp-contact go" href="tel:' + esc(String(p.e || EMERGENCY).replace(/[^+0-9]/g, '')) + '" aria-label="전화">📞</a></div>' +
       '</div>' +
 

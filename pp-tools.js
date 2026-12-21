@@ -14,7 +14,7 @@
 */
 (function () {
   'use strict';
-  if (window.PPTOOLS && window.PPTOOLS.v === '20261217b') return;
+  if (window.PPTOOLS && window.PPTOOLS.v === '20261221a') return;
 
   var D = window.PP_TOOLS_DATA;
   if (!D) return;
@@ -805,11 +805,9 @@
     ['112', { ko: '경찰 (범죄·분실)', en: 'Police (crime · lost items)', zh: '警察（犯罪·遗失）', ja: '警察（犯罪・紛失）', el: 'Αστυνομία', he: 'משטרה' }, '112'],
     ['119', { ko: '구급 · 소방 (생명이 위급할 때)', en: 'Ambulance & fire (life-threatening)', zh: '急救·消防（生命危急）', ja: '救急・消防（生命の危険）', el: 'Ασθενοφόρο & πυροσβεστική', he: 'אמבולנס וכיבוי אש' }, '119'],
     ['120', { ko: '서울시 다산콜센터 (외국어 상담)', en: 'Seoul Dasan Call Center (foreign languages)', zh: '首尔市茶山呼叫中心（外语咨询）', ja: 'ソウル市ダサンコールセンター（外国語）', el: 'Κέντρο Dasan Σεούλ (ξένες γλώσσες)', he: 'מוקד דסאן סיאול (שפות זרות)' }, '120'],
-    ['010-6321-5945', { ko: '멤버스투어 긴급 연락 (24시간)', en: 'MEMBERS Tour emergency line (24h)', zh: 'MEMBERS Tour 紧急联络（24小时）', ja: 'MEMBERS Tour 緊急連絡（24時間）', el: 'Γραμμή έκτακτης ανάγκης MEMBERS Tour', he: 'קו חירום MEMBERS Tour' }, '+821063215945']
   ];
   var SOS_OUT = [
     ['+82-2-3210-0404', { ko: '외교부 영사콜센터 (24시간)', en: 'Korea MFA consular call centre (24h)', zh: '韩国外交部领事呼叫中心（24小时）', ja: '韓国外交部 領事コールセンター（24時間）', el: 'Προξενικό κέντρο Κορέας (24/7)', he: 'מוקד קונסולרי קוריאה (24 שעות)' }, '+822232100404'],
-    ['010-6321-5945', { ko: '멤버스투어 긴급 연락 (24시간)', en: 'MEMBERS Tour emergency line (24h)', zh: 'MEMBERS Tour 紧急联络（24小时）', ja: 'MEMBERS Tour 緊急連絡（24時間）', el: 'Γραμμή έκτακτης ανάγκης MEMBERS Tour', he: 'קו חירום MEMBERS Tour' }, '+821063215945'],
     ['112', { ko: '유럽 공통 긴급 (EU)', en: 'Europe common emergency (EU)', zh: '欧洲通用紧急（EU）', ja: 'ヨーロッパ共通緊急（EU）', el: 'Ευρωπαϊκός κοινός αριθμός (ΕΕ)', he: 'מספר חירום אירופי (EU)' }, '112'],
     ['911', { ko: '미국 · 캐나다', en: 'USA & Canada', zh: '美国·加拿大', ja: 'アメリカ・カナダ', el: 'ΗΠΑ & Καναδάς', he: 'ארה״ב וקנדה' }, '911'],
     ['110 / 119', { ko: '일본 (경찰 / 구급·소방)', en: 'Japan (police / ambulance)', zh: '日本（警察/急救）', ja: '日本（警察／救急）', el: 'Ιαπωνία (αστυνομία / ασθενοφόρο)', he: 'יפן (משטרה / אמבולנס)' }, '110'],
@@ -1183,7 +1181,7 @@
   else boot();
 
   window.PPTOOLS = {
-    v: '20261217b',
+    v: '20261221a',
     translator: openTranslator,
     planner: openPlanner,
     quote: openQuote,

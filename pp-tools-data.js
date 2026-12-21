@@ -10,7 +10,7 @@
 */
 (function () {
   'use strict';
-  if (window.PP_TOOLS_DATA && window.PP_TOOLS_DATA.v === '20261217b') return;
+  if (window.PP_TOOLS_DATA && window.PP_TOOLS_DATA.v === '20261221a') return;
 
   /* ---------------------------------------------------------------- 언어 */
   var LANGS = ['ko', 'en', 'zh', 'zh-TW', 'ja', 'ru', 'es', 'vi', 'th', 'id', 'fr', 'de', 'ar', 'hi'];
@@ -865,12 +865,12 @@
     'sos.out': { ko: '해외(아웃바운드)', en: 'Overseas (outbound)', zh: '海外（出境）', ja: '海外（アウトバウンド）', el: 'Εξωτερικό (outbound)', he: 'חו״ל (יוצאים)' },
     'sos.copy': { ko: '번호 복사', en: 'Copy number', zh: '复制号码', ja: '番号をコピー', el: 'Αντιγραφή αριθμού', he: 'העתקת מספר' },
     'sos.copied': { ko: '번호를 복사했습니다', en: 'Number copied', zh: '已复制号码', ja: '番号をコピーしました', el: 'Ο αριθμός αντιγράφηκε', he: 'המספר הועתק' },
-    'sos.note': { ko: '해외에서는 현지 번호와 한국 영사콜센터(+82-2-3210-0404)를 함께 이용하세요. 운영 시간 외 긴급 연락은 010-6321-5945로 문자·카카오톡 주시면 됩니다.', en: 'Abroad, use the local emergency number and Korea’s consular call centre (+82-2-3210-0404). Outside office hours, text 010-6321-5945 on SMS or KakaoTalk.', zh: '在海外请同时使用当地紧急号码与韩国外交部领事呼叫中心(+82-2-3210-0404)。非办公时间可短信/카카오톡联系010-6321-5945。', ja: '海外では現地の緊急番号と韓国領事コールセンター(+82-2-3210-0404)をご利用ください。営業時間外は010-6321-5945へSMS・カカオトークでご連絡ください。', el: 'Στο εξωτερικό χρησιμοποίησε τον τοπικό αριθμό και το προξενικό κέντρο Κορέας (+82-2-3210-0404). Εκτός ωρών, στείλε SMS/KakaoTalk στο 010-6321-5945.', he: 'בחו״ל השתמשו במספר המקומי ובמוקד הקונסולרי של קוריאה (+82-2-3210-0404). מחוץ לשעות הפעילות: SMS/קקאוטוק ל-010-6321-5945.' },
+    'sos.note': { ko: '해외에서는 현지 긴급번호와 외교부 영사안전콜센터(+82-2-3210-0404 · 24시간)를 함께 이용하세요. 긴급 상황이 아니면 카카오톡 채널(멤버스투어)이나 Mtalk으로 문의해 주세요.', en: 'Abroad, use the local emergency numbers together with Korea’s consular call centre (+82-2-3210-0404, 24h). For non-emergency inquiries, message our KakaoTalk channel (MEMBERS Tour) or Mtalk.', zh: '在海外请同时使用当地紧急号码与韩国外交部领事呼叫中心(+82-2-3210-0404，24小时)。非紧急咨询请通过 KakaoTalk 频道（MEMBERS Tour）或 Mtalk 联系。', ja: '海外では現地の緊急番号と韓国外交部領事コールセンター(+82-2-3210-0404・24時間)をご利用ください。緊急でないお問い合わせは KakaoTalkチャンネル（MEMBERS Tour）または Mtalk へ。', el: 'Στο εξωτερικό χρησιμοποίησε τους τοπικούς αριθμούς και το προξενικό κέντρο Κορέας (+82-2-3210-0404, 24/7). Για μη επείγοντα: κανάλι KakaoTalk (MEMBERS Tour) ή Mtalk.', he: 'בחו״ל השתמשו במספרים המקומיים ובמוקד הקונסולרי של קוריאה (+82-2-3210-0404, 24 שעות). לפניות שאינן חירום: ערוץ KakaoTalk (MEMBERS Tour) או Mtalk.' },
     'sos.all': { ko: '전체 보기', en: 'See all', zh: '查看全部', ja: 'すべて見る', el: 'Όλα', he: 'הצג הכול' }
   });
 
   window.PP_TOOLS_DATA = {
-    v: '20261217b',
+    v: '20261221a',
     LANGS: LANGS, LNAME: LNAME, LFLAG: LFLAG, TTS: TTS,
     I: I, PHRASES: P, CATS: CATS,
     DEST_IN: DEST_IN, STYLE_IN: STYLE_IN,
