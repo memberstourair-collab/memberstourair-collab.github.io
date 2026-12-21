@@ -38,6 +38,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="license" href="https://memberstourkorea.com/rights.html">
 <link rel="stylesheet" href="copy-guard.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="mta-regionmap.css">
 <style id="mt-gate-css">
 html.mt-gate-held,html.mt-gate-held body{overflow:hidden!important;height:100%!important;overscroll-behavior:none}
 html.mt-gate-held body>*:not(#mtGate){visibility:hidden!important}
@@ -1535,6 +1537,16 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
               </label>
               <label class="fld"><span class="fl">② 세부지역</span>
                 <select id="fSub" class="inp" aria-label="세부지역"></select>
+              </label>
+            </div>
+            <!-- 🛰️ 위성 지도로 지역 선택 (2026-12-21) — 국내 17개 시·도 + 전국통합 · 해외 12개 권역 + 국가·도시 -->
+            <div class="rmbar" id="rmBar">
+              <button type="button" class="rm-open" id="rmOpen"><span class="rm-open-ic" aria-hidden="true">🛰️</span> 위성 지도로 지역 선택 <small>실제 위성 사진 · 국내/해외</small></button>
+              <div class="rmform" id="rmFormBox" hidden>
+                <div class="rmform-chips" id="rmFormChips"></div>
+              </div>
+              <label class="fld rm-tagfld"><span class="fl">🗺 여행지역 태그 <em>대표지역 ★ · 위성 지도 선택 시 자동 입력</em></span>
+                <input id="fRegionTags" class="inp" type="text" value="" autocomplete="off" placeholder="🛰️ 위성 지도로 선택한 여행지역이 여기에 입력됩니다 · 직접 수정 가능" aria-label="여행지역 태그">
               </label>
             </div>
           </div>
@@ -3176,6 +3188,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 
 
 <script src="mta-taxonomy.js?v=20261220c"></script>
+<script src="mta-regionmap.js?v=20261221a"></script>
 <script>
 /* ===================== 관리자 인증 (MTA_AUTH) =====================
    관리자 코드 원문은 어느 파일에도 두지 않습니다. 입력값을 대문자·하이픈 제거로
@@ -3418,7 +3431,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   /* domestic region strings used by the products table (mm normRegion 과 동일) */
   var DOM_REGIONS = { korea: 1, jeju: 1, inbound: 1, seoul: 1, busan: 1, daegu: 1, incheon: 1, gwangju: 1, daejeon: 1, ulsan: 1, gyeonggi: 1, gangwon: 1, chungbuk: 1, chungnam: 1, jeonbuk: 1, jeonnam: 1, gyeongbuk: 1, gyeongnam: 1, jeonju: 1, gyeongju: 1, yeosu: 1, ulleungdo: 1, gapyeong: 1, pyeongchang: 1, taebaek: 1 };
   /* taxonomy group → products.region 문자열 (맨투맨 normRegion 이 읽는 값) */
-  var REGION_OUT = { china: 'china', japan: 'japan', europe: 'europe', america: 'america', oceania: 'oceania', russia_ca: 'russia', taiwan: 'taiwan', africa: 'africa', korea: 'korea', golf: 'korea', world: 'world', cruise: 'cruise' };
+  var REGION_OUT = { china: 'china', japan: 'japan', europe: 'europe', america: 'america', oceania: 'oceania', russia_ca: 'russia', taiwan: 'taiwan', africa: 'africa', korea: 'korea', golf: 'korea', world: 'world', cruise: 'cruise', other: 'other' };
   var REGION_SEA = { vietnam_all: 'vietnam', danang: 'vietnam', hanoi_sapa: 'vietnam', nhatrang_phuquoc: 'vietnam', thailand: 'thailand', bali_sg: 'indonesia', malaysia: 'malaysia', philippines: 'philippines' };
   var SUB_CODE = { silkroad: 'SILK', china_all: 'CNALL', vietnam_all: 'VNALL', global: 'WORLD', kansai: 'KIX', tokyo: 'TYO', kyushu: 'KYU', hokkaido: 'HKD', okinawa: 'OKA', zhangjiajie: 'ZJJ', huangshan: 'HS', shanghai: 'SHA', beijing: 'PEK', yangzhou: 'YZ', guangzhou: 'CAN', guizhou: 'GZ', haikou: 'HAK', wuyishan: 'WYS', jiangxi: 'JXC', hongkong: 'HKG', danang: 'DAD', hanoi_sapa: 'SAP', nhatrang_phuquoc: 'PQC', thailand: 'BKK', bali_sg: 'DPS', malaysia: 'KUL', philippines: 'MNL', sydney: 'SYD', goldcoast: 'OOL', newzealand: 'AKL', guam: 'GUM', hawaii: 'HNL', useast: 'NYC', uswest: 'LAX', north_canada: 'YVR', west: 'PAR', east: 'PRG', north: 'CPH', caucasus_med: 'IST', moscow: 'SVO', vladivostok: 'VVO', almaty: 'ALA', uzbekistan: 'UZB', taipei: 'TPE', kaohsiung: 'KHH', southafrica: 'CPT', kenya_tanzania: 'NBO', namibia_zimbabwe: 'WDH', madagascar: 'TNR', zh: 'CN', sea: 'SEA', jp: 'JP', eu: 'EU', ru: 'RU', latam: 'LATAM', korea: 'KR', japan: 'JP', china: 'CN', med: 'MED', alaska: 'ALA', nordic: 'NOR', other: 'ETC' };
 
@@ -4832,7 +4845,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   function previewCat() {
     var biz = $('fBiz').value;
-    if (biz === 'travel') { var g = groupByKey($('fGroup').value); return g.label + ' › ' + subLabelOf($('fGroup').value, $('fSub').value); }
+    if (biz === 'travel') { var g = groupByKey($('fGroup').value); var sl = subLabelOf($('fGroup').value, $('fSub').value); return g.label + (sl ? ' › ' + sl : ''); }
     var c = $('fCat').value.trim();
     return bizLabel(biz) + (c ? ' · ' + c : '');
   }
@@ -4927,6 +4940,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     if ($('fVideoUrl')) $('fVideoUrl').value = '';
     try { liveUpStat(''); liveUpBar(null); } catch (e) { }
     $('fCat').value = '';
+    if ($('fRegionTags')) $('fRegionTags').value = '';
+    if (window.MTA_REGMAP) { try { window.MTA_REGMAP.resetApplied(); window.MTA_REGMAP.syncFormChips(); } catch (e) {} }
     $('fScope').value = '해외';
     $('fGroup').value = 'japan';
     fillSubOptions($('fSub'), 'japan', 'kansai');
@@ -4965,8 +4980,11 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var g = p.g && p.g !== 'travel' ? p.g : 'japan';
     if (!GROUPS.some(function (x) { return x.key === g; })) g = 'japan';
     $('fScope').value = g === 'korea' ? '인바운드' : '해외';
+    ensureGroupOption(g);
     $('fGroup').value = g;
     fillSubOptions($('fSub'), g, p.s || null);
+    if ($('fRegionTags')) $('fRegionTags').value = loadRegionTags(p.code);
+    if (window.MTA_REGMAP) { try { window.MTA_REGMAP.resetApplied(); window.MTA_REGMAP.syncFormChips(); } catch (e) {} }
     $('fCode').value = p.code;
     $('fTitle').value = p.name;
     if ($('fSummary')) $('fSummary').value = p.summary || '';
@@ -5885,12 +5903,16 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     if ($('liveVideoWrap')) $('liveVideoWrap').hidden = !aiLive;
     if ($('fVideoUrl')) { $('fVideoUrl').value = aiVideo || ''; $('fVideoUrl').classList.remove('err'); }
     var hasG = Array.prototype.some.call($('fGroup').options, function (o) { return o.value === pick.g; });
+    if (!hasG) ensureGroupOption(pick.g);
+    hasG = Array.prototype.some.call($('fGroup').options, function (o) { return o.value === pick.g; });
     $('fGroup').value = hasG ? pick.g : 'japan';
     fillSubOptions($('fSub'), $('fGroup').value, pick.s);
     if (!$('fSub').value && $('fSub').options.length) $('fSub').selectedIndex = 0;
     if ($('fGroup').value === 'korea') $('fScope').value = pick.scope === '인바운드' ? '인바운드' : '국내';
     else $('fScope').value = '해외';
     updateCode();
+    if ($('fRegionTags')) { var aiG = groupByKey($('fGroup').value); var aiS = subLabelOf($('fGroup').value, $('fSub').value); $('fRegionTags').value = aiG.label + (aiS ? ' › ' + aiS : ''); }
+    if (window.MTA_REGMAP) { try { window.MTA_REGMAP.resetApplied(); window.MTA_REGMAP.syncFormChips(); } catch (e) {} }
 
     $('fTitle').value = P.title || 'AI 상품';
     if ($('fSummary')) $('fSummary').value = P.summary || '';
@@ -5983,6 +6005,28 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     if (m) return { nights: Number(m[1]), days: Number(m[2]) };
     return { nights: 0, days: 1 };
   }
+  /* ================================================================ 🛰️ 위성 지도 지역 선택 — 여행지역 태그 저장 (2026-12-21)
+     · products 테이블에 태그 컬럼이 없어서, 상품 코드별로 이 기기(localStorage)에 보관하고
+       상품 수정(편집) 시 폼의 #fRegionTags 로 다시 채웁니다. DB 스키마·기존 상품에는 영향 없음. */
+  var RTAGS_KEY = 'mta_region_tags_v1';
+  function regionTagStore() { try { return JSON.parse(localStorage.getItem(RTAGS_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function saveRegionTags(code) {
+    var inp = $('fRegionTags'); if (!code || !inp) return;
+    var v = String(inp.value || '').trim();
+    var m = regionTagStore();
+    if (v) m[code] = v; else delete m[code];
+    try { localStorage.setItem(RTAGS_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function loadRegionTags(code) { return (code && regionTagStore()[code]) || ''; }
+  /* 그룹 select 에 없는 옵션(예: 기타=other)은 동적으로 추가 */
+  function ensureGroupOption(g) {
+    var sel = $('fGroup'); if (!sel || !g) return;
+    if (Array.prototype.some.call(sel.options, function (o) { return o.value === g; })) return;
+    var o = document.createElement('option'); o.value = g;
+    o.textContent = g === 'other' ? '기타' : (groupByKey(g).label || g);
+    sel.appendChild(o);
+  }
+
   function formToRow() {
     var biz = $('fBiz').value;
     var g = biz === 'travel' ? $('fGroup').value : '';
@@ -6012,7 +6056,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       min_pax: 2, seats_booked: 0,
       is_hidden: false, is_active: false /* ← 승인 대기 (pending_approval) */,
       sort: 900, site: sync ? 'both' : 'members',
-      _biz: biz, _g: g, _s: s, _cat: cat, _comm: Number($('fComm').value) || 0, _sync: sync, _video: videoUrl
+      _biz: biz, _g: g, _s: s, _cat: cat, _comm: Number($('fComm').value) || 0, _sync: sync, _video: videoUrl,
+      _regionTags: ($('fRegionTags') ? $('fRegionTags').value.trim() : '')
     };
   }
   function saveCommission(code, value) {
@@ -6036,7 +6081,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     function done(ok, msg) {
       if (btn) { btn.disabled = false; btn.textContent = editingId ? '✏️ 수정 저장 → 승인 재요청' : '📦 상품 등록 → 승인 요청'; }
       toast(msg);
-      if (ok) { try { setProdBiz(saveScope); } catch (e) {} reloadAfterSave(); }
+      if (ok) { try { saveRegionTags($('fCode').value); } catch (e) {} try { setProdBiz(saveScope); } catch (e) {} reloadAfterSave(); }
     }
     var payload = {};
     Object.keys(row).forEach(function (k) { if (k.charAt(0) !== '_') payload[k] = row[k]; });
