@@ -1453,6 +1453,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     </div>
 
     <div class="dkpis" id="dashFin" role="group" aria-label="재무 KPI"></div>
+    <div class="dkpis" id="dashPnl" role="group" aria-label="손익 KPI — 총매출 · 총원가 · 순이익 · 마진율"></div>
     <div class="dkpis" id="dashOps" role="group" aria-label="운영 현황"></div>
 
     <div class="dgrid2">
@@ -1790,6 +1791,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <option value="접수">접수</option>
         <option value="방송예정">방송예정</option>
         <option value="완료">완료</option>
+        <option value="행사중">행사중</option>
+        <option value="정산완료">정산완료</option>
+        <option value="취소">취소</option>
       </select>
       <select id="orderRegion" class="inp inp-sm" aria-label="지역 필터">
         <option value="all">모든 지역</option>
@@ -1833,6 +1837,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <div class="kpi"><span data-i18n="settle.done">지급 완료</span><b id="sDone">₩0</b><small id="sDoneSub">—</small></div>
       <div class="kpi"><span data-i18n="settle.open">정산 전 오더</span><b id="sOpen">0건</b><small id="sOpenSub">진행·예정 오더</small></div>
       <div class="kpi gold"><span data-i18n="settle.partners">거래처 (통합)</span><b id="sPartners">0곳</b><small id="sPartnersSub">여행·유통·라이브·생활관 통합</small></div>
+    </div>
+
+    <!-- 📊 ERP 1단계 — 손익 KPI (총매출 · 총원가 · 순이익 · 마진율) + 세무사 전달용 엑셀 (2026-12-22) -->
+    <div class="dkpis" id="settlePnl" role="group" aria-label="손익 KPI — 총매출 · 총원가 · 순이익 · 마진율"></div>
+    <div class="card fbar" id="xlsCard">
+      <label class="fld"><span class="fl">세무사 전달용 엑셀 — 기준 월</span><select id="xlsMonth" class="inp" aria-label="엑셀 기준 월"><option value="all">전체 기간</option></select></label>
+      <button type="button" class="btn btn-primary btn-sm" id="xlsDownload">📊 엑셀 (.xlsx) 다운로드</button>
+      <span class="hint" id="xlsHint" style="margin:0;align-self:center">요약 · 매출명세 · 원가명세 · 입금명세 · 미수·미지급 · 판매사정산 — 시트 6장</span>
     </div>
 
     <div class="curstrip" id="curStrip"></div>
@@ -1904,6 +1916,40 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <div id="ledgerList"></div>
     </section>
     <p class="hint">정산 원칙: 행사 종료 후 정산 · 본사 선수금 후 월 1회 · 적용 환율은 정산일 기준(표시용 기준 환율: USD 1,380 · CNY 195 · JPY 9.3 · EUR 1,500).</p>
+
+    <!-- 📒 미수·미지급 원장 (erp_settlements·erp_vendors·erp_channels·erp_customers 실연동) — 신규 등록·수정·입금/지급 완료 처리 (2026-12-22) -->
+    <section class="card" id="erpLedgerCard" aria-labelledby="elTitle">
+      <div class="ledger-top">
+        <h2 class="h2s" id="elTitle">📒 미수 · 미지급 원장 (ERP 실연동) — 거래처 · 판매처 · 고객</h2>
+        <span class="cnt" id="elCount"></span>
+      </div>
+      <p class="hint" style="margin:2px 0 10px">Supabase <code>erp_settlements</code> · <code>erp_vendors</code> · <code>erp_channels</code> · <code>erp_customers</code> 를 관리자 화면에서 직접 <b>등록 · 수정 · 입금/지급 완료 처리</b>합니다. (RLS: x-erp-pin 관리자 코드)</p>
+      <div class="dkpis" id="elKpis" style="margin-bottom:10px"></div>
+      <div class="bizchips" id="elTabs" role="group" aria-label="ERP 원장 하위 탭">
+        <button type="button" class="on" data-eltab="settle" aria-pressed="true">미수·미지급</button>
+        <button type="button" data-eltab="vendors" aria-pressed="false">거래처 (매입)</button>
+        <button type="button" data-eltab="channels" aria-pressed="false">판매처 (매출)</button>
+        <button type="button" data-eltab="customers" aria-pressed="false">고객 (CRM)</button>
+      </div>
+      <div class="fbar" style="margin:0 0 10px">
+        <select id="elDir" class="inp inp-sm" aria-label="원장 구분 필터"><option value="all">미수·지급 모두</option><option value="in">미수 (매출 · in)</option><option value="out">지급 (매입 · out)</option></select>
+        <select id="elStatus" class="inp inp-sm" aria-label="원장 상태 필터"><option value="all">모든 상태</option><option value="due">미수 (due)</option><option value="wait">지급대기 (wait)</option><option value="done">완료 (done)</option></select>
+        <input id="elSearch" class="inp inp-sm inp-search" type="search" placeholder="항목·상대·메모 검색" aria-label="원장 검색">
+        <button type="button" class="btn btn-primary btn-sm" id="elAdd">＋ 신규 등록</button>
+        <button type="button" class="mini-btn" id="elSqlSync" title="Supabase SQL Editor에서 supabase_erp_stage1_20261222.sql 을 실행한 뒤 한 번 누르세요">🔄 SQL 실행 확인 · 서버 동기화</button>
+      </div>
+      <div class="hint" id="elSyncNote" style="margin:0 0 8px;font-weight:700">🟡 이 기기 저장(localStorage) 모드</div>
+      <div id="elList" class="el-list"></div>
+    </section>
+
+    <section class="card" id="auditCard" aria-labelledby="auditTitle">
+      <div class="ledger-top">
+        <h2 class="h2s" id="auditTitle">🧾 변경 이력 (감사 로그)</h2>
+        <span class="cnt" id="auditCount"></span>
+      </div>
+      <p class="hint" style="margin:2px 0 10px">원가 · 입금 · 상태 · 메모 · 과세 구분 · ERP 원장을 누가(관리자/세션) 언제 무엇으로 바꿨는지 최근 300건을 기록합니다. Supabase <code>erp_audit_log</code> ↔ 이 기기 저장(localStorage) 폴백.</p>
+      <div id="auditList" class="au-list"></div>
+    </section>
     </div><!-- /admin-only -->
   </section>
 
@@ -3059,6 +3105,130 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
+<style id="erp1-css">
+  /* ===== ERP 1단계 — 원가·입금·원장·감사로그·엑셀 (2026-12-22) ===== */
+  #erpOrderModal .sheet{max-width:680px}
+  .eo-head{background:#F6FAFB;border:1px solid var(--line,#E2E8EC);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .eo-top{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+  .eo-title{font-size:13.5px;letter-spacing:-.02em}
+  .eo-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted,#63728A);margin-top:4px}
+  .eo-meta b{color:var(--ink,#16202C)}
+  .eo-sec{border-top:1px solid var(--line,#E2E8EC);padding-top:12px;margin-top:12px}
+  .eo-sec h3{font-size:12.5px;margin:0 0 8px;color:var(--ink,#16202C);letter-spacing:-.02em}
+  .eo-sec h3 small{font-weight:500;color:var(--muted,#63728A);font-size:10.5px;margin-left:4px}
+  .eo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .eo-grid label{display:block;min-width:0}
+  .eo-grid label span{display:block;font-size:10px;font-weight:700;color:var(--muted,#63728A);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eo-grid input{width:100%;box-sizing:border-box;min-width:0;height:34px;border:1px solid var(--line,#D7E0E6);border-radius:8px;padding:0 6px;font:inherit;font-size:12px;text-align:right;background:#fff}
+  .eo-calc{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 6px;font-size:11px;color:var(--muted,#63728A);align-items:baseline}
+  .eo-calc b{color:var(--ink,#16202C);font-size:13px;letter-spacing:-.02em}
+  .eo-calc .eo-prof b{color:#0B7F7A}
+  .eo-actline{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+  .eo-paybar{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted,#63728A);align-items:baseline}
+  .eo-paybar b{font-size:13px;color:var(--ink,#16202C)}
+  .eo-bar{height:6px;border-radius:999px;background:#E8EEF2;overflow:hidden;margin:5px 0 8px}
+  .eo-bar i{display:block;height:100%;background:linear-gradient(90deg,#0B7F7A,#3FB8AE)}
+  .eo-paylist{display:grid;gap:4px;margin-bottom:8px}
+  .eo-payrow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:11.5px;border:1px solid var(--line,#E2E8EC);border-radius:8px;padding:6px 8px;background:#F8FAFB}
+  .eo-payrow .eo-pk{font-weight:800;color:#0B6B67;background:#E7F6F4;border-radius:6px;padding:1px 6px;font-size:10.5px}
+  .eo-payrow .eo-pmemo{color:var(--muted,#63728A);min-width:0;overflow-wrap:anywhere}
+  .eo-payrow .mini-btn{margin-left:auto}
+  .eo-pf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end}
+  .eo-meta2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  .eo-f{display:block;min-width:0}
+  .eo-f>span{display:block;font-size:10px;font-weight:700;color:var(--muted,#63728A);margin-bottom:2px}
+  .eo-f input,.eo-f select,.eo-f textarea{width:100%;box-sizing:border-box;min-width:0;border:1px solid var(--line,#D7E0E6);border-radius:8px;padding:0 8px;font:inherit;font-size:12px;background:#fff}
+  .eo-f input,.eo-f select{height:34px}
+  .eo-f textarea{padding:7px 8px;resize:vertical;line-height:1.45}
+  .eo-pf .eo-wide{grid-column:span 3}
+  .eo-pf .eo-btn{display:flex;align-items:flex-end}
+  .eo-pf .eo-btn .btn{width:100%;white-space:nowrap}
+  .eo-meta2 .eo-full{grid-column:1/-1}
+  .eo-empty{font-size:11.5px;color:var(--muted,#63728A);padding:6px 2px}
+  .eo-logs{display:grid;gap:4px}
+  .eo-log{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11px;border-bottom:1px dashed var(--line,#E2E8EC);padding:4px 0;color:var(--ink,#16202C)}
+  .eo-lg-at{color:var(--muted,#63728A);font-variant-numeric:tabular-nums}
+  .eo-lg-ac{font-weight:700;color:#0B6B67}
+  @media(max-width:560px){
+    .eo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .eo-pf{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .eo-pf .eo-wide{grid-column:span 2}
+    .eo-meta2{grid-template-columns:repeat(1,minmax(0,1fr))}
+  }
+  .oc-pnl{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;color:var(--muted,#63728A);margin:2px 0 4px}
+  .oc-pnl b{color:var(--ink,#16202C);font-size:11.5px}
+  .oc-pnl b.neg{color:#C9533F}
+  .oc-pnl b.pos{color:#0B7F7A}
+  .el-list{display:grid;gap:6px}
+  .elrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border:1px solid var(--line,#E2E8EC);border-radius:10px;padding:8px 10px;background:#fff;font-size:12px}
+  .el-main{flex:1 1 240px;min-width:0}
+  .el-line{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+  .el-line b{font-size:12.5px;letter-spacing:-.02em}
+  .el-sub{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:var(--muted,#63728A);margin-top:3px}
+  .el-dir{font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px;background:#E7F6F4;color:#0B6B67}
+  .el-dir.out{background:#F3ECFB;color:#5E4FA8}
+  .el-badge{font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px}
+  .el-badge.wait{background:#FDF3DC;color:#8A5A00}
+  .el-badge.ok{background:#E7F6F4;color:#0B6B67}
+  .el-demo{font-size:9.5px;font-weight:700;color:#8A94A3;border:1px solid #DDE3EA;border-radius:5px;padding:0 4px}
+  .el-od{color:#C9533F;font-weight:800}
+  .el-soon{color:#B26B00;font-weight:800}
+  .el-due{color:var(--muted,#63728A)}
+  .el-amt{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .el-acts{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .au-list{display:grid;gap:3px;max-height:420px;overflow:auto}
+  .au-row{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11px;border-bottom:1px dashed var(--line,#E2E8EC);padding:5px 2px}
+  .au-at{color:var(--muted,#63728A);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .au-ac{font-weight:700;color:#0B6B67;white-space:nowrap}
+  .au-act{font-size:9.5px;font-weight:800;background:#EEF2F6;color:#334155;border-radius:5px;padding:1px 5px;white-space:nowrap}
+  .au-sum{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;color:var(--ink,#16202C)}
+  #erpRecModal .sheet{max-width:620px}
+  .er-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  .er-f{display:block;min-width:0}
+  .er-f.er-wide{grid-column:1/-1}
+  .er-f>span{display:block;font-size:10.5px;font-weight:700;color:var(--muted,#63728A);margin-bottom:2px}
+  .er-f .inp{width:100%;box-sizing:border-box}
+  .er-f input[type="checkbox"]{width:18px;height:18px;margin-top:4px}
+  @media(max-width:560px){.er-grid{grid-template-columns:repeat(1,minmax(0,1fr))}}
+</style>
+
+<!-- ===== 📊 ERP 1단계 — 오더 관리 모달: 원가·입금·상태·메모·과세 구분·변경 이력 (2026-12-22) ===== -->
+<div class="modal" id="erpOrderModal" hidden>
+  <div class="modal-bg" data-close="erpOrderModal"></div>
+  <div class="sheet erp1-sheet" role="dialog" aria-modal="true" aria-labelledby="eoTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="eoTitle">💰 오더 관리 — 원가 · 입금 · 상태</h2>
+        <p id="eoSub"></p>
+      </div>
+      <button type="button" class="x" data-close="erpOrderModal" aria-label="닫기">×</button>
+    </div>
+    <div id="eoBody"></div>
+    <div class="sheet-ft"><button type="button" class="btn btn-ghost" data-close="erpOrderModal">닫기</button></div>
+  </div>
+</div>
+
+<!-- ===== 📒 ERP 원장 항목 등록 · 수정 모달 (미수·미지급 · 거래처 · 판매처 · 고객) ===== -->
+<div class="modal" id="erpRecModal" hidden>
+  <div class="modal-bg" data-close="erpRecModal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="erTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="erTitle">＋ 신규 등록</h2>
+        <p id="erSub"></p>
+      </div>
+      <button type="button" class="x" data-close="erpRecModal" aria-label="닫기">×</button>
+    </div>
+    <form id="erForm" novalidate autocomplete="off">
+      <div id="erFields"></div>
+      <div class="sheet-ft">
+        <button type="submit" class="btn btn-primary" id="erSave">💾 저장</button>
+        <button type="button" class="btn btn-ghost" data-close="erpRecModal">취소</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- ===== 바우처 · 인보이스 · 세금계산서 모달 ===== -->
 <div class="modal" id="docModal" hidden>
   <div class="modal-bg" data-close="docModal"></div>
@@ -3435,7 +3605,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   var REGION_SEA = { vietnam_all: 'vietnam', danang: 'vietnam', hanoi_sapa: 'vietnam', nhatrang_phuquoc: 'vietnam', thailand: 'thailand', bali_sg: 'indonesia', malaysia: 'malaysia', philippines: 'philippines' };
   var SUB_CODE = { silkroad: 'SILK', china_all: 'CNALL', vietnam_all: 'VNALL', global: 'WORLD', kansai: 'KIX', tokyo: 'TYO', kyushu: 'KYU', hokkaido: 'HKD', okinawa: 'OKA', zhangjiajie: 'ZJJ', huangshan: 'HS', shanghai: 'SHA', beijing: 'PEK', yangzhou: 'YZ', guangzhou: 'CAN', guizhou: 'GZ', haikou: 'HAK', wuyishan: 'WYS', jiangxi: 'JXC', hongkong: 'HKG', danang: 'DAD', hanoi_sapa: 'SAP', nhatrang_phuquoc: 'PQC', thailand: 'BKK', bali_sg: 'DPS', malaysia: 'KUL', philippines: 'MNL', sydney: 'SYD', goldcoast: 'OOL', newzealand: 'AKL', guam: 'GUM', hawaii: 'HNL', useast: 'NYC', uswest: 'LAX', north_canada: 'YVR', west: 'PAR', east: 'PRG', north: 'CPH', caucasus_med: 'IST', moscow: 'SVO', vladivostok: 'VVO', almaty: 'ALA', uzbekistan: 'UZB', taipei: 'TPE', kaohsiung: 'KHH', southafrica: 'CPT', kenya_tanzania: 'NBO', namibia_zimbabwe: 'WDH', madagascar: 'TNR', zh: 'CN', sea: 'SEA', jp: 'JP', eu: 'EU', ru: 'RU', latam: 'LATAM', korea: 'KR', japan: 'JP', china: 'CN', med: 'MED', alaska: 'ALA', nordic: 'NOR', other: 'ETC' };
 
-  var BADGE = { '확정': 'b-ok', '진행중': 'b-info', '모객중': 'b-info', '배송중': 'b-info', '접수': 'b-muted', '방송예정': 'b-warn', '완료': 'b-ok', '정산예정': 'b-warn', '지급완료': 'b-ok', '정상': 'b-ok', '승인대기': 'b-info', '보류': 'b-warn', '취소': 'b-danger', '문의': 'b-info' };
+  var BADGE = { '확정': 'b-ok', '진행중': 'b-info', '모객중': 'b-info', '배송중': 'b-info', '행사중': 'b-info', '정산완료': 'b-ok', '접수': 'b-muted', '방송예정': 'b-warn', '완료': 'b-ok', '정산예정': 'b-warn', '지급완료': 'b-ok', '정상': 'b-ok', '승인대기': 'b-info', '보류': 'b-warn', '취소': 'b-danger', '문의': 'b-info' };
   function badge(txt) { return '<span class="badge ' + (BADGE[txt] || 'b-muted') + '">' + esc(txt) + '</span>'; }
 
   /* ================================================================ state & data */
@@ -4233,7 +4403,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var p = null;
     for (var i = 0; i < DATA.products.length; i++) if (DATA.products[i].code === b.product_code) { p = DATA.products[i]; break; }
     var g = p ? p.g : '', s = p ? p.s : '';
-    var stMap = { pending: '접수', confirmed: '확정', paid: '완료', cancelled: '취소' };
+    var stMap = { pending: '접수', confirmed: '확정', paid: '완료', in_progress: '행사중', settled: '정산완료', cancelled: '취소' };
     var stg = sellerTagOf(b.note);
     return {
       src: 'booking', kind: 'booking', id: b.id,
@@ -4245,7 +4415,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       status: stMap[b.status] || b.status || '접수',
       rawStatus: b.status || '', cur: 'KRW', amount: Number(b.amount) || 0, fx: 1,
       cost: 0, comm: 0,
-      settle: b.status === 'paid' ? '지급완료' : (b.status === 'confirmed' ? '정산예정' : ''),
+      settle: (b.status === 'paid' || b.status === 'settled') ? '지급완료' : ((b.status === 'confirmed' || b.status === 'in_progress') ? '정산예정' : ''),
       g: g, s: s, note: b.note || '', site: b.site || '', created: b.created_at || ''
     };
   }
@@ -4379,7 +4549,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       DATA.erp.customers = res[2] || []; DATA.erp.settlements = res[3] || [];
       DATA.sources.erp = (DATA.erp.settlements.length || DATA.erp.vendors.length) ? 'ok' : 'empty';
       buildPartners(); buildLedger(); buildApps();
-      return true;
+      return erp1Load().then(function () { buildLedger(); return true; });
     });
   }
 
@@ -4615,10 +4785,13 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       if (!o.amount) return;
       var sComm = 0;
       if (SC_RE.test(String(o.pcode || ''))) { try { sComm = ssCalc(o, ssAll()[o.no], ssDefs()).com; } catch (e) { sComm = 0; } }
+      var bCost = erp1CostOf(o.no), bPaid = erp1PaidTotal(o.no);
       rows.push({
         no: o.no, src: 'booking', id: o.id, biz: 'travel', direction: 'in',
         title: o.title, party: o.party, pcode: o.pcode, date: o.date, cur: 'KRW', amount: o.amount, fx: 1,
-        cost: 0, comm: sComm, settle: o.settle || '정산예정', g: o.g, s: o.s, memo: o.note || ''
+        cost: bCost, comm: sComm, profit: o.amount - bCost - sComm, margin: o.amount > 0 ? ((o.amount - bCost - sComm) / o.amount * 100) : 0,
+        paid: bPaid, unpaid: Math.max(0, o.amount - bPaid),
+        settle: o.settle || '정산예정', g: o.g, s: o.s, memo: o.note || ''
       });
     });
     DATA.ledgers = rows;
@@ -6254,13 +6427,23 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var pendP = (DATA.apps || []).length;
     var pendPr = B.filter(function (p) { return p.status === '승인대기'; }).length;
     var livePr = B.filter(function (p) { return p.status === '정상'; }).length;
-    var openO = O.filter(function (o) { return ['확정', '진행중', '모객중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
+    var openO = O.filter(function (o) { return ['확정', '진행중', '행사중', '모객중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
 
     fin.innerHTML =
       dkpi('총 매출 (KRW 환산)', krw(total), 'teal', '오더 ' + O.length + '건 · 실데이터') +
       dkpi('이번 달 매출', krw(monthRev), 'navy', month.replace('-', '.') + ' · ' + mList.length + '건') +
       dkpi('정산 예정', krw(planSum), 'violet', plan.length + '건') +
       dkpi('지급 완료', krw(doneSum), 'coral', done.length + '건');
+    /* 📊 ERP 1단계 — 총매출 · 총원가 · 순이익 · 마진율 (원가 항목 + 판매사 커미션 반영, 실시간) */
+    try {
+      var pt = erp1PnlTotals(O);
+      var pnlEl = $('dashPnl');
+      if (pnlEl) pnlEl.innerHTML =
+        dkpi('총매출 (취소 제외)', krw(pt.rev), 'teal', '금액 있는 오더 ' + pt.n + '건') +
+        dkpi('총원가', krw(pt.cost), 'navy', '원가 입력 ' + pt.costed + '/' + pt.n + '건 · 커미션 ' + krw(pt.comm)) +
+        dkpi('순이익', krw(pt.profit), pt.profit >= 0 ? 'green' : 'coral', '매출 − 원가 − 판매사 커미션') +
+        dkpi('마진율', pt.margin.toFixed(1) + '%', 'violet', '순이익 ÷ 매출');
+    } catch (e) { }
     ops.innerHTML =
       dkpi('승인대기 파트너', String(pendP), pendP ? 'amber' : 'green', '입점 심사 대기') +
       dkpi('승인대기 상품', String(pendPr), pendPr ? 'amber' : 'green', '게시 승인 대기') +
@@ -6329,7 +6512,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     });
     renderChipCounts('oc-', O, function (o) { return o.biz; }, function (o) { return o.g; });
     var routeGo = $('orderRouteGo'); if (routeGo) routeGo.textContent = '🌏 지역별 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
-    var active = O.filter(function (o) { return ['확정', '진행중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
+    var active = O.filter(function (o) { return ['확정', '진행중', '행사중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
     var plan = O.filter(function (o) { return o.settle === '정산예정'; }).length;
     $('oN').textContent = O.length + '건';
     $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사·기업 ' + O.filter(function (o) { return SC_RE.test(String(o.pcode || '')); }).length;
@@ -6353,16 +6536,35 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function orderCard(o) {
     var krwTxt = o.cur === 'KRW' ? '' : '≈ ' + krw(Math.round(o.amount * o.fx));
     var seller = SC_RE.test(String(o.pcode || '')) ? (agentName(o.pcode) || '') : '';
-    var docs = '<button type="button" class="docbtn" data-nc-order="' + esc(o.no) + '">🔔 알림</button>' + (o.amount > 0 ? (
+    var admin = isAdmin();
+    var eoMeta = ERP1.meta[o.no] || {};
+    var manage = admin ? '<button type="button" class="docbtn" data-eo-open="' + esc(o.no) + '" title="원가 입력 · 고객 입금 · 상태·메모 편집">💰 원가·입금</button>' : '';
+    var docs = manage + '<button type="button" class="docbtn" data-nc-order="' + esc(o.no) + '">🔔 알림</button>' + (o.amount > 0 ? (
       '<button type="button" class="docbtn" data-doc="voucher" data-no="' + esc(o.no) + '">🧾 바우처</button>' +
       '<button type="button" class="docbtn" data-doc="invoice" data-no="' + esc(o.no) + '">📄 인보이스</button>' +
       '<button type="button" class="docbtn" data-doc="tax" data-no="' + esc(o.no) + '">🧮 세금계산서</button>'
     ) : '<span class="chip chip-dom">' + (o.src === 'inquiry' ? '문의' : '금액 미정') + '</span>');
+    /* 📊 ERP 1단계 — 오더 카드에 원가 · 순이익 · 마진 · 입금 · 미수 요약 (관리자) */
+    var pnlLine = '';
+    if (admin && o.amount > 0) {
+      try {
+        var p1 = erp1OrderPnl(o);
+        pnlLine = '<div class="oc-pnl" data-pnl="' + esc(o.no) + '">' +
+          '<span>원가 <b>' + krw(p1.cost) + '</b></span>' +
+          '<span>순이익 <b class="' + (p1.profit >= 0 ? 'pos' : 'neg') + '">' + krw(p1.profit) + '</b></span>' +
+          '<span>마진 <b>' + p1.margin.toFixed(1) + '%</b></span>' +
+          (p1.paid > 0 ? '<span>입금 <b>' + krw(p1.paid) + '</b></span><span>미수 <b>' + krw(p1.unpaid) + '</b></span>' : '') +
+          '</div>';
+      } catch (e) { pnlLine = ''; }
+    }
+    var taxChip = (eoMeta.taxType && eoMeta.taxType !== '과세') ? ' <span class="biztag" style="background:#FDF3DC;color:#8A5A00;font-weight:800" title="과세 구분 (세무사 확인 전 라벨)">' + esc(eoMeta.taxType) + '</span>' : '';
+    var memoChip = (admin && eoMeta.memo) ? ' <span class="biztag" style="background:#EEF2F6;color:#334155;font-weight:700" title="' + esc(eoMeta.memo) + '">📝 메모</span>' : '';
     return '<article class="ocard"' + (seller !== null && SC_RE.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + '>' +
-      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) +
+      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) + taxChip + memoChip +
       (SC_RE.test(String(o.pcode || '')) ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="' + (isCorpCode(o.pcode) ? '기업 코드' : '판매사 코드') + '">' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode + (seller ? ' · ' + seller : '')) + '</span>' : '') + '</div>' +
       '<h3 class="oc-title">' + esc(o.title) + '</h3>' +
       '<div class="oc-meta"><span>출발 ' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>' + esc(o.party || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span></div>' +
+      pnlLine +
       routeBadgeHtml(o) + routeActsHtml(o) +
       '<div class="oc-foot"><span class="oc-amt">' + esc(o.amount ? fmtCur(o.cur, o.amount) : '—') + (krwTxt ? '<small>' + esc(krwTxt) + '</small>' : '') + '</span>' +
         '<div class="oc-acts">' + docs + '</div>' +
@@ -6374,6 +6576,14 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var krwAmt = Math.round((Number(o.amount) || 0) * (Number(o.fx) || 1));
     var supply = Math.round(krwAmt / 1.1);
     var vat = krwAmt - supply;
+    /* 🧾 과세 구분 라벨 (세무사 확인 전 — 계산 로직은 기존 총액 ÷ 1.1 유지, 라벨만 표기) */
+    var om = ERP1.meta[o.no] || {};
+    var taxType = om.taxType || '과세';
+    var taxMemo = om.taxMemo || '';
+    var taxLabel = taxType + (taxMemo ? ' · ' + taxMemo : '');
+    var taxNote = taxType !== '과세'
+      ? '<div class="docp-note">※ 과세 구분 라벨: ' + esc(taxType) + (taxMemo ? ' (' + esc(taxMemo) + ')' : '') + ' — 세액 산출은 세무사 확인 전까지 기존 방식(총액 ÷ 1.1)을 유지합니다. 최종 과세표준·세액은 세무사 확인 후 확정됩니다.</div>'
+      : (taxMemo ? '<div class="docp-note">※ 과세 메모: ' + esc(taxMemo) + '</div>' : '');
     var hd = function (kind) { return '<div class="docp-hd"><span class="docp-brand">MEMBERS TOUR</span><span class="docp-kind">' + kind + '</span></div>'; };
     var row = function (k, v, cls) { return '<div class="docp-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>'; };
     if (type === 'voucher') {
@@ -6391,17 +6601,18 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
         '<div class="docp-no">청구번호 <b>INV-' + esc(o.no) + '</b></div>' +
         row('공급처', '멤버스투어 · 209-06-64087') +
         row('청구처 (파트너)', (o.party || '-') + (o.pcode ? ' (' + o.pcode + ')' : '')) +
-        row('예약번호', o.no) + row('공급가액', krw(supply)) + row('부가세 (10%)', krw(vat)) + row('합계 (KRW)', krw(krwAmt), 'total') +
+        row('예약번호', o.no) + row('과세 구분', taxLabel) + row('공급가액', krw(supply)) + row('부가세 (10%)', krw(vat)) + row('합계 (KRW)', krw(krwAmt), 'total') +
         row('통화 · 적용 환율', o.cur === 'KRW' ? 'KRW 1 (기본)' : fmtCur(o.cur, o.amount) + ' × ' + o.fx.toLocaleString('ko-KR') + ' = ' + krw(krwAmt)) +
-        '<div class="docp-note">결제 조건: 행사 종료 후 정산 (본사 선수금 후 월 1회) · 입금 계좌: 카카오뱅크 3333-26-9542662 (예금주 이승우(멤버스투어))</div>';
+        '<div class="docp-note">결제 조건: 행사 종료 후 정산 (본사 선수금 후 월 1회) · 입금 계좌: 카카오뱅크 3333-26-9542662 (예금주 이승우(멤버스투어))</div>' + taxNote;
     }
     return hd('TAX INVOICE · 세금계산서') +
       '<div class="docp-no">작성일자 <b>' + esc(new Date().toISOString().slice(0, 10)) + '</b> · 예약번호 <b>' + esc(o.no) + '</b></div>' +
       row('공급자', '멤버스투어 · 209-06-64087 · 이승우') +
       row('공급받는자', (o.party || '-') + (o.pcode ? ' (' + o.pcode + ')' : '')) +
       row('품목', o.biz === 'travel' ? '여행 상품 대금' : o.biz === 'dist' ? '유통 상품 대금' : o.biz === 'live' ? '라이브커머스 방송 대행' : '생활관 제휴 서비스 대금') +
+      row('과세 구분', taxLabel) +
       row('공급가액', krw(supply)) + row('세액 (10%)', krw(vat)) + row('합계', krw(krwAmt), 'total') +
-      '<div class="docp-note">본 세금계산서는 멤버스투어 B2B 포털 발급 내역이며, 국세청 전자세금계산서 발행은 홈택스에서 확인합니다.</div>';
+      '<div class="docp-note">본 세금계산서는 멤버스투어 B2B 포털 발급 내역이며, 국세청 전자세금계산서 발행은 홈택스에서 확인합니다.</div>' + taxNote;
   }
   function openDoc(type, no) {
     var o = null;
@@ -6505,6 +6716,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       } else { note.textContent = '정산·ERP 원장은 최고관리자 전용입니다 (erp_* RLS: x-erp-pin).'; note.className = 'srcnote'; }
     }
     renderSellerSettle();
+    try { erp1RenderSettle(); } catch (e) { }
   }
 
   /* ================================================================ 🏷️ 판매사 코드별 정산 (2026-12-18)
@@ -6682,6 +6894,858 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       else window.prompt('복사해 주세요 (Ctrl+C)', txt);
     } catch (e) { window.prompt('복사해 주세요 (Ctrl+C)', txt); }
   }
+  /* ================================================================ 📊 ERP 1단계 — 원가·순이익 · 고객 입금 · 상태·메모 · 감사로그 · 엑셀 (2026-12-22)
+     · 예약별 원가 5항목(랜드비·항공·호텔·가이드/차량·기타) → 순이익·마진 자동 계산
+     · 고객 입금(계약금·중도금·잔액) 기록 + 미수 잔액 자동 계산
+     · 오더 상태(접수→확정→행사중→정산완료→취소) · 내부 메모 · 과세 구분(과세/영세율/면세) 라벨
+     · 변경 이력(감사 로그) · 세무사 전달용 .xlsx (SheetJS, vendor/xlsx.full.min.js)
+     ※ 새 표(erp_booking_costs · erp_payments · erp_order_meta · erp_audit_log)가 아직 없어도
+       localStorage(mta_erp_stage1_v1)에 즉시 저장되고, SQL 실행 후 첫 관리자 로드 때 서버로 자동 이관됩니다.
+     ※ 세금계산서 공급가액(총액 ÷ 1.1) 계산 로직은 세무사 확인 전이므로 변경하지 않고 과세 구분 라벨만 표기합니다. */
+  var ERP1_KEY = 'mta_erp_stage1_v1';
+  var ERP1_COST_KINDS = [
+    { key: 'land', label: '랜드비' },
+    { key: 'air', label: '항공' },
+    { key: 'hotel', label: '호텔' },
+    { key: 'guide', label: '가이드/차량' },
+    { key: 'other', label: '기타' }
+  ];
+  var ERP1_PAY_KINDS = { deposit: '계약금', mid: '중도금', balance: '잔액', other: '기타' };
+  var ERP1_PAY_METHODS = { corp: '법인통장', account: '계좌이체', card: '카드', cash: '현금', other: '기타' };
+  var ERP1_TAX_TYPES = ['과세', '영세율', '면세'];
+  var ERP1_STATUS = [
+    { label: '접수', raw: 'pending' },
+    { label: '확정', raw: 'confirmed' },
+    { label: '행사중', raw: 'in_progress' },
+    { label: '정산완료', raw: 'settled' },
+    { label: '취소', raw: 'cancelled' }
+  ];
+  var ERP1_SQL_KEY = 'mta_erp_stage1_sql_v1';   /* '1' = 새 표(erp_booking_costs·erp_payments·erp_order_meta·erp_audit_log) SQL 실행 확인됨 → Supabase 동기화. 비어 있으면 이 기기 저장만(404 콘솔 오류 방지) */
+  function erp1SqlOn() { try { return localStorage.getItem(ERP1_SQL_KEY) === '1'; } catch (e) { return false; } }
+  var ERP1 = {
+    costs: {}, payments: {}, meta: {}, audit: [],
+    sb: { costs: '', payments: '', meta: '', audit: '' },
+    loaded: false
+  };
+  (function erp1BootLocal() {
+    try {
+      var v = JSON.parse(localStorage.getItem(ERP1_KEY) || 'null');
+      if (v && typeof v === 'object') {
+        ERP1.costs = (v.costs && typeof v.costs === 'object' && !Array.isArray(v.costs)) ? v.costs : {};
+        ERP1.payments = (v.payments && typeof v.payments === 'object' && !Array.isArray(v.payments)) ? v.payments : {};
+        ERP1.meta = (v.meta && typeof v.meta === 'object' && !Array.isArray(v.meta)) ? v.meta : {};
+        ERP1.audit = Array.isArray(v.audit) ? v.audit : [];
+      }
+    } catch (e) { /* ignore */ }
+    if (!erp1SqlOn()) { ERP1.sb = { costs: 'local', payments: 'local', meta: 'local', audit: 'local' }; }
+  })();
+  function erp1SaveLocal() {
+    try { localStorage.setItem(ERP1_KEY, JSON.stringify({ costs: ERP1.costs, payments: ERP1.payments, meta: ERP1.meta, audit: ERP1.audit.slice(0, 300) })); } catch (e) { }
+  }
+  function erp1Session() {
+    try { var s = sessionStorage.getItem('mta_erp_sess_v1'); if (!s) { s = Math.random().toString(36).slice(2, 6).toUpperCase(); sessionStorage.setItem('mta_erp_sess_v1', s); } return s; } catch (e) { return '----'; }
+  }
+  function erp1Actor() { return (isAdmin() ? '최고관리자' : '파트너') + '(' + erp1Session() + ')'; }
+  function erp1Today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2); }
+  function erp1LocalDate(v) { var s = String(v || ''); if (!s) return ''; if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; var d = new Date(s); if (isNaN(d.getTime())) return s.slice(0, 10); return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2); }
+  function erp1FmtAt(v) { var s = String(v || ''); if (!s) return ''; var d = new Date(s); if (isNaN(d.getTime())) return s.replace('T', ' ').slice(0, 16); return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2) + ' ' + pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2); }
+  function erp1Audit(action, entity, entityId, summary, detail) {
+    var rec = { at: new Date().toISOString(), actor: erp1Actor(), action: action || '', entity: entity || '', entityId: String(entityId == null ? '' : entityId), summary: summary || '' };
+    ERP1.audit.unshift(rec);
+    if (ERP1.audit.length > 300) ERP1.audit.length = 300;
+    erp1SaveLocal();
+    if (ERP1.sb.audit !== 'local') {
+      try {
+        sbSend('POST', 'erp_audit_log', { at: rec.at, actor: rec.actor, action: rec.action, entity: rec.entity, entity_id: rec.entityId, summary: rec.summary, detail: detail || null }, { erp: true, prefer: 'return=minimal' })
+          .then(function () { ERP1.sb.audit = 'ok'; })
+          .catch(function () { ERP1.sb.audit = 'local'; });
+      } catch (e) { ERP1.sb.audit = 'local'; }
+    }
+  }
+  function erp1FindOrder(no) {
+    var O = DATA.orders || [];
+    for (var i = 0; i < O.length; i++) if (String(O[i].no) === String(no)) return O[i];
+    return null;
+  }
+  function erp1CostRec(no) { return ERP1.costs[no] || {}; }
+  function erp1CostOf(no) {
+    var c = erp1CostRec(no), t = 0;
+    ERP1_COST_KINDS.forEach(function (k) { t += Number(c[k.key]) || 0; });
+    return Math.round(t);
+  }
+  function erp1PaysOf(no) { return Array.isArray(ERP1.payments[no]) ? ERP1.payments[no] : (ERP1.payments[no] = []); }
+  function erp1PaidTotal(no) {
+    return erp1PaysOf(no).reduce(function (a, p) { return a + (Number(p.amount) || 0); }, 0);
+  }
+  function erp1CommOf(o) {
+    var sComm = 0;
+    if (SC_RE.test(String(o.pcode || ''))) { try { sComm = ssCalc(o, ssAll()[o.no], ssDefs()).com; } catch (e) { sComm = 0; } }
+    return sComm;
+  }
+  function erp1OrderPnl(o) {
+    var amount = dashKRW(o);
+    var cost = erp1CostOf(o.no);
+    var comm = erp1CommOf(o);
+    var profit = amount - cost - comm;
+    var margin = amount > 0 ? (profit / amount * 100) : 0;
+    var paid = erp1PaidTotal(o.no);
+    var unpaid = Math.max(0, amount - paid);
+    return { amount: amount, cost: cost, comm: comm, profit: profit, margin: margin, paid: paid, unpaid: unpaid };
+  }
+  function erp1PnlTotals(list) {
+    var t = { n: 0, costed: 0, rev: 0, cost: 0, comm: 0, profit: 0, paid: 0, unpaid: 0, margin: 0 };
+    (list || []).forEach(function (o) {
+      if (o.status === '취소') return;
+      var a = dashKRW(o);
+      if (!(a > 0)) return;
+      var p = erp1OrderPnl(o);
+      t.n++; t.rev += a; t.cost += p.cost; t.comm += p.comm; t.profit += p.profit; t.paid += p.paid; t.unpaid += p.unpaid;
+      if (p.cost > 0) t.costed++;
+    });
+    t.margin = t.rev > 0 ? (t.profit / t.rev * 100) : 0;
+    return t;
+  }
+  function erp1Push(table, row, key, conflictCol) {
+    if (ERP1.sb[key] === 'local') return;
+    try {
+      sbSend('POST', table + '?on_conflict=' + (conflictCol || 'id'), row, { erp: true, prefer: 'resolution=merge-duplicates,return=minimal' })
+        .then(function () { ERP1.sb[key] = 'ok'; })
+        .catch(function () { ERP1.sb[key] = 'local'; });
+    } catch (e) { ERP1.sb[key] = 'local'; }
+  }
+  function erp1PushCostToSb(no) {
+    var o = erp1FindOrder(no), rec = erp1CostRec(no);
+    ERP1_COST_KINDS.forEach(function (k) {
+      erp1Push('erp_booking_costs', { id: no + ':' + k.key, booking_no: no, booking_id: String((o && o.id) || ''), kind: k.key, amount: Number(rec[k.key]) || 0, memo: rec.memo || '', updated_by: rec.updatedBy || erp1Actor() }, 'costs');
+    });
+  }
+  function erp1PushMeta(no) {
+    var m = ERP1.meta[no] || {}, o = erp1FindOrder(no);
+    erp1Push('erp_order_meta', { booking_no: no, booking_id: String((o && o.id) || ''), memo: m.memo || '', tax_type: m.taxType || '과세', tax_memo: m.taxMemo || '', status_override: m.statusOverride || '', updated_by: m.updatedBy || erp1Actor() }, 'meta', 'booking_no');
+  }
+  function erp1Load(force) {
+    if (ERP1.loaded && !force) return Promise.resolve();
+    if (!erp1SqlOn() && !force) {
+      ERP1.loaded = true;
+      ERP1.sb = { costs: 'local', payments: 'local', meta: 'local', audit: 'local' };
+      buildLedger();
+      return Promise.resolve();
+    }
+    ERP1.loaded = true;
+    var g = function (path) { return sbGet(path, { erp: true }).then(function (r) { return { ok: true, rows: r || [] }; }).catch(function (e) { return { ok: false, e: e }; }); };
+    return Promise.all([
+      g('erp_booking_costs?select=*&limit=2000'),
+      g('erp_payments?select=*&order=paid_at.desc&limit=2000'),
+      g('erp_order_meta?select=*&limit=2000'),
+      g('erp_audit_log?select=*&order=at.desc&limit=300')
+    ]).then(function (res) {
+      /* ① 원가 */
+      if (res[0].ok) {
+        ERP1.sb.costs = 'ok';
+        var srv = {}, push = [];
+        res[0].rows.forEach(function (r) {
+          var c = srv[r.booking_no] || (srv[r.booking_no] = { land: 0, air: 0, hotel: 0, guide: 0, other: 0, memo: '', updatedAt: '' });
+          c[r.kind] = Number(r.amount) || 0;
+          if (r.memo) c.memo = r.memo;
+          if ((r.updated_at || '') > (c.updatedAt || '')) c.updatedAt = r.updated_at || '';
+        });
+        Object.keys(ERP1.costs).forEach(function (no) {
+          var lc = ERP1.costs[no];
+          if (!srv[no]) { srv[no] = lc; push.push(no); }
+          else if ((lc.updatedAt || '') > (srv[no].updatedAt || '')) { srv[no] = lc; push.push(no); }
+        });
+        ERP1.costs = srv;
+        push.forEach(function (no) { erp1PushCostToSb(no); });
+      } else ERP1.sb.costs = 'local';
+      /* ② 입금 */
+      if (res[1].ok) {
+        ERP1.sb.payments = 'ok';
+        var pm = {}, seen = {}, ppush = [];
+        res[1].rows.forEach(function (r) {
+          var rec = { id: r.id, kind: r.kind || 'deposit', amount: Number(r.amount) || 0, method: r.method || 'corp', paidAt: dateStr(r.paid_at) || dateStr(r.created_at), memo: r.memo || '' };
+          (pm[r.booking_no] = pm[r.booking_no] || []).push(rec); seen[r.id] = 1;
+        });
+        Object.keys(ERP1.payments).forEach(function (no) {
+          (ERP1.payments[no] || []).forEach(function (p) {
+            if (seen[p.id]) return;
+            (pm[no] = pm[no] || []).push(p); ppush.push([no, p]);
+          });
+        });
+        ERP1.payments = pm;
+        ppush.forEach(function (x) {
+          var o = erp1FindOrder(x[0]);
+          erp1Push('erp_payments', { id: x[1].id, booking_no: x[0], booking_id: String((o && o.id) || ''), kind: x[1].kind, amount: x[1].amount, method: x[1].method, paid_at: x[1].paidAt || null, memo: x[1].memo || '', created_by: erp1Actor() }, 'payments');
+        });
+      } else ERP1.sb.payments = 'local';
+      /* ③ 오더 메타(내부 메모·과세 구분) */
+      if (res[2].ok) {
+        ERP1.sb.meta = 'ok';
+        var mm = {}, mpush = [];
+        res[2].rows.forEach(function (r) {
+          mm[r.booking_no] = { memo: r.memo || '', taxType: r.tax_type || '과세', taxMemo: r.tax_memo || '', statusOverride: r.status_override || '', updatedAt: r.updated_at || '', updatedBy: r.updated_by || '' };
+        });
+        Object.keys(ERP1.meta).forEach(function (no) {
+          if (!mm[no]) { mm[no] = ERP1.meta[no]; mpush.push(no); }
+        });
+        ERP1.meta = mm;
+        mpush.forEach(function (no) { erp1PushMeta(no); });
+      } else ERP1.sb.meta = 'local';
+      /* ④ 감사 로그 */
+      if (res[3].ok) {
+        ERP1.sb.audit = 'ok';
+        var srvAudit = res[3].rows.map(function (r) { return { at: r.at || r.created_at || '', actor: r.actor || '', action: r.action || '', entity: r.entity || '', entityId: String(r.entity_id || ''), summary: r.summary || '' }; });
+        var srvKey = {}; srvAudit.forEach(function (x) { srvKey[x.at + '|' + x.summary] = 1; });
+        var localOnly = (ERP1.audit || []).filter(function (x) { return !srvKey[x.at + '|' + x.summary]; });
+        ERP1.audit = srvAudit.concat(localOnly).sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); }).slice(0, 300);
+        localOnly.forEach(function (x) {
+          try { sbSend('POST', 'erp_audit_log', { at: x.at, actor: x.actor, action: x.action, entity: x.entity, entity_id: x.entityId, summary: x.summary, detail: null }, { erp: true, prefer: 'return=minimal' }).catch(function () { }); } catch (e) { }
+        });
+      } else ERP1.sb.audit = 'local';
+      erp1SaveLocal();
+      buildLedger();
+    }).catch(function () { /* 조용히 로컬 유지 */ });
+  }
+  /* 🔄 SQL 실행 확인 — 사용자가 이 버튼을 누를 때만 새 표를 조회해 봅니다 (SQL 전에는 조회하지 않아 콘솔 오류 0) */
+  function erp1ProbeSql() {
+    if (!isAdmin()) { requestAdmin(); return; }
+    toast('🔄 새 표(erp_booking_costs 등) 확인 중…');
+    erp1Load(true).then(function () {
+      var allOk = ERP1.sb.costs === 'ok' && ERP1.sb.payments === 'ok' && ERP1.sb.meta === 'ok' && ERP1.sb.audit === 'ok';
+      try { if (allOk) localStorage.setItem(ERP1_SQL_KEY, '1'); else localStorage.removeItem(ERP1_SQL_KEY); } catch (e) { }
+      if (allOk) {
+        toast('✅ SQL 확인 완료 — 원가·입금·메모·감사로그가 Supabase와 동기화됩니다 (이 기기 저장분 자동 이관)');
+        buildOrders(); buildLedger(); renderAll();
+      } else {
+        toast('⚠️ 아직 새 표가 없습니다 — supabase_erp_stage1_20261222.sql 을 Supabase SQL Editor에서 실행한 뒤 다시 눌러 주세요. (계속 이 기기 저장으로 동작)');
+        erp1RenderLedger();
+      }
+    });
+  }
+  function erp1SaveCost(no, vals) {
+    var o = erp1FindOrder(no); if (!o) return;
+    var rec = { memo: String(vals.memo || ''), updatedAt: new Date().toISOString(), updatedBy: erp1Actor() };
+    ERP1_COST_KINDS.forEach(function (k) { rec[k.key] = Math.max(0, Math.round(Number(vals[k.key]) || 0)); });
+    ERP1.costs[no] = rec;
+    erp1SaveLocal();
+    var sum = ERP1_COST_KINDS.map(function (k) { return k.label + ' ' + krw(rec[k.key]); }).join(' · ');
+    erp1Audit('cost.save', 'booking_cost', no, '원가 저장 — 합계 ' + krw(erp1CostOf(no)) + ' (' + sum + ')');
+    erp1PushCostToSb(no);
+    var p = erp1OrderPnl(o);
+    buildLedger(); renderAll(); erp1RenderOrderModal(no);
+    toast('💾 원가 저장 — 순이익 ' + krw(p.profit) + ' · 마진 ' + p.margin.toFixed(1) + '%');
+  }
+  function erp1AddPayment(no, pay) {
+    var o = erp1FindOrder(no); if (!o) return false;
+    var amt = Math.max(0, Math.round(Number(pay.amount) || 0));
+    if (!amt) { toast('입금액을 입력해 주세요.'); return false; }
+    var rec = { id: 'pay_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: ERP1_PAY_KINDS[pay.kind] ? pay.kind : 'deposit', amount: amt, method: ERP1_PAY_METHODS[pay.method] ? pay.method : 'corp', paidAt: pay.paidAt || erp1Today(), memo: String(pay.memo || '') };
+    erp1PaysOf(no).push(rec);
+    erp1SaveLocal();
+    erp1Audit('payment.add', 'payment', no, ERP1_PAY_KINDS[rec.kind] + ' 입금 +' + krw(rec.amount) + ' · ' + ERP1_PAY_METHODS[rec.method] + ' · ' + rec.paidAt);
+    erp1Push('erp_payments', { id: rec.id, booking_no: no, booking_id: String(o.id || ''), kind: rec.kind, amount: rec.amount, method: rec.method, paid_at: rec.paidAt, memo: rec.memo, created_by: erp1Actor() }, 'payments');
+    buildLedger(); renderAll(); erp1RenderOrderModal(no);
+    var p = erp1OrderPnl(o);
+    toast('💳 ' + ERP1_PAY_KINDS[rec.kind] + ' ' + krw(rec.amount) + ' 입금 기록 — 미수 ' + krw(p.unpaid));
+    return true;
+  }
+  function erp1DelPayment(no, id) {
+    var arr = erp1PaysOf(no), i = -1;
+    for (var k = 0; k < arr.length; k++) if (arr[k].id === id) i = k;
+    if (i < 0) return;
+    var rec = arr[i];
+    if (!window.confirm('입금 기록 ' + krw(rec.amount) + ' (' + (ERP1_PAY_KINDS[rec.kind] || rec.kind) + ') 을 삭제할까요?')) return;
+    arr.splice(i, 1);
+    erp1SaveLocal();
+    erp1Audit('payment.delete', 'payment', no, (ERP1_PAY_KINDS[rec.kind] || rec.kind) + ' 입금 −' + krw(rec.amount) + ' 삭제 · ' + rec.paidAt);
+    if (ERP1.sb.payments !== 'local') {
+      try { sbSend('DELETE', 'erp_payments?id=eq.' + encodeURIComponent(id), null, { erp: true, prefer: 'return=minimal' }).catch(function () { ERP1.sb.payments = 'local'; }); } catch (e) { ERP1.sb.payments = 'local'; }
+    }
+    buildLedger(); renderAll(); erp1RenderOrderModal(no);
+    toast('🗑 입금 기록을 삭제했습니다.');
+  }
+  function erp1SaveMeta(no, data) {
+    var o = erp1FindOrder(no); if (!o) return;
+    var prev = ERP1.meta[no] || {};
+    var rec = { memo: String(data.memo || ''), taxType: ERP1_TAX_TYPES.indexOf(data.taxType) >= 0 ? data.taxType : '과세', taxMemo: String(data.taxMemo || ''), statusOverride: prev.statusOverride || '', updatedAt: new Date().toISOString(), updatedBy: erp1Actor() };
+    var diffs = [];
+    if ((prev.memo || '') !== rec.memo) diffs.push('내부 메모 ' + (rec.memo ? '수정' : '삭제'));
+    if ((prev.taxType || '과세') !== rec.taxType) diffs.push('과세 구분 ' + (prev.taxType || '과세') + ' → ' + rec.taxType);
+    if ((prev.taxMemo || '') !== rec.taxMemo) diffs.push('과세 메모 "' + rec.taxMemo + '"');
+    var statusChanged = data.statusLabel && data.statusLabel !== o.status;
+    ERP1.meta[no] = rec; erp1SaveLocal();
+    if (diffs.length) erp1Audit('order.meta', 'booking', no, diffs.join(' · '));
+    erp1PushMeta(no);
+    if (statusChanged) erp1SetStatus(no, data.statusLabel);
+    else { buildLedger(); renderAll(); erp1RenderOrderModal(no); if (diffs.length) toast('💾 저장했습니다 — ' + diffs.join(' · ')); }
+  }
+  function erp1SetStatus(no, label) {
+    var o = erp1FindOrder(no); if (!o || !label) return;
+    var map = {}; ERP1_STATUS.forEach(function (s) { map[s.label] = s.raw; });
+    var prevLabel = o.status;
+    if (o.src === 'booking') {
+      var raw = map[label] || 'pending';
+      sbSend('PATCH', 'bookings?id=eq.' + encodeURIComponent(o.id), { status: raw }, { prefer: 'return=minimal' })
+        .then(function () {
+          for (var i = 0; i < DATA.bookings.length; i++) if (String(DATA.bookings[i].id) === String(o.id)) DATA.bookings[i].status = raw;
+          erp1Audit('order.status', 'booking', no, '상태 ' + prevLabel + ' → ' + label);
+          buildOrders(); renderAll(); erp1RenderOrderModal(no);
+          toast('🔄 상태 변경 — ' + prevLabel + ' → ' + label);
+        })
+        .catch(function (e) { toast('⚠️ 상태 저장 실패 — ' + (e && e.message ? e.message : e)); });
+    } else if (o.src === 'inquiry') {
+      var qraw = (label === '접수') ? 'new' : (label === '취소' ? 'cancelled' : 'done');
+      sbSend('PATCH', 'inquiries?id=eq.' + encodeURIComponent(o.id), { status: qraw }, { prefer: 'return=minimal' })
+        .then(function () {
+          for (var i = 0; i < DATA.inquiries.length; i++) if (String(DATA.inquiries[i].id) === String(o.id)) DATA.inquiries[i].status = qraw;
+          erp1Audit('order.status', 'inquiry', no, '상태 ' + prevLabel + ' → ' + label);
+          buildOrders(); renderAll(); erp1RenderOrderModal(no);
+          toast('🔄 상태 변경 — ' + prevLabel + ' → ' + label);
+        })
+        .catch(function (e) { toast('⚠️ 상태 저장 실패 — ' + (e && e.message ? e.message : e)); });
+    } else {
+      ERP1.meta[no] = ERP1.meta[no] || { memo: '', taxType: '과세', taxMemo: '' };
+      ERP1.meta[no].statusOverride = label; ERP1.meta[no].updatedAt = new Date().toISOString(); ERP1.meta[no].updatedBy = erp1Actor();
+      o.status = label;
+      erp1SaveLocal();
+      erp1Audit('order.status', o.src, no, '상태 ' + prevLabel + ' → ' + label + ' (기기 저장)');
+      buildOrders(); renderAll(); erp1RenderOrderModal(no);
+      toast('🔄 상태를 이 기기에 저장했습니다 — ' + label);
+    }
+  }
+  /* ---------- 오더 관리 모달 ---------- */
+  var eoCurNo = '';
+  function erp1OpenOrder(no) {
+    if (!isAdmin()) { requestAdmin(); return; }
+    var o = erp1FindOrder(no);
+    if (!o) { toast('오더를 찾지 못했습니다.'); return; }
+    eoCurNo = no;
+    erp1RenderOrderModal(no);
+    openModal('erpOrderModal');
+  }
+  function erp1RenderOrderModal(no) {
+    var o = erp1FindOrder(no); if (!o) return;
+    var body = $('eoBody'); if (!body) return;
+    var c = erp1CostRec(no), p = erp1OrderPnl(o), m = ERP1.meta[no] || {};
+    var statuses = o.src === 'inquiry' ? ['접수', '완료', '취소'] : ERP1_STATUS.map(function (s) { return s.label; });
+    var curStatus = o.status || '접수';
+    if (statuses.indexOf(curStatus) < 0) statuses.push(curStatus);
+    var h = '';
+    h += '<div class="eo-head"><div class="eo-top"><code class="oc-no">' + esc(o.no) + '</code>' + badge(o.status) + ' <b class="eo-title">' + esc(o.title) + '</b></div>' +
+      '<div class="eo-meta"><span>' + esc(o.party || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span><span>출발 ' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>판매가 <b>' + (o.amount ? fmtCur(o.cur, o.amount) : '금액 미정') + '</b></span>' + (m.taxType && m.taxType !== '과세' ? '<span>과세 <b>' + esc(m.taxType) + '</b></span>' : '') + '</div></div>';
+    /* ① 원가 */
+    h += '<div class="eo-sec"><h3>① 원가 항목 <small>입력하면 순이익·마진이 바로 계산됩니다 (KRW)</small></h3><div class="eo-grid" id="eoCostGrid">';
+    ERP1_COST_KINDS.forEach(function (k) {
+      h += '<label><span>' + esc(k.label) + '</span><input type="number" min="0" step="1000" inputmode="numeric" data-eo-cost="' + k.key + '" value="' + esc(Number(c[k.key]) || '') + '" placeholder="0" aria-label="' + esc(k.label) + ' 원가"></label>';
+    });
+    h += '</div>';
+    h += '<div class="eo-calc" id="eoCalc"><span>원가 합계 <b id="eoCostSum">' + krw(p.cost) + '</b></span><span>판매사 커미션 <b>' + krw(p.comm) + '</b></span><span class="eo-prof">순이익 <b id="eoProfit" style="color:' + (p.profit >= 0 ? '#0B7F7A' : '#C9533F') + '">' + krw(p.profit) + '</b></span><span>마진율 <b id="eoMargin">' + p.margin.toFixed(1) + '%</b></span></div>';
+    h += '<div class="eo-actline"><button type="button" class="btn btn-primary btn-sm" id="eoSaveCost" data-eo-act="savecost">💾 원가 저장</button><span class="hint" style="margin:0">' + (p.cost > 0 ? '원가 입력됨' : '아직 원가가 입력되지 않았습니다') + '</span></div></div>';
+    /* ② 입금 */
+    var pays = erp1PaysOf(no);
+    var pct = p.amount > 0 ? Math.min(100, Math.round(p.paid / p.amount * 100)) : 0;
+    h += '<div class="eo-sec"><h3>② 고객 입금 기록 <small>계약금 · 중도금 · 잔액</small></h3>';
+    h += '<div class="eo-paybar"><span>총 입금 <b id="eoPaid">' + krw(p.paid) + '</b></span><span>미수 잔액 <b id="eoUnpaid">' + krw(p.unpaid) + '</b></span><span>' + pct + '%</span></div><div class="eo-bar"><i style="width:' + pct + '%"></i></div>';
+    h += '<div class="eo-paylist">' + (pays.length ? pays.slice().sort(function (a, b) { return String(b.paidAt).localeCompare(String(a.paidAt)); }).map(function (x) {
+      return '<div class="eo-payrow"><span class="eo-pk">' + esc(ERP1_PAY_KINDS[x.kind] || x.kind) + '</span><b>' + krw(x.amount) + '</b><span>' + esc(ERP1_PAY_METHODS[x.method] || x.method) + '</span><span>' + esc(x.paidAt || '-') + '</span>' + (x.memo ? '<span class="eo-pmemo">' + esc(x.memo) + '</span>' : '') + '<button type="button" class="mini-btn" data-eo-act="paydel" data-pay="' + esc(x.id) + '" aria-label="입금 기록 삭제">🗑</button></div>';
+    }).join('') : '<div class="eo-empty">아직 입금 기록이 없습니다.</div>') + '</div>';
+    h += '<div class="eo-pf">' +
+      '<label class="eo-f"><span>구분</span><select id="eoPayKind">' + Object.keys(ERP1_PAY_KINDS).map(function (k) { return '<option value="' + k + '">' + ERP1_PAY_KINDS[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="eo-f"><span>입금액 (KRW)</span><input id="eoPayAmt" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>' +
+      '<label class="eo-f"><span>입금일</span><input id="eoPayDate" type="date" value="' + erp1Today() + '"></label>' +
+      '<label class="eo-f"><span>입금방법</span><select id="eoPayMethod">' + Object.keys(ERP1_PAY_METHODS).map(function (k) { return '<option value="' + k + '">' + ERP1_PAY_METHODS[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="eo-f eo-wide"><span>메모</span><input id="eoPayMemo" type="text" maxlength="80" placeholder="예: 계약금 1차 / 잔액 완납"></label>' +
+      '<div class="eo-f eo-btn"><button type="button" class="btn btn-primary btn-sm" data-eo-act="payadd" id="eoPayAdd">＋ 입금 추가</button></div>' +
+      '</div></div>';
+    /* ③ 상태 · 메모 · 과세 구분 */
+    h += '<div class="eo-sec"><h3>③ 오더 상태 · 내부 메모 · 과세 구분</h3><div class="eo-meta2">' +
+      '<label class="eo-f"><span>오더 상태</span><select id="eoStatus">' + statuses.map(function (s) { return '<option value="' + esc(s) + '"' + (s === curStatus ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="eo-f"><span>과세 구분 <em style="font-style:normal;color:#B26B00">(세무사 확인 전 라벨)</em></span><select id="eoTaxType">' + ERP1_TAX_TYPES.map(function (s) { return '<option value="' + esc(s) + '"' + (s === (m.taxType || '과세') ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="eo-f eo-wide"><span>과세 메모 — 알선수수료 · 대납금(수탁경비) 구분</span><input id="eoTaxMemo" type="text" maxlength="120" value="' + esc(m.taxMemo || '') + '" placeholder="예: 알선수수료 12만원 · 대납금 103만원 (숙박·항공·차량)"></label>' +
+      '<label class="eo-f eo-full"><span>내부 메모 (고객에게 보이지 않음)</span><textarea id="eoMemo" rows="2" maxlength="500" placeholder="예: 랜드사 견적 확정 대기 · 가이드 한국어 가능">' + esc(m.memo || '') + '</textarea></label>' +
+      '</div><div class="eo-actline"><button type="button" class="btn btn-primary btn-sm" data-eo-act="savemeta" id="eoSaveMeta">💾 상태 · 메모 저장</button><span class="hint" style="margin:0">상태는 bookings 에 저장 · 내부 메모·과세 라벨은 ERP 저장소에 저장</span></div></div>';
+    /* ④ 변경 이력 */
+    var logs = (ERP1.audit || []).filter(function (x) { return x.entityId === String(no) || String(x.summary || '').indexOf(no) >= 0; }).slice(0, 30);
+    h += '<div class="eo-sec"><h3>④ 변경 이력 <small>이 오더의 최근 ' + logs.length + '건</small></h3><div class="eo-logs">' + (logs.length ? logs.map(function (x) {
+      return '<div class="eo-log"><span class="eo-lg-at">' + esc(erp1FmtAt(x.at)) + '</span><span class="eo-lg-ac">' + esc(x.actor || '-') + '</span><span>' + esc(x.summary || '') + '</span></div>';
+    }).join('') : '<div class="eo-empty">기록된 변경 이력이 없습니다.</div>') + '</div></div>';
+    body.innerHTML = h;
+    if ($('eoSub')) $('eoSub').textContent = o.no + ' · ' + o.title + (o.amount ? ' · ' + fmtCur(o.cur, o.amount) : ' · 금액 미정');
+  }
+  function erp1ModalCalc() {
+    var o = erp1FindOrder(eoCurNo); if (!o) return;
+    var grid = $('eoCostGrid'); if (!grid) return;
+    var t = 0;
+    Array.prototype.forEach.call(grid.querySelectorAll('input[data-eo-cost]'), function (inp) { t += Math.max(0, Number(inp.value) || 0); });
+    var amount = dashKRW(o), comm = erp1CommOf(o);
+    var profit = amount - t - comm;
+    var margin = amount > 0 ? profit / amount * 100 : 0;
+    if ($('eoCostSum')) $('eoCostSum').textContent = krw(t);
+    if ($('eoProfit')) { $('eoProfit').textContent = krw(profit); $('eoProfit').style.color = profit >= 0 ? '#0B7F7A' : '#C9533F'; }
+    if ($('eoMargin')) $('eoMargin').textContent = margin.toFixed(1) + '%';
+  }
+  function erp1ReadCostInputs() {
+    var vals = { memo: '' };
+    Array.prototype.forEach.call(document.querySelectorAll('#eoCostGrid input[data-eo-cost]'), function (inp) { vals[inp.getAttribute('data-eo-cost')] = inp.value; });
+    return vals;
+  }
+  /* ---------- 📒 미수·미지급 원장 (erp_* 실연동) UI ---------- */
+  var erpTab = 'settle', erpEditId = '', erpCurTbl = '', xlsMonth = '';
+  var ERP_TBL_META = {
+    settlements: { title: '미수 · 미지급 항목', idp: 's_', label: '원장' },
+    vendors: { title: '거래처 (매입 · 랜드사·항공·호텔·차량)', idp: 'v_', label: '거래처' },
+    channels: { title: '판매처 (매출 · B2B·기업·인솔자·자사몰)', idp: 'c_', label: '판매처' },
+    customers: { title: '고객 (CRM)', idp: 'u_', label: '고객' }
+  };
+  var ERP_FIELDS = {
+    settlements: [
+      { k: 'direction', label: '구분', type: 'select', opts: [['in', '매출 · 미수 (입금받을 돈)'], ['out', '매입 · 지급 (지급할 돈)']], def: 'in' },
+      { k: 'party_id', label: '상대 거래처', type: 'party' },
+      { k: 'party_name', label: '상대 이름 *', type: 'text', ph: '예: 하나투어 강남지점 / 규슈 랜드' },
+      { k: 'title', label: '항목 · 내용 *', type: 'text', req: true, ph: '예: 규슈 3일 24명 잔금' },
+      { k: 'amount', label: '금액 (KRW) *', type: 'number', req: true },
+      { k: 'due_date', label: '정산예정일', type: 'date' },
+      { k: 'status', label: '상태', type: 'select', opts: [['due', '미수 (due)'], ['wait', '지급대기 (wait)'], ['done', '완료 (done)']], def: 'due' },
+      { k: 'memo', label: '메모', type: 'text' }
+    ],
+    vendors: [
+      { k: 'name', label: '거래처명 *', type: 'text', req: true, ph: '예: 규슈 랜드 (SJ Kyushu)' },
+      { k: 'vendor_kind', label: '구분', type: 'select', opts: [['land', '랜드사'], ['air', '항공'], ['hotel', '호텔'], ['move', '차량·가이드']], def: 'land' },
+      { k: 'region', label: '지역', type: 'text', ph: '예: 후쿠오카' },
+      { k: 'contact', label: '담당자', type: 'text' },
+      { k: 'phone', label: '전화', type: 'text' },
+      { k: 'email', label: '이메일', type: 'email' },
+      { k: 'account', label: '정산 계좌', type: 'text', ph: '예: 미쓰이스미토모 1234567 / SJ KYUSHU' },
+      { k: 'pay_cycle', label: '지급 주기', type: 'select', opts: [['pre', '선불'], ['week', '주 1회'], ['month', '월 1회'], ['after', '여행 후']], def: 'month' },
+      { k: 'memo', label: '메모', type: 'text' },
+      { k: 'verified', label: '랜드사 검증 완료', type: 'check' }
+    ],
+    channels: [
+      { k: 'name', label: '판매처명 *', type: 'text', req: true, ph: '예: 하나투어 강남지점' },
+      { k: 'channel_kind', label: '구분', type: 'select', opts: [['b2b', 'B2B 파트너'], ['corp', '기업·단체'], ['leader', '인솔자'], ['own', '자사몰']], def: 'b2b' },
+      { k: 'commission', label: '커미션율 (%)', type: 'number' },
+      { k: 'contact', label: '담당자', type: 'text' },
+      { k: 'phone', label: '전화', type: 'text' },
+      { k: 'email', label: '이메일', type: 'email' },
+      { k: 'memo', label: '메모', type: 'text' }
+    ],
+    customers: [
+      { k: 'name', label: '고객명 *', type: 'text', req: true, ph: '예: 김서연' },
+      { k: 'customer_kind', label: '구분', type: 'select', opts: [['fit', 'FIT 개인'], ['vip', 'VIP'], ['group', '단체 대표자']], def: 'fit' },
+      { k: 'phone', label: '전화', type: 'text' },
+      { k: 'email', label: '이메일', type: 'email' },
+      { k: 'passport_exp', label: '여권 만료일', type: 'date' },
+      { k: 'seat', label: '선호 좌석', type: 'text', ph: '예: 창가' },
+      { k: 'meal', label: '식단', type: 'text', ph: '예: 채식' },
+      { k: 'trips', label: '이용 횟수', type: 'number' },
+      { k: 'memo', label: '메모', type: 'text' }
+    ]
+  };
+  function erp1ArrayOf(tbl) {
+    return tbl === 'settlements' ? (DATA.erp.settlements || []) : tbl === 'vendors' ? (DATA.erp.vendors || []) : tbl === 'channels' ? (DATA.erp.channels || []) : (DATA.erp.customers || []);
+  }
+  function erp1CurRow(tbl, id) {
+    var arr = erp1ArrayOf(tbl);
+    for (var i = 0; i < arr.length; i++) if (String(arr[i].id) === String(id)) return arr[i];
+    return null;
+  }
+  function erp1UpsertData(tbl, row) {
+    var arr = erp1ArrayOf(tbl), hit = -1;
+    for (var i = 0; i < arr.length; i++) if (String(arr[i].id) === String(row.id)) hit = i;
+    if (hit >= 0) arr[hit] = Object.assign({}, arr[hit], row); else arr.push(row);
+    if (tbl === 'settlements') DATA.erp.settlements = arr; else if (tbl === 'vendors') DATA.erp.vendors = arr; else if (tbl === 'channels') DATA.erp.channels = arr; else DATA.erp.customers = arr;
+  }
+  function erp1RemoveData(tbl, id) {
+    var arr = erp1ArrayOf(tbl).filter(function (x) { return String(x.id) !== String(id); });
+    if (tbl === 'settlements') DATA.erp.settlements = arr; else if (tbl === 'vendors') DATA.erp.vendors = arr; else if (tbl === 'channels') DATA.erp.channels = arr; else DATA.erp.customers = arr;
+  }
+  function erp1PartyOptions(direction, cur) {
+    var list = direction === 'out' ? (DATA.erp.vendors || []) : (DATA.erp.channels || []);
+    var h = '<option value="">(없음 · 직접 입력)</option>';
+    list.forEach(function (x) { h += '<option value="' + esc(x.id) + '"' + (String(cur) === String(x.id) ? ' selected' : '') + '>' + esc((x.name || x.id) + ' · ' + x.id) + '</option>'; });
+    if (cur && !list.some(function (x) { return String(x.id) === String(cur); })) h += '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>';
+    return h;
+  }
+  function erp1FillPartyName(clearIfNone) {
+    var pd = $('er_f_party_id'), pn = $('er_f_party_name'); if (!pd || !pn) return;
+    var id = pd.value; if (!id) { if (clearIfNone) pn.value = ''; return; }
+    var dir = $('er_f_direction') ? $('er_f_direction').value : 'in';
+    var list = dir === 'out' ? (DATA.erp.vendors || []) : (DATA.erp.channels || []);
+    list.forEach(function (x) { if (String(x.id) === String(id)) pn.value = x.name || x.id; });
+  }
+  function erp1RenderRecFields(tbl, rec) {
+    var box = $('erFields'); if (!box) return;
+    var h = '<div class="er-grid">';
+    ERP_FIELDS[tbl].forEach(function (f) {
+      var v = rec[f.k] == null ? '' : rec[f.k];
+      var wide = f.type === 'text' || f.type === 'memo' || f.type === 'party' || f.k === 'memo' || f.k === 'title';
+      h += '<label class="er-f' + (wide ? ' er-wide' : '') + '"><span>' + esc(f.label) + '</span>';
+      if (f.type === 'select') {
+        h += '<select id="er_f_' + f.k + '" class="inp" aria-label="' + esc(f.label) + '">' + f.opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(v || f.def || '') === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+      } else if (f.type === 'check') {
+        h += '<input id="er_f_' + f.k + '" type="checkbox"' + (v ? ' checked' : '') + ' aria-label="' + esc(f.label) + '">';
+      } else if (f.type === 'party') {
+        h += '<select id="er_f_party_id" class="inp" aria-label="상대 거래처">' + erp1PartyOptions(rec.direction || 'in', v) + '</select>';
+      } else {
+        h += '<input id="er_f_' + f.k + '" class="inp" type="' + (f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : f.type === 'email' ? 'email' : 'text') + '" value="' + esc(v) + '"' + (f.type === 'number' ? ' inputmode="numeric" min="0" step="any"' : '') + ' placeholder="' + esc(f.ph || '') + '" aria-label="' + esc(f.label) + '">';
+      }
+      h += '</label>';
+    });
+    h += '</div>';
+    box.innerHTML = h;
+  }
+  function erp1OpenRec(tbl, id) {
+    if (!isAdmin()) { requestAdmin(); return; }
+    erpCurTbl = tbl; erpEditId = id || '';
+    var rec = id ? (erp1CurRow(tbl, id) || {}) : {};
+    if ($('erTitle')) $('erTitle').textContent = (id ? '✏️ 수정 — ' : '＋ 신규 등록 — ') + ERP_TBL_META[tbl].title;
+    if ($('erSub')) $('erSub').textContent = id ? ('ID: ' + id + ' · Supabase erp_' + tbl + ' 에 바로 저장') : 'Supabase erp_' + tbl + ' 표에 바로 저장됩니다 (관리자 코드 인증).';
+    erp1RenderRecFields(tbl, rec);
+    openModal('erpRecModal');
+  }
+  function erp1RecSave(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!isAdmin()) { requestAdmin(); return; }
+    var tbl = erpCurTbl; if (!tbl) return;
+    var row = {}, bad = '';
+    ERP_FIELDS[tbl].forEach(function (f) {
+      var el = $('er_f_' + (f.type === 'party' ? 'party_id' : f.k)); if (!el) return;
+      var v = f.type === 'check' ? !!el.checked : (f.type === 'number' ? Number(el.value || 0) : String(el.value || '').trim());
+      if (f.req && (v === '' || (typeof v === 'number' && (isNaN(v) || v <= 0)))) bad = bad || f.label;
+      row[f.k] = v;
+    });
+    if (bad) { toast('필수 항목을 입력해 주세요 — ' + bad); return; }
+    if (tbl === 'settlements') {
+      if (!row.party_name) {
+        var lst = row.direction === 'out' ? (DATA.erp.vendors || []) : (DATA.erp.channels || []);
+        lst.forEach(function (x) { if (String(x.id) === String(row.party_id)) row.party_name = x.name || x.id; });
+      }
+      if (!row.party_name) row.party_name = '-';
+      if (!row.status) row.status = row.direction === 'out' ? 'wait' : 'due';
+      var oldRow = erpEditId ? erp1CurRow(tbl, erpEditId) : null;
+      if (row.status === 'done') row.done_at = (oldRow && oldRow.done_at) || erp1Today(); else row.done_at = null;
+    }
+    if (tbl === 'customers' && row.passport_exp === '') row.passport_exp = null;
+    if (tbl === 'vendors') row.verified = !!row.verified;
+    row.is_demo = false;
+    var isNew = !erpEditId;
+    var id = erpEditId || (ERP_TBL_META[tbl].idp + Date.now().toString(36) + Math.random().toString(36).slice(2, 4));
+    row.id = id;
+    sbSend('POST', 'erp_' + tbl + '?on_conflict=id', row, { erp: true, prefer: 'resolution=merge-duplicates,return=minimal' })
+      .then(function () {
+        erp1UpsertData(tbl, row);
+        var nm = row.title || row.name || row.party_name || id;
+        erp1Audit(isNew ? 'erp.create' : 'erp.update', tbl, id, ERP_TBL_META[tbl].label + ' ' + nm + ' ' + (isNew ? '신규 등록' : '수정') + (tbl === 'settlements' ? ' · ' + (row.direction === 'out' ? '지급' : '미수') + ' ' + krw(row.amount) + ' · ' + row.status : ''));
+        closeModal('erpRecModal');
+        buildPartners(); buildLedger(); renderAll();
+        toast(isNew ? '💾 등록 완료 — Supabase erp_' + tbl + ' 에 저장했습니다.' : '💾 수정 완료 — Supabase에 저장했습니다.');
+      })
+      .catch(function (err) { toast('⚠️ 저장 실패 — ' + (err && err.message ? err.message : err)); });
+  }
+  function erp1RecDelete(tbl, id) {
+    var rec = erp1CurRow(tbl, id);
+    if (!window.confirm('🗑 ' + ((rec && (rec.title || rec.name)) || id) + ' 을(를) 삭제할까요?')) return;
+    sbSend('DELETE', 'erp_' + tbl + '?id=eq.' + encodeURIComponent(id), null, { erp: true, prefer: 'return=minimal' })
+      .then(function () {
+        erp1RemoveData(tbl, id);
+        erp1Audit('erp.delete', tbl, id, ERP_TBL_META[tbl].label + ' ' + ((rec && (rec.title || rec.name)) || id) + ' 삭제');
+        buildPartners(); buildLedger(); renderAll();
+        toast('🗑 삭제했습니다.');
+      })
+      .catch(function (err) { toast('⚠️ 삭제 실패 — ' + (err && err.message ? err.message : err)); });
+  }
+  function erp1SettleToggle(id) {
+    var s = erp1CurRow('settlements', id); if (!s) return;
+    var done = s.status === 'done';
+    var patch = done ? { status: (s.direction === 'out' ? 'wait' : 'due'), done_at: null } : { status: 'done', done_at: erp1Today() };
+    sbSend('PATCH', 'erp_settlements?id=eq.' + encodeURIComponent(id), patch, { erp: true, prefer: 'return=minimal' })
+      .then(function () {
+        s.status = patch.status; s.done_at = patch.done_at;
+        erp1Audit(done ? 'erp.reopen' : 'erp.complete', 'erp_settlements', id, (s.title || '') + ' ' + krw(s.amount) + (done ? ' 완료 취소' : (s.direction === 'out' ? ' 지급 완료' : ' 입금 완료')));
+        buildLedger(); renderAll();
+        toast(done ? '↩️ 완료를 취소했습니다.' : '✅ ' + (s.direction === 'out' ? '지급' : '입금') + ' 완료 처리 — ' + krw(s.amount));
+      })
+      .catch(function (err) { toast('⚠️ 처리 실패 — ' + (err && err.message ? err.message : err)); });
+  }
+  function erp1SettleRow(s) {
+    var today = erp1Today(), due = String(s.due_date || '').slice(0, 10);
+    var dleft = '';
+    if (s.status !== 'done' && due) {
+      var diff = Math.round((new Date(due + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
+      dleft = diff < 0 ? '<span class="el-od">연체 D+' + Math.abs(diff) + '</span>' : (diff <= 7 ? '<span class="el-soon">D-' + diff + '</span>' : '<span class="el-due">D-' + diff + '</span>');
+    }
+    var isOut = s.direction === 'out';
+    var stTxt = s.status === 'done' ? '완료' : (isOut ? '지급대기' : '미수');
+    return '<div class="elrow" data-el-id="' + esc(s.id) + '" data-el-tbl="settlements">' +
+      '<div class="el-main"><div class="el-line"><span class="el-dir ' + (isOut ? 'out' : 'in') + '">' + (isOut ? '지급' : '미수') + '</span><b>' + esc(s.title || '-') + '</b><span class="el-badge ' + (s.status === 'done' ? 'ok' : 'wait') + '">' + stTxt + '</span>' + (s.is_demo ? '<span class="el-demo">샘플</span>' : '') + '</div>' +
+      '<div class="el-sub"><span>' + esc(s.party_name || '-') + (s.party_id ? ' · ' + esc(s.party_id) : '') + '</span><span>정산예정 ' + esc(due || '-') + ' ' + dleft + '</span>' + (s.done_at ? '<span>완료일 ' + esc(String(s.done_at).slice(0, 10)) + '</span>' : '') + (s.memo ? '<span>메모: ' + esc(s.memo) + '</span>' : '') + '</div></div>' +
+      '<div class="el-amt">' + krw(s.amount) + '</div>' +
+      '<div class="el-acts"><button type="button" class="mini-btn" data-el-act="done" data-id="' + esc(s.id) + '">' + (s.status === 'done' ? '↩️ 완료 취소' : (isOut ? '✅ 지급 완료' : '✅ 입금 완료')) + '</button><button type="button" class="mini-btn" data-el-act="edit" data-id="' + esc(s.id) + '">✏️ 수정</button><button type="button" class="mini-btn" data-el-act="del" data-id="' + esc(s.id) + '">🗑</button></div></div>';
+  }
+  function erp1MasterRow(tbl, x) {
+    var h = '';
+    if (tbl === 'vendors') {
+      var vk = ({ land: '랜드사', air: '항공', hotel: '호텔', move: '차량·가이드' })[x.vendor_kind] || x.vendor_kind || '거래처';
+      var pc = ({ pre: '선불', week: '주 1회', month: '월 1회', after: '여행 후' })[x.pay_cycle] || x.pay_cycle || '';
+      h = '<div class="elrow" data-el-id="' + esc(x.id) + '" data-el-tbl="vendors"><div class="el-main"><div class="el-line"><span class="el-dir ' + (x.verified ? 'in' : 'out') + '">' + esc(vk) + '</span><b>' + esc(x.name || '-') + '</b>' + (x.verified ? '<span class="el-badge ok">검증</span>' : '<span class="el-badge wait">미검증</span>') + (x.is_demo ? '<span class="el-demo">샘플</span>' : '') + '</div><div class="el-sub"><span>' + esc(x.region || '-') + '</span><span>담당 ' + esc(x.contact || '-') + '</span>' + (x.phone ? '<span>' + esc(x.phone) + '</span>' : '') + (x.email ? '<span>' + esc(x.email) + '</span>' : '') + '<span>지급 ' + esc(pc) + '</span>' + (x.account ? '<span>계좌 ' + esc(x.account) + '</span>' : '') + (x.memo ? '<span>메모: ' + esc(x.memo) + '</span>' : '') + '</div></div><div class="el-acts"><button type="button" class="mini-btn" data-el-act="edit" data-id="' + esc(x.id) + '">✏️ 수정</button><button type="button" class="mini-btn" data-el-act="del" data-id="' + esc(x.id) + '">🗑</button></div></div>';
+    } else if (tbl === 'channels') {
+      var ck = ({ b2b: 'B2B 파트너', corp: '기업·단체', leader: '인솔자', own: '자사몰' })[x.channel_kind] || x.channel_kind || '판매처';
+      h = '<div class="elrow" data-el-id="' + esc(x.id) + '" data-el-tbl="channels"><div class="el-main"><div class="el-line"><span class="el-dir in">' + esc(ck) + '</span><b>' + esc(x.name || '-') + '</b><span class="el-badge ok">커미션 ' + esc(Number(x.commission) || 0) + '%</span>' + (x.is_demo ? '<span class="el-demo">샘플</span>' : '') + '</div><div class="el-sub"><span>담당 ' + esc(x.contact || '-') + '</span>' + (x.phone ? '<span>' + esc(x.phone) + '</span>' : '') + (x.email ? '<span>' + esc(x.email) + '</span>' : '') + (x.memo ? '<span>메모: ' + esc(x.memo) + '</span>' : '') + '</div></div><div class="el-acts"><button type="button" class="mini-btn" data-el-act="edit" data-id="' + esc(x.id) + '">✏️ 수정</button><button type="button" class="mini-btn" data-el-act="del" data-id="' + esc(x.id) + '">🗑</button></div></div>';
+    } else {
+      var uk = ({ fit: 'FIT 개인', vip: 'VIP', group: '단체 대표' })[x.customer_kind] || x.customer_kind || '고객';
+      var pp = '';
+      if (x.passport_exp) {
+        var exp = String(x.passport_exp).slice(0, 10);
+        var days = Math.round((new Date(exp + 'T00:00:00') - new Date(erp1Today() + 'T00:00:00')) / 86400000);
+        pp = days < 0 ? '<span class="el-od">여권 만료 ' + esc(exp) + '</span>' : (days < 183 ? '<span class="el-soon">여권 만료 임박 ' + esc(exp) + ' (D-' + days + ')</span>' : '<span>여권 만료 ' + esc(exp) + '</span>');
+      }
+      h = '<div class="elrow" data-el-id="' + esc(x.id) + '" data-el-tbl="customers"><div class="el-main"><div class="el-line"><span class="el-dir in">' + esc(uk) + '</span><b>' + esc(x.name || '-') + '</b>' + (x.is_demo ? '<span class="el-demo">샘플</span>' : '') + '</div><div class="el-sub">' + (x.phone ? '<span>' + esc(x.phone) + '</span>' : '') + (x.email ? '<span>' + esc(x.email) + '</span>' : '') + pp + (x.seat ? '<span>좌석 ' + esc(x.seat) + '</span>' : '') + (x.meal ? '<span>식단 ' + esc(x.meal) + '</span>' : '') + '<span>이용 ' + esc(Number(x.trips) || 0) + '회</span>' + (x.memo ? '<span>메모: ' + esc(x.memo) + '</span>' : '') + '</div></div><div class="el-acts"><button type="button" class="mini-btn" data-el-act="edit" data-id="' + esc(x.id) + '">✏️ 수정</button><button type="button" class="mini-btn" data-el-act="del" data-id="' + esc(x.id) + '">🗑</button></div></div>';
+    }
+    return h;
+  }
+  function erp1RenderLedger() {
+    var box = $('elList'); if (!box) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#elTabs [data-eltab]'), function (b) { var on = b.getAttribute('data-eltab') === erpTab; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var dirSel = $('elDir'), stSel = $('elStatus'), q = (($('elSearch') && $('elSearch').value) || '').trim().toLowerCase();
+    if (dirSel) dirSel.hidden = erpTab !== 'settle';
+    if (stSel) stSel.hidden = erpTab !== 'settle';
+    var h = '', rows = [];
+    if (erpTab === 'settle') {
+      var S = DATA.erp.settlements || [];
+      var today = erp1Today();
+      var openIn = 0, openOut = 0, overdue = 0, doneN = 0, nIn = 0, nOut = 0;
+      S.forEach(function (s) {
+        if (s.status === 'done') doneN++;
+        else {
+          if (s.direction === 'out') { openOut += Number(s.amount) || 0; nOut++; } else { openIn += Number(s.amount) || 0; nIn++; }
+          if (s.due_date && String(s.due_date).slice(0, 10) < today) overdue++;
+        }
+      });
+      var kb = $('elKpis');
+      if (kb) kb.innerHTML = dkpi('미수금 (받을 돈)', krw(openIn), 'amber', '미완료 ' + nIn + '건') + dkpi('지급 예정 (줄 돈)', krw(openOut), 'violet', '미완료 ' + nOut + '건') + dkpi('연체', overdue + '건', overdue ? 'coral' : 'green', '정산예정일 경과 · 미완료') + dkpi('완료', doneN + '건', 'teal', '입금·지급 완료 처리');
+      var d = dirSel ? dirSel.value : 'all', st = stSel ? stSel.value : 'all';
+      rows = S.filter(function (s) {
+        if (d !== 'all' && s.direction !== d) return false;
+        if (st !== 'all' && s.status !== st) return false;
+        if (q && ((s.title || '') + ' ' + (s.party_name || '') + ' ' + (s.memo || '')).toLowerCase().indexOf(q) < 0) return false;
+        return true;
+      }).sort(function (a, b) { return String(a.status === 'done').localeCompare(String(b.status === 'done')) || String(a.due_date || '9999').localeCompare(String(b.due_date || '9999')); });
+      h = rows.length ? rows.map(erp1SettleRow).join('') : '<div class="empty">' + (S.length ? '조건에 맞는 원장 항목이 없습니다.' : '원장이 비어 있습니다. 「＋ 신규 등록」으로 미수·미지급 항목을 추가하세요.') + '</div>';
+      if ($('elCount')) $('elCount').textContent = '미수·미지급 ' + rows.length + '건' + (rows.length !== S.length ? ' · 총 ' + S.length + '건' : '');
+    } else {
+      if ($('elKpis')) $('elKpis').innerHTML = '';
+      var list = erp1ArrayOf(erpTab);
+      rows = list.filter(function (x) { if (!q) return true; return JSON.stringify(x).toLowerCase().indexOf(q) >= 0; });
+      h = rows.length ? rows.map(function (x) { return erp1MasterRow(erpTab, x); }).join('') : '<div class="empty">등록된 항목이 없습니다. 「＋ 신규 등록」으로 추가하세요.</div>';
+      if ($('elCount')) $('elCount').textContent = ERP_TBL_META[erpTab].label + ' ' + rows.length + '건';
+    }
+    box.innerHTML = h;
+  }
+  function erp1RenderAudit() {
+    var box = $('auditList'); if (!box) return;
+    var L = ERP1.audit || [];
+    if ($('auditCount')) $('auditCount').textContent = '최근 ' + Math.min(L.length, 100) + '건 / 총 ' + L.length + '건';
+    box.innerHTML = L.length ? L.slice(0, 100).map(function (x) {
+      return '<div class="au-row"><span class="au-at">' + esc(erp1FmtAt(x.at)) + '</span><span class="au-ac">' + esc(x.actor || '-') + '</span><span class="au-act">' + esc(x.action || '') + '</span><span class="au-sum">' + esc(x.summary || '') + '</span></div>';
+    }).join('') : '<div class="empty">아직 기록된 변경 이력이 없습니다. 원가·입금·상태·메모·원장을 바꾸면 여기에 남습니다.</div>';
+  }
+  /* ---------- 📊 세무사 전달용 엑셀 (.xlsx) ---------- */
+  function erp1MonthsList() {
+    var set = {}, out = [], add = function (d) { var m = String(d || '').slice(0, 7); if (/^\d{4}-\d{2}$/.test(m)) set[m] = 1; };
+    (DATA.orders || []).forEach(function (o) { add(o.date); add(erp1LocalDate(o.created)); });
+    Object.keys(ERP1.payments || {}).forEach(function (no) { (ERP1.payments[no] || []).forEach(function (p) { add(p.paidAt); }); });
+    (DATA.erp.settlements || []).forEach(function (s) { add(s.due_date); });
+    add(ymNow(0));
+    out = Object.keys(set).sort().reverse();
+    return out;
+  }
+  function erp1RenderXlsMonths() {
+    var sel = $('xlsMonth'); if (!sel) return;
+    var ms = erp1MonthsList();
+    if (!xlsMonth) xlsMonth = ms.indexOf(ymNow(0)) >= 0 ? ymNow(0) : (ms[0] || 'all');
+    var cur = xlsMonth;
+    if (cur !== 'all' && ms.indexOf(cur) < 0) ms = [cur].concat(ms);
+    sel.innerHTML = '<option value="all">전체 기간 (모든 월)</option>' + ms.map(function (m) { return '<option value="' + m + '">' + m.replace('-', '.') + '</option>'; }).join('');
+    sel.value = cur;
+  }
+  function erp1RenderSettle() {
+    var sn = $('elSyncNote');
+    if (sn) {
+      var on = erp1SqlOn() && ERP1.sb.costs === 'ok';
+      sn.textContent = on ? '🟢 서버 동기화 ON — erp_booking_costs · erp_payments · erp_order_meta · erp_audit_log' : '🟡 이 기기 저장(localStorage) 모드 — SQL 실행 후 「🔄 SQL 실행 확인」을 누르면 서버로 자동 이관·동기화됩니다';
+      sn.style.color = on ? '#0A6A5F' : '#8A5A00';
+    }
+    var pt = erp1PnlTotals(DATA.orders || []);
+    var sp = $('settlePnl');
+    if (sp) sp.innerHTML =
+      dkpi('총매출', krw(pt.rev), 'teal', '취소 제외 · 금액 있는 오더 ' + pt.n + '건') +
+      dkpi('총원가', krw(pt.cost), 'navy', '원가 입력 ' + pt.costed + '/' + pt.n + '건 · 판매사 커미션 ' + krw(pt.comm)) +
+      dkpi('순이익', krw(pt.profit), pt.profit >= 0 ? 'green' : 'coral', '매출 − 원가 − 판매사 커미션') +
+      dkpi('마진율', pt.margin.toFixed(1) + '%', 'violet', '순이익 ÷ 매출 · 미수 ' + krw(pt.unpaid));
+    erp1RenderXlsMonths();
+    erp1RenderLedger();
+    erp1RenderAudit();
+    if (isAdmin() && !window.XLSX) { try { aiLoadLib('xlsx').catch(function () { }); } catch (e) { } }
+  }
+  function erp1ExportXlsx() {
+    if (!isAdmin()) { requestAdmin(); return; }
+    var btn = $('xlsDownload'), oldTxt = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 엑셀 만드는 중…'; }
+    aiLoadLib('xlsx').then(function () {
+      var XLSX = window.XLSX;
+      if (!XLSX || !XLSX.utils) throw new Error('SheetJS 를 불러오지 못했습니다');
+      var month = ($('xlsMonth') && $('xlsMonth').value) || 'all';
+      var wb = XLSX.utils.book_new();
+      var O = (DATA.orders || []).slice();
+      var inM = function (d) { return month === 'all' || String(d || '').slice(0, 7) === month; };
+      var monthLabel = month === 'all' ? '전체 기간' : month;
+      var metaOf = function (no) { return ERP1.meta[no] || {}; };
+      var r1 = function (n) { return Math.round(Number(n) || 0); };
+      var r1d = function (n) { return Math.round((Number(n) || 0) * 10) / 10; };
+
+      /* 1. 요약 — 월별 매출·원가·순이익·입금·미수 */
+      var ms = erp1MonthsList().slice().sort();
+      var aoa1 = [
+        ['MEMBERS TOUR · 멤버스투어 — ERP 마감 자료 (세무사 전달용)'],
+        ['작성일시', new Date().toLocaleString('ko-KR'), '기준 월', monthLabel],
+        ['데이터', 'Supabase 실데이터 + 이 브라우저 저장분(원가·입금·메모)'],
+        ['※ 안내', '세액·과세표준 해석은 세무사 확인 전이며, 세금계산서 공급가액은 기존 총액÷1.1 기준입니다.'],
+        [],
+        ['월', '매출건수', '총매출(KRW)', '총원가(KRW)', '판매사커미션(KRW)', '순이익(KRW)', '마진율(%)', '입금액(KRW)', '미수금(KRW)']
+      ];
+      var tot = { n: 0, rev: 0, cost: 0, comm: 0, profit: 0, pay: 0, unpaid: 0 };
+      ms.forEach(function (m) {
+        var list = O.filter(function (o) { return String(o.date || erp1LocalDate(o.created) || '').slice(0, 7) === m; });
+        var t = erp1PnlTotals(list);
+        var paySum = 0;
+        Object.keys(ERP1.payments || {}).forEach(function (no) { (ERP1.payments[no] || []).forEach(function (p) { if (String(p.paidAt || '').slice(0, 7) === m) paySum += Number(p.amount) || 0; }); });
+        aoa1.push([m, t.n, r1(t.rev), r1(t.cost), r1(t.comm), r1(t.profit), r1d(t.margin), r1(paySum), r1(t.unpaid)]);
+        tot.n += t.n; tot.rev += t.rev; tot.cost += t.cost; tot.comm += t.comm; tot.profit += t.profit; tot.pay += paySum; tot.unpaid += t.unpaid;
+      });
+      aoa1.push(['합계', tot.n, r1(tot.rev), r1(tot.cost), r1(tot.comm), r1(tot.profit), r1d(tot.rev > 0 ? tot.profit / tot.rev * 100 : 0), r1(tot.pay), r1(tot.unpaid)]);
+
+      /* 2. 매출명세 — 예약별 판매가·원가·커미션·순이익·입금·미수 */
+      var ordIn = O.filter(function (o) { return inM(o.date || erp1LocalDate(o.created)) && (Number(o.amount) || 0) > 0; }).sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
+      var aoa2 = [['예약번호', '예약일', '출발일', '상품·행사', '고객·거래처', '판매사코드', '사업부', '상태', '과세구분', '과세메모', '판매가(KRW)', '랜드비', '항공', '호텔', '가이드/차량', '기타', '원가합계', '판매사커미션', '순이익', '마진율(%)', '총입금', '미수잔액', '내부메모']];
+      ordIn.forEach(function (o) {
+        var p = erp1OrderPnl(o), c = erp1CostRec(o.no), m2 = metaOf(o.no);
+        var isCancel = o.status === '취소';
+        aoa2.push([o.no, erp1LocalDate(o.created), o.date || '', o.title || '', o.party || '-', o.pcode || '', bizLabel(o.biz), o.status || '', m2.taxType || '과세', m2.taxMemo || '',
+          r1(p.amount), r1(c.land || 0), r1(c.air || 0), r1(c.hotel || 0), r1(c.guide || 0), r1(c.other || 0), r1(p.cost), r1(p.comm),
+          isCancel ? 0 : r1(p.profit), isCancel ? 0 : r1d(p.margin), r1(p.paid), isCancel ? 0 : r1(p.unpaid), m2.memo || '']);
+      });
+
+      /* 3. 원가명세 — 원가 항목별 */
+      var aoa3 = [['예약번호', '출발일', '상품·행사', '원가항목', '금액(KRW)', '메모']];
+      var costTot = 0;
+      ordIn.forEach(function (o) {
+        if (o.status === '취소') return;
+        var c = erp1CostRec(o.no);
+        ERP1_COST_KINDS.forEach(function (k) { var v = r1(c[k.key] || 0); if (v > 0) { aoa3.push([o.no, o.date || '', o.title || '', k.label, v, c.memo || '']); costTot += v; } });
+      });
+      aoa3.push(['합계', '', '', '', costTot, '']);
+
+      /* 4. 입금명세 — 고객 입금 */
+      var aoa4 = [['입금일', '예약번호', '상품·행사', '고객·거래처', '구분', '금액(KRW)', '입금방법', '메모']];
+      var payRows = [], payTot = 0;
+      Object.keys(ERP1.payments || {}).forEach(function (no) {
+        var o = erp1FindOrder(no) || {};
+        (ERP1.payments[no] || []).forEach(function (p) {
+          if (!inM(p.paidAt)) return;
+          payRows.push([p.paidAt || '', no, o.title || '', o.party || '-', ERP1_PAY_KINDS[p.kind] || p.kind, r1(p.amount), ERP1_PAY_METHODS[p.method] || p.method, p.memo || '']);
+          payTot += r1(p.amount);
+        });
+      });
+      payRows.sort(function (a, b) { return String(a[0]).localeCompare(String(b[0])); });
+      payRows.forEach(function (r) { aoa4.push(r); });
+      aoa4.push(['합계', '', '', '', '', payTot, '', '']);
+
+      /* 5. 미수·미지급 — 예약별 미수 + erp_settlements 원장 */
+      var aoa5 = [['[A] 예약별 미수 잔액 (판매가 − 고객 입금)'], ['예약번호', '출발일', '상품·행사', '고객·거래처', '판매가(KRW)', '총입금', '미수잔액']];
+      var unpaidTot = 0;
+      ordIn.forEach(function (o) {
+        if (o.status === '취소') return;
+        var p = erp1OrderPnl(o);
+        if (p.unpaid > 0) { aoa5.push([o.no, o.date || '', o.title || '', o.party || '-', r1(p.amount), r1(p.paid), r1(p.unpaid)]); unpaidTot += r1(p.unpaid); }
+      });
+      aoa5.push(['소계', '', '', '', '', '', unpaidTot]);
+      aoa5.push([]);
+      aoa5.push(['[B] ERP 미수·미지급 원장 (erp_settlements)']);
+      aoa5.push(['구분', '상대', '항목', '금액(KRW)', '정산예정일', '상태', '완료일', '메모']);
+      (DATA.erp.settlements || []).filter(function (s) { return month === 'all' || inM(s.due_date) || s.status !== 'done'; }).forEach(function (s) {
+        aoa5.push([s.direction === 'out' ? '지급(매입)' : '미수(매출)', s.party_name || '', s.title || '', r1(s.amount), String(s.due_date || '').slice(0, 10), s.status === 'done' ? '완료' : (s.direction === 'out' ? '지급대기' : '미수'), s.done_at ? String(s.done_at).slice(0, 10) : '', s.memo || '']);
+      });
+
+      /* 6. 판매사정산 — AGT-/CORP- 코드별 */
+      var aoa6 = [['판매사코드', '예약번호', '상품', '고객', '출발일', '판매가', '커미션율(%)', '커미션', '입금확인', '입금확인일', '환불', '패널티', '실환불', '최종정산액']];
+      var allS = ssAll(), defs = ssDefs();
+      ssCodes().filter(function (c) { return ssOrders(c).length; }).forEach(function (c) {
+        ssOrders(c).forEach(function (o) {
+          if (!inM(o.date || erp1LocalDate(o.created))) return;
+          var k = ssCalc(o, allS[ssKey(o)], defs);
+          aoa6.push([c, o.no || '', o.title || '', o.party || '-', o.date || '', r1(k.amount), Number(k.rate) || 0, r1(k.com), k.depositOk ? r1(k.deposit) : 0, k.depositAt || '', r1(k.refund), r1(k.penalty), r1(k.netRefund), r1(k.finalAmt)]);
+        });
+      });
+
+      var add = function (name, aoa, widths) {
+        var ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = (widths || []).map(function (w) { return { wch: w }; });
+        XLSX.utils.book_append_sheet(wb, ws, name);
+      };
+      add('요약', aoa1, [12, 10, 15, 15, 17, 15, 10, 15, 15]);
+      add('매출명세', aoa2, [18, 11, 11, 30, 20, 12, 8, 9, 8, 22, 12, 11, 11, 11, 11, 11, 12, 12, 12, 9, 12, 12, 26]);
+      add('원가명세', aoa3, [18, 11, 30, 12, 12, 24]);
+      add('입금명세', aoa4, [12, 18, 30, 20, 9, 12, 10, 24]);
+      add('미수·미지급', aoa5, [14, 22, 30, 12, 12, 9, 11, 24]);
+      add('판매사정산', aoa6, [12, 18, 30, 18, 11, 12, 10, 11, 10, 11, 10, 10, 10, 12]);
+      var fname = '멤버스투어_ERP마감_' + (month === 'all' ? '전체기간' : month) + '.xlsx';
+      XLSX.writeFile(wb, fname, { compression: true });
+      erp1Audit('xlsx.export', 'export', month, '세무사 전달용 엑셀 다운로드 — ' + monthLabel + ' · 매출 ' + ordIn.length + '건 · 시트 6장');
+      renderAll();
+      toast('📊 엑셀 다운로드 — ' + fname + ' (시트 6장)');
+    }).catch(function (e) {
+      toast('⚠️ 엑셀 생성 실패 — ' + (e && e.message ? e.message : e));
+    }).then(function () { if (btn) { btn.disabled = false; btn.textContent = oldTxt || '📊 엑셀 (.xlsx) 다운로드'; } });
+  }
+  function erp1InitUI() {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-eo-act]') : null;
+      if (!b) return;
+      var act = b.getAttribute('data-eo-act');
+      if (act === 'savecost') { erp1SaveCost(eoCurNo, erp1ReadCostInputs()); return; }
+      if (act === 'payadd') { erp1AddPayment(eoCurNo, { kind: $('eoPayKind') ? $('eoPayKind').value : 'deposit', amount: $('eoPayAmt') ? $('eoPayAmt').value : 0, paidAt: $('eoPayDate') ? $('eoPayDate').value : '', method: $('eoPayMethod') ? $('eoPayMethod').value : 'corp', memo: $('eoPayMemo') ? $('eoPayMemo').value : '' }); return; }
+      if (act === 'paydel') { erp1DelPayment(eoCurNo, b.getAttribute('data-pay')); return; }
+      if (act === 'savemeta') {
+        erp1SaveMeta(eoCurNo, { statusLabel: $('eoStatus') ? $('eoStatus').value : '', taxType: $('eoTaxType') ? $('eoTaxType').value : '과세', taxMemo: $('eoTaxMemo') ? $('eoTaxMemo').value : '', memo: $('eoMemo') ? $('eoMemo').value : '' });
+        return;
+      }
+    });
+    document.addEventListener('input', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#eoCostGrid')) erp1ModalCalc();
+    });
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (!t || !t.id) return;
+      if (t.id === 'er_f_direction') { var pd = $('er_f_party_id'); if (pd) { pd.innerHTML = erp1PartyOptions(t.value, pd.value); erp1FillPartyName(true); } }
+      if (t.id === 'er_f_party_id') erp1FillPartyName(false);
+    });
+    if ($('erForm')) $('erForm').addEventListener('submit', erp1RecSave);
+    if ($('xlsDownload')) $('xlsDownload').addEventListener('click', erp1ExportXlsx);
+    if ($('xlsMonth')) $('xlsMonth').addEventListener('change', function () { xlsMonth = this.value; });
+    if ($('elTabs')) $('elTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-eltab]'); if (!b) return; erpTab = b.getAttribute('data-eltab'); erp1RenderLedger(); });
+    if ($('elDir')) $('elDir').addEventListener('change', erp1RenderLedger);
+    if ($('elStatus')) $('elStatus').addEventListener('change', erp1RenderLedger);
+    if ($('elSearch')) $('elSearch').addEventListener('input', erp1RenderLedger);
+    if ($('elAdd')) $('elAdd').addEventListener('click', function () { erp1OpenRec(erpTab === 'settle' ? 'settlements' : erpTab, null); });
+    if ($('elSqlSync')) $('elSqlSync').addEventListener('click', erp1ProbeSql);
+    if ($('elList')) $('elList').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-el-act]'); if (!b) return;
+      var row = b.closest('[data-el-tbl]'); if (!row) return;
+      var tbl = row.getAttribute('data-el-tbl'), id = b.getAttribute('data-id'), act = b.getAttribute('data-el-act');
+      if (act === 'edit') erp1OpenRec(tbl, id);
+      else if (act === 'del') erp1RecDelete(tbl, id);
+      else if (act === 'done') erp1SettleToggle(id);
+    });
+  }
+
   function ledgerRow(o) {
     var gg = o.g && o.g !== 'travel' ? groupByKey(o.g) : null;
     var cat = gg ? gg.label + (o.s ? ' › ' + subLabelOf(o.g, o.s) : '') : bizLabel(o.biz);
@@ -6691,13 +7755,15 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       '<div class="pmain"><div class="ptx">' +
         '<div class="pmeta" style="margin:0 0 4px"><code>' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.direction === 'out' ? ' · 매입' : ' · 매출') + '</span><span class="pcat">' + esc(cat) + '</span></div>' +
         '<b class="pname">' + esc(o.title) + '</b>' +
-        '<div class="pmeta"><span>' + esc(o.party) + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span><span>' + esc(o.date || '-') + '</span></div>' +
+        '<div class="pmeta"><span>' + esc(o.party) + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span><span>' + esc(o.date || '-') + '</span>' + (o.src === 'booking' && o.unpaid > 0 ? '<span style="color:#B26B00;font-weight:700">미수 ' + krw(o.unpaid) + '</span>' : '') + '</div>' +
       '</div></div>' +
       '<div class="lstats">' +
         '<div class="lst"><span class="lbl">판매액</span><b>' + esc(fmtCur(o.cur, o.amount)) + '</b>' + (o.cur !== 'KRW' ? '<small>≈ ' + krw(krwAmt) + '</small>' : '') + '</div>' +
-        '<div class="lst"><span class="lbl">파트너 원가</span><b>' + krw(o.cost) + '</b></div>' +
+        '<div class="lst"><span class="lbl">' + (o.src === 'erp' && o.direction === 'out' ? '지급(매입)' : '원가') + '</span><b>' + krw(o.cost) + '</b></div>' +
         '<div class="lst"><span class="lbl">판매사 커미션</span><b>' + krw(o.comm) + '</b></div>' +
-        '<div class="lst"><span class="lbl">적용 환율</span><b style="font-size:11px">' + esc(fxTxt) + '</b></div>' +
+        (o.src === 'booking'
+          ? '<div class="lst"><span class="lbl">순이익 · 마진</span><b>' + krw(o.profit) + ' <small style="display:inline;color:' + (o.profit >= 0 ? '#0B7F7A' : '#C9533F') + '">' + Number(o.margin || 0).toFixed(1) + '%</small></b></div>'
+          : '<div class="lst"><span class="lbl">적용 환율</span><b style="font-size:11px">' + esc(fxTxt) + '</b></div>') +
       '</div>' +
       '<div class="lright">' + badge(o.settle) + '</div>' +
     '</div>';
@@ -7717,6 +8783,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     $('orderStatus').addEventListener('change', renderOrders);
     if ($('orderSeller')) $('orderSeller').addEventListener('change', renderOrders);
     $('orderList').addEventListener('click', function (e) {
+      var eo = e.target.closest('button[data-eo-open]'); if (eo) { erp1OpenOrder(eo.getAttribute('data-eo-open')); return; }
       var nb = e.target.closest('button[data-nc-order]'); if (nb) { ncOpenForOrder(nb.getAttribute('data-nc-order')); return; }
       var b = e.target.closest('button[data-doc]'); if (!b) return; openDoc(b.getAttribute('data-doc'), b.getAttribute('data-no'));
     });
@@ -9259,7 +10326,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     });
     document.addEventListener('input', function (e) { if (e.target && e.target.id === 'nsName') e.target.classList.remove('err'); });
 
-    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI(); ncInitUI(); initCorpUI();
+    initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI(); ncInitUI(); initCorpUI(); erp1InitUI();
     Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-stab')); }); });
     if ($('dashRecent')) $('dashRecent').addEventListener('click', function (e) { if (e.target.closest('[data-dash-go]')) setTab('orders'); });
 
