@@ -3767,6 +3767,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       } else { entryClear(); entryOpen(); }
       return;
     }
+    /* 🔐 파트너·판매사로 입장/복귀하면 최고관리자 세션은 반드시 해제 — 뷰와 권한이 섞이지 않게 */
+    clearAdminSession();
     state.partner = v.partnerName ? { id: v.partnerId || '', name: v.partnerName, quick: !v.partnerId } : { id: '', name: '빠른 파트너 모드', quick: true };
     entryApplyPartnerView();
     entryClose();
@@ -8937,6 +8939,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   function setView(v, silent) {
     if (v === 'admin' && !isAdmin()) { requestAdmin(); return; }
+    /* 🔐 최고관리자 세션이 있는데 파트너 뷰로 전환하면 관리자 세션을 종료(exitAdmin) */
+    if (v !== 'admin' && isAdmin()) { exitAdmin(); return; }
     state.view = (v === 'admin') ? 'admin' : 'partner';
     document.body.setAttribute('data-view', state.view);
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) {
@@ -8984,7 +8988,9 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'partner'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if ($('roleNote')) $('roleNote').textContent = entryRoleNote();
     DATA.erp = { vendors: [], channels: [], customers: [], settlements: [] }; DATA.sources.erp = '';
-    buildPartners(); buildLedger(); renderAll();
+    buildPartners(); buildLedger();
+    if (ADMIN_TABS.indexOf(state.tab) >= 0) setTab('dash', false);
+    renderAll();
     toast('관리자 세션을 종료했어요 — 파트너·판매사 뷰로 돌아왔습니다');
   }
 
@@ -9349,11 +9355,20 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash(); renderRouting();
     try { ncRenderNotify(); } catch (e) { /* 알림 센터 렌더 실패가 다른 탭을 막지 않게 */ }
     try { renderCorpB2E(); } catch (e) { /* 기업 전용관 렌더 실패가 다른 탭을 막지 않게 */ }
+    try { updateSyncBadge(); } catch (e) {}
   }
   function updateSyncBadge() {
     var b = $('syncBadge'); if (!b) return;
     var okProd = DATA.sources.products === 'ok';
-    if (okProd) { b.textContent = '● Supabase 실연동 · 상품 ' + DATA.products.length; b.className = 'who ok'; }
+    if (okProd) {
+      if (isAdmin()) b.textContent = '● Supabase 실연동 · 상품 ' + DATA.products.length;
+      else {
+        /* 🔐 파트너·판매사 뷰에는 전사 상품 수 대신 내 오더만 표시 */
+        var my = myPartnerCode() ? (DATA.orders || []).filter(myOrderFilter()) : [];
+        b.textContent = '● Supabase 연결됨' + (myPartnerCode() ? (' · 내 오더 ' + my.length + '건') : '');
+      }
+      b.className = 'who ok';
+    }
     else if (DATA.sources.products === 'err') { b.textContent = '● 연결 오류'; b.className = 'who bad'; }
     else { b.textContent = '● 불러오는 중…'; b.className = 'who'; }
   }
@@ -10782,7 +10797,13 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     /* tabs */
     TABS.forEach(function (k) { var b = $('tab-' + k); if (b) b.addEventListener('click', function () { setTab(k); }); });
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) {
-      b.addEventListener('click', function () { var v = b.getAttribute('data-view'); if (v === 'admin' && !isAdmin()) requestAdmin(); else if (v === 'admin' && state.view === 'admin') { /* already */ } else setView(v); });
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-view');
+        /* 🔐 '파트너·판매사'로 전환하면 최고관리자 세션을 종료(exitAdmin) — 뷰만 바꾸고 권한이 남는 혼선 방지.
+           '최고관리자'는 코드 인증(관리자 세션)이 있어야만 전환됩니다. */
+        if (v === 'admin') { if (!isAdmin()) requestAdmin(); else setView('admin'); }
+        else { if (isAdmin()) exitAdmin(); else if (state.view !== 'partner') setView('partner'); }
+      });
     });
     var out = $('adminOut'); if (out) out.addEventListener('click', exitAdmin);
     var af = $('adminForm'); if (af) af.addEventListener('submit', function (e) { e.preventDefault(); submitAdmin(); });
