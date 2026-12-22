@@ -3,9 +3,12 @@
   © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
   https://memberstourkorea.com/rights.html
   ============================================================================
-  실시간 호텔 검색 (LiteAPI / Nuitée Connect) — 두 사이트 #hotels 공용 모듈
+  실시간 호텔 검색 — 두 사이트 #hotels 공용 모듈
   ----------------------------------------------------------------------------
-  · 브라우저는 genie-api 워커만 호출합니다. LiteAPI 키는 워커 시크릿에만 있습니다.
+  · 브라우저는 genie-api 워커만 호출합니다. 공급사 키는 워커 시크릿에만 있습니다.
+  · 2026-12-22 — 권역(전체·한국·일본·중국·홍콩·대만·동남아·유럽·미주·중동·오세아니아) →
+    나라 → 도시 2단 선택 · 도시·나라 검색(한글 초성 ㅅㅇ → 서울) · 도시 선택 시 자동 조회.
+    고객 화면에서 제3자 제휴·수수료·공급사 이름 문구를 모두 걷어냈습니다.
   · 워커가 아직 배포되지 않았거나(404/503) 응답하지 않으면, 2026-12-11 샌드박스
     실측 응답(서울 19곳 · 세금 포함 KRW · 환불 태그)으로 조용히 대신 보여 주고
     배지를 「○ 워커 연결 대기 (실측 샘플 미리보기)」로 바꿉니다. 워커가 살아나면
@@ -17,9 +20,9 @@
   ========================================================================== */
 (function () {
   'use strict';
-  if (window.HOTELS_LIVE && window.HOTELS_LIVE.v === '20261211a') return;
+  if (window.HOTELS_LIVE && window.HOTELS_LIVE.v === '20261222b') return;
 
-  var V = '20261211e';
+  var V = '20261222b';
   var SITE = /mantomankorea/.test(location.hostname) ? 'mm' : 'mt';
   var SITE_NAME = SITE === 'mm' ? 'mantoman' : 'memberstourkorea.com';
   var DEFAULT_WORKER = 'https://genie-api.memberstourair.workers.dev';
@@ -30,6 +33,54 @@
 
   /* ------------------------------------------------------------------ 문구 */
   var D = {
+    regionsAria: {
+      ko: '권역 선택', en: 'Choose region', zh: '选择地区', 'zh-TW': '選擇地區', ja: '地域を選択',
+      ru: 'Выберите регион', es: 'Elige región', vi: 'Chọn khu vực', th: 'เลือกภูมิภาค', id: 'Pilih wilayah',
+      fr: 'Choisir une région', ar: 'اختر المنطقة', hi: 'क्षेत्र चुनें'
+    },
+    country: {
+      ko: '나라', en: 'Country', zh: '国家', 'zh-TW': '國家', ja: '国',
+      ru: 'Страна', es: 'País', vi: 'Quốc gia', th: 'ประเทศ', id: 'Negara',
+      fr: 'Pays', ar: 'الدولة', hi: 'देश'
+    },
+    qLabel: {
+      ko: '도시·나라 검색 (초성 가능)', en: 'Search city · country (Korean initials OK)',
+      zh: '搜索城市·国家（可用韩文初声）', 'zh-TW': '搜尋城市·國家（可用韓文初聲）',
+      ja: '都市・国を検索（韓国語の初声も可）', ru: 'Поиск города или страны (корейские начальные согласные)',
+      es: 'Buscar ciudad o país (iniciales coreanas)', vi: 'Tìm thành phố · quốc gia (có thể gõ chữ cái đầu tiếng Hàn)',
+      th: 'ค้นหาเมือง · ประเทศ (พิมพ์ตัวอักษรต้นเกาหลีได้)', id: 'Cari kota · negara (bisa ketik huruf awal Korea)',
+      fr: 'Rechercher ville · pays (initiales coréennes)', ar: 'ابحث عن مدينة أو دولة (الحروف الأولى الكورية)',
+      hi: 'शहर · देश खोजें (कोरियाई आरंभिक अक्षर चलें)'
+    },
+    qPh: {
+      ko: '도시·나라·초성 (예: ㅅㅇ → 서울, 도쿄, Paris)',
+      en: 'City, country or Korean initials (e.g. ㅅㅇ, Tokyo, Paris)',
+      zh: '城市·国家·韩文初声（例：ㅅㅇ、东京、Paris）',
+      'zh-TW': '城市·國家·韓文初聲（例：ㅅㅇ、東京、Paris）',
+      ja: '都市・国・韓国語の初声（例：ㅅㅇ、東京、Paris）',
+      ru: 'Город, страна или корейские начальные согласные (напр. ㅅㅇ, Токио)',
+      es: 'Ciudad, país o iniciales coreanas (ej. ㅅㅇ, Tokio)',
+      vi: 'Thành phố, quốc gia hoặc chữ cái đầu tiếng Hàn (vd. ㅅㅇ, Tokyo)',
+      th: 'เมือง ประเทศ หรือตัวอักษรต้นแบบเกาหลี (เช่น ㅅㅇ, โตเกียว)',
+      id: 'Kota, negara, atau huruf awal Korea (mis. ㅅㅇ, Tokyo)',
+      fr: 'Ville, pays ou initiales coréennes (ex. ㅅㅇ, Tokyo)',
+      ar: 'مدينة أو دولة أو الحروف الأولى الكورية (مثل ㅅㅇ، طوكيو)',
+      hi: 'शहर, देश या कोरियाई आरंभिक अक्षर (उदा. ㅅㅇ, टोक्यो)'
+    },
+    acNone: {
+      ko: '일치하는 도시가 없어요 — 입력한 이름으로 그대로 검색합니다.',
+      en: 'No matching city — press Enter to search the name you typed.',
+      zh: '没有匹配的城市 — 按回车即按所输名称搜索。', 'zh-TW': '沒有符合的城市 — 按 Enter 即依所輸入名稱搜尋。',
+      ja: '一致する都市がありません — Enter で入力した名前のまま検索します。',
+      ru: 'Город не найден — нажмите Enter, чтобы искать по введённому названию.',
+      es: 'Sin ciudad coincidente: pulsa Enter para buscar el nombre escrito.',
+      vi: 'Không có thành phố khớp — nhấn Enter để tìm theo tên đã nhập.',
+      th: 'ไม่พบเมืองที่ตรงกัน — กด Enter เพื่อค้นหาตามชื่อที่พิมพ์',
+      id: 'Kota tidak cocok — tekan Enter untuk mencari nama yang diketik.',
+      fr: 'Aucune ville correspondante — appuyez sur Entrée pour chercher le nom saisi.',
+      ar: 'لا توجد مدينة مطابقة — اضغط Enter للبحث بالاسم الذي كتبته.',
+      hi: 'कोई मिलता शहर नहीं — Enter दबाकर लिखे नाम से खोजें।'
+    },
     title: {
       ko: '실시간 호텔 검색', en: 'Live hotel search', zh: '实时酒店搜索', 'zh-TW': '即時飯店搜尋',
       ja: 'リアルタイムホテル検索', ru: 'Поиск отелей онлайн', es: 'Búsqueda de hoteles en vivo',
@@ -37,28 +88,27 @@
       fr: 'Recherche d’hôtels en direct', ar: 'بحث فندقي مباشر', hi: 'लाइव होटल खोज'
     },
     sub: {
-      ko: '세금 포함 원화 요금 · LiteAPI 실시간', en: 'KRW rates incl. taxes · LiteAPI live',
-      zh: '含税韩元价格 · LiteAPI 实时', 'zh-TW': '含稅韓元價格 · LiteAPI 即時',
-      ja: '税込ウォン料金 · LiteAPI リアルタイム', ru: 'Цены в KRW с налогами · LiteAPI',
-      es: 'Precios en KRW con impuestos · LiteAPI', vi: 'Giá KRW gồm thuế · LiteAPI',
-      th: 'ราคา KRW รวมภาษี · LiteAPI', id: 'Harga KRW termasuk pajak · LiteAPI',
-      fr: 'Tarifs KRW taxes incluses · LiteAPI', ar: 'أسعار بالوون شاملة الضرائب · LiteAPI',
-      hi: 'कर सहित KRW दरें · LiteAPI'
+      ko: '세금 포함 원화 요금 · 실시간 최저가', en: 'KRW rates incl. taxes · live',
+      zh: '含税韩元价格 · 实时', 'zh-TW': '含稅韓元價格 · 即時',
+      ja: '税込ウォン料金 · リアルタイム', ru: 'Цены в KRW с налогами · онлайн',
+      es: 'Precios en KRW con impuestos · en vivo', vi: 'Giá KRW gồm thuế · trực tiếp',
+      th: 'ราคา KRW รวมภาษี · เรียลไทม์', id: 'Harga KRW termasuk pajak · langsung',
+      fr: 'Tarifs KRW taxes incluses · en direct', ar: 'أسعار بالوون شاملة الضرائب · مباشر',
+      hi: 'कर सहित KRW दरें · लाइव'
     },
     live: {
-      ko: '실시간 호텔 조회', en: 'Live hotel results', zh: '实时酒店结果', 'zh-TW': '即時飯店結果',
-      ja: 'リアルタイム取得中', ru: 'Живые результаты', es: 'Resultados en vivo',
-      vi: 'Kết quả trực tiếp', th: 'ผลลัพธ์เรียลไทม์', id: 'Hasil langsung',
-      fr: 'Résultats en direct', ar: 'نتائج مباشرة', hi: 'लाइव परिणाम'
+      ko: '실시간 최저가', en: 'Live rates', zh: '实时最低价', 'zh-TW': '即時最低價',
+      ja: 'リアルタイム最安値', ru: 'Онлайн-цены', es: 'Tarifas en vivo',
+      vi: 'Giá trực tiếp', th: 'ราคาเรียลไทม์', id: 'Harga langsung',
+      fr: 'Tarifs en direct', ar: 'أسعار مباشرة', hi: 'लाइव दरें'
     },
     sample: {
-      ko: '워커 연결 대기 (실측 샘플 미리보기)', en: 'Worker pending (measured sample preview)',
-      zh: '等待 Worker 连接（实测样例预览）', 'zh-TW': '等待 Worker 連線（實測樣本預覽）',
-      ja: 'ワーカー接続待ち（実測サンプル）', ru: 'Ожидание воркера (образец данных)',
-      es: 'Worker pendiente (muestra real)', vi: 'Chờ worker (mẫu thực tế)',
-      th: 'รอ worker (ตัวอย่างจริง)', id: 'Menunggu worker (contoh nyata)',
-      fr: 'Worker en attente (échantillon réel)', ar: 'بانتظار العامل (عينة حقيقية)',
-      hi: 'वर्कर प्रतीक्षा (वास्तविक नमूना)'
+      ko: '샘플 요금 미리보기', en: 'Sample rates preview',
+      zh: '样例价格预览', 'zh-TW': '樣本價格預覽',
+      ja: 'サンプル料金プレビュー', ru: 'Предпросмотр цен (образец)',
+      es: 'Vista previa de tarifas', vi: 'Xem trước giá mẫu',
+      th: 'ตัวอย่างราคา', id: 'Pratinjau harga contoh',
+      fr: 'Aperçu des tarifs', ar: 'معاينة الأسعار', hi: 'नमूना दरें'
     },
     city: {
       ko: '도시', en: 'City', zh: '城市', 'zh-TW': '城市', ja: '都市', ru: 'Город', es: 'Ciudad',
@@ -119,19 +169,19 @@
       hi: '{n} होटल · {nights} · {a} वयस्क'
     },
     sampleNote: {
-      ko: '지금은 워커가 아직 연결되지 않아 2027-01-10 ~ 01-12 서울 실측 샘플(19곳)을 보여 드립니다. 워커가 배포되면 선택하신 도시·날짜로 실제 조회됩니다.',
-      en: 'The worker is not connected yet, so this is a measured sample for Seoul, 2027-01-10 to 01-12 (19 hotels). Once the worker is deployed, your city and dates are queried live.',
-      zh: 'Worker 尚未连接，此处为 2027-01-10 至 01-12 首尔实测样例（19 家）。Worker 部署后将按所选城市和日期实时查询。',
-      'zh-TW': 'Worker 尚未連線，此處為 2027-01-10 至 01-12 首爾實測樣本（19 家）。Worker 部署後將依所選城市與日期即時查詢。',
-      ja: 'ワーカー未接続のため、2027-01-10〜01-12 ソウルの実測サンプル（19軒）を表示しています。デプロイ後は選択した都市・日付で実際に検索します。',
-      ru: 'Воркер ещё не подключён — показан реальный образец по Сеулу на 2027-01-10…12 (19 отелей). После развёртывания поиск идёт по вашим датам.',
-      es: 'El worker aún no está conectado; esta es una muestra real de Seúl (19 hoteles) del 2027-01-10 al 01-12. Al desplegarlo, se consulta con su ciudad y fechas.',
-      vi: 'Worker chưa kết nối — đây là mẫu thực tế Seoul (19 khách sạn) 2027-01-10 → 01-12. Khi worker hoạt động, sẽ tra theo thành phố và ngày bạn chọn.',
-      th: 'ยังไม่ได้เชื่อม worker — นี่คือตัวอย่างจริงของโซล (19 แห่ง) 10–12 ม.ค. 2027 เมื่อ deploy แล้วจะค้นตามเมืองและวันที่ที่เลือก',
-      id: 'Worker belum terhubung — ini contoh nyata Seoul (19 hotel) 10–12 Jan 2027. Setelah worker aktif, pencarian memakai kota dan tanggal Anda.',
-      fr: 'Le worker n’est pas encore connecté : échantillon réel de Séoul (19 hôtels) du 10 au 12 janv. 2027. Une fois déployé, la recherche suit vos dates.',
-      ar: 'لم يتم ربط العامل بعد — هذه عيّنة حقيقية لسيول (19 فندقاً) من 10 إلى 12 يناير 2027. بعد النشر يتم البحث بتواريخك.',
-      hi: 'वर्कर अभी जुड़ा नहीं है — यह सियोल (19 होटल) का वास्तविक नमूना है, 10–12 जनवरी 2027। वर्कर तैनात होने पर आपकी तिथियों से खोज होगी।'
+      ko: '실시간 요금 연결이 잠시 지연되어 서울 인기 호텔 실측 샘플(19곳)을 먼저 보여 드립니다. 잠시 후 다시 조회해 주세요.',
+      en: 'Live pricing is briefly delayed, so we are showing a measured sample of 19 popular Seoul hotels. Please search again in a moment.',
+      zh: '实时价格连接稍有延迟，先为您显示首尔人气酒店实测样例（19家）。请稍后再查询。',
+      'zh-TW': '即時價格連結稍有延遲，先為您顯示首爾人氣飯店實測樣本（19 家）。請稍後再查詢。',
+      ja: 'リアルタイム料金の接続が一時的に遅れているため、ソウルの人気ホテル実測サンプル（19軒）を先に表示しています。しばらくしてから再度お試しください。',
+      ru: 'Подключение к онлайн-ценам временно задерживается — сначала показан образец из 19 популярных отелей Сеула. Попробуйте ещё раз чуть позже.',
+      es: 'La conexión de tarifas en vivo está tardando: mostramos una muestra real de 19 hoteles populares de Seúl. Inténtelo de nuevo en un momento.',
+      vi: 'Kết nối giá trực tiếp tạm chậm — chúng tôi hiển thị trước mẫu thực tế 19 khách sạn nổi tiếng ở Seoul. Vui lòng thử lại sau giây lát.',
+      th: 'การเชื่อมต่อราคาเรียลไทม์ล่าช้าชั่วคราว — ขอนำเสนอตัวอย่างจริงของโรงแรมยอดนิยมในโซล (19 แห่ง) ก่อน โปรดลองอีกครั้งในภายหลัง',
+      id: 'Koneksi harga langsung sempat tertunda — kami tampilkan dulu contoh nyata 19 hotel populer di Seoul. Silakan cari lagi sebentar lagi.',
+      fr: 'La connexion aux tarifs en direct est momentanément retardée : voici un échantillon réel de 19 hôtels populaires de Séoul. Réessayez dans un instant.',
+      ar: 'تأخر اتصال الأسعار المباشرة قليلاً — نعرض الآن عيّنة حقيقية من 19 فندقاً شهيراً في سيول. يُرجى المحاولة مرة أخرى بعد قليل.',
+      hi: 'लाइव दरें जुड़ने में थोड़ी देरी है — पहले सियोल के 19 लोकप्रिय होटलों का वास्तविक नमूना दिखाया जा रहा है। कृपया थोड़ी देर बाद फिर खोजें।'
     },
     taxIn: {
       ko: '세금·봉사료 포함', en: 'Taxes & fees included', zh: '含税及服务费', 'zh-TW': '含稅及服務費',
@@ -386,19 +436,19 @@
       hi: 'दरें लोड हो रही हैं…'
     },
     liveHint: {
-      ko: 'LiteAPI 실시간 요금 · 조회 시점 기준이며 prebook에서 최종 확인됩니다.',
-      en: 'LiteAPI live rates · as of this search; confirmed at prebook.',
-      zh: 'LiteAPI 实时价格 · 以查询时为准，prebook 时最终确认。',
-      'zh-TW': 'LiteAPI 即時價格 · 以查詢時為準，prebook 時最終確認。',
-      ja: 'LiteAPI リアルタイム料金 · 検索時点の価格で、prebook で確定します。',
-      ru: 'Цены LiteAPI на момент поиска; окончательно — на prebook.',
-      es: 'Tarifas LiteAPI al momento de la búsqueda; se confirman en el prebook.',
-      vi: 'Giá LiteAPI tại thời điểm tìm; xác nhận cuối ở prebook.',
-      th: 'ราคา LiteAPI ณ เวลาค้นหา ยืนยันอีกครั้งตอน prebook',
-      id: 'Harga LiteAPI saat pencarian; dikonfirmasi di prebook.',
-      fr: 'Tarifs LiteAPI au moment de la recherche, confirmés au prebook.',
-      ar: 'أسعار LiteAPI وقت البحث وتُؤكَّد عند الحجز المسبق.',
-      hi: 'LiteAPI दरें खोज के समय की; prebook पर अंतिम।'
+      ko: '실시간 요금 · 조회 시점 기준이며 예약 확정 전에 담당자가 한 번 더 확인합니다.',
+      en: 'Live rates · as of this search; our team confirms once more before booking.',
+      zh: '实时价格 · 以查询时为准，预订确认前负责人会再次确认。',
+      'zh-TW': '即時價格 · 以查詢時為準，預訂確認前負責人會再次確認。',
+      ja: 'リアルタイム料金 · 検索時点の価格で、予約確定前に担当者が改めて確認します。',
+      ru: 'Онлайн-цены на момент поиска; перед подтверждением брони наш сотрудник проверит ещё раз.',
+      es: 'Tarifas en vivo al momento de la búsqueda; nuestro equipo confirma una vez más antes de reservar.',
+      vi: 'Giá trực tiếp tại thời điểm tìm; nhân viên xác nhận thêm một lần trước khi đặt.',
+      th: 'ราคาเรียลไทม์ ณ เวลาค้นหา เจ้าหน้าที่จะยืนยันอีกครั้งก่อนยืนยันการจอง',
+      id: 'Harga langsung saat pencarian; staf kami konfirmasi sekali lagi sebelum pemesanan.',
+      fr: 'Tarifs en direct au moment de la recherche ; notre équipe confirme une dernière fois avant la réservation.',
+      ar: 'أسعار مباشرة وقت البحث؛ ويؤكدها فريقنا مرة أخرى قبل تأكيد الحجز.',
+      hi: 'खोज के समय की लाइव दरें; बुकिंग से पहले हमारी टीम एक बार और पुष्टि करती है।'
     },
     paxLine: {
       ko: '{a}명 · 객실 {r}실', en: '{a} adults · {r} rooms', zh: '{a} 人 · 客房 {r} 间',
@@ -526,30 +576,249 @@
     return String(w).replace(/\/+$/, '');
   }
 
-  /* ----------------------------------------------------------- 도시 목록 */
-  var CITIES = [
-    { v: 'seoul', en: 'Seoul', ko: '서울', cc: 'KR' },
-    { v: 'busan', en: 'Busan', ko: '부산', cc: 'KR' },
-    { v: 'jeju', en: 'Jeju', ko: '제주', cc: 'KR' },
-    { v: 'gyeongju', en: 'Gyeongju', ko: '경주', cc: 'KR' },
-    { v: 'incheon', en: 'Incheon', ko: '인천', cc: 'KR' },
-    { v: 'sokcho', en: 'Sokcho', ko: '속초', cc: 'KR' },
-    { v: 'tokyo', en: 'Tokyo', ko: '도쿄', cc: 'JP' },
-    { v: 'osaka', en: 'Osaka', ko: '오사카', cc: 'JP' },
-    { v: 'fukuoka', en: 'Fukuoka', ko: '후쿠오카', cc: 'JP' },
-    { v: 'sapporo', en: 'Sapporo', ko: '삿포로', cc: 'JP' },
-    { v: 'bangkok', en: 'Bangkok', ko: '방콕', cc: 'TH' },
-    { v: 'chiang mai', en: 'Chiang Mai', ko: '치앙마이', cc: 'TH' },
-    { v: 'danang', en: 'Da Nang', ko: '다낭', cc: 'VN' },
-    { v: 'hanoi', en: 'Hanoi', ko: '하노이', cc: 'VN' },
-    { v: 'ho chi minh city', en: 'Ho Chi Minh', ko: '호찌민', cc: 'VN' },
-    { v: 'taipei', en: 'Taipei', ko: '타이베이', cc: 'TW' },
-    { v: 'hong kong', en: 'Hong Kong', ko: '홍콩', cc: 'HK' },
-    { v: 'singapore', en: 'Singapore', ko: '싱가포르', cc: 'SG' },
-    { v: 'bali', en: 'Bali', ko: '발리', cc: 'ID' },
-    { v: 'paris', en: 'Paris', ko: '파리', cc: 'FR' },
-    { v: '__custom', en: '', ko: '', cc: '' }
+  /* ---------------------------------------------- 전세계 권역 · 나라 · 도시 (2026-12-22)
+     권역 칩 → 나라 → 도시 2단 선택. 도시를 고르면 곧바로 실시간 조회합니다. */
+  var REGIONS = [
+    { k: 'all', ko: '전체', en: 'All', ja: 'すべて', zh: '全部', 'zh-TW': '全部' },
+    { k: 'kr', ko: '한국', en: 'Korea', ja: '韓国', zh: '韩国', 'zh-TW': '韓國' },
+    { k: 'jp', ko: '일본', en: 'Japan', ja: '日本', zh: '日本', 'zh-TW': '日本' },
+    { k: 'cn', ko: '중국·홍콩·대만', en: 'China · HK · Taiwan', ja: '中国・香港・台湾', zh: '中国·香港·台湾', 'zh-TW': '中國·香港·台灣' },
+    { k: 'sea', ko: '동남아', en: 'Southeast Asia', ja: '東南アジア', zh: '东南亚', 'zh-TW': '東南亞' },
+    { k: 'eu', ko: '유럽', en: 'Europe', ja: 'ヨーロッパ', zh: '欧洲', 'zh-TW': '歐洲' },
+    { k: 'am', ko: '미주', en: 'Americas', ja: 'アメリカ大陸', zh: '美洲', 'zh-TW': '美洲' },
+    { k: 'me_oce', ko: '중동·오세아니아', en: 'Middle East · Oceania', ja: '中東・オセアニア', zh: '中东·大洋洲', 'zh-TW': '中東·大洋洲' }
   ];
+
+  var COUNTRIES = [
+    { cc: 'KR', reg: 'kr', ko: '한국', en: 'Korea', ja: '韓国', zh: '韩国', 'zh-TW': '韓國' },
+    { cc: 'JP', reg: 'jp', ko: '일본', en: 'Japan', ja: '日本', zh: '日本', 'zh-TW': '日本' },
+    { cc: 'CN', reg: 'cn', ko: '중국', en: 'China', ja: '中国', zh: '中国', 'zh-TW': '中國' },
+    { cc: 'HK', reg: 'cn', ko: '홍콩', en: 'Hong Kong', ja: '香港', zh: '香港', 'zh-TW': '香港' },
+    { cc: 'MO', reg: 'cn', ko: '마카오', en: 'Macau', ja: 'マカオ', zh: '澳门', 'zh-TW': '澳門' },
+    { cc: 'TW', reg: 'cn', ko: '대만', en: 'Taiwan', ja: '台湾', zh: '台湾', 'zh-TW': '台灣' },
+    { cc: 'VN', reg: 'sea', ko: '베트남', en: 'Vietnam', ja: 'ベトナム', zh: '越南', 'zh-TW': '越南' },
+    { cc: 'TH', reg: 'sea', ko: '태국', en: 'Thailand', ja: 'タイ', zh: '泰国', 'zh-TW': '泰國' },
+    { cc: 'SG', reg: 'sea', ko: '싱가포르', en: 'Singapore', ja: 'シンガポール', zh: '新加坡', 'zh-TW': '新加坡' },
+    { cc: 'ID', reg: 'sea', ko: '인도네시아', en: 'Indonesia', ja: 'インドネシア', zh: '印度尼西亚', 'zh-TW': '印尼' },
+    { cc: 'PH', reg: 'sea', ko: '필리핀', en: 'Philippines', ja: 'フィリピン', zh: '菲律宾', 'zh-TW': '菲律賓' },
+    { cc: 'MY', reg: 'sea', ko: '말레이시아', en: 'Malaysia', ja: 'マレーシア', zh: '马来西亚', 'zh-TW': '馬來西亞' },
+    { cc: 'FR', reg: 'eu', ko: '프랑스', en: 'France', ja: 'フランス', zh: '法国', 'zh-TW': '法國' },
+    { cc: 'GB', reg: 'eu', ko: '영국', en: 'United Kingdom', ja: 'イギリス', zh: '英国', 'zh-TW': '英國' },
+    { cc: 'IT', reg: 'eu', ko: '이탈리아', en: 'Italy', ja: 'イタリア', zh: '意大利', 'zh-TW': '義大利' },
+    { cc: 'ES', reg: 'eu', ko: '스페인', en: 'Spain', ja: 'スペイン', zh: '西班牙', 'zh-TW': '西班牙' },
+    { cc: 'CH', reg: 'eu', ko: '스위스', en: 'Switzerland', ja: 'スイス', zh: '瑞士', 'zh-TW': '瑞士' },
+    { cc: 'CZ', reg: 'eu', ko: '체코', en: 'Czechia', ja: 'チェコ', zh: '捷克', 'zh-TW': '捷克' },
+    { cc: 'AT', reg: 'eu', ko: '오스트리아', en: 'Austria', ja: 'オーストリア', zh: '奥地利', 'zh-TW': '奧地利' },
+    { cc: 'TR', reg: 'eu', ko: '튀르키예', en: 'Türkiye', ja: 'トルコ', zh: '土耳其', 'zh-TW': '土耳其' },
+    { cc: 'NL', reg: 'eu', ko: '네덜란드', en: 'Netherlands', ja: 'オランダ', zh: '荷兰', 'zh-TW': '荷蘭' },
+    { cc: 'US', reg: 'am', ko: '미국', en: 'United States', ja: 'アメリカ', zh: '美国', 'zh-TW': '美國' },
+    { cc: 'GU', reg: 'am', ko: '괌', en: 'Guam', ja: 'グアム', zh: '关岛', 'zh-TW': '關島' },
+    { cc: 'MP', reg: 'am', ko: '사이판', en: 'Saipan', ja: 'サイパン', zh: '塞班', 'zh-TW': '塞班' },
+    { cc: 'CA', reg: 'am', ko: '캐나다', en: 'Canada', ja: 'カナダ', zh: '加拿大', 'zh-TW': '加拿大' },
+    { cc: 'AE', reg: 'me_oce', ko: '아랍에미리트', en: 'UAE', ja: 'アラブ首長国連邦', zh: '阿联酋', 'zh-TW': '阿聯酋' },
+    { cc: 'QA', reg: 'me_oce', ko: '카타르', en: 'Qatar', ja: 'カタール', zh: '卡塔尔', 'zh-TW': '卡達' },
+    { cc: 'AU', reg: 'me_oce', ko: '호주', en: 'Australia', ja: 'オーストラリア', zh: '澳大利亚', 'zh-TW': '澳洲' },
+    { cc: 'NZ', reg: 'me_oce', ko: '뉴질랜드', en: 'New Zealand', ja: 'ニュージーランド', zh: '新西兰', 'zh-TW': '紐西蘭' }
+  ];
+
+  /* id = 저장·찾기용 · en = 호텔 검색에 보내는 도시 이름 · sub = 한글 동네 안내 · alt = 다른 이름 */
+  var WCITIES = [
+    /* 한국 */
+    { id: 'seoul', cc: 'KR', ko: '서울', en: 'Seoul', sub: '명동·강남·홍대·잠실', subEn: 'Myeongdong·Gangnam·Hongdae·Jamsil' },
+    { id: 'busan', cc: 'KR', ko: '부산', en: 'Busan', sub: '해운대·서면', subEn: 'Haeundae·Seomyeon' },
+    { id: 'jeju', cc: 'KR', ko: '제주', en: 'Jeju' },
+    { id: 'incheon', cc: 'KR', ko: '인천', en: 'Incheon' },
+    { id: 'gyeongju', cc: 'KR', ko: '경주', en: 'Gyeongju' },
+    { id: 'gangneung', cc: 'KR', ko: '강릉', en: 'Gangneung' },
+    { id: 'yeosu', cc: 'KR', ko: '여수', en: 'Yeosu' },
+    { id: 'daegu', cc: 'KR', ko: '대구', en: 'Daegu' },
+    { id: 'jeonju', cc: 'KR', ko: '전주', en: 'Jeonju' },
+    { id: 'sokcho', cc: 'KR', ko: '속초', en: 'Sokcho' },
+    /* 일본 */
+    { id: 'tokyo', cc: 'JP', ko: '도쿄', en: 'Tokyo', alt: ['동경'] },
+    { id: 'osaka', cc: 'JP', ko: '오사카', en: 'Osaka', alt: ['대판'] },
+    { id: 'fukuoka', cc: 'JP', ko: '후쿠오카', en: 'Fukuoka' },
+    { id: 'kyoto', cc: 'JP', ko: '교토', en: 'Kyoto' },
+    { id: 'sapporo', cc: 'JP', ko: '삿포로', en: 'Sapporo' },
+    { id: 'okinawa', cc: 'JP', ko: '오키나와', en: 'Okinawa', alt: ['나하'] },
+    { id: 'nagoya', cc: 'JP', ko: '나고야', en: 'Nagoya' },
+    { id: 'kagoshima', cc: 'JP', ko: '가고시마', en: 'Kagoshima' },
+    /* 중국·홍콩·대만 */
+    { id: 'shanghai', cc: 'CN', ko: '상하이', en: 'Shanghai', alt: ['상해'] },
+    { id: 'beijing', cc: 'CN', ko: '베이징', en: 'Beijing', alt: ['북경'] },
+    { id: 'chengdu', cc: 'CN', ko: '청두', en: 'Chengdu', alt: ['성도'] },
+    { id: 'chongqing', cc: 'CN', ko: '충칭', en: 'Chongqing', alt: ['중경'] },
+    { id: 'guangzhou', cc: 'CN', ko: '광저우', en: 'Guangzhou', alt: ['광조우'] },
+    { id: 'zhangjiajie', cc: 'CN', ko: '장자제', en: 'Zhangjiajie', alt: ['장가계'] },
+    { id: 'haikou', cc: 'CN', ko: '하이커우', en: 'Haikou', sub: '해구', alt: ['해구', '하이난'], cho: 'ㅎㅋ' },
+    { id: 'hongkong', cc: 'HK', ko: '홍콩', en: 'Hong Kong', alt: ['향항'] },
+    { id: 'macau', cc: 'MO', ko: '마카오', en: 'Macau', alt: ['마카우'] },
+    { id: 'taipei', cc: 'TW', ko: '타이베이', en: 'Taipei', alt: ['대북'] },
+    { id: 'kaohsiung', cc: 'TW', ko: '가오슝', en: 'Kaohsiung', alt: ['고웅'] },
+    /* 동남아 */
+    { id: 'danang', cc: 'VN', ko: '다낭', en: 'Da Nang' },
+    { id: 'nhatrang', cc: 'VN', ko: '나트랑', en: 'Nha Trang', alt: ['냐짱'] },
+    { id: 'hochiminh', cc: 'VN', ko: '호치민', en: 'Ho Chi Minh City', alt: ['호찌민', '사이공'] },
+    { id: 'hanoi', cc: 'VN', ko: '하노이', en: 'Hanoi' },
+    { id: 'phuquoc', cc: 'VN', ko: '푸꾸옥', en: 'Phu Quoc', alt: ['푸쿽'] },
+    { id: 'haiphong', cc: 'VN', ko: '하이퐁', en: 'Haiphong', cho: 'ㅎㅍ' },
+    { id: 'bangkok', cc: 'TH', ko: '방콕', en: 'Bangkok' },
+    { id: 'phuket', cc: 'TH', ko: '푸켓', en: 'Phuket', alt: ['푸껫'] },
+    { id: 'chiangmai', cc: 'TH', ko: '치앙마이', en: 'Chiang Mai' },
+    { id: 'singapore', cc: 'SG', ko: '싱가포르', en: 'Singapore' },
+    { id: 'bali', cc: 'ID', ko: '발리', en: 'Bali', alt: ['덴파사르'] },
+    { id: 'cebu', cc: 'PH', ko: '세부', en: 'Cebu' },
+    { id: 'manila', cc: 'PH', ko: '마닐라', en: 'Manila' },
+    { id: 'kualalumpur', cc: 'MY', ko: '쿠알라룸푸르', en: 'Kuala Lumpur' },
+    /* 유럽 */
+    { id: 'paris', cc: 'FR', ko: '파리', en: 'Paris' },
+    { id: 'london', cc: 'GB', ko: '런던', en: 'London' },
+    { id: 'rome', cc: 'IT', ko: '로마', en: 'Rome' },
+    { id: 'milan', cc: 'IT', ko: '밀라노', en: 'Milan' },
+    { id: 'barcelona', cc: 'ES', ko: '바르셀로나', en: 'Barcelona' },
+    { id: 'madrid', cc: 'ES', ko: '마드리드', en: 'Madrid' },
+    { id: 'zurich', cc: 'CH', ko: '취리히', en: 'Zurich' },
+    { id: 'prague', cc: 'CZ', ko: '프라하', en: 'Prague' },
+    { id: 'vienna', cc: 'AT', ko: '비엔나', en: 'Vienna', alt: ['빈'] },
+    { id: 'istanbul', cc: 'TR', ko: '이스탄불', en: 'Istanbul' },
+    { id: 'amsterdam', cc: 'NL', ko: '암스테르담', en: 'Amsterdam' },
+    /* 미주 */
+    { id: 'newyork', cc: 'US', ko: '뉴욕', en: 'New York' },
+    { id: 'losangeles', cc: 'US', ko: 'LA', en: 'Los Angeles', sub: '로스앤젤레스', alt: ['로스앤젤레스', '엘에이'] },
+    { id: 'lasvegas', cc: 'US', ko: '라스베이거스', en: 'Las Vegas', alt: ['라스베가스'] },
+    { id: 'sanfrancisco', cc: 'US', ko: '샌프란시스코', en: 'San Francisco', alt: ['샌프란'] },
+    { id: 'honolulu', cc: 'US', ko: '하와이', en: 'Honolulu', sub: '호놀룰루', subEn: 'Honolulu', alt: ['호놀룰루'] },
+    { id: 'guam', cc: 'GU', ko: '괌', en: 'Guam' },
+    { id: 'saipan', cc: 'MP', ko: '사이판', en: 'Saipan' },
+    { id: 'toronto', cc: 'CA', ko: '토론토', en: 'Toronto' },
+    { id: 'vancouver', cc: 'CA', ko: '밴쿠버', en: 'Vancouver' },
+    /* 중동·오세아니아 */
+    { id: 'dubai', cc: 'AE', ko: '두바이', en: 'Dubai' },
+    { id: 'abudhabi', cc: 'AE', ko: '아부다비', en: 'Abu Dhabi' },
+    { id: 'doha', cc: 'QA', ko: '도하', en: 'Doha' },
+    { id: 'sydney', cc: 'AU', ko: '시드니', en: 'Sydney' },
+    { id: 'melbourne', cc: 'AU', ko: '멜버른', en: 'Melbourne', alt: ['멜번'] },
+    { id: 'auckland', cc: 'NZ', ko: '오클랜드', en: 'Auckland' }
+  ];
+
+  /* 예전 저장값(도시 id) → 새 id */
+  var OLD_CITY = {
+    'seoul': 'seoul', 'busan': 'busan', 'jeju': 'jeju', 'gyeongju': 'gyeongju', 'incheon': 'incheon',
+    'sokcho': 'sokcho', 'tokyo': 'tokyo', 'osaka': 'osaka', 'fukuoka': 'fukuoka', 'sapporo': 'sapporo',
+    'bangkok': 'bangkok', 'chiang mai': 'chiangmai', 'danang': 'danang', 'hanoi': 'hanoi',
+    'ho chi minh city': 'hochiminh', 'taipei': 'taipei', 'hong kong': 'hongkong', 'singapore': 'singapore',
+    'bali': 'bali', 'paris': 'paris', '__custom': '__custom'
+  };
+
+  function cityById(id) {
+    for (var i = 0; i < WCITIES.length; i++) if (WCITIES[i].id === id) return WCITIES[i];
+    return null;
+  }
+  function countryOf(cc) {
+    for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i].cc === cc) return COUNTRIES[i];
+    return COUNTRIES[0];
+  }
+  /* 권역·나라 다국어 라벨 */
+  function L(row) {
+    if (!row) return '';
+    var l = langCode();
+    return row[l] || row.en || row.ko || '';
+  }
+  function cityName(c) { return langCode() === 'ko' ? c.ko : c.en; }
+  function citySub(c) { return langCode() === 'ko' ? (c.sub || '') : (c.subEn || ''); }
+  function cityLabel(c) {
+    if (!c) return '';
+    var sb = citySub(c);
+    return cityName(c) + (sb ? ' (' + sb + ')' : '');
+  }
+  function fullCityLabel(c) {
+    var co = countryOf(c.cc);
+    return cityName(c) + ' · ' + L(co);
+  }
+
+  /* --------------------------------------------------- 한글 초성 검색 도우미 */
+  var HL_CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  var HL_TENSE = { 'ㄲ': 'ㄱㄱ', 'ㄸ': 'ㄷㄷ', 'ㅃ': 'ㅂㅂ', 'ㅆ': 'ㅅㅅ', 'ㅉ': 'ㅈㅈ' };
+  function hlCho(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += HL_CHO.charAt(Math.floor((c - 0xAC00) / 588));
+    }
+    return out;
+  }
+  function hlTense(k) {
+    var out = '';
+    for (var i = 0; i < k.length; i++) out += (HL_TENSE[k.charAt(i)] || k.charAt(i));
+    return out;
+  }
+  function hlSubseq(hay, needle) {
+    var i = 0;
+    for (var j = 0; j < hay.length && i < needle.length; j++) if (hay.charAt(j) === needle.charAt(i)) i++;
+    return i === needle.length;
+  }
+  function hlFold(v) {
+    /* NFKC 는 한글 자모(ㅅ·ㅇ)를 조합용 자모(ᄉ·ᄋ)로 바꿔 초성 검사를 깨뜨립니다 — 쓰지 않습니다 */
+    return String(v == null ? '' : v).toLowerCase().replace(/[\s\u00a0·•‧,.\-_/\\()[\]{}'"“”‘’!?~|:;]+/g, '');
+  }
+
+  var cityIdx = null;
+  function cityPrep() {
+    if (cityIdx) return cityIdx;
+    cityIdx = WCITIES.map(function (c) {
+      var co = countryOf(c.cc);
+      return {
+        city: c,
+        nKo: hlFold(c.ko), nEn: hlFold(c.en),
+        nHay: hlFold([c.ko, c.en, c.sub || '', c.subEn || '', (c.alt || []).join(' ')].join(' ')),
+        nCountry: hlFold(L(co)),
+        /* 초성은 도시 이름만 — 동네·다른 이름까지 넣으면 ㅅㅇ 이 서울 아닌 도시에 걸립니다 */
+        cho: hlCho(c.ko),
+        choAlt: c.cho || '',
+        cCho: hlCho(co.ko || '')
+      };
+    });
+    return cityIdx;
+  }
+  /* 도시 찾기 — 한글 초성(ㅅㅇ → 서울) · 한글 · 영문 · 다른 이름(해구·장가계·동경…) */
+  function cityFind(q) {
+    var raw = String(q || '').trim();
+    if (!raw) return [];
+    var nq = hlFold(raw);
+    if (!nq) return [];
+    var isC = /^[ㄱ-ㅎ]+$/.test(nq);
+    var out = [];
+    cityPrep().forEach(function (it) {
+      var rank = 99;
+      if (isC) {
+        var cands = [nq];
+        var ex = hlTense(nq);
+        if (ex !== nq) cands.push(ex);
+        for (var i = 0; i < cands.length; i++) {
+          var k = cands[i];
+          if (it.cho === k || it.choAlt === k) { rank = Math.min(rank, 0); break; }
+          if (it.cho.indexOf(k) === 0) { rank = Math.min(rank, 1); break; }
+          if (it.cho.indexOf(k) >= 0) { rank = Math.min(rank, 2); break; }
+          if (it.cCho && it.cCho.indexOf(k) === 0) { rank = Math.min(rank, 6); }
+        }
+      } else {
+        if (it.nKo === nq || it.nEn === nq) rank = 0;
+        else if (it.nKo.indexOf(nq) === 0 || it.nEn.indexOf(nq) === 0) rank = 1;
+        else if (it.nHay.indexOf(nq) >= 0) rank = 2;
+        else if (it.nCountry && it.nCountry === nq) rank = 5;
+        else if (it.nCountry && it.nCountry.indexOf(nq) === 0) rank = 6;
+      }
+      if (rank < 99) out.push({ rank: rank, city: it.city });
+    });
+    out.sort(function (a, b) { return a.rank - b.rank; });
+    /* 정확히 맞는 도시가 있으면 그 계열만 — ㅅㅇ → 서울(정확)·사이판(앞자리), ㅍㄹ → 파리·프라하 */
+    if (out.length) {
+      var best = out[0].rank;
+      if (best === 0) out = out.filter(function (x) { return x.rank <= 1; });
+      else if (best === 1) out = out.filter(function (x) { return x.rank <= 2; });
+    }
+    return out;
+  }
 
   /* ------------------------------------------- 샌드박스 실측 샘플 (서울)
      hotels-sample.js 는 워커가 없을 때만 동적으로 불러옵니다(첫 로딩 무게 0). */
@@ -572,18 +841,23 @@
     var t = new Date();
     var cin = new Date(t.getTime() + 86400000);
     var cout = new Date(t.getTime() + 3 * 86400000);
-    return { city: 'seoul', custom: '', cin: iso(cin), cout: iso(cout), adults: 2, rooms: 1 };
+    return { region: 'all', cc: 'KR', city: 'seoul', custom: '', q: '', cin: iso(cin), cout: iso(cout), adults: 2, rooms: 1 };
   }
   var state = defaults();
   try {
     var saved = JSON.parse(localStorage.getItem(LS) || 'null');
     if (saved && saved.cin && saved.cout) {
-      state.city = saved.city || state.city;
+      var svCity = OLD_CITY[saved.city] || (cityById(saved.city) ? saved.city : '') || 'seoul';
+      state.city = svCity;
       state.custom = saved.custom || '';
+      state.q = saved.q || '';
       state.cin = saved.cin;
       state.cout = saved.cout;
       state.adults = saved.adults || 2;
       state.rooms = saved.rooms || 1;
+      var sc = svCity === '__custom' ? null : cityById(svCity);
+      state.cc = sc ? sc.cc : (saved.cc || 'KR');
+      state.region = saved.region && REGIONS.some(function (r) { return r.k === saved.region; }) ? saved.region : 'all';
     }
   } catch (e) { /* private mode */ }
   function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) { } }
@@ -597,22 +871,24 @@
     detailLoading: false
   };
 
-  function cityOf() {
-    for (var i = 0; i < CITIES.length; i++) if (CITIES[i].v === state.city) return CITIES[i];
-    return CITIES[0];
-  }
-  function cityLabel(c) {
-    if (!c || c.v === '__custom') return '';
-    return langCode() === 'ko' ? c.ko : c.en;
+  function syncState() {
+    if (state.city === '__custom') return;
+    var c = cityById(state.city);
+    if (c) { state.cc = c.cc; return; }
+    var cc = state.cc || 'KR';
+    var list = WCITIES.filter(function (x) { return x.cc === cc; });
+    state.city = list.length ? list[0].id : WCITIES[0].id;
+    state.cc = list.length ? cc : WCITIES[0].cc;
   }
   function apiCity() {
     if (state.city === '__custom') return (state.custom || '').trim();
-    var c = cityOf();
+    var c = cityById(state.city) || WCITIES[0];
     return c.en;
   }
   function apiCountry() {
-    if (state.city === '__custom') return 'KR';
-    return cityOf().cc;
+    if (state.city === '__custom') return state.cc || 'KR';
+    var c = cityById(state.city) || WCITIES[0];
+    return c.cc;
   }
 
   /* ------------------------------------------------------------- 렌더링 */
@@ -622,16 +898,6 @@
     var cls = isLive ? 'hl-bg on' : 'hl-bg';
     var txt = isLive ? T('live') : (isLoad ? T('searching') : T('sample'));
     return '<span class="' + cls + '"><i></i>' + esc(txt) + '</span>';
-  }
-
-  function cityOptions() {
-    var ko = langCode() === 'ko';
-    var out = CITIES.map(function (c) {
-      if (c.v === '__custom') return '<option value="__custom"' + (state.city === '__custom' ? ' selected' : '') + '>' + esc(T('otherCity')) + '</option>';
-      var label = ko ? c.ko : c.en;
-      return '<option value="' + c.v + '"' + (state.city === c.v ? ' selected' : '') + '>' + esc(label) + '</option>';
-    }).join('');
-    return out;
   }
 
   function numOpts(from, to, cur) {
@@ -692,15 +958,122 @@
     var note = view.mode === 'sample'
       ? '<p class="hl-note">' + esc(T('sampleNote')) + '</p>'
       : '<p class="hl-note">' + esc(T('liveHint')) + '</p>';
-    return head + note + '<div class="hl-grid">' + view.items.map(cardHTML).join('') + '</div>' +
+    /* 2026-12-22 — 🔙 호텔 결과 상단 뒤로가기 (직전 화면으로) */
+    var backRow = '<div class="hl-backrow"><button type="button" class="mm-back-btn" data-mm-back="1" aria-label="뒤로가기"><span class="arr" aria-hidden="true">←</span><span class="tx">뒤로가기</span></button></div>';
+    return backRow + head + note + '<div class="hl-grid">' + view.items.map(cardHTML).join('') + '</div>' +
       (SITE === 'mt' ? '<p class="hl-b2b">' + esc(T('b2b')) + '</p>' : '');
   }
 
+  function regionsHTML() {
+    return '<div class="hl-regs" role="tablist" aria-label="' + esc(T('regionsAria')) + '">' +
+      REGIONS.map(function (r) {
+        var on = state.region === r.k;
+        return '<button type="button" role="tab" class="hl-rg' + (on ? ' on' : '') + '" aria-selected="' + (on ? 'true' : 'false') +
+          '" data-hl-region="' + r.k + '">' + esc(L(r)) + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function countryOptionsHTML() {
+    var cur = state.cc || 'KR';
+    if (state.region === 'all') {
+      var out = '';
+      for (var r = 1; r < REGIONS.length; r++) {
+        var rr = REGIONS[r];
+        var cs = COUNTRIES.filter(function (c) { return c.reg === rr.k; });
+        if (!cs.length) continue;
+        out += '<optgroup label="' + esc(L(rr)) + '">' + cs.map(function (c) {
+          return '<option value="' + c.cc + '"' + (c.cc === cur ? ' selected' : '') + '>' + esc(L(c)) + '</option>';
+        }).join('') + '</optgroup>';
+      }
+      return out;
+    }
+    return COUNTRIES.filter(function (c) { return c.reg === state.region; }).map(function (c) {
+      return '<option value="' + c.cc + '"' + (c.cc === cur ? ' selected' : '') + '>' + esc(L(c)) + '</option>';
+    }).join('');
+  }
+
+  function cityOptionsHTML() {
+    var cc = state.cc || 'KR';
+    var list = WCITIES.filter(function (c) { return c.cc === cc; });
+    var out = list.map(function (c) {
+      return '<option value="' + c.id + '"' + (c.id === state.city ? ' selected' : '') + '>' + esc(cityLabel(c)) + '</option>';
+    }).join('');
+    if (state.city === '__custom' && state.custom) {
+      out += '<option value="__custom" selected>' + esc(state.custom) + '</option>';
+    }
+    return out;
+  }
+
+  function acItemHTML(c) {
+    var co = countryOf(c.cc);
+    var sb = citySub(c);
+    return '<button type="button" class="hl-aci" data-hl-pickcity="' + c.id + '">' +
+      '<b>' + esc(cityName(c)) + '</b>' + (sb ? '<small>' + esc(sb) + '</small>' : '') +
+      '<span>' + esc(L(co)) + '</span></button>';
+  }
+
+  function hlAcPaint(el, q) {
+    var ac = el.querySelector('[data-hl-ac]');
+    if (!ac) return;
+    var text = String(q || '').trim();
+    if (!text) { ac.hidden = true; ac.innerHTML = ''; return; }
+    var hits = cityFind(text);
+    ac.innerHTML = hits.length
+      ? hits.slice(0, 8).map(function (h) { return acItemHTML(h.city); }).join('')
+      : '<div class="hl-ac-none">' + esc(T('acNone')) + '</div>';
+    ac.hidden = false;
+  }
+
+  /* 도시 하나를 고르면 입력값·나라·권역을 채우고 곧바로 실시간 조회 */
+  function hlPickCity(el, id) {
+    var c = cityById(id);
+    if (!c) return;
+    var co = countryOf(c.cc);
+    state.city = c.id; state.cc = c.cc; state.custom = '';
+    if (co) state.region = co.reg;
+    state.q = fullCityLabel(c);
+    save(); render(); search();
+  }
+
+  function hlPickRegion(el, k) {
+    state.region = k;
+    if (k !== 'all') {
+      var cs = COUNTRIES.filter(function (c) { return c.reg === k; });
+      var ok = cs.some(function (c) { return c.cc === state.cc; });
+      if (!ok && cs.length) {
+        state.cc = cs[0].cc;
+        var cl = WCITIES.filter(function (c) { return c.cc === state.cc; });
+        state.city = cl.length ? cl[0].id : state.city;
+        state.custom = ''; state.q = '';
+        save(); render(); search();
+        return;
+      }
+    }
+    save(); render();
+  }
+
+  /* 입력한 이름으로 찾기 — 아는 도시면 그 도시로, 모르는 이름은 그대로 도시 검색 */
+  function hlSubmitQuery(el, text) {
+    var q = String(text || '').trim();
+    if (!q) { search(); return; }
+    var hits = cityFind(q);
+    if (hits.length) { hlPickCity(el, hits[0].city.id); return; }
+    state.city = '__custom'; state.custom = q; state.q = q;
+    save(); render(); search();
+  }
+
   function formHTML() {
-    return '<form class="hl-form" data-hl-form="1">' +
-      '<div class="hl-fg">' +
-      '<label class="hl-f hl-c1"><span>' + esc(T('city')) + '</span>' +
-      '<select data-hl="city">' + cityOptions() + '</select></label>' +
+    return '<div class="hl-picks">' +
+      '<div class="hl-sw"><label class="hl-f"><span>' + esc(T('qLabel')) + '</span>' +
+      '<input class="hl-q" type="text" data-hl="q" autocomplete="off" spellcheck="false" ' +
+      'placeholder="' + esc(T('qPh')) + '" value="' + esc(state.q || '') + '"></label>' +
+      '<div class="hl-ac" data-hl-ac="1" hidden></div></div>' +
+      '<label class="hl-f"><span>' + esc(T('country')) + '</span>' +
+      '<select data-hl="country">' + countryOptionsHTML() + '</select></label>' +
+      '<label class="hl-f"><span>' + esc(T('city')) + '</span>' +
+      '<select data-hl="city">' + cityOptionsHTML() + '</select></label>' +
+      '</div>' +
+      '<form class="hl-form" data-hl-form="1"><div class="hl-fg">' +
       '<label class="hl-f"><span>' + esc(T('checkin')) + '</span>' +
       '<input type="date" data-hl="cin" value="' + esc(state.cin) + '" min="' + iso(new Date()) + '"></label>' +
       '<label class="hl-f"><span>' + esc(T('checkout')) + '</span>' +
@@ -708,16 +1081,14 @@
       '<label class="hl-f"><span>' + esc(T('adults')) + '</span><select data-hl="adults">' + numOpts(1, 8, state.adults) + '</select></label>' +
       '<label class="hl-f"><span>' + esc(T('rooms')) + '</span><select data-hl="rooms">' + numOpts(1, 4, state.rooms) + '</select></label>' +
       '<button type="submit" class="hl-go">' + esc(T('search')) + '</button>' +
-      '</div>' +
-      '<input type="text" class="hl-custom' + (state.city === '__custom' ? ' on' : '') + '" data-hl="custom" ' +
-      'placeholder="' + esc(T('cityPh')) + '" value="' + esc(state.custom) + '" autocomplete="off">' +
-      '</form>';
+      '</div></form>';
   }
 
   function rootHTML() {
+    syncState();
     return '<div class="hl-hd"><div class="hl-ttl"><h3>' + esc(T('title')) + '</h3>' +
       '<p>' + esc(T('sub')) + '</p></div>' + badge() + '</div>' +
-      formHTML() +
+      regionsHTML() + formHTML() +
       '<div class="hl-res" data-hl-res="1">' + (view.mode === 'idle' ? '' : resultsHTML()) + '</div>';
   }
 
@@ -764,7 +1135,7 @@
 
   function search() {
     var city = apiCity();
-    if (!city) { state.city = 'seoul'; save(); }
+    if (!city) { state.city = 'seoul'; state.cc = 'KR'; save(); }
     if (state.cout <= state.cin) {
       var d = new Date(state.cin + 'T00:00:00');
       d.setDate(d.getDate() + 1);
@@ -910,6 +1281,7 @@
       '<div class="hl-m-bg" data-hl-close="1"></div>' +
       '<div class="hl-m-card">' +
       '<div class="hl-gal"><div class="hl-gal-scroll" data-hl-gal="1">' + gal + '</div>' +
+      '<button type="button" class="mm-back-btn hl-m-back" data-hl-back="1" aria-label="뒤로가기"><span class="arr" aria-hidden="true">←</span><span class="tx">뒤로가기</span></button>' +
       '<button type="button" class="hl-m-x" data-hl-close="1" aria-label="' + esc(T('close')) + '">✕</button>' +
       (photos.length > 1 ? '<span class="hl-gal-n">' + photos.length + '</span>' : '') + '</div>' +
       '<div class="hl-m-body">' +
@@ -942,6 +1314,7 @@
     var item = null;
     for (var i = 0; i < view.items.length; i++) if (view.items[i].hotelId === id) item = view.items[i];
     if (!item) return;
+    if (window.MM_NAV && MM_NAV.enter) MM_NAV.enter({ k: 'hotel', id: id });
     view.detail = null;
     var wrap = document.createElement('div');
     wrap.innerHTML = modalHTML(item, null);
@@ -1024,7 +1397,11 @@
     node.addEventListener('click', function (e) {
       var t = e.target;
       if (!t.closest) return;
-      if (t.closest('[data-hl-close]')) { closeModal(node); return; }
+      if (t.closest('[data-hl-back]') || t.closest('[data-hl-close]')) {
+        /* 2026-12-22 — 🔙 뒤로가기 · × 닫기: 호텔 상세 모달 → 호텔 검색결과(섹션)로 한 단계 복귀 */
+        if (window.MM_NAV && MM_NAV.currentKind && MM_NAV.currentKind() === 'hotel' && MM_NAV.back && MM_NAV.canGoBack && MM_NAV.canGoBack()) { MM_NAV.back(); return; }
+        closeModal(node); return;
+      }
       var rf = t.closest('[data-hl-rf]');
       if (rf) { filter(rf.getAttribute('data-hl-rf')); return; }
       var addB = t.closest('[data-hl-add]');
@@ -1120,6 +1497,13 @@
         local.unshift(payload);
         localStorage.setItem('hl_inq', JSON.stringify(local.slice(0, 20)));
       } catch (e) { }
+      /* 🔔 실예약 알림 — 고객(이메일·문자) · 지역 파트너 · 판매사·기업 · 본사 (2026-12-20) */
+      try {
+        if (window.MTA_NOTIFY) {
+          var reg = window.MTA_NOTIFY.regionFromCountry(apiCountry());
+          window.MTA_NOTIFY.send('inquiry', Object.assign({}, payload, { title: (item && item.name) || '', region: reg }), { site: SITE_NAME, region: reg });
+        }
+      } catch (e2) { /* 알림 실패가 문의를 막지 않음 */ }
     }).catch(function () {
       if (note) { note.className = 'hl-inq-note err'; note.textContent = T('sendFail', { p: PHONE }); }
     });
@@ -1133,26 +1517,57 @@
       var f = e.target.closest && e.target.closest('[data-hl-form]');
       if (!f) return;
       e.preventDefault();
+      var qi = el.querySelector('[data-hl="q"]');
+      var q = qi ? String(qi.value || '').trim() : '';
+      if (q && q !== String(state.q || '').trim()) { hlSubmitQuery(el, q); return; }
       search();
+    });
+    el.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute('data-hl') === 'q') hlAcPaint(el, t.value);
+    });
+    el.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute || t.getAttribute('data-hl') !== 'q') return;
+      var ac = el.querySelector('[data-hl-ac]');
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        var first = ac && !ac.hidden ? ac.querySelector('.hl-aci') : null;
+        if (first) hlPickCity(el, first.getAttribute('data-hl-pickcity'));
+        else hlSubmitQuery(el, t.value);
+      } else if (e.key === 'Escape') {
+        if (ac) ac.hidden = true;
+      }
     });
     el.addEventListener('change', function (e) {
       var t = e.target;
       var k = t.getAttribute && t.getAttribute('data-hl');
       if (!k) return;
-      if (k === 'city') {
+      if (k === 'country') {
+        state.cc = t.value;
+        var co = countryOf(state.cc);
+        if (co) state.region = co.reg;
+        var cl = WCITIES.filter(function (c) { return c.cc === state.cc; });
+        state.city = cl.length ? cl[0].id : state.city;
+        state.custom = ''; state.q = '';
+        save(); render(); search();
+      } else if (k === 'city') {
         state.city = t.value;
-        var ci = el.querySelector('[data-hl="custom"]');
-        if (ci) ci.className = 'hl-custom' + (state.city === '__custom' ? ' on' : '');
-        save();
-        if (state.city === '__custom') { if (ci) ci.focus(); return; }
+        if (state.city !== '__custom') {
+          var c = cityById(state.city);
+          if (c) { state.cc = c.cc; var ctry = countryOf(c.cc); if (ctry) state.region = ctry.reg; }
+          state.custom = ''; state.q = '';
+        }
+        save(); render(); search();
       } else if (k === 'cin') {
         state.cin = t.value;
         if (state.cout <= state.cin) {
           var d = new Date(state.cin + 'T00:00:00');
           d.setDate(d.getDate() + 1);
           state.cout = iso(d);
-          var co = el.querySelector('[data-hl="cout"]');
-          if (co) { co.value = state.cout; co.min = state.cin; }
+          var co2 = el.querySelector('[data-hl="cout"]');
+          if (co2) { co2.value = state.cout; co2.min = state.cin; }
         }
         save();
       } else if (k === 'cout') {
@@ -1161,13 +1576,15 @@
         state.adults = Number(t.value) || 2; save();
       } else if (k === 'rooms') {
         state.rooms = Number(t.value) || 1; save();
-      } else if (k === 'custom') {
-        state.custom = t.value; save();
       }
     });
     el.addEventListener('click', function (e) {
       var t = e.target;
       if (!t.closest) return;
+      var rg = t.closest('[data-hl-region]');
+      if (rg) { e.preventDefault(); hlPickRegion(el, rg.getAttribute('data-hl-region')); return; }
+      var pc = t.closest('[data-hl-pickcity]');
+      if (pc) { e.preventDefault(); hlPickCity(el, pc.getAttribute('data-hl-pickcity')); return; }
       var open = t.closest('[data-hl-open]');
       if (open) { e.preventDefault(); openModal(open.getAttribute('data-hl-open')); }
     });
@@ -1215,6 +1632,25 @@
       '.hl-custom{display:none;width:100%;margin-top:2px;height:40px;padding:0 11px;border:1px solid #D8E6EC;border-radius:11px;',
       '  font-size:13.5px;font-family:inherit;background:#fff;color:var(--hl-ink)}',
       '.hl-custom.on{display:block}',
+      /* 2026-12-22 — 권역 칩 · 나라/도시 선택 · 초성 검색 드롭다운 */
+      '.hl-regs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px;padding:1px 1px 3px;scrollbar-width:none}',
+      '.hl-regs::-webkit-scrollbar{display:none}',
+      '.hl-rg{flex:0 0 auto;border:1px solid #D8E6EC;background:#fff;color:#44606F;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;line-height:1.2}',
+      '.hl-rg.on{background:#0E6E64;border-color:#0E6E64;color:#fff}',
+      '.hl-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}',
+      '.hl-sw{grid-column:1/-1;position:relative;min-width:0}',
+      '.hl-q{width:100%;height:40px;padding:0 11px;border:1px solid #D8E6EC;border-radius:11px;font-size:13.5px;font-weight:600;font-family:inherit;color:var(--hl-ink);background:#fff}',
+      '.hl-q:focus{outline:none;border-color:#0FA3A0;box-shadow:0 0 0 3px rgba(15,163,160,.12)}',
+      '.hl-ac{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:#fff;border:1px solid #D8E6EC;border-radius:12px;',
+      '  box-shadow:0 18px 36px -18px rgba(8,28,38,.45);max-height:292px;overflow-y:auto;padding:4px}',
+      '.hl-ac[hidden]{display:none}',
+      '.hl-aci{display:flex;align-items:center;gap:6px;width:100%;border:0;background:#fff;padding:9px 10px;border-radius:9px;',
+      '  text-align:left;font-family:inherit;cursor:pointer;min-width:0}',
+      '.hl-aci:hover,.hl-aci:focus{background:#F0FAF8}',
+      '.hl-aci b{font-size:13px;font-weight:800;color:var(--hl-ink);white-space:nowrap}',
+      '.hl-aci small{font-size:10.5px;color:#6B8794;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}',
+      '.hl-aci span{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:700;color:#0E6E64;background:#EAF8F1;border:1px solid #C6E9D9;border-radius:999px;padding:2px 6px;white-space:nowrap}',
+      '.hl-ac-none{padding:10px;font-size:11.5px;line-height:1.5;color:#6B7F8C}',
       '.hl-res{margin-top:2px}',
       '.hl-rh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:6px 2px 2px;flex-wrap:wrap}',
       '.hl-rh b{font-size:12.5px;color:var(--hl-ink)}',
@@ -1253,8 +1689,9 @@
       '@keyframes hlspin{to{transform:rotate(360deg)}}',
       '@media(max-width:520px){.hl-hd{flex-direction:column;align-items:flex-start;gap:6px}.hl-bg{max-width:100%}}',
       '@media(min-width:680px){.hl-grid{grid-template-columns:1fr 1fr}',
-      '  .hl-fg{grid-template-columns:1.5fr 1fr 1fr .72fr .72fr auto;align-items:end}',
-      '  .hl-c1{grid-column:auto}',
+      '  .hl-picks{grid-template-columns:1.7fr 1fr 1.3fr;align-items:end}',
+      '  .hl-sw{grid-column:auto}',
+      '  .hl-fg{grid-template-columns:1.5fr 1fr .7fr .7fr auto;align-items:end}',
       '  .hl-go{grid-column:auto;height:40px;padding:0 18px;margin-top:19px;white-space:nowrap}}',
       /* ---- 상세 모달 ---- */
       '.hl-m{position:fixed;inset:0;z-index:9400;display:flex;align-items:flex-end;justify-content:center}',
@@ -1412,6 +1849,8 @@
     search: search,
     render: render,
     open: openModal,
+    findCity: function (q) { return cityFind(q).map(function (h) { return h.city.id; }); },
+    world: { regions: REGIONS, countries: COUNTRIES, cities: WCITIES },
     sample: function () { return SAMPLE; },
     setItems: function (items, query, mode) {
       view.items = items || [];
