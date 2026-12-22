@@ -1287,6 +1287,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   .sl-kpi .kv{font-size:19px}
   .sl-al-chip b{font-size:18px}
 }
+.sl-qbtns{display:flex;gap:8px;flex-wrap:wrap}
+.sl-qquick{background:#f2fbfa;border-radius:10px}
+.sl-qquick .sl-qcode{background:var(--teal);color:#fff;border-color:var(--teal)}
 
 </style>
 </head>
@@ -1608,6 +1611,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     <button type="button" role="tab" class="tab" id="tab-gold" aria-controls="panel-gold" aria-selected="false" data-tab="gold">
       <span class="tab-ic" aria-hidden="true">💍</span>
       <span class="tab-tx"><b>골드 파트너</b><small>Members Gold · Seller</small></span>
+    </button>
+    <button type="button" role="tab" class="tab" id="tab-hflight" aria-controls="panel-hflight" aria-selected="false" data-tab="hflight">
+      <span class="tab-ic" aria-hidden="true">✈️</span>
+      <span class="tab-tx"><b>호텔·항공 조회</b><small>Live Hotel · Flight</small></span>
     </button>
     <button type="button" role="tab" class="tab admin-only" id="tab-approvals" aria-controls="panel-approvals" aria-selected="false" data-tab="approvals">
       <span class="tab-ic" aria-hidden="true">👑</span>
@@ -3187,6 +3194,192 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 
     <p class="gp-foot-note">이 메뉴는 멤버스 골드 「무재고 판매사 프로그램」의 B2B 파트너 안내 화면입니다. 표시된 금시세·상품가·수수료율·정산 조건은 2026-11-29 기준 데모 데이터와 예시 가정에 따른 것이며, 실제 조건이 아니고 수익을 보장하지 않습니다. 공개 자사몰(memberstourkorea.com/jewelry/)은 이 화면과 별도로 운영됩니다. · © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved. · <a href="/rights.html">권리 안내</a></p>
   </section>
+
+  <!-- =====================================================================
+       4-D · ✈️🏨 호텔·항공 조회 (실시간 최저가 · 2026-12-22)
+       · 상품 > ✈️ 호텔·항공 조회 칩 — 최고관리자·파트너·판매사 모두 이용 (본사 원가·수익 미노출)
+       · 🏨 호텔: 공용 hotels-live.js([data-hl-host]) — 권역 8종 → 나라 → 도시 선택 + 한글 초성(ㅅㅇ) 검색 + 실시간 최저가(세금 포함 원화)
+       · ✈️ 항공: mt-flight-live.js — 왕복·편도·다구간 · 3자리 코드/공항명/초성(ㅎㅍ) 자동완성 + 구글 플라이트 실시간 최저가
+       ===================================================================== -->
+  <section class="panel" id="panel-hflight" role="tabpanel" aria-labelledby="tab-hflight" data-panel="hflight" hidden>
+    <style id="hf-css">
+#panel-hflight{--hf-ink:#12283A;--hf-mut:#5C7089;--hf-line:#E3EDF2;--hf-teal:#0E6E64}
+body[data-tab="hflight"] .wrap{padding-bottom:96px}
+#panel-hflight .hf-tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;margin:2px 0 12px;box-shadow:var(--sh-sm)}
+#panel-hflight .hf-tabs button{flex:1 1 0;min-width:0;height:42px;border:0;border-radius:12px;background:none;font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap;cursor:pointer}
+#panel-hflight .hf-tabs button.on{background:linear-gradient(135deg,#0c7c7b,#095e5d);color:#fff;box-shadow:0 8px 16px -10px rgba(12,123,123,.9)}
+#panel-hflight .hf-pane[hidden]{display:none !important}
+#panel-hflight .hf-footnote{margin:10px 2px 0;font-size:11px;line-height:1.55;color:var(--muted)}
+#panel-hflight .hf-note{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+#panel-hflight .hf-note.err{color:#B4413A;font-weight:700}
+#panel-hflight .hf-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px 18px;box-shadow:var(--sh-sm)}
+#panel-hflight .hf-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#panel-hflight .hf-card-h h2{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--navy-d)}
+#panel-hflight .hf-card-h p{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+#panel-hflight .fl-trip{display:flex;gap:6px;margin:0 0 10px;background:#F2F6F5;border:1px solid var(--line);border-radius:12px;padding:3px}
+#panel-hflight .fl-trip button{flex:1 1 0;min-width:0;height:38px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;padding:0 4px;cursor:pointer}
+#panel-hflight .fl-trip button.on{background:#fff;color:#095e5d;box-shadow:0 1px 3px rgba(10,40,38,.14)}
+#panel-hflight .fl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#panel-hflight .fl-grid .full{grid-column:1/-1}
+#panel-hflight .fl-grid>*{min-width:0}
+#panel-hflight .fl-grid label{font-size:11.5px;font-weight:800;color:var(--ink);display:block;margin-bottom:3px}
+#panel-hflight .fl-grid input,#panel-hflight .fl-grid select{width:100%;height:44px;border:1px solid var(--line-2);border-radius:12px;padding:0 12px;font-size:14px;background:#fff;color:var(--ink)}
+#panel-hflight .fl-pax{margin-top:8px}
+#panel-hflight .hf-submit{margin-top:12px}
+#panel-hflight .hf-submit .btn{height:46px;border-radius:13px;font-size:14px}
+#panel-hflight .fl-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+#panel-hflight .fl-row .fl-a{flex:1 1 auto;min-width:0}
+#panel-hflight .fl-row .fl-a b{display:block;font-size:13.5px;letter-spacing:-.02em}
+#panel-hflight .fl-row .fl-a small{display:block;font-size:11px;color:var(--muted)}
+#panel-hflight .fl-row .fl-t{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+#panel-hflight .fl-row .fl-p{flex:0 0 auto;min-width:76px;font-size:14px;font-weight:800;color:#095e5d;white-space:nowrap;text-align:right}
+#panel-hflight .fl-row .fl-p small{display:block;font-size:9.5px;color:var(--muted);font-weight:700}
+#panel-hflight .fl-live{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#0A7F7D;background:#E8F5F3;border-radius:999px;padding:4px 9px;flex:0 0 auto}
+#panel-hflight .fl-live i{font-style:normal;color:#12a36b}
+#panel-hflight .fl-badge{display:inline-block;margin-top:4px;font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 7px}
+#panel-hflight .fl-badge.direct{color:#0B7A5A;background:#E4F6EE}
+#panel-hflight .fl-badge.via{color:#9A5B12;background:#FDF1E0}
+#panel-hflight .fare-check{color:#B4413A;font-weight:800;font-size:12.5px}
+#panel-hflight .fl-filter{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
+#panel-hflight .fl-filter button{font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+#panel-hflight .fl-filter button.on{background:#0E6E64;border-color:#0E6E64;color:#fff}
+#panel-hflight .fl-cnt{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:auto}
+#panel-hflight .fl-sum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:11.5px;font-weight:700;color:var(--ink);background:#F6F9F8;border-radius:10px;padding:8px 10px;margin:0 0 8px;line-height:1.4}
+#panel-hflight .fl-sum>b{font-size:10.5px;font-weight:800;color:#0A7F7D;background:#fff;border-radius:999px;padding:2px 8px}
+#panel-hflight .fl-sum b{font-weight:800;color:var(--ink)}
+#panel-hflight .fl-multi-note{font-size:11.5px;color:var(--muted);background:#F6F9F8;border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.45}
+#panel-hflight .fl-mleg{border-bottom:1px dashed var(--line);padding:6px 0 8px}
+#panel-hflight .fl-mleg-h{display:block;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.4}
+#panel-hflight .fl-mleg-h i{font-style:normal;color:#0E6E64}
+#panel-hflight .fl-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;font-size:12.5px;font-weight:800;color:var(--ink)}
+#panel-hflight .fl-tot b{font-size:16px;color:#095e5d;white-space:nowrap}
+#panel-hflight .fl-mact{display:grid;gap:8px;padding-top:4px}
+#panel-hflight .hf-ggl{padding:10px 0 0}
+#panel-hflight .fl-leg{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;background:#FBFDFC}
+#panel-hflight .fl-leg-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#panel-hflight .fl-leg-h b{font-size:12px;font-weight:800;color:var(--ink)}
+#panel-hflight .fl-leg-h b i{font-style:normal;color:#0E6E64}
+#panel-hflight .fl-leg-h button{width:28px;height:28px;flex:0 0 auto;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);font-size:12px;line-height:1;cursor:pointer}
+#panel-hflight .fl-leg .fl-leg-d{grid-column:1/-1}
+#panel-hflight .fl-chk{display:flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line-2);border-radius:12px;padding:0 12px;background:#fff;cursor:pointer}
+#panel-hflight .fl-chk input{width:18px;height:18px;flex:0 0 auto;accent-color:#0A7F7D;margin:0}
+#panel-hflight .fl-chk span{font-size:13px;font-weight:700;color:var(--ink)}
+#panel-hflight .ap-wrap{position:relative}
+#panel-hflight .ap-x{width:100%;height:44px;border:1px solid var(--line-2);border-radius:12px;padding:0 30px 0 12px;font-size:13px;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23163230' stroke-width='2.2' stroke-linecap='round'><circle cx='6' cy='6' r='4.6'/><path d='M9.6 9.6L13 13'/></svg>") no-repeat right 10px center;color:var(--ink);text-overflow:ellipsis}
+#panel-hflight .ap-wrap.open .ap-list{display:block}
+#panel-hflight .ap-list{display:none;position:absolute;z-index:60;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 16px 36px rgba(10,40,38,.18);max-height:min(46vh,320px);overflow:auto;padding:6px;text-align:left}
+#panel-hflight .ap-i{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 9px;border-radius:10px;cursor:pointer;font:inherit}
+#panel-hflight .ap-i:hover,#panel-hflight .ap-i.on{background:#E8F5F3}
+#panel-hflight .ap-n{display:block;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25}
+#panel-hflight .ap-n em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#0E6E64;margin-left:6px}
+#panel-hflight .ap-s{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel-hflight .ap-empty{padding:11px 9px;font-size:11.5px;color:var(--muted);line-height:1.5}
+#panel-hflight .fl-spin{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #CFE3E8;border-top-color:#0FA3A0;vertical-align:-2px;margin-right:4px;animation:hfspin .8s linear infinite}
+@keyframes hfspin{to{transform:rotate(360deg)}}
+#panel-hflight .hl-backrow{margin:0 0 8px}
+#panel-hflight .mm-back-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 13px;border-radius:999px;border:1.5px solid #C9ECE7;background:#fff;color:#0B6B67;font-weight:800;font-size:12.5px;cursor:pointer}
+#panel-hflight .mm-back-btn:hover{border-color:#12B7B0;background:#F1FAF8}
+#panel-hflight .mm-back-btn .arr{font-size:15px;line-height:1}
+#panel-hflight .hl{margin:0 0 4px;border-radius:20px}
+@media(max-width:520px){
+  #panel-hflight .hf-tabs button{font-size:12px;height:40px}
+  #panel-hflight .hf-card{padding:14px 13px 16px}
+  #panel-hflight .fl-row .fl-t{font-size:11.5px}
+  #panel-hflight .fl-row .fl-p{font-size:13px;min-width:64px}
+  #panel-hflight .fl-trip button{font-size:12.5px}
+}
+@media(max-width:360px){
+  #panel-hflight .fl-row{flex-wrap:wrap;gap:4px 10px}
+}
+    </style>
+
+    <div class="phead">
+      <div>
+        <div class="eyebrow">LIVE HOTEL · FLIGHT SEARCH</div>
+        <h1>✈️ 호텔·항공 조회</h1>
+        <p>전 세계 호텔 최저가와 구글 플라이트 실시간 항공 최저가를 바로 조회합니다. 최고관리자·파트너·판매사 모두 이용할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="hf-tabs" role="tablist" aria-label="호텔·항공 조회 선택">
+      <button type="button" role="tab" id="hfTabHotel" class="on" data-hf-view="hotel" aria-selected="true" aria-controls="hfPaneHotel">🏨 호텔 실시간 최저가</button>
+      <button type="button" role="tab" id="hfTabFlight" data-hf-view="flight" aria-selected="false" aria-controls="hfPaneFlight">✈️ 항공 실시간 최저가</button>
+    </div>
+
+    <div class="hf-pane" id="hfPaneHotel" role="tabpanel" aria-labelledby="hfTabHotel">
+      <div class="hl" data-hl-host="1"></div>
+      <p class="hf-footnote">요금은 조회 시점 기준이며, 예약 확정 전에 담당자가 한 번 더 확인합니다. 단체·기업은 견적 문의로 이어 주세요.</p>
+    </div>
+
+    <div class="hf-pane" id="hfPaneFlight" role="tabpanel" aria-labelledby="hfTabFlight" hidden>
+      <div class="hf-card" id="mtFlightApp">
+        <div class="hf-card-h">
+          <div>
+            <h2>✈️ 항공 실시간 최저가</h2>
+            <p>구글 플라이트에서 지금 바로 조회합니다. 요금은 1인·세금 포함 기준입니다.</p>
+          </div>
+          <span class="fl-live"><i>●</i> 실시간 · 구글 플라이트</span>
+        </div>
+        <div class="fl-trip" role="group" aria-label="여정 종류">
+          <button type="button" data-fltrip="round" class="on" aria-pressed="true">왕복</button>
+          <button type="button" data-fltrip="oneway" aria-pressed="false">편도</button>
+          <button type="button" data-fltrip="multi" aria-pressed="false">다구간</button>
+        </div>
+        <form id="hfForm" novalidate autocomplete="off">
+          <div class="fl-grid" id="hfSingle">
+            <div class="ap-wrap"><label for="flFrom">출발</label><input id="flFrom" class="ap-x" type="text" inputmode="search" autocomplete="off" spellcheck="false" aria-label="출발 공항" placeholder="도시·공항·코드·초성 (예: ㅎㅍ, HPH, 하이퐁)" value=""><div class="ap-list"></div></div>
+            <div class="ap-wrap"><label for="flTo">도착</label><input id="flTo" class="ap-x" type="text" inputmode="search" autocomplete="off" spellcheck="false" aria-label="도착 공항" placeholder="도시·공항·코드·초성 (예: ㄴㄹㅌ, NRT, 나리타)" value=""><div class="ap-list"></div></div>
+            <div><label for="flDate">가는 날</label><input id="flDate" type="date"></div>
+            <div id="flRetWrap"><label for="flRet">오는 날</label><input id="flRet" type="date"></div>
+          </div>
+          <div id="flMultiWrap" hidden>
+            <div id="flLegs"></div>
+            <button type="button" class="btn btn-out btn-sm" data-flleg-add="1">+ 구간 추가</button>
+          </div>
+          <div class="fl-grid fl-pax">
+            <div><label for="flAd">성인</label><select id="flAd"></select></div>
+            <div><label for="flCh">아동</label><select id="flCh"></select></div>
+            <div><label for="flInf">유아</label><select id="flInf"></select></div>
+            <div><label for="flCab">좌석 등급</label><select id="flCab"></select></div>
+            <div class="full"><label class="fl-chk"><input id="flDirect" type="checkbox"><span>직항만</span></label></div>
+          </div>
+          <p class="hf-note" id="flInfNote" style="display:none">유아(만 2세 미만)는 좌석 없이 탑승하며, 유아 요금은 상담에서 확정합니다.</p>
+          <div class="hf-submit"><button class="btn btn-primary btn-block" type="submit" id="hfGo">실시간 최저가 검색</button></div>
+        </form>
+        <p class="hf-note">도시명·공항명·국가명·공항코드·초성 아무거나 입력하세요. 예: ㅎㅍ, ICN, 인천국제공항</p>
+        <div id="hfFlightOut" aria-live="polite"><p class="hf-note">출발·도착 공항과 날짜를 고른 뒤 「실시간 최저가 검색」을 눌러 주세요.</p></div>
+        <p class="hf-footnote">발권·좌석 확정은 상담으로 진행합니다. 070-7547-5947 · memberstour@kakao.com</p>
+      </div>
+    </div>
+
+    <script id="hf-toggle-js">
+    (function () {
+      var p = document.getElementById('panel-hflight'); if (!p) return;
+      p.addEventListener('click', function (e) {
+        var t = e.target; if (!t || !t.closest) return;
+        var b = t.closest('[data-hf-view]');
+        if (b) {
+          var v = b.getAttribute('data-hf-view') === 'flight' ? 'flight' : 'hotel';
+          Array.prototype.forEach.call(p.querySelectorAll('[data-hf-view]'), function (x) {
+            var on = x.getAttribute('data-hf-view') === v;
+            x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          var h = document.getElementById('hfPaneHotel'), f = document.getElementById('hfPaneFlight');
+          if (h) h.hidden = (v !== 'hotel');
+          if (f) f.hidden = (v !== 'flight');
+          p.setAttribute('data-hf-view-on', v);
+          return;
+        }
+        /* 호텔 결과의 「← 뒤로가기」 — 호텔 검색 입력으로 부드럽게 올라갑니다 */
+        var bk = t.closest('.hl [data-mm-back]');
+        if (bk) {
+          var q = p.querySelector('[data-hl="q"]') || p.querySelector('[data-hl-host]');
+          if (q && q.scrollIntoView) { try { q.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {} }
+        }
+      });
+    })();
+    </script>
+  </section>
 </main>
 
 <footer class="ft">
@@ -3577,6 +3770,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 
 <script src="mta-taxonomy.js?v=20261222a"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
+<script src="hotels-live.js?v=20261222b" defer></script>
+<script src="mt-flight-live.js?v=20261222a" defer></script>
 <script>
 /* ===================== 관리자 인증 (MTA_AUTH) =====================
    관리자 코드 원문은 어느 파일에도 두지 않습니다. 입력값을 대문자·하이픈 제거로
@@ -3782,7 +3977,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function hasLang(code) { return langIdx[code] != null; }
 
   /* ================================================================ constants */
-  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'approvals', 'mtalk', 'notify'];
+  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'hflight', 'approvals', 'mtalk', 'notify'];
   var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '생활관' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
@@ -10982,13 +11177,13 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
      · 파트너·판매사 홈: 내 지표 4개 + 오늘 처리할 일 + 내 최근 오더 (+ 내 오더·내 상품 검색만 — 타사 정보 노출 0건) */
   var SLIM = [
     { id: 'home',    ic: '🏠', label: '홈',       tabs: ['dash'], sub: { admin: '핵심 숫자 · 지금 확인 필요한 것', partner: '내 지표 · 오늘 처리할 일' } },
-    { id: 'product', ic: '📦', label: '상품',     tabs: ['product', 'gold'], sub: { admin: '상품 목록 · 위성지도 · 골드 파트너', partner: '상품 등록 · 위성지도 · 골드 파트너' } },
+    { id: 'product', ic: '📦', label: '상품',     tabs: ['product', 'gold', 'hflight'], sub: { admin: '상품 목록 · 위성지도 · 골드 · 호텔·항공 조회', partner: '상품 등록 · 위성지도 · 골드 · 호텔·항공 조회' } },
     { id: 'orders',  ic: '📋', label: '오더·견적', tabs: ['orders', 'corp'], sub: { admin: '예약·오더 · 골프 1분 견적 · 기업 전용관', partner: '내 오더 · 내 골프 견적 · 기업 전용관' } },
     { id: 'settle',  ic: '💱', label: '정산·ERP', tabs: ['settle'], sub: { admin: '손익 · 원장 · 엑셀', partner: '내 정산만' } },
     { id: 'reach',   ic: '💬', label: '소통·승인', tabs: ['approvals', 'partners', 'mtalk', 'notify'], partnerTabs: ['mtalk', 'notify'], sub: { admin: '승인센터 · 거래처·판매사 · Mtalk · 알림', partner: 'Mtalk·내 문의 · 알림' } }
   ];
   var SLIM_CHIP = {
-    dash: '🏠 홈', product: '📦 상품 목록·등록', gold: '💍 골드 파트너', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
+    dash: '🏠 홈', product: '📦 상품 목록·등록', gold: '💍 골드 파트너', hflight: '✈️ 호텔·항공 조회', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
     settle: '💱 정산·ERP', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '✈️ 전세기·Mtalk', notify: '🔔 알림·메시징'
   };
   var SL_FILTERS = [['all', '전체'], ['land', '파트너(랜드)'], ['seller', '판매사(AGT)'], ['corp', '기업(CORP)'], ['pending', '승인대기'], ['overdue', '정산 연체']];
@@ -11211,18 +11406,33 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     });
     return rows;
   }
+  /* 홈 통합 검색 — '호텔' · '항공' · 'ㅎㅌ' · 'ㅎㄱ' 을 치면 맨 위에 「호텔·항공 실시간 조회」 바로가기 한 줄 */
+  function slQuickHfRow(q) {
+    var s0 = String(q || '').trim(); if (!s0) return null;
+    var n0 = slNorm(s0), c0 = slChoNorm(slChosung(s0));
+    if (/호텔|항공|비행기|비행|hotel|flight|air/.test(n0)) return { name: '호텔·항공 실시간 조회' };
+    if (/^(ㅎㅌ|ㅎㄱ|ㅎㅌㅎㄱ|ㅎㄱㅎㅌ|ㅎㅌㅈㅎ|ㅎㄱㅈㅎ|ㅎㅌㅅㅇ|ㅎㄱㅅㅇ)/.test(c0)) return { name: '호텔·항공 실시간 조회' };
+    return null;
+  }
+  function slQuickHfHtml() {
+    return '<button type="button" class="sl-qrow sl-qquick" data-sl-go-tab="hflight" role="listitem">' +
+      '<span class="sl-qcode">LIVE</span><b class="sl-qname">✈️ 호텔·항공 실시간 조회</b>' +
+      '<span class="sl-qkind">바로가기</span><span class="sl-qbadge info">열기</span>' +
+      '<span class="sl-qsum">전 세계 호텔 최저가 · 구글 플라이트 항공 최저가</span></button>';
+  }
   function slRenderSearch() {
     var list = $('slQlist'); if (!list) return;
     var all = slSearchRows(); state.slRows = all;
     var q = state.slQ || '', f = state.slFilter || 'all';
     var rows = all.filter(function (r) { return slMatchFilter(r, f) && slMatchRow(r, q); });
+    var hfq = slQuickHfRow(q);
     var cnt = $('slQcount');
-    if (cnt) cnt.textContent = '검색 결과 ' + rows.length + '건' + (q.trim() ? ' · "' + q.trim() + '"' : '') + (f !== 'all' ? ' · ' + SL_FILTER_LABEL[f] : '');
-    if (!rows.length) {
+    if (cnt) cnt.textContent = '검색 결과 ' + (rows.length + (hfq ? 1 : 0)) + '건' + (q.trim() ? ' · "' + q.trim() + '"' : '') + (f !== 'all' ? ' · ' + SL_FILTER_LABEL[f] : '');
+    if (!rows.length && !hfq) {
       list.innerHTML = '<div class="sl-qempty">검색 결과가 없습니다 — 이름 · 코드(<code>AGT-</code> · <code>CORP-</code> · <code>LND-</code>) · 초성(<code>ㅇㅇㅁ</code>)으로 다시 찾아보세요.</div>';
       return;
     }
-    list.innerHTML = rows.map(function (r) {
+    list.innerHTML = (hfq ? slQuickHfHtml() : '') + rows.map(function (r) {
       return '<button type="button" class="sl-qrow" data-sl-row="' + all.indexOf(r) + '" role="listitem">' +
         '<span class="sl-qcode">' + esc(r.code) + '</span>' +
         '<b class="sl-qname">' + esc(r.name) + '</b>' +
@@ -11323,6 +11533,14 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
         '<div class="sl-qlist" id="slQlist" role="list"></div>' +
       '</section>' +
       '<section aria-label="핵심 숫자"><div class="sl-kpi4">' + kp + '</div></section>' +
+      '<section class="sl-card sl-quick" aria-label="빠른 실행"><div class="sl-card-h"><h2>빠른 실행</h2><small>호텔·항공 실시간 조회는 최고관리자·파트너·판매사 모두 바로 이용할 수 있습니다</small></div>' +
+        '<div class="sl-qbtns">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="hflight">✈️ 호텔·항공 조회</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="product">📦 상품 목록</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="orders">📋 예약·오더</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="approvals">👑 승인센터</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="settle">💱 정산·ERP</button>' +
+        '</div></section>' +
       '<section class="sl-card"><div class="sl-card-h"><h2>최근 처리 목록</h2><small>최근 5건 · 실데이터</small></div><div class="sl-rows">' + (recent || '<div class="sl-qempty">표시할 최근 오더가 없습니다.</div>') + '</div></section>';
   }
 
@@ -11368,6 +11586,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       '</section>' +
       '<section class="sl-card"><div class="sl-card-h"><h2>빠른 시작</h2><small>내 등록 상품 ' + m.myProds.length + '개</small></div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="btn btn-teal btn-sm" data-sl-go-tab="hflight">✈️ 호텔·항공 조회</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="product">📦 상품 등록 → 승인 요청</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="orders">📋 내 오더 보기</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="settle">💱 내 정산 보기</button>' +
@@ -11379,12 +11598,13 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var all = slSearchRows(); state.slPRows = all;
     var q = state.slPQ || '';
     var rows = all.filter(function (r) { return slMatchRow(r, q); });
-    var cnt = $('slPQcount'); if (cnt) cnt.textContent = '검색 결과 ' + rows.length + '건' + (q.trim() ? ' · "' + q.trim() + '"' : '');
-    if (!rows.length) {
+    var hfq = slQuickHfRow(q);
+    var cnt = $('slPQcount'); if (cnt) cnt.textContent = '검색 결과 ' + (rows.length + (hfq ? 1 : 0)) + '건' + (q.trim() ? ' · "' + q.trim() + '"' : '');
+    if (!rows.length && !hfq) {
       list.innerHTML = '<div class="sl-qempty">' + (all.length ? '검색 결과가 없습니다 — 내 오더번호 · 상품명 · 초성으로 다시 찾아보세요.' : '내 오더·내 상품이 아직 없습니다.') + '</div>';
       return;
     }
-    list.innerHTML = rows.map(function (r) {
+    list.innerHTML = (hfq ? slQuickHfHtml() : '') + rows.map(function (r) {
       return '<button type="button" class="sl-qrow" data-sl-prow="' + all.indexOf(r) + '" role="listitem">' +
         '<span class="sl-qcode">' + esc(r.code) + '</span><b class="sl-qname">' + esc(r.name) + '</b>' +
         '<span class="sl-qkind">' + esc(r.kindLabel) + '</span><span class="sl-qbadge ' + r.tone + '">' + esc(r.status) + '</span>' +
@@ -11479,6 +11699,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   function slJump(j) {
     if (!j) return;
+    if (j.type === 'hflight') { setTab('hflight'); return; }
     if (j.type === 'order') {
       var o = null; for (var i = 0; i < (DATA.orders || []).length; i++) if (DATA.orders[i].no === j.no) { o = DATA.orders[i]; break; }
       var biz = o ? scopeOf(o.biz, o.g) : (j.scope || 'in');
