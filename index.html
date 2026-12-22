@@ -180,6 +180,15 @@ input,select,textarea{font:inherit;color:inherit}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 body[data-view="partner"] .admin-only{display:none !important}
 body[data-view="admin"] .partner-only{display:none !important}
+/* 🔐 파트너·판매사 화면(비관리자)에서는 「👑 최고관리자」 전환 버튼 숨김 — 관리자 입장은 입장 화면의 「최고 관리자 입장」·코드 입력 경로 그대로 유지 (2026-12-23) */
+body[data-view="partner"] .viewtog button[data-view="admin"]{display:none !important}
+/* 🧹 파트너 홈은 슬림 히어로 1세트만 — 구 대시보드의 중복 배너·KPI·차트·최근 오더 숨김 (2026-12-23) */
+body[data-view="partner"] #dashPartnerNote,
+body[data-view="partner"] #dashFin,
+body[data-view="partner"] #dashPnl,
+body[data-view="partner"] #dashOps,
+body[data-view="partner"] #panel-dash > .dgrid2,
+body[data-view="partner"] #panel-dash > .dcard{display:none !important}
 /* 🔐 역할 분리 (2026-12-22) — 파트너·판매사 모드 안내·내 정산 전용 스타일 */
 .rp-note{margin:8px 0 10px;padding:9px 11px;border-radius:10px;background:#F4FBFA;border:1px solid #CDE6E1;color:#0A6A5F;font-size:11.5px;font-weight:700;line-height:1.5;word-break:keep-all}
 .rp-note b{color:var(--navy-d)}
@@ -2147,7 +2156,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <h2 class="h2s" id="elTitle">📒 미수 · 미지급 원장 (ERP 실연동) — 거래처 · 판매처 · 고객</h2>
         <span class="cnt" id="elCount"></span>
       </div>
-      <p class="hint" style="margin:2px 0 10px">Supabase <code>erp_settlements</code> · <code>erp_vendors</code> · <code>erp_channels</code> · <code>erp_customers</code> 를 관리자 화면에서 직접 <b>등록 · 수정 · 입금/지급 완료 처리</b>합니다. (RLS: x-erp-pin 관리자 코드)</p>
+      <p class="hint" style="margin:2px 0 10px">Supabase <code>erp_settlements</code> · <code>erp_vendors</code> · <code>erp_channels</code> · <code>erp_customers</code> 를 관리자 화면에서 직접 <b>등록 · 수정 · 입금/지급 완료 처리</b>합니다. (관리자 인증이 필요합니다)</p>
       <div class="dkpis" id="elKpis" style="margin-bottom:10px"></div>
       <div class="bizchips" id="elTabs" role="group" aria-label="ERP 원장 하위 탭">
         <button type="button" class="on" data-eltab="settle" aria-pressed="true">미수·미지급</button>
@@ -2162,7 +2171,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <button type="button" class="btn btn-primary btn-sm" id="elAdd">＋ 신규 등록</button>
         <button type="button" class="mini-btn" id="elSqlSync" title="Supabase SQL Editor에서 supabase_erp_stage1_20261222.sql 을 실행한 뒤 한 번 누르세요">🔄 SQL 실행 확인 · 서버 동기화</button>
       </div>
-      <div class="hint" id="elSyncNote" style="margin:0 0 8px;font-weight:700">🟡 이 기기 저장(localStorage) 모드</div>
+      <div class="hint" id="elSyncNote" style="margin:0 0 8px;font-weight:700">🟡 서버 연결 대기 중 — 연결되면 자동 동기화됩니다</div>
       <div id="elList" class="el-list"></div>
     </section>
 
@@ -2171,7 +2180,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <h2 class="h2s" id="auditTitle">🧾 변경 이력 (감사 로그)</h2>
         <span class="cnt" id="auditCount"></span>
       </div>
-      <p class="hint" style="margin:2px 0 10px">원가 · 입금 · 상태 · 메모 · 과세 구분 · ERP 원장을 누가(관리자/세션) 언제 무엇으로 바꿨는지 최근 300건을 기록합니다. Supabase <code>erp_audit_log</code> ↔ 이 기기 저장(localStorage) 폴백.</p>
+      <p class="hint" style="margin:2px 0 10px">원가 · 입금 · 상태 · 메모 · 과세 구분 · ERP 원장을 누가(관리자/세션) 언제 무엇으로 바꿨는지 최근 300건을 기록합니다. 서버 연결 후 자동 동기화됩니다.</p>
       <div id="auditList" class="au-list"></div>
     </section>
     </div><!-- /admin-only -->
@@ -7403,7 +7412,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         var demo = DATA.erp.settlements.filter(function (x) { return x.is_demo; }).length;
         note.textContent = 'Supabase erp_* 실연동 · ' + bits.join(' · ') + (demo ? ' · 샘플 행 ' + demo + '개 포함' : '');
         note.className = 'srcnote';
-      } else { note.textContent = '정산·ERP 원장은 최고관리자 전용입니다 (erp_* RLS: x-erp-pin).'; note.className = 'srcnote'; }
+      } else { note.textContent = '정산·ERP 원장은 최고관리자 전용입니다 — 관리자 인증이 필요합니다.'; note.className = 'srcnote'; }
     }
     renderSellerSettle();
     try { erp1RenderSettle(); } catch (e) { }
@@ -8362,7 +8371,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var sn = $('elSyncNote');
     if (sn) {
       var on = erp1SqlOn() && ERP1.sb.costs === 'ok';
-      sn.textContent = on ? '🟢 서버 동기화 ON — erp_booking_costs · erp_payments · erp_order_meta · erp_audit_log' : '🟡 이 기기 저장(localStorage) 모드 — SQL 실행 후 「🔄 SQL 실행 확인」을 누르면 서버로 자동 이관·동기화됩니다';
+      sn.textContent = on ? '🟢 서버 동기화 중 — 변경 내용이 자동으로 저장됩니다' : '🟡 이 기기 저장 모드 — 서버 연결 후 자동 동기화됩니다';
       sn.style.color = on ? '#0A6A5F' : '#8A5A00';
     }
     var pt = erp1PnlTotals(DATA.orders || []);
@@ -8610,8 +8619,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var src = $('routeSrc');
     if (src) {
       if (routeSb === 'ok') src.textContent = 'Supabase region_routing 실연동 · 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
-      else if (routeSb === 'none') src.textContent = '이 기기 저장(localStorage) — Supabase region_routing 테이블이 없어 로컬로 동작합니다 · SQL 실행 후 자동 동기화';
-      else src.textContent = '이 기기 저장(localStorage) · 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length + ' · 최고관리자 로그인 시 Supabase 동기화 확인';
+      else if (routeSb === 'none') src.textContent = '이 기기 저장 모드 — 서버 연결 후 자동 동기화됩니다 · 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
+      else src.textContent = '이 기기 저장 모드 · 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length + ' · 서버 연결 후 자동 동기화';
     }
     var go = $('orderRouteGo'); if (go) go.textContent = '🌏 지역별 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
   }
@@ -10348,8 +10357,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function ncRenderLogMeta() {
     var src = $('ncLogSrc'); if (!src) return;
     if (NC.sb === 'ok') { src.textContent = 'Supabase notification_logs 실연동'; src.className = 'nc-chip ok'; }
-    else if (NC.sb === 'none') { src.textContent = '이 브라우저 저장(localStorage) — notification_logs 테이블 없음 · SQL 실행 후 자동 동기화'; src.className = 'nc-chip warn'; }
-    else if (NC.sb === 'local') { src.textContent = 'localStorage (최고관리자에서 Supabase 동기화)'; src.className = 'nc-chip'; }
+    else if (NC.sb === 'none') { src.textContent = '이 기기 저장 모드 — 서버 연결 후 자동 동기화됩니다'; src.className = 'nc-chip warn'; }
+    else if (NC.sb === 'local') { src.textContent = '이 기기 저장 모드 — 서버 연결 후 자동 동기화'; src.className = 'nc-chip'; }
     else { src.textContent = '확인 중…'; src.className = 'nc-chip'; }
   }
   function ncRenderLog() {
@@ -10764,7 +10773,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var el = $('corpSrc'); if (!el) return;
     var n = (DATA.corpClients || []).length;
     if (DATA.corpSource === 'db') { el.textContent = 'Supabase corp_clients 실연동 · 기업 ' + n + '곳 · 승인 결과는 bookings.corp_meta(또는 note [CORP_META])에 저장'; el.className = 'srcnote'; }
-    else { el.textContent = '임시 저장(localStorage) 모드 · 기업 ' + n + '곳 — SQL(supabase_corp_b2e_20261221.sql)을 실행하면 Supabase corp_clients 실DB로 자동 전환됩니다' + ((DATA.bookings || []).length ? ' · 예약 ' + DATA.bookings.length + '건은 이미 실DB(bookings)에서 읽는 중' : ''); el.className = 'srcnote'; }
+    else { el.textContent = '임시 저장 모드 · 기업 ' + n + '곳 — 서버 연결 후 자동 동기화됩니다' + ((DATA.bookings || []).length ? ' · 예약 ' + DATA.bookings.length + '건은 이미 실DB(bookings)에서 읽는 중' : ''); el.className = 'srcnote'; }
   }
   function corpRenderKpis() {
     var box = $('corpKpis'); if (!box) return;
@@ -10777,7 +10786,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var mBill = bill.filter(function (o) { return o.month === curMonth; });
     var mSum = mBill.reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0);
     box.innerHTML =
-      '<div class="kpi"><span>기업 고객</span><b>' + (DATA.corpClients || []).length + '곳</b><small>' + (DATA.corpSource === 'db' ? 'Supabase corp_clients' : 'localStorage (SQL 전)') + '</small></div>' +
+      '<div class="kpi"><span>기업 고객</span><b>' + (DATA.corpClients || []).length + '곳</b><small>' + (DATA.corpSource === 'db' ? 'Supabase corp_clients' : '서버 연결 전') + '</small></div>' +
       '<div class="kpi' + (pend.length ? ' gold' : '') + '"><span>팀장 승인 대기</span><b>' + pend.length + '건</b><small>' + (pend.length ? krw(pend.reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0)) + ' · 규정 초과 대기' : '대기 중인 기업 예약 없음') + '</small></div>' +
       '<div class="kpi"><span>기업 예약 (전체)</span><b>' + bk.length + '건</b><small>자동승인 ' + bk.filter(function (o) { return o.meta.approval === 'auto_approved'; }).length + ' · 승인 ' + bk.filter(function (o) { return o.meta.approval === 'approved'; }).length + ' · 반려 ' + bk.filter(corpIsRejected).length + (qn ? ' · ⛳ 기업 골프 견적 ' + qn + '건' : '') + '</small></div>' +
       '<div class="kpi"><span>' + esc(curMonth) + ' 법인 후불 청구 대상</span><b>' + krw(mSum) + '</b><small>공급가액 ' + krw(corpSplit(mSum).supply) + ' · 부가세 ' + krw(corpSplit(mSum).vat) + '</small></div>';
