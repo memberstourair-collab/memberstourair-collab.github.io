@@ -4777,7 +4777,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   var AGENT_REG = {
     'AGT-AMEN': { name: '에이맨컴퍼니', nameEn: 'AMEN COMPANY', site: 'mantomankorea.com/amen/', home: 'https://mantomankorea.com/amen/', com: 10 },
     /* 🏢 기업 전용(B2E) 샘플 — mantomankorea.com/corp/ (2026-12-20) */
-    'CORP-DEMO': { name: '(주)에이맨테크', nameEn: 'AMEN TECH', site: 'mantomankorea.com/corp/', home: 'https://mantomankorea.com/corp/', com: 10, corp: true }
+    'CORP-DEMO': { name: '샘플기업 (데모)', nameEn: 'Sample Corp (Demo)', site: 'mantomankorea.com/corp/', home: 'https://mantomankorea.com/corp/', com: 10, corp: true }
   };
   /* 판매사 코드 AGT- · 기업 전용 코드 CORP- (2026-12-20) */
   var SC_RE = /^(?:AGT|CORP)-/;
@@ -10499,7 +10499,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     };
   }
   function corpDemo() {
-    return corpNorm({ corp_code: 'CORP-DEMO', company_name: '(주)에이맨테크', auth_code: 'DEMO-2027', email_domain: 'amentec.example', brand_color: '#0F5B5A', departments: ['임원실', '경영지원팀', '영업팀', '기술팀'], manager_name: '기업 담당자', policy: CORP_POL_DEF, status: 'active', demo: true }, 'local');
+    return corpNorm({ corp_code: 'CORP-DEMO', company_name: '샘플기업 (데모)', auth_code: 'DEMO-2027', email_domain: 'samplecorp.example', brand_color: '#0F5B5A', departments: ['임원실', '경영지원팀', '영업팀', '기술팀'], manager_name: '기업 담당자', policy: CORP_POL_DEF, status: 'active', demo: true }, 'local');
   }
   function corpLocalAll() { try { var a = JSON.parse(localStorage.getItem(CORP_KEY) || '[]'); return Array.isArray(a) ? a.map(function (x) { return corpNorm(x, 'local'); }) : []; } catch (e) { return []; } }
   function corpLocalPut(list) { try { localStorage.setItem(CORP_KEY, JSON.stringify((list || []).map(function (c) { var x = Object.assign({}, c); delete x.source; return x; }))); } catch (e) { } }
