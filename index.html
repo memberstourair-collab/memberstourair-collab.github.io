@@ -180,6 +180,14 @@ input,select,textarea{font:inherit;color:inherit}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 body[data-view="partner"] .admin-only{display:none !important}
 body[data-view="admin"] .partner-only{display:none !important}
+/* 🔐 역할 분리 (2026-12-22) — 파트너·판매사 모드 안내·내 정산 전용 스타일 */
+.rp-note{margin:8px 0 10px;padding:9px 11px;border-radius:10px;background:#F4FBFA;border:1px solid #CDE6E1;color:#0A6A5F;font-size:11.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.rp-note b{color:var(--navy-d)}
+.rp-settle-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.rp-settle-head .lk-ic{font-size:26px;line-height:1;flex:0 0 auto}
+.rp-settle-head h2{font-size:17px;font-weight:800;color:var(--navy-d);letter-spacing:-.02em}
+.rp-settle-head p{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.45;word-break:keep-all}
+.rp-settle-empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:12px;font-weight:600;line-height:1.55}
 
 /* ---------- preview notice ---------- */
 .pv-bar{background:var(--gold-bg);border-bottom:1px solid #EBD79E;color:var(--gold-d);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:7px 14px;text-align:center;line-height:1.35}
@@ -1373,10 +1381,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     <button type="button" class="snav-i" data-stab="product"><span class="snav-ic" aria-hidden="true">📦</span><span class="snav-tx"><b data-i18n="tab.product">상품·AI 제작</b><small>Product Builder · AI</small></span></button>
     <button type="button" class="snav-i" data-stab="orders"><span class="snav-ic" aria-hidden="true">📋</span><span class="snav-tx"><b data-i18n="tab.orders">예약·오더</b><small>Orders · Docs</small></span></button>
     <button type="button" class="snav-i" data-stab="settle"><span class="snav-ic" aria-hidden="true">💱</span><span class="snav-tx"><b data-i18n="tab.settle">정산·ERP</b><small>Multi-Currency</small></span></button>
-    <button type="button" class="snav-i" data-stab="partners"><span class="snav-ic" aria-hidden="true">🤝</span><span class="snav-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span></button>
+    <button type="button" class="snav-i admin-only" data-stab="partners"><span class="snav-ic" aria-hidden="true">🤝</span><span class="snav-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span></button>
     <button type="button" class="snav-i" data-stab="corp"><span class="snav-ic" aria-hidden="true">🏢</span><span class="snav-tx"><b>기업 전용관</b><small>B2E · Policy · Billing</small></span><span class="snav-badge" id="snavBadgeCorp" hidden>0</span></button>
     <button type="button" class="snav-i" data-stab="gold"><span class="snav-ic" aria-hidden="true">💍</span><span class="snav-tx"><b>골드 파트너</b><small>Members Gold · Seller</small></span></button>
-    <button type="button" class="snav-i" data-stab="approvals"><span class="snav-ic" aria-hidden="true">👑</span><span class="snav-tx"><b data-i18n="tab.approvals">승인센터</b><small>Super Admin</small></span><span class="snav-badge" id="snavBadgeAp" hidden>0</span></button>
+    <button type="button" class="snav-i admin-only" data-stab="approvals"><span class="snav-ic" aria-hidden="true">👑</span><span class="snav-tx"><b data-i18n="tab.approvals">승인센터</b><small>Super Admin</small></span><span class="snav-badge" id="snavBadgeAp" hidden>0</span></button>
     <button type="button" class="snav-i" data-stab="mtalk"><span class="snav-ic" aria-hidden="true">✈️</span><span class="snav-tx"><b data-i18n="tab.mtalk">전세기·Mtalk</b><small>Charter · Chat</small></span><span class="snav-badge" id="snavBadgeMt" hidden>0</span></button>
     <button type="button" class="snav-i" data-stab="notify"><span class="snav-ic" aria-hidden="true">🔔</span><span class="snav-tx"><b data-i18n="tab.notify">알림·메시징</b><small>Notifications</small></span></button>
   </nav>
@@ -1406,7 +1414,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <span class="tab-ic" aria-hidden="true">💱</span>
       <span class="tab-tx"><b data-i18n="tab.settle">정산·ERP</b><small>Multi-Currency</small></span>
     </button>
-    <button type="button" role="tab" class="tab" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners">
+    <button type="button" role="tab" class="tab admin-only" id="tab-partners" aria-controls="panel-partners" aria-selected="false" data-tab="partners">
       <span class="tab-ic" aria-hidden="true">🤝</span>
       <span class="tab-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span>
     </button>
@@ -1419,7 +1427,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <span class="tab-ic" aria-hidden="true">💍</span>
       <span class="tab-tx"><b>골드 파트너</b><small>Members Gold · Seller</small></span>
     </button>
-    <button type="button" role="tab" class="tab" id="tab-approvals" aria-controls="panel-approvals" aria-selected="false" data-tab="approvals">
+    <button type="button" role="tab" class="tab admin-only" id="tab-approvals" aria-controls="panel-approvals" aria-selected="false" data-tab="approvals">
       <span class="tab-ic" aria-hidden="true">👑</span>
       <span class="tab-tx"><b data-i18n="tab.approvals">승인센터</b><small>Super Admin</small></span>
       <span class="tab-badge gold" id="tabBadge" hidden>0</span>
@@ -1445,12 +1453,14 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
     <div class="phead">
       <div>
-        <div class="eyebrow">EXECUTIVE DASHBOARD</div>
-        <h1 data-i18n="dash.h1">경영 대시보드</h1>
-        <p data-i18n="dash.lead">Supabase 실데이터로 집계한 매출·운영 현황을 한눈에.</p>
+        <div class="eyebrow" id="dashEyebrow">EXECUTIVE DASHBOARD</div>
+        <h1 id="dashH1" data-i18n="dash.h1">경영 대시보드</h1>
+        <p id="dashLead" data-i18n="dash.lead">Supabase 실데이터로 집계한 매출·운영 현황을 한눈에.</p>
         <div class="srcnote" id="dashSrc"></div>
       </div>
     </div>
+
+    <div class="rp-note" id="dashPartnerNote" role="note" hidden></div>
 
     <div class="dkpis" id="dashFin" role="group" aria-label="재무 KPI"></div>
     <div class="dkpis" id="dashPnl" role="group" aria-label="손익 KPI — 총매출 · 총원가 · 순이익 · 마진율"></div>
@@ -1458,19 +1468,19 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
     <div class="dgrid2">
       <div class="card dcard">
-        <div class="dcard-h"><span>월별 매출 추이</span><small>최근 6개월 · KRW 환산</small></div>
+        <div class="dcard-h"><span id="dashMonthTitle">월별 매출 추이</span><small id="dashMonthSub">최근 6개월 · KRW 환산</small></div>
         <div class="dchart" id="dashMonth" role="img" aria-label="월별 매출 추이 막대 차트"></div>
         <div class="dchart-sum" id="dashMonthSum"></div>
       </div>
       <div class="card dcard">
-        <div class="dcard-h"><span>채널별 매출</span><small>5개 사업 채널</small></div>
+        <div class="dcard-h"><span id="dashChanTitle">채널별 매출</span><small id="dashChanSub">5개 사업 채널</small></div>
         <div id="dashChannel"></div>
         <div class="dcard-note">국내(인바운드) · 해외(아웃바운드) · 유통·마트 · 엠라이브 (M-Live) · 생활관</div>
       </div>
     </div>
 
     <div class="card dcard">
-      <div class="dcard-h"><span>최근 오더</span><small id="dashRecentN"></small></div>
+      <div class="dcard-h"><span id="dashRecentTitle">최근 오더</span><small id="dashRecentN"></small></div>
       <div id="dashRecent"></div>
     </div>
   </section>
@@ -1817,21 +1827,34 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
     <div class="phead">
       <div>
-        <div class="eyebrow">MULTI-CURRENCY SETTLEMENT · ERP</div>
-        <h1 data-i18n="settle.h1">다통화 정산 · ERP</h1>
-        <p data-i18n="settle.lead">KRW · USD · CNY · JPY · EUR 정산 원장 — ERP(erp_settlements) 실데이터와 예약을 합쳐 판매액·원가·적용 환율·정산 상태를 한눈에.</p>
+        <div class="eyebrow" id="settleEyebrow">MULTI-CURRENCY SETTLEMENT · ERP</div>
+        <h1 id="settleH1" data-i18n="settle.h1">다통화 정산 · ERP</h1>
+        <p id="settleLead" data-i18n="settle.lead">KRW · USD · CNY · JPY · EUR 정산 원장 — ERP(erp_settlements) 실데이터와 예약을 합쳐 판매액·원가·적용 환율·정산 상태를 한눈에.</p>
         <div class="srcnote" id="erpNote"></div>
       </div>
     </div>
 
-    <!-- 파트너 뷰: 최고관리자 전용 안내 -->
-    <div class="partner-only">
-      <div class="card lockcard">
-        <div class="lk-ic" aria-hidden="true">💱</div>
-        <h2>최고 관리자 전용 — 다통화 정산 · ERP</h2>
-        <p>정산 원장과 ERP(거래처·매출처·고객·미수금)는 본사 최고 관리자 코드(<b>x-erp-pin</b>)로만 열람합니다. 아래 버튼으로 인증하면 이 화면이 바로 열립니다.</p>
-        <button type="button" class="btn btn-primary" id="goAdminErp">👑 최고관리자 코드 입력</button>
+    <!-- 파트너 뷰: 내 정산만 — 내 정산 예정액·지급 내역 (2026-12-22 역할 분리) -->
+    <div class="partner-only" id="partnerSettleWrap">
+      <div class="card" style="padding:14px 15px">
+        <div class="rp-settle-head">
+          <span class="lk-ic" aria-hidden="true">💱</span>
+          <div>
+            <h2 id="partnerSettleTitle">내 정산</h2>
+            <p id="partnerSettleNote">내 정산 예정액·지급 내역만 표시됩니다.</p>
+          </div>
+        </div>
+        <div class="kpis" id="partnerSettleKpis" style="margin-bottom:0"></div>
       </div>
+      <div class="card" id="partnerSellerBox" style="margin-top:10px" hidden></div>
+      <div class="card" style="margin-top:10px">
+        <div class="ledger-top">
+          <h2 class="h2s" id="partnerSettleListTitle">내 정산 내역</h2>
+          <span class="cnt" id="partnerSettleCount"></span>
+        </div>
+        <div id="partnerSettleList"></div>
+      </div>
+      <p class="hint">본사 전사 손익과 세무 자료는 최고관리자 화면에서만 열람할 수 있습니다.</p>
     </div>
 
     <div class="admin-only">
@@ -4391,6 +4414,56 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     return '';
   }
   function agentLabel(code) { var n = agentName(code); return code + (n ? ' · ' + n : ''); }
+
+  /* ================================================================ 🔐 역할 분리 (2026-12-22)
+     파트너·판매사 뷰(isAdmin() === false)는 '내 코드(AGT-·CORP-)' 또는 '본인이 등록한 상품'으로
+     필터링된 내 실적만 봅니다. 전사 매출·총원가·순이익·마진율·타 파트너 데이터는 최고관리자 전용. */
+  var MY_PROD_KEY = 'mta_partner_products_v1';
+  var ADMIN_TABS = ['partners', 'approvals'];
+  function myPartnerCode() {
+    try {
+      var v = JSON.parse(sessionStorage.getItem(ENTRY_KEY) || 'null');
+      if (v && v.role === 'partner' && v.partnerId && String(v.partnerId).indexOf('sa:') === 0) {
+        var c = String(v.partnerId).slice(3).toUpperCase();
+        if (SC_RE.test(c)) return c;
+      }
+    } catch (e) {}
+    if (state.partner && state.partner.id && String(state.partner.id).indexOf('sa:') === 0) {
+      var c2 = String(state.partner.id).slice(3).toUpperCase();
+      if (SC_RE.test(c2)) return c2;
+    }
+    return '';
+  }
+  function myPartnerName() {
+    var c = myPartnerCode();
+    if (c) { var n = agentName(c); return n ? (c + ' · ' + n) : c; }
+    return (state.partner && state.partner.name) ? state.partner.name : '';
+  }
+  function myProdRegistry() { try { var v = JSON.parse(localStorage.getItem(MY_PROD_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; } catch (e) { return {}; } }
+  function myProductCodes() {
+    var code = myPartnerCode(); if (!code) return [];
+    var reg = myProdRegistry()[code]; if (!Array.isArray(reg)) return [];
+    var have = {}; (DATA.products || []).forEach(function (p) { have[p.code] = 1; });
+    return reg.filter(function (c) { return !!have[c]; });
+  }
+  function myRegisterProduct(code) {
+    var me = myPartnerCode(); if (!me || !code) return;
+    var all = myProdRegistry(), arr = Array.isArray(all[me]) ? all[me] : [];
+    if (arr.indexOf(code) < 0) arr.push(code);
+    all[me] = arr; try { localStorage.setItem(MY_PROD_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function myOrderFilter() {
+    var code = myPartnerCode();
+    if (!code) return function () { return false; };
+    var pcs = myProductCodes();
+    return function (o) {
+      if (!o) return false;
+      if (String(o.pcode || '').toUpperCase() === code) return true;
+      return !!(o.product_code && pcs.indexOf(o.product_code) >= 0);
+    };
+  }
+  function isMyOrder(o) { if (isAdmin()) return true; return myOrderFilter()(o); }
+  function scopedOrders() { var O = DATA.orders || []; if (isAdmin()) return O; var f = myOrderFilter(); return O.filter(f); }
   function rebuildAgentFilter(selId, list) {
     var sel = $(selId); if (!sel) return;
     var cur = sel.value || 'all';
@@ -4399,8 +4472,10 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     (DATA.sellers || []).forEach(function (s) { var c = String(s.code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
     Object.keys(AGENT_REG).forEach(function (c) { if (codes.indexOf(c) < 0) codes.push(c); });
     (DATA.corpClients || []).forEach(function (x) { var c = String(x.corp_code || '').toUpperCase(); if (SC_RE.test(c) && codes.indexOf(c) < 0) codes.push(c); });
+    /* 🔐 파트너·판매사 모드에서는 내 코드만 (타 파트너 코드 비노출) */
+    if (!isAdmin()) { var myCode = myPartnerCode(); codes = myCode ? codes.filter(function (c) { return c === myCode; }) : []; }
     codes.sort();
-    var h = '<option value="all">' + (selId === 'orderSeller' ? '모든 판매사·기업 코드' : '모든 판매사·기업 코드') + '</option>';
+    var h = '<option value="all">' + (isAdmin() ? '모든 판매사·기업 코드' : '내 판매사 코드 (전체)') + '</option>';
     codes.forEach(function (c) { var n = agentName(c); h += '<option value="' + esc(c) + '">' + (isCorpCode(c) ? '🏢 ' : '🏷️ ') + esc(c + (n ? ' · ' + n : '')) + '</option>'; });
     sel.innerHTML = h;
     sel.value = (cur === 'all' || codes.indexOf(cur) >= 0) ? cur : 'all';
@@ -4419,6 +4494,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       title: b.product_title || (p && p.name) || '예약 상품',
       date: dateStr(b.tour_date) || dateStr(b.created_at),
       pax: (b.pax || 1) + '명', party: b.customer_name || '-', pcode: (b.agent_code || (stg && stg.code) || '').toUpperCase(),
+      product_code: b.product_code || '',
       status: stMap[b.status] || b.status || '접수',
       rawStatus: b.status || '', cur: 'KRW', amount: Number(b.amount) || 0, fx: 1,
       cost: 0, comm: 0,
@@ -6324,7 +6400,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     function done(ok, msg) {
       if (btn) { btn.disabled = false; btn.textContent = editingId ? '✏️ 수정 저장 → 승인 재요청' : '📦 상품 등록 → 승인 요청'; }
       toast(msg);
-      if (ok) { try { saveRegionTags($('fCode').value); } catch (e) {} try { setProdBiz(saveScope); } catch (e) {} reloadAfterSave(); }
+      if (ok) { try { saveRegionTags(payload.code || $('fCode').value); } catch (e) {} try { if (!isAdmin()) myRegisterProduct(payload.code || $('fCode').value); } catch (e) {} try { setProdBiz(saveScope); } catch (e) {} reloadAfterSave(); }
     }
     var payload = {};
     Object.keys(row).forEach(function (k) { if (k.charAt(0) !== '_') payload[k] = row[k]; });
@@ -6485,6 +6561,19 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function renderDash() {
     var fin = $('dashFin'), ops = $('dashOps'); if (!fin || !ops) return;
     var O = DATA.orders || [], B = DATA.products || [];
+    /* 🔐 역할 분리 — 파트너·판매사 뷰는 내 지표만 (전사 매출·원가·순이익·마진율 비노출) */
+    if (!isAdmin()) { renderDashPartner(fin, ops, O, B); return; }
+    /* 최고관리자 뷰 복원 — 파트너 모드에서 숨겼던 손익 KPI·안내·제목을 되돌립니다 */
+    var pnlReset = $('dashPnl'); if (pnlReset) pnlReset.style.display = '';
+    var pnoteReset = $('dashPartnerNote'); if (pnoteReset) { pnoteReset.hidden = true; pnoteReset.innerHTML = ''; }
+    if ($('dashEyebrow')) $('dashEyebrow').textContent = 'EXECUTIVE DASHBOARD';
+    if ($('dashH1')) $('dashH1').textContent = t('dash.h1');
+    if ($('dashLead')) $('dashLead').textContent = t('dash.lead');
+    if ($('dashMonthTitle')) $('dashMonthTitle').textContent = '월별 매출 추이';
+    if ($('dashMonthSub')) $('dashMonthSub').textContent = '최근 6개월 · KRW 환산';
+    if ($('dashChanTitle')) $('dashChanTitle').textContent = '채널별 매출';
+    if ($('dashChanSub')) $('dashChanSub').textContent = '5개 사업 채널';
+    if ($('dashRecentTitle')) $('dashRecentTitle').textContent = '최근 오더';
     var live = O.filter(function (o) { return o.status !== '취소'; });
     var total = live.reduce(function (a, o) { return a + dashKRW(o); }, 0);
     var month = ymNow(0);
@@ -6558,6 +6647,101 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     if (ds) ds.textContent = DATA.loaded ? ('Supabase 실연동 · 상품 ' + B.length + ' · 오더 ' + O.length + ' (bookings ' + DATA.bookings.length + ' · inquiries ' + DATA.inquiries.length + ' · live ' + DATA.live.length + ')' + (isAdmin() ? ' · ERP ' + DATA.erp.settlements.length : '')) : '불러오는 중…';
   }
 
+  /* ================================================================ 🔐 파트너·판매사 대시보드 (2026-12-22)
+     내 코드(AGT-·CORP-) 또는 본인 등록 상품으로 필터링한 내 지표만 표시.
+     · dashPnl(총원가·순이익·마진율·커미션) — 아예 비움 + display:none
+     · dashFin — 내 등록 상품 · 내 오더 · 내 정산 예정액 · 지급 완료액
+     · dashOps — 본사 심사 수치(승인대기 파트너/상품) 제외, 내 상품·내 오더만
+     · 월별·채널 막대·최근 오더 — 내 오더 기준으로만 집계 */
+  function renderDashPartner(fin, ops, O, B) {
+    var myCode = myPartnerCode();
+    var myName = myPartnerName();
+    var mine = myCode ? O.filter(myOrderFilter()) : [];
+    var live = mine.filter(function (o) { return o.status !== '취소'; });
+    var total = live.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var month = ymNow(0);
+    var mList = live.filter(function (o) { return String(o.date || o.created || '').indexOf(month) === 0; });
+    var monthRev = mList.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var plan = live.filter(function (o) { return o.settle === '정산예정'; });
+    var done = live.filter(function (o) { return o.settle === '지급완료'; });
+    var planSum = plan.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var doneSum = done.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var pcs = myCode ? myProductCodes() : [];
+    var myProds = B.filter(function (p) { return pcs.indexOf(p.code) >= 0; });
+    var myProdOk = myProds.filter(function (p) { return p.status === '정상'; }).length;
+    var myProdWait = myProds.filter(function (p) { return p.status === '승인대기'; }).length;
+    var openO = mine.filter(function (o) { return ['확정', '진행중', '행사중', '모객중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
+    var zeroNote = '파트너 계정 연결 후 본인 실적만 표시됩니다';
+
+    var pnlEl = $('dashPnl'); if (pnlEl) { pnlEl.style.display = 'none'; pnlEl.innerHTML = ''; }
+    var pnote = $('dashPartnerNote');
+    if (pnote) {
+      pnote.hidden = false;
+      pnote.innerHTML = myCode
+        ? '🤝 <b>' + esc(myName) + '</b> — 내 등록 상품 · 내 오더 · 내 정산만 표시됩니다. 본사 전사 손익은 최고관리자 화면에서만 볼 수 있습니다.'
+        : '⚠️ 연결된 파트너 코드가 없습니다 — <b>0건 / ₩0</b> (파트너 계정 연결 후 본인 실적만 표시됩니다). 「⇄ 계정 전환」에서 승인된 파트너로 입장해 주세요.';
+    }
+    if ($('dashEyebrow')) $('dashEyebrow').textContent = 'MY DASHBOARD · PARTNER';
+    if ($('dashH1')) $('dashH1').textContent = '내 대시보드';
+    if ($('dashLead')) $('dashLead').textContent = '내 등록 상품·내 오더·내 정산 현황만 표시됩니다.';
+    if ($('dashMonthTitle')) $('dashMonthTitle').textContent = '내 월별 매출 추이';
+    if ($('dashMonthSub')) $('dashMonthSub').textContent = '최근 6개월 · 내 오더 기준';
+    if ($('dashChanTitle')) $('dashChanTitle').textContent = '내 채널별 매출';
+    if ($('dashChanSub')) $('dashChanSub').textContent = '내 오더 기준';
+    if ($('dashRecentTitle')) $('dashRecentTitle').textContent = '내 최근 오더';
+
+    fin.innerHTML =
+      dkpi('내 등록 상품', myCode ? (myProds.length + '개') : '0건', 'teal', myCode ? (myProds.length ? ('판매중 ' + myProdOk + ' · 심사 대기 ' + myProdWait) : '내가 등록한 상품') : zeroNote) +
+      dkpi('내 오더', myCode ? (mine.length + '건') : '0건', 'navy', myCode ? (krw(total) + ' · 취소 제외 ' + live.length + '건') : zeroNote) +
+      dkpi('내 정산 예정액', myCode ? krw(planSum) : '₩0', 'violet', myCode ? (plan.length + '건') : zeroNote) +
+      dkpi('지급 완료액', myCode ? krw(doneSum) : '₩0', 'coral', myCode ? (done.length + '건') : zeroNote);
+
+    ops.innerHTML =
+      dkpi('내 상품 — 판매중', myCode ? String(myProdOk) : '0건', (myCode && myProdOk) ? 'teal' : '', myCode ? '내 등록 상품 중 게시중' : zeroNote) +
+      dkpi('내 상품 — 심사 대기', myCode ? String(myProdWait) : '0건', (myCode && myProdWait) ? 'amber' : '', myCode ? '본사 승인 대기' : zeroNote) +
+      dkpi('내 진행 중 오더', myCode ? String(openO) : '0건', (myCode && openO) ? 'amber' : 'green', myCode ? '확정·진행·방송·배송' : zeroNote) +
+      dkpi('이번 달 내 매출', myCode ? krw(monthRev) : '₩0', 'navy', myCode ? (month.replace('-', '.') + ' · ' + mList.length + '건') : zeroNote);
+
+    var months = []; for (var i = 5; i >= 0; i--) months.push(ymNow(-i));
+    var byM = months.map(function (m) {
+      var l = live.filter(function (o) { return String(o.date || o.created || '').indexOf(m) === 0; });
+      return { m: m, v: l.reduce(function (a, o) { return a + dashKRW(o); }, 0), n: l.length };
+    });
+    var maxM = Math.max.apply(null, byM.map(function (x) { return x.v; }).concat([1]));
+    var mb = $('dashMonth');
+    if (mb) mb.innerHTML = byM.map(function (x) {
+      var h = Math.max(3, Math.round(x.v / maxM * 118));
+      return '<div class="dbar-c' + (x.v ? '' : ' is-zero') + '" title="' + x.m + ' · ' + krw(x.v) + '"><span class="dbar-v">' + shortWon(x.v) + '</span><i class="dbar" style="height:' + h + 'px"></i><span class="dbar-m">' + x.m.slice(2).replace('-', '.') + '</span></div>';
+    }).join('');
+    var ms = $('dashMonthSum');
+    if (ms) ms.innerHTML = byM.map(function (x) { return '<span>' + x.m.slice(2).replace('-', '.') + ' <b>' + krw(x.v) + '</b></span>'; }).join('');
+
+    var chans = DASH_CH.map(function (c) {
+      var l = live.filter(function (o) { return matchScope(c.key, o.biz, o.g); });
+      return { key: c.key, label: c.label, v: l.reduce(function (a, o) { return a + dashKRW(o); }, 0), n: l.length };
+    });
+    var maxC = Math.max.apply(null, chans.map(function (x) { return x.v; }).concat([1]));
+    var cb = $('dashChannel');
+    if (cb) cb.innerHTML = chans.map(function (x) {
+      var w = x.v ? Math.max(3, Math.round(x.v / maxC * 100)) : 0;
+      return '<div class="dch-row"><span class="dch-l">' + esc(x.label) + '</span><span class="dch-w"><i class="dch-bar" style="width:' + w + '%"></i></span><span class="dch-v">' + krw(x.v) + '<small>' + x.n + '건</small></span></div>';
+    }).join('');
+
+    var recent = mine.slice(0, 5);
+    var rc = $('dashRecent');
+    if (rc) rc.innerHTML = recent.length ? recent.map(function (o) {
+      var ch = DASH_CH.filter(function (c) { return matchScope(c.key, o.biz, o.g); })[0];
+      var ic = o.biz === 'live' ? '📺' : o.biz === 'dist' ? '🛒' : o.biz === 'living' ? '🏠' : (o.g === 'korea' ? '🇰🇷' : '✈️');
+      return '<button type="button" class="drow" data-dash-go="orders"><span class="drow-ic" aria-hidden="true">' + ic + '</span><span class="drow-mid"><b>' + esc(o.title) + '</b><small>' + esc(o.no || '') + ' · ' + esc(o.party || '-') + ' · ' + esc(o.date || '-') + ' · ' + esc(ch ? ch.label : bizLabel(o.biz)) + '</small></span><span class="drow-e"><b>' + krw(dashKRW(o)) + '</b>' + badge(o.status) + '</span></button>';
+    }).join('') : '<div class="empty">' + (myCode ? ('내 앞으로 접수된 오더가 없습니다. 판매사 코드 ' + esc(myCode) + '로 들어온 예약·문의가 여기에 표시됩니다.') : '0건 / ₩0 — 파트너 계정 연결 후 본인 오더만 표시됩니다.') + '</div>';
+    if ($('dashRecentN')) $('dashRecentN').textContent = mine.length ? ('최근 ' + recent.length + '건 / 내 오더 ' + mine.length + '건') : '';
+
+    var ds = $('dashSrc');
+    if (ds) ds.textContent = DATA.loaded
+      ? ('Supabase 실연동 · 내 오더 ' + mine.length + '건 · 내 등록 상품 ' + myProds.length + '개' + (myCode ? ' · ' + myName : ' · 파트너 계정 미연결'))
+      : '불러오는 중…';
+  }
+
   /* ================================================================ module 2 · orders */
   var orderBiz = 'in';
   /* ⛳ 골프 견적 필터 — 맨투맨 #golf / /corp/ 1분 간편 견적 문의만 골라 봅니다 (2026-12-22) */
@@ -6575,7 +6759,9 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var listEl = $('orderList'); if (!listEl) return;
     if (!DATA.loaded && !DATA.orders.length) { listEl.innerHTML = '<div class="loading-row" style="grid-column:1/-1"><i></i>' + esc(t('common.loading')) + '</div>'; return; }
     rebuildOrderRegionFilter();
-    var O = DATA.orders;
+    /* 🔐 파트너·판매사 뷰는 내 코드·내 등록 상품 오더만 */
+    var adminView = isAdmin();
+    var O = adminView ? DATA.orders : (DATA.orders || []).filter(myOrderFilter());
     rebuildAgentFilter('orderSeller', O);
     rebuildOrderGolfFilter(O);
     var st = $('orderStatus').value || 'all';
@@ -6607,16 +6793,21 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     $('oPlan').textContent = plan + '건';
     $('oAmt').textContent = krw(sumKRW(O));
     $('orderCount').textContent = '오더 ' + list.length + '건' + (list.length !== O.length ? ' · 총 ' + O.length + '건' : '');
-    listEl.innerHTML = list.length ? list.map(orderCard).join('') : '<div class="empty" style="grid-column:1/-1">' + (O.length ? '조건에 맞는 오더가 없습니다.' : '아직 접수된 예약·문의가 없습니다. <br><span style="font-size:11px">맨투맨(B2C)·멤버스투어에서 들어온 예약(bookings)과 문의(inquiries)가 여기에 자동으로 모입니다.</span>') + '</div>';
+    listEl.innerHTML = list.length ? list.map(orderCard).join('') : '<div class="empty" style="grid-column:1/-1">' + (O.length ? '조건에 맞는 오더가 없습니다.' : (adminView ? '아직 접수된 예약·문의가 없습니다. <br><span style="font-size:11px">맨투맨(B2C)·멤버스투어에서 들어온 예약(bookings)과 문의(inquiries)가 여기에 자동으로 모입니다.</span>' : '0건 — ' + (myPartnerCode() ? '내 코드(' + esc(myPartnerCode()) + ')로 접수된 오더가 없습니다. 내 예약·문의만 여기에 표시됩니다.' : '파트너 계정 연결 후 본인 오더만 표시됩니다.'))) + '</div>';
     var note = $('orderSrc');
     if (note) {
-      var bits = [];
-      bits.push('bookings ' + (DATA.sources.bookings === 'ok' ? DATA.bookings.length : '오류'));
-      bits.push('inquiries ' + (DATA.sources.inquiries === 'ok' ? DATA.inquiries.length : '오류'));
-      bits.push('mart_orders ' + (DATA.sources.mart === 'ok' ? DATA.martOrders.length : (DATA.sources.mart === 'denied' ? '열람 권한 없음' : '—')));
-      bits.push('live ' + (DATA.sources.live === 'ok' ? DATA.live.length : '—'));
-      note.textContent = 'Supabase · ' + bits.join(' · ');
-      note.className = 'srcnote' + ((DATA.sources.bookings === 'err' || DATA.sources.inquiries === 'err') ? ' bad' : '');
+      if (adminView) {
+        var bits = [];
+        bits.push('bookings ' + (DATA.sources.bookings === 'ok' ? DATA.bookings.length : '오류'));
+        bits.push('inquiries ' + (DATA.sources.inquiries === 'ok' ? DATA.inquiries.length : '오류'));
+        bits.push('mart_orders ' + (DATA.sources.mart === 'ok' ? DATA.martOrders.length : (DATA.sources.mart === 'denied' ? '열람 권한 없음' : '—')));
+        bits.push('live ' + (DATA.sources.live === 'ok' ? DATA.live.length : '—'));
+        note.textContent = 'Supabase · ' + bits.join(' · ');
+        note.className = 'srcnote' + ((DATA.sources.bookings === 'err' || DATA.sources.inquiries === 'err') ? ' bad' : '');
+      } else {
+        note.textContent = DATA.loaded ? ('내 오더 ' + O.length + '건' + (myPartnerCode() ? ' · ' + myPartnerName() : ' · 파트너 계정 미연결')) : '불러오는 중…';
+        note.className = 'srcnote' + ((DATA.sources.bookings === 'err' || DATA.sources.inquiries === 'err') ? ' bad' : '');
+      }
     }
   }
   function orderCard(o) {
@@ -6743,6 +6934,13 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     rebuildSettleRegion();
   }
   function renderSettle() {
+    /* 🔐 역할 분리 — 파트너·판매사 뷰는 내 정산만 (본사 손익·ERP 원장·감사 로그·엑셀 비노출) */
+    if (!isAdmin()) { renderPartnerSettle(); return; }
+    /* 최고관리자 뷰 복원 */
+    if ($('settleEyebrow')) $('settleEyebrow').textContent = 'MULTI-CURRENCY SETTLEMENT · ERP';
+    if ($('settleH1')) $('settleH1').textContent = t('settle.h1');
+    if ($('settleLead')) $('settleLead').textContent = t('settle.lead');
+    var spReset = $('settlePnl'); if (spReset) spReset.style.display = '';
     var all = DATA.ledgers || [];
     rebuildAgentFilter('settleSeller', DATA.orders);
     if (!settleAuto && DATA.loaded && all.length) {
@@ -6805,6 +7003,107 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     }
     renderSellerSettle();
     try { erp1RenderSettle(); } catch (e) { }
+  }
+
+  /* ---------- 🔐 파트너·판매사 정산 — 내 정산 예정액·지급 내역만 (2026-12-22)
+     본사 전용(settlePnl 총원가·순이익·마진율 · 미수·미지급 원장 erp_* · 감사 로그 · 엑셀 다운로드 ·
+     판매사 전체 코드 정산 · 다통화 원장)은 비노출 — 파트너 모드 DOM에서 내용도 비웁니다. ---------- */
+  function partnerTabRow(o) {
+    var ch = DASH_CH.filter(function (c) { return matchScope(c.key, o.biz, o.g); })[0];
+    return '<div class="lrow">' +
+      '<div class="pmain"><div class="ptx">' +
+        '<div class="pmeta" style="margin:0 0 4px"><code>' + esc(o.no || '-') + '</code>' + badge(o.settle || o.status) + '</div>' +
+        '<b class="pname">' + esc(o.title || '-') + '</b>' +
+        '<div class="pmeta"><span>' + esc(o.party || '-') + '</span><span>' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>' + esc(ch ? ch.label : bizLabel(o.biz)) + '</span></div>' +
+      '</div></div>' +
+      '<div class="lstats">' +
+        '<div class="lst"><span class="lbl">판매가</span><b>' + esc(o.cur && o.cur !== 'KRW' ? fmtCur(o.cur, o.amount) : krw(dashKRW(o))) + '</b></div>' +
+        '<div class="lst"><span class="lbl">정산 상태</span><b>' + esc(o.settle || '정산 전') + '</b></div>' +
+      '</div>' +
+      '<div class="lright">' + badge(o.status) + '</div>' +
+    '</div>';
+  }
+  function partnerSettleRow(o, rec, defs) {
+    var k = ssCalc(o, rec, defs);
+    return '<div class="lrow">' +
+      '<div class="pmain"><div class="ptx">' +
+        '<div class="pmeta" style="margin:0 0 4px"><code>' + esc(o.no || '-') + '</code>' + badge(o.status) + '</div>' +
+        '<b class="pname">' + esc(o.title || '-') + '</b>' +
+        '<div class="pmeta"><span>' + esc(o.party || '-') + '</span><span>' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span></div>' +
+      '</div></div>' +
+      '<div class="lstats">' +
+        '<div class="lst"><span class="lbl">판매가</span><b>' + krw(k.amount) + '</b></div>' +
+        '<div class="lst"><span class="lbl">커미션 (' + esc(k.rate) + '%)</span><b>' + krw(k.com) + '</b></div>' +
+        '<div class="lst"><span class="lbl">입금 대상액</span><b>' + krw(k.due) + '</b></div>' +
+        '<div class="lst"><span class="lbl">최종 정산액</span><b>' + krw(k.finalAmt) + '</b>' + (k.depositOk ? '' : '<small style="display:block;font-size:9.5px;color:var(--muted);font-weight:600">입금 전 예상</small>') + '</div>' +
+      '</div>' +
+      '<div class="lright">' + (k.depositOk ? '<span class="badge b-ok">입금 확인</span>' : '<span class="badge b-warn">입금 전</span>') + '</div>' +
+    '</div>';
+  }
+  function renderPartnerSettle() {
+    var myCode = myPartnerCode();
+    var myName = myPartnerName();
+    /* 본사 전용 영역의 내용을 비워 파트너 모드 DOM에 남지 않게 */
+    ['elKpis', 'elList', 'auditList', 'sellerSettleList', 'sellerSettleKpis', 'ledgerList', 'curStrip'].forEach(function (id) {
+      var el = $(id); if (el) el.innerHTML = '';
+    });
+    var sp = $('settlePnl'); if (sp) { sp.style.display = 'none'; sp.innerHTML = ''; }
+    var note = $('erpNote');
+    if (note) { note.textContent = DATA.loaded ? ('내 정산 · ' + (myCode ? myName : '파트너 계정 미연결')) : '불러오는 중…'; note.className = 'srcnote'; }
+    if ($('settleEyebrow')) $('settleEyebrow').textContent = 'MY SETTLEMENT · PARTNER';
+    if ($('settleH1')) $('settleH1').textContent = '내 정산';
+    if ($('settleLead')) $('settleLead').textContent = '내 오더의 정산 예정액과 지급 완료 내역만 표시됩니다. 본사 전사 손익은 최고관리자 화면에서만 볼 수 있습니다.';
+
+    var mine = myCode ? (DATA.orders || []).filter(myOrderFilter()) : [];
+    var paid = mine.filter(function (o) { return o.status !== '취소' && (Number(o.amount) || 0) > 0; });
+    var plan = paid.filter(function (o) { return o.settle === '정산예정'; });
+    var done = paid.filter(function (o) { return o.settle === '지급완료'; });
+    var openR = paid.filter(function (o) { return !o.settle; });
+    var sum = function (l) { return l.reduce(function (a, o) { return a + dashKRW(o); }, 0); };
+    if ($('partnerSettleTitle')) $('partnerSettleTitle').textContent = myCode ? ('내 정산 — ' + myName) : '내 정산';
+    if ($('partnerSettleNote')) $('partnerSettleNote').textContent = myCode
+      ? '내 정산 예정액·지급 내역만 표시됩니다. (' + myCode + ')'
+      : '연결된 파트너 코드가 없습니다 — 0건 / ₩0 (파트너 계정 연결 후 본인 실적만 표시됩니다).';
+    var kb = $('partnerSettleKpis');
+    if (kb) kb.innerHTML = myCode ? (
+      '<div class="kpi"><span>내 정산 예정액</span><b>' + krw(sum(plan)) + '</b><small>' + plan.length + '건 · 행사 종료 후 정산</small></div>' +
+      '<div class="kpi"><span>지급 완료액</span><b>' + krw(sum(done)) + '</b><small>' + done.length + '건 · 지급 완료</small></div>' +
+      '<div class="kpi"><span>정산 전 오더</span><b>' + openR.length + '건</b><small>접수·확정 전</small></div>' +
+      '<div class="kpi gold"><span>내 오더 (금액)</span><b>' + krw(sum(paid)) + '</b><small>금액 있는 내 오더 ' + paid.length + '건</small></div>'
+    ) : (
+      '<div class="kpi"><span>내 정산 예정액</span><b>₩0</b><small>0건</small></div>' +
+      '<div class="kpi"><span>지급 완료액</span><b>₩0</b><small>0건</small></div>' +
+      '<div class="kpi"><span>정산 전 오더</span><b>0건</b><small>0건 / ₩0</small></div>' +
+      '<div class="kpi gold"><span>내 오더 (금액)</span><b>₩0</b><small>파트너 계정 연결 후 본인 실적만 표시됩니다</small></div>'
+    );
+
+    /* 내 판매사 정산 (내 코드만) — 판매가 · 커미션 · 입금 대상액 · 입금 확인 · 최종 정산액 */
+    var sellerBox = $('partnerSellerBox');
+    if (myCode) {
+      var os = ssOrders(myCode);
+      var all = ssAll(), defs = ssDefs();
+      var amt = 0, com = 0, due = 0, dep = 0, fin = 0, depOkN = 0;
+      os.forEach(function (o) { var k = ssCalc(o, all[ssKey(o)], defs); amt += k.amount; com += k.com; due += k.due; if (k.depositOk) { dep += k.deposit; depOkN++; } fin += k.finalAmt; });
+      if (sellerBox) {
+        sellerBox.hidden = false;
+        sellerBox.innerHTML = '<div class="ledger-top"><h2 class="h2s">🏷️ 내 판매사 정산 (커미션 · 입금 · 최종 정산액)</h2><span class="cnt">' + esc(myCode) + ' · ' + os.length + '건</span></div>' +
+          '<div class="dkpis" style="margin-bottom:10px">' +
+          dkpi('판매가 합계', krw(amt), 'teal', '금액 있는 내 예약 ' + os.length + '건') +
+          dkpi('내 커미션 (Com)', krw(com), 'navy', '입금 대상액 ' + krw(due)) +
+          dkpi('입금 확인', krw(dep), 'violet', depOkN + ' / ' + os.length + '건 확인') +
+          dkpi('최종 정산액', krw(fin), 'green', '입금 확인액 − (환불 − 패널티)') +
+          '</div>' +
+          '<div id="partnerSellerRows">' + (os.length ? os.map(function (o) { return partnerSettleRow(o, all[ssKey(o)], defs); }).join('') : '<div class="rp-settle-empty">' + esc(myCode) + ' 코드로 접수된 예약이 아직 없습니다.</div>') + '</div>';
+      }
+    } else if (sellerBox) { sellerBox.hidden = true; sellerBox.innerHTML = ''; }
+
+    var list = $('partnerSettleList');
+    if (list) {
+      var rows = paid.slice().sort(function (a, b) { return String(b.created || b.date || '').localeCompare(String(a.created || a.date || '')); });
+      list.innerHTML = rows.length ? rows.map(partnerTabRow).join('')
+        : '<div class="rp-settle-empty">' + (myCode ? '내 코드로 접수된 정산 대상 오더가 아직 없습니다. (0건 / ₩0)' : '0건 / ₩0 — 파트너 계정 연결 후 본인 정산만 표시됩니다.') + '</div>';
+      if ($('partnerSettleCount')) $('partnerSettleCount').textContent = '내 정산 ' + rows.length + '건';
+    }
   }
 
   /* ================================================================ 🏷️ 판매사 코드별 정산 (2026-12-18)
@@ -8072,6 +8371,12 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   function renderPartners() {
     var listEl = $('partnerList'); if (!listEl) return;
+    /* 🔐 거래처·판매사(타사 목록)는 최고관리자 전용 — 파트너 모드에서는 내용을 비움 */
+    if (!isAdmin()) {
+      listEl.innerHTML = '';
+      ['pkAll', 'pkOk', 'pkWait', 'pkHold', 'pkAllSub', 'pkOkSub', 'pkWaitSub', 'pkHoldSub', 'partnerCount'].forEach(function (id) { var el = $(id); if (el) el.textContent = ''; });
+      return;
+    }
     if (!DATA.loaded && !DATA.partners.length) { listEl.innerHTML = '<div class="loading-row"><i></i>' + esc(t('common.loading')) + '</div>'; return; }
     var st = $('partnerStatus').value || 'all';
     var q = $('partnerSearch').value.trim().toLowerCase();
@@ -8304,6 +8609,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     '</article>';
   }
   function renderApprovals() {
+    /* 🔐 승인센터는 최고관리자 전용 — 파트너 모드에서는 렌더하지 않음 */
+    if (!isAdmin()) return;
     var pendProds = DATA.products.filter(function (p) { return p.status === '승인대기'; });
     updateApprovalBadge();
     var sv = $('apSum');
@@ -8442,8 +8749,24 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var list = base.filter(function (c) { return matchScope(chScope, 'travel', c.g) && c.kind === chKind; });
     if ($('chGrid')) $('chGrid').innerHTML = list.length ? list.map(charterCard).join('') : '<div class="empty" style="grid-column:1/-1">' + (base.length ? '선택한 구분(국내/해외 · 전세기/블록)에 맞는 상품이 없습니다. 위 칩에서 다른 구분을 눌러 보세요.' : '등록된 전세기·블록 상품이 없습니다.<br><span style="font-size:11px">상품·AI 제작에서 제목에 「전세기」 또는 「블록」을 넣어 등록하면 여기에 자동으로 표시됩니다.</span>') + '</div>';
   }
+  /* 🔐 파트너·판매사 뷰에서는 내 코드(AGT-·CORP-)로 들어온 문의 스레드만 */
+  function visibleThreads() {
+    var TH = DATA.threads || [];
+    if (isAdmin()) return TH;
+    var code = myPartnerCode(); if (!code) return [];
+    var pcs = myProductCodes();
+    var inq = {}; (DATA.inquiries || []).forEach(function (q) { inq[q.id] = q; });
+    return TH.filter(function (th) {
+      if (th.kind !== 'inquiry') return false;
+      var q = inq[th.inqId]; if (!q) return false;
+      var pc = String(q.agent_code || '').toUpperCase();
+      if (pc) return pc === code;
+      var st = sellerTagOf(q.message); if (st) return st.code === code;
+      return !!(q.product_code && pcs.indexOf(q.product_code) >= 0);
+    });
+  }
   function updateUnreadBadges() {
-    var un = DATA.threads.reduce(function (a, b) { return a + (b.unread || 0); }, 0);
+    var un = visibleThreads().reduce(function (a, b) { return a + (b.unread || 0); }, 0);
     var tb = $('mtBadge'); if (tb) { tb.textContent = String(un); tb.hidden = (un === 0); }
     var m2 = $('mtBadge2'); if (m2) { m2.textContent = String(un); m2.hidden = (un === 0); }
     var sb2 = $('snavBadgeMt'); if (sb2) { sb2.textContent = String(un); sb2.hidden = (un === 0); }
@@ -8451,8 +8774,9 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function firstGlyph(s) { s = String(s || '?'); try { return Array.from(s)[0] || '?'; } catch (e) { return s.charAt(0); } }
   function renderThreads() {
     var box = $('mtThreads'); if (!box) return;
-    if (!DATA.threads.length) { box.innerHTML = '<div class="empty" style="padding:14px">Mtalk 대화가 없습니다.</div>'; return; }
-    box.innerHTML = DATA.threads.map(function (th) {
+    var TH = visibleThreads();
+    if (!TH.length) { box.innerHTML = '<div class="empty" style="padding:14px">' + (isAdmin() ? 'Mtalk 대화가 없습니다.' : (myPartnerCode() ? '내 코드로 들어온 Mtalk 문의가 없습니다.' : '파트너 계정 연결 후 내 문의만 표시됩니다.')) + '</div>'; updateUnreadBadges(); return; }
+    box.innerHTML = TH.map(function (th) {
       var last = th.msgs[th.msgs.length - 1];
       var lastTxt = last ? ((last.me ? '나: ' : '') + String(last.t || '').slice(0, 60)) : '(메시지 없음)';
       return '<button type="button" class="mt-th' + (th.id === curThread ? ' on' : '') + (th.golf ? ' mt-th-golf' : '') + '" data-th="' + esc(th.id) + '" role="listitem">' +
@@ -8464,11 +8788,14 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   function threadById(id) { for (var i = 0; i < DATA.threads.length; i++) if (DATA.threads[i].id === id) return DATA.threads[i]; return null; }
   function renderMsgs() {
-    var th = threadById(curThread) || DATA.threads[0];
+    var TH = visibleThreads();
+    var th = null;
+    for (var ti = 0; ti < TH.length; ti++) if (TH[ti].id === curThread) { th = TH[ti]; break; }
+    if (!th) th = TH[0] || null;
     if (!th) {
       if ($('mtWho')) $('mtWho').textContent = 'Mtalk';
       if ($('mtTag')) $('mtTag').textContent = 'talk_rooms · talk_messages';
-      if ($('mtMsgs')) $('mtMsgs').innerHTML = '<div class="empty" style="margin:auto">아직 대화가 없습니다. 파트너·판매사가 Mtalk 문의를 보내면 여기에 표시됩니다.</div>';
+      if ($('mtMsgs')) $('mtMsgs').innerHTML = '<div class="empty" style="margin:auto">' + (isAdmin() ? '아직 대화가 없습니다. 파트너·판매사가 Mtalk 문의를 보내면 여기에 표시됩니다.' : '표시할 내 문의가 없습니다.') + '</div>';
       return;
     }
     curThread = th.id;
@@ -8589,6 +8916,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   /* ================================================================ tabs / views / admin gate */
   function setTab(tab, updateHash) {
     if (TABS.indexOf(tab) < 0) tab = 'dash';
+    /* 🔐 최고관리자 전용 탭(거래처·판매사 · 승인센터)은 파트너·판매사 모드에서 열리지 않습니다 */
+    if (!isAdmin() && ADMIN_TABS.indexOf(tab) >= 0) tab = 'dash';
     state.tab = tab;
     TABS.forEach(function (k) {
       var b = $('tab-' + k), p = $('panel-' + k);
@@ -8616,9 +8945,11 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     });
     if ($('roleNote')) $('roleNote').textContent = state.view === 'admin' ? t('role.admin') : entryRoleNote();
     if (state.view === 'admin' && routeSb === '') loadRouting().then(function () { renderRouting(); renderOrders(); });
-    renderProducts(); renderApprovals(); renderPartners(); renderSettle(); renderRouting(); renderOrders();
-    try { renderCorpB2E(); } catch (e) { }
-    if (!silent) toast(state.view === 'admin' ? '👑 최고 관리자 뷰로 전환했어요 — 승인센터·ERP가 열립니다' : '파트너·판매사 뷰로 전환했어요');
+    /* 🔐 뷰를 바꾸면 대시보드·정산·오더·Mtalk·알림까지 전부 다시 그림 (역할별 숫자 분리) */
+    renderAll();
+    /* 파트너 뷰로 돌아오면 최고관리자 전용 탭에 열려 있던 화면을 대시보드로 */
+    if (state.view === 'partner' && ADMIN_TABS.indexOf(state.tab) >= 0) setTab('dash', false);
+    if (!silent) toast(state.view === 'admin' ? '👑 최고 관리자 뷰로 전환했어요 — 승인센터·ERP가 열립니다' : '파트너·판매사 뷰로 전환했어요 — 내 실적만 표시됩니다');
   }
   function requestAdmin() {
     if ($('adminErr')) $('adminErr').textContent = '';
@@ -9129,8 +9460,10 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function ncNum(v) { var n = Number(v); return (isFinite(n) && n > 0) ? n : 0; }
   function ncWon(v) { var n = Number(v) || 0; return n ? n.toLocaleString('ko-KR') + '원' : '-'; }
   function ncFmtAt(ts) { var d = new Date(Number(ts) || Date.now()); var p = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
-  function ncOrderByNo(no) { for (var i = 0; i < (DATA.orders || []).length; i++) if (DATA.orders[i].no === no) return DATA.orders[i]; return null; }
-  function ncOrder() { return ncOrderByNo(NC.orderNo) || (DATA.orders || [])[0] || null; }
+  /* 🔐 파트너·판매사 뷰에서는 내 오더만 알림 대상으로 */
+  function ncScopeOrders() { var O = DATA.orders || []; return isAdmin() ? O : O.filter(myOrderFilter()); }
+  function ncOrderByNo(no) { var O = ncScopeOrders(); for (var i = 0; i < O.length; i++) if (O[i].no === no) return O[i]; return null; }
+  function ncOrder() { return ncOrderByNo(NC.orderNo) || ncScopeOrders()[0] || null; }
   function ncRegionKo(k) { return NC_REGION_KO[k] || k || '-'; }
   function ncRawBooking(no) { for (var i = 0; i < (DATA.bookings || []).length; i++) if (DATA.bookings[i].code === no) return DATA.bookings[i]; return null; }
   function ncBaseFields(o) {
@@ -9393,7 +9726,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function ncRenderOrderSelect() {
     var sel = $('ncOrderSel'); if (!sel) return;
     var q = (($('ncOrderSearch') && $('ncOrderSearch').value) || '').trim().toLowerCase();
-    var list = (DATA.orders || []).slice().sort(function (a, b) { return String(b.created || b.date || '').localeCompare(String(a.created || a.date || '')); });
+    var list = ncScopeOrders().slice().sort(function (a, b) { return String(b.created || b.date || '').localeCompare(String(a.created || a.date || '')); });
     if (q) list = list.filter(function (o) { return (((o.no || '') + ' ' + (o.title || '') + ' ' + (o.party || '') + ' ' + (o.pcode || '')).toLowerCase()).indexOf(q) >= 0; });
     list = list.slice(0, 120);
     if (!NC.orderNo && list.length) { NC.orderNo = list[0].no; NC.f = ncBaseFields(list[0]); }
