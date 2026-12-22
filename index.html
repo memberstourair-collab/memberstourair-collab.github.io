@@ -432,6 +432,9 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 .mini-btn[data-act="del"]{color:var(--danger)}
 .mini-btn.arm{background:var(--danger);border-color:var(--danger);color:#fff}
 .mini-btn.go{background:var(--ok-bg);border-color:#B9DED0;color:var(--ok)}
+a.mini-btn{display:inline-flex;align-items:center;text-decoration:none;line-height:1}
+a.mini-btn.itin{background:#FFF6E0;border:1px solid #E0C27A;color:#5a4310}
+.badge.nnn{background:#FFF6E0;border:1px solid #E0C27A;color:#7a5a12}
 .mini-sw{position:relative;display:inline-flex;cursor:pointer;vertical-align:middle}
 .mini-sw input{position:absolute;opacity:0;width:1px;height:1px}
 .mini-sw span{display:block;width:34px;height:20px;border-radius:999px;background:#C6D3DA;position:relative;transition:background .18s}
@@ -3768,7 +3771,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 </div>
 
 
-<script src="mta-taxonomy.js?v=20261222a"></script>
+<script src="haikou-products.js?v=20261223a"></script>
+<script src="mta-taxonomy.js?v=20261223a"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
 <script src="hotels-live.js?v=20261222b" defer></script>
 <script src="mt-flight-live.js?v=20261222a" defer></script>
@@ -4763,6 +4767,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         DATA.productRaw[r.code] = r;
         return mapProduct(r, b2bMap[r.code], commMap[r.code]);
       });
+      /* 🌴 2026-12-23 해구 3종 — Supabase products 행이 아직 없어도 목록·분류표(haikou)에 바로 표시 (같은 코드가 DB에 있으면 DB 값 우선) */
+      try {
+        var haveHK = {}; DATA.products.forEach(function (p) { if (p && p.code) haveHK[p.code] = 1; });
+        (window.MTA_HAIKOU3 || []).forEach(function (r) { if (r && r.code && !haveHK[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
+      } catch (e) { }
       DATA.sources.products = 'ok';
       return rows.length;
     }).catch(function (e) {
@@ -5576,24 +5585,33 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (pvV) pvV.hidden = !($('fBiz').value === 'live' && $('fVideoUrl') && liveVideoNorm($('fVideoUrl').value));
   }
   function commLabel(p) { return p.commKind === 'amount' ? ('₩' + (Number(p.comm) || 0).toLocaleString('ko-KR') + '/인') : ((Number(p.comm) || 0) + '%'); }
+  /* 📱 2026-12-23 해구 3종 — 모바일 일정표 · 판매가 별도 기입 / 문의 · 노쇼핑·노옵션·노팁(노노노) 강조 */
+  var HAIKOU_ITIN = {
+    'MTA-OB-HAK23E': { u: '/itineraries/haikou-2n3d.html', n: '노쇼핑·노옵션·노강요 (노노노)' },
+    'MTA-OB-HAK34': { u: '/itineraries/haikou-3n4d.html', n: '노쇼핑·노옵션·노팁 (노노노)' },
+    'MTA-OB-HAK45T': { u: '/itineraries/haikou-4n5d.html', n: '노쇼핑·노옵션·노팁 (노노노)' }
+  };
   function productRow(p) {
     var cat = (p.g && p.g !== 'travel') ? (groupByKey(p.g).label + (p.s ? ' › ' + subLabelOf(p.g, p.s) : '')) : (p.cat || bizLabel(p.biz));
+    var hk = HAIKOU_ITIN[p.code] || null;
+    var hkPrice = hk ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">판매가 별도 기입 / 문의</b>' : null;
     var sBadge = p.status === '정상' ? '<span class="badge b-ok">게시중</span>' : p.status === '승인대기' ? '<span class="badge b-info">승인 대기</span>' : '<span class="badge b-warn">보류</span>';
     return '<div class="prow' + (p.sync ? '' : ' is-off') + '" data-id="' + esc(p.code) + '">' +
       '<div class="pmain">' +
         '<img class="pthumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
         '<div class="ptx">' +
           '<b class="pname">' + esc(p.name) + '</b>' +
-          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + sBadge + '</div>' +
+          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + sBadge + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
-        '<div class="pst"><span>B2B 입금가</span><b>' + won(p.b2b) + '</b></div>' +
-        '<div class="pst"><span>B2C 판매가</span><b>' + won(p.b2c) + '</b></div>' +
+        '<div class="pst"><span>B2B 입금가</span><b>' + (hkPrice || won(p.b2b)) + '</b></div>' +
+        '<div class="pst"><span>B2C 판매가</span><b>' + (hkPrice || won(p.b2c)) + '</b></div>' +
         '<div class="pst"><span>커미션</span><b>' + esc(commLabel(p)) + '</b></div>' +
         '<div class="pst"><span>B2C 노출</span><label class="mini-sw"><input type="checkbox" data-act="sync" aria-label="맨투맨 B2C 노출"' + (p.sync ? ' checked' : '') + '><span></span></label></div>' +
       '</div>' +
       '<div class="pacts">' +
+        (hk ? '<a class="mini-btn itin" href="' + hk.u + '" target="_blank" rel="noopener">📱 모바일 일정표 열기</a>' : '') +
         (p.status === '승인대기' ? '<button type="button" class="mini-btn go admin-only" data-act="approve">승인</button>' : '') +
         '<button type="button" class="mini-btn" data-act="edit">수정</button>' +
         '<button type="button" class="mini-btn" data-act="del">삭제</button>' +
