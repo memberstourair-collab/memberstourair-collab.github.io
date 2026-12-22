@@ -1795,6 +1795,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <option value="정산완료">정산완료</option>
         <option value="취소">취소</option>
       </select>
+      <select id="orderGolf" class="inp inp-sm" aria-label="골프 견적 필터">
+        <option value="all">골프 견적 — 전체</option>
+      </select>
       <select id="orderRegion" class="inp inp-sm" aria-label="지역 필터">
         <option value="all">모든 지역</option>
       </select>
@@ -2071,6 +2074,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 #panel-corp .ap-badge.pending_approval{background:#FFF4E5;color:#A4530B}
 #panel-corp .ap-badge.approved{background:#E4F4F1;color:#0B6B67}
 #panel-corp .ap-badge.rejected{background:#FDECEC;color:#B4231F}
+#panel-corp .ap-badge.quote{background:#EFEAFB;color:#5B3EA8}
+#panel-corp .cq-row.quote{border-color:#D6CBF3;background:#FCFAFF}
+#panel-corp .cq-row.quote .cq-amt{font-size:12px;font-weight:800;color:#5B3EA8}
 #panel-corp .corp-bill{display:grid;gap:10px}
 #panel-corp .cb-block{border:1px solid var(--line,#e2e8ec);border-radius:14px;padding:11px 12px;background:#fff;overflow-x:auto}
 #panel-corp .cb-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
@@ -2168,6 +2174,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
               <option value="auto_approved">✓ 자동 승인</option>
               <option value="approved">✅ 승인 완료</option>
               <option value="rejected">⛔ 반려</option>
+              <option value="quote">⛳ 기업 골프 견적</option>
             </select>
           </label>
         </div>
@@ -3357,7 +3364,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 </div>
 
 
-<script src="mta-taxonomy.js?v=20261220c"></script>
+<script src="mta-taxonomy.js?v=20261222a"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
 <script>
 /* ===================== 관리자 인증 (MTA_AUTH) =====================
@@ -3603,7 +3610,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   /* taxonomy group → products.region 문자열 (맨투맨 normRegion 이 읽는 값) */
   var REGION_OUT = { china: 'china', japan: 'japan', europe: 'europe', america: 'america', oceania: 'oceania', russia_ca: 'russia', taiwan: 'taiwan', africa: 'africa', korea: 'korea', golf: 'korea', world: 'world', cruise: 'cruise', other: 'other' };
   var REGION_SEA = { vietnam_all: 'vietnam', danang: 'vietnam', hanoi_sapa: 'vietnam', nhatrang_phuquoc: 'vietnam', thailand: 'thailand', bali_sg: 'indonesia', malaysia: 'malaysia', philippines: 'philippines' };
-  var SUB_CODE = { silkroad: 'SILK', china_all: 'CNALL', vietnam_all: 'VNALL', global: 'WORLD', kansai: 'KIX', tokyo: 'TYO', kyushu: 'KYU', hokkaido: 'HKD', okinawa: 'OKA', zhangjiajie: 'ZJJ', huangshan: 'HS', shanghai: 'SHA', beijing: 'PEK', yangzhou: 'YZ', guangzhou: 'CAN', guizhou: 'GZ', haikou: 'HAK', wuyishan: 'WYS', jiangxi: 'JXC', hongkong: 'HKG', danang: 'DAD', hanoi_sapa: 'SAP', nhatrang_phuquoc: 'PQC', thailand: 'BKK', bali_sg: 'DPS', malaysia: 'KUL', philippines: 'MNL', sydney: 'SYD', goldcoast: 'OOL', newzealand: 'AKL', guam: 'GUM', hawaii: 'HNL', useast: 'NYC', uswest: 'LAX', north_canada: 'YVR', west: 'PAR', east: 'PRG', north: 'CPH', caucasus_med: 'IST', moscow: 'SVO', vladivostok: 'VVO', almaty: 'ALA', uzbekistan: 'UZB', taipei: 'TPE', kaohsiung: 'KHH', southafrica: 'CPT', kenya_tanzania: 'NBO', namibia_zimbabwe: 'WDH', madagascar: 'TNR', zh: 'CN', sea: 'SEA', jp: 'JP', eu: 'EU', ru: 'RU', latam: 'LATAM', korea: 'KR', japan: 'JP', china: 'CN', med: 'MED', alaska: 'ALA', nordic: 'NOR', other: 'ETC' };
+  var SUB_CODE = { silkroad: 'SILK', china_all: 'CNALL', vietnam_all: 'VNALL', global: 'WORLD', kansai: 'KIX', tokyo: 'TYO', kyushu: 'KYU', hokkaido: 'HKD', okinawa: 'OKA', zhangjiajie: 'ZJJ', huangshan: 'HS', shanghai: 'SHA', beijing: 'PEK', yangzhou: 'YZ', guangzhou: 'CAN', southwest: 'CN11', guizhou: 'GZ', haikou: 'HAK', wuyishan: 'WYS', jiangxi: 'JXC', hongkong: 'HKG', danang: 'DAD', hanoi_sapa: 'SAP', nhatrang_phuquoc: 'PQC', thailand: 'BKK', bali_sg: 'DPS', malaysia: 'KUL', philippines: 'MNL', sydney: 'SYD', goldcoast: 'OOL', newzealand: 'AKL', guam: 'GUM', hawaii: 'HNL', useast: 'NYC', uswest: 'LAX', north_canada: 'YVR', west: 'PAR', east: 'PRG', north: 'CPH', caucasus_med: 'IST', moscow: 'SVO', vladivostok: 'VVO', almaty: 'ALA', uzbekistan: 'UZB', taipei: 'TPE', kaohsiung: 'KHH', southafrica: 'CPT', kenya_tanzania: 'NBO', namibia_zimbabwe: 'WDH', madagascar: 'TNR', zh: 'CN', sea: 'SEA', jp: 'JP', eu: 'EU', ru: 'RU', latam: 'LATAM', korea: 'KR', japan: 'JP', china: 'CN', med: 'MED', alaska: 'ALA', nordic: 'NOR', other: 'ETC' };
 
   var BADGE = { '확정': 'b-ok', '진행중': 'b-info', '모객중': 'b-info', '배송중': 'b-info', '행사중': 'b-info', '정산완료': 'b-ok', '접수': 'b-muted', '방송예정': 'b-warn', '완료': 'b-ok', '정산예정': 'b-warn', '지급완료': 'b-ok', '정상': 'b-ok', '승인대기': 'b-info', '보류': 'b-warn', '취소': 'b-danger', '문의': 'b-info' };
   function badge(txt) { return '<span class="badge ' + (BADGE[txt] || 'b-muted') + '">' + esc(txt) + '</span>'; }
@@ -4419,8 +4426,54 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       g: g, s: s, note: b.note || '', site: b.site || '', created: b.created_at || ''
     };
   }
-  var KIND_LABEL = { general: '일반 문의', quote: '견적·여행사 문의', partner: '파트너 문의', partner_application: '파트너 입점 신청', partner_apply: '파트너 입점 신청', seller_register: '판매사 등록', cart_booking: '예약 접수 (장바구니)', kfood_order: 'K-FOOD 주문', talk_report: 'Mtalk 신고', charter_fare: '전세기·블록 요금 등록', hotel_inquiry: '호텔 문의', app_alert: '앱 출시 알림 신청', test: '테스트' };
+  var KIND_LABEL = { general: '일반 문의', quote: '견적·여행사 문의', partner: '파트너 문의', partner_application: '파트너 입점 신청', partner_apply: '파트너 입점 신청', seller_register: '판매사 등록', cart_booking: '예약 접수 (장바구니)', kfood_order: 'K-FOOD 주문', talk_report: 'Mtalk 신고', charter_fare: '전세기·블록 요금 등록', hotel_inquiry: '호텔 문의', app_alert: '앱 출시 알림 신청', test: '테스트', golf_quote: '⛳ 골프 견적', golf: '⛳ 골프 견적', corp_golf_quote: '🏢 기업 골프 견적', corp_golf: '🏢 기업 골프 견적' };
   var KIND_BIZ = { kfood_order: 'dist', kfood: 'dist', mart_order: 'dist', delivery: 'dist', live_order: 'live', living: 'living' };
+
+  /* ⛳ 골프 1분 간편 견적 문의 (2026-12-22 · 맨투맨 #golf · /corp/ → Supabase inquiries)
+     · 일반 #golf : kind='golf_quote' · 첫 줄 「[골프 1분 간편 견적] GQ-YYMMDD-XXXX」 · agent_code(AGT-…) 입력 시 자동 태깅
+     · /corp/ 기업: kind='general' · agent_code='CORP-…' · 첫 줄 「[기업 골프 1분 간편 견적] CGQ-YYMMDD-XXXX」 · [CORP_META] {"kind":"corp_golf_quote", …}
+     · 위 실제 규격을 우선 읽고, kind 에 golf 포함 · 제목 「[골프 …] / [기업 골프 …]」 태그도 함께 인식합니다. */
+  var GOLF_QUOTE_RE = /\[\s*(?:기업\s*)?(?:골프|파크골프)[^\]\n]{0,16}견적\s*\]/;
+  function golfQuoteOf(q, rawMsg) {
+    if (!q) return null;
+    var kind = String(q.kind || '').toLowerCase();
+    var msg = String(rawMsg != null ? rawMsg : (q.message || ''));
+    var first = String(msg.split('\n')[0] || '').trim();
+    var meta = null;
+    var mm = msg.match(/\[CORP_META\]\s*(\{[^\n]*\})/);
+    if (mm) { try { meta = JSON.parse(mm[1]); } catch (e) { meta = null; } }
+    var isGolf = false, isCorp = false;
+    if (kind.indexOf('golf') >= 0) { isGolf = true; if (kind.indexOf('corp') >= 0) isCorp = true; }
+    if (GOLF_QUOTE_RE.test(first) || GOLF_QUOTE_RE.test(msg)) isGolf = true;
+    if (/\[\s*기업\s*골프[^\]\n]*\]/.test(msg) || (meta && String(meta.kind || '').toLowerCase().indexOf('golf') >= 0)) { isGolf = true; isCorp = true; }
+    if (!isGolf) return null;
+    var fld = function (k) { var m = msg.match(new RegExp('(?:^|\\n)\\s*' + k + '\\s*[:：]\\s*([^\\n]{1,90})')); return m ? m[1].trim() : ''; };
+    var type = fld('유형').split(' · ')[0].split('·희망')[0].trim();
+    var regM = msg.match(/희망\s*지역\s*[:：]\s*([^\n·]{1,40})/);
+    var region = regM ? regM[1].trim() : '';
+    var paxLine = fld('인원');
+    var paxM = paxLine.match(/(\d+)\s*명/);
+    var monM = paxLine.match(/출발\s*희망월\s*[:：]\s*([^\n]+)/);
+    var refM = msg.match(/\b((?:C)?GQ-\d{6}-[A-Z0-9]{2,6})\b/);
+    var corpCode = '';
+    if (isCorp) {
+      corpCode = String((q && q.agent_code) || '').toUpperCase();
+      if (!/^CORP-/.test(corpCode)) { var cm = msg.match(/\[\s*기업\s*[:：]?\s*(CORP-[A-Z0-9][A-Z0-9-]{2,16})/); if (cm) corpCode = cm[1].toUpperCase(); }
+      if (!/^CORP-/.test(corpCode) && meta && meta.corp_code) corpCode = String(meta.corp_code).toUpperCase();
+    }
+    var compM = msg.match(/(?:^|\n)\s*회사\s*[:：]\s*([^\n]+)/);
+    var company = compM ? compM[1].replace(/\((?:CORP|AGT)-[A-Z0-9-]+\)/i, '').trim() : (meta && meta.company_name ? String(meta.company_name) : '');
+    var dept = fld('부서').split(' · ')[0].trim();
+    var reqM = msg.match(/담당자\s*[:：]\s*([^·\n]+)/);
+    return {
+      corp: isCorp, ref: refM ? refM[1] : '', type: type, region: region,
+      pax: paxM ? paxM[1] : '', month: monM ? monM[1].trim() : '',
+      corp_code: corpCode, company: company, dept: dept, memo: fld('요청 메모'),
+      requester: reqM ? reqM[1].trim() : ((meta && meta.requester) ? String(meta.requester) : '')
+    };
+  }
+  function golfLine(gq) { return [gq.company, gq.type, gq.region, (gq.pax ? gq.pax + '명' : '')].filter(Boolean).join(' · '); }
+
   function mapInquiry(q) {
     var kind = q.kind || 'general';
     var raw = String(q.message || '');
@@ -4428,6 +4481,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var flat = raw.replace(/[\판매사\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9][A-Z0-9-]{2,14}\s*(?:·[^\]]*)?\]|[\기업\s*[:：]?\s*(?:AGT|CORP)-[A-Z0-9][A-Z0-9-]{2,14}\s*(?:·[^\]]*)?\]/g, '').replace(/\s+/g, ' ').trim();
     var biz = KIND_BIZ[kind] || (kind === 'living' ? 'living' : (kind === 'dist' ? 'dist' : (kind === 'live' ? 'live' : 'travel')));
     var st = q.status === 'new' ? '접수' : '완료';
+    var gq = golfQuoteOf(q, raw);
     var no = 'INQ-' + String(q.id || '').replace(/-/g, '').slice(0, 6).toUpperCase();
     var amount = 0;
     if (kind === 'cart_booking') {
@@ -4438,11 +4492,12 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       var amtC = raw.match(/왕복\s*1인\s*[:：]\s*([\d,]+)\s*원/); if (amtC) amount = Number(amtC[1].replace(/,/g, '')) || 0;
     }
     var label = KIND_LABEL[kind] || '문의';
+    if (gq) label = gq.corp ? KIND_LABEL.corp_golf_quote : KIND_LABEL.golf_quote;
     var excerpt = flat.replace(/^\[[^\]]+\]\s*/, '').slice(0, 46);
-    var gs = biz === 'travel' ? guessInquiryTax(raw, label, q.product_code || '') : { g: '', s: '' };
+    var gs = gq ? { g: 'golf', s: '' } : (biz === 'travel' ? guessInquiryTax(raw, label, q.product_code || '') : { g: '', s: '' });
     /* 2026-12-18 — 맨투맨 단체·맞춤 문의 첫 줄 「[지역] 단체·맞춤 문의」 태그를 오더 제목·요약에 그대로 노출 */
     var gTagM = null;
-    if (kind === 'general') {
+    if (kind === 'general' && !gq) {
       var gFirst = String(raw.split('\n')[0] || '');
       if (/단체\s*[·ㆍ]?\s*맞춤\s*문의/.test(gFirst) || /\n\s*지역\s*[:：]/.test(raw)) gTagM = raw.match(/^\s*\[([^\]\n]{1,40})\]/);
     }
@@ -4450,17 +4505,25 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var stgI = sellerTagOf(raw);
     var gLine = function (k) { var m = raw.match(new RegExp('(?:^|\\n)\\s*' + k + '\\s*[:：]\\s*([^\\n]{1,60})')); return m ? m[1].trim() : ''; };
     var gBits = gTag ? [gLine('행사 유형'), gLine('인원'), gLine('기간')].filter(Boolean) : [];
-    var gPax = gTag ? String(gLine('인원')).replace(/^총\s*/, '').replace(/\s+/g, ' ').slice(0, 20) : '';
-    var gTitle = gTag
-      ? gTag + ' ' + label + (gBits.length ? ' · ' + gBits.join(' · ') : (excerpt ? ' · ' + excerpt.replace(/^단체\s*[·ㆍ]?\s*맞춤\s*문의\s*/, '').slice(0, 46) : ''))
-      : label + (excerpt ? ' · ' + excerpt : '');
+    var gPax = gq ? (gq.pax ? gq.pax + '명' : '-') : (gTag ? String(gLine('인원')).replace(/^총\s*/, '').replace(/\s+/g, ' ').slice(0, 20) : '');
+    var gTitle;
+    if (gq) {
+      var gExtra = golfLine(gq);
+      gTitle = (gq.corp ? '🏢 기업 골프 견적' : '⛳ 골프 견적') + (gExtra ? ' · ' + gExtra : '');
+      if (gq.ref) no = gq.ref;
+    } else {
+      gTitle = gTag
+        ? gTag + ' ' + label + (gBits.length ? ' · ' + gBits.join(' · ') : (excerpt ? ' · ' + excerpt.replace(/^단체\s*[·ㆍ]?\s*맞춤\s*문의\s*/, '').slice(0, 46) : ''))
+        : label + (excerpt ? ' · ' + excerpt : '');
+    }
     return {
       src: 'inquiry', kind: 'inquiry', id: q.id, inqKind: kind,
-      no: no, biz: biz, scope: biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : '', title: gTitle,
-      date: dateStr(q.created_at), pax: gPax || '-', party: q.name || '-', pcode: (q.agent_code || (stgI && stgI.code) || '').toUpperCase(),
+      no: no, biz: biz, scope: gq ? '' : (biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : ''), title: gTitle,
+      date: (gq && gq.month) ? gq.month : dateStr(q.created_at), pax: gPax || '-', party: q.name || '-', pcode: (q.agent_code || (stgI && stgI.code) || (gq && gq.corp_code) || '').toUpperCase(),
       status: st, rawStatus: q.status || 'new', cur: 'KRW', amount: amount, fx: 1, cost: 0, comm: 0, settle: '',
       g: gs.g, s: gs.s, note: q.message || '', site: q.site || '', created: q.created_at || '',
-      phone: q.phone || '', email: q.email || '', product_code: q.product_code || ''
+      phone: q.phone || '', email: q.email || '', product_code: q.product_code || '',
+      golf: gq ? (gq.corp ? 'corp' : 'golf') : '', golfRef: gq ? gq.ref : ''
     };
   }
   function mapMartOrder(o) {
@@ -4743,6 +4806,13 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     });
     (DATA.inquiries || []).forEach(function (q) {
       var msg = String(q.message || '(내용 없음)');
+      /* ⛳ 2026-12-22 — 골프 1분 간편 견적(⛳ 골프 견적 · 🏢 기업 골프)을 Mtalk·문의 목록에도 배지로 구분 */
+      var gMq = golfQuoteOf(q, msg);
+      if (gMq) {
+        var gBadge = gMq.corp ? '🏢 기업 골프' : '⛳ 골프 견적';
+        th.push({ id: 'inq:' + q.id, kind: 'inquiry', inqId: q.id, name: gBadge + ' · ' + (gMq.ref || q.name || '문의'), tag: gBadge + (gMq.ref ? ' · ' + gMq.ref : '') + (gMq.company ? ' · ' + gMq.company : '') + ' · ' + dateStr(q.created_at), msgs: [{ me: false, t: msg, at: q.created_at || '' }], unread: 0, golf: gMq.corp ? 'corp' : 'golf' });
+        return;
+      }
       /* 2026-12-18 — 단체·맞춤 문의 첫 줄 [지역] 태그를 알림(Mtalk) 목록 이름·태그에도 표시 */
       var tTagM = null;
       if ((q.kind || 'general') === 'general') {
@@ -6490,22 +6560,37 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 
   /* ================================================================ module 2 · orders */
   var orderBiz = 'in';
+  /* ⛳ 골프 견적 필터 — 맨투맨 #golf / /corp/ 1분 간편 견적 문의만 골라 봅니다 (2026-12-22) */
+  function rebuildOrderGolfFilter(O) {
+    var sel = $('orderGolf'); if (!sel) return;
+    var cur = sel.value || 'all';
+    var nGolf = O.filter(function (o) { return o.golf === 'golf'; }).length;
+    var nCorp = O.filter(function (o) { return o.golf === 'corp'; }).length;
+    sel.innerHTML = '<option value="all">골프 견적 — 전체</option>' +
+      '<option value="golf">⛳ 골프 견적 (' + nGolf + ')</option>' +
+      '<option value="corp">🏢 기업 골프 (' + nCorp + ')</option>';
+    sel.value = (cur === 'golf' || cur === 'corp') ? cur : 'all';
+  }
   function renderOrders() {
     var listEl = $('orderList'); if (!listEl) return;
     if (!DATA.loaded && !DATA.orders.length) { listEl.innerHTML = '<div class="loading-row" style="grid-column:1/-1"><i></i>' + esc(t('common.loading')) + '</div>'; return; }
     rebuildOrderRegionFilter();
     var O = DATA.orders;
     rebuildAgentFilter('orderSeller', O);
+    rebuildOrderGolfFilter(O);
     var st = $('orderStatus').value || 'all';
     var rsel = $('orderRegion');
     var rk = rsel ? (rsel.value || 'all') : 'all';
     var asel = $('orderSeller');
     var ak = asel ? (asel.value || 'all') : 'all';
+    var gsel = $('orderGolf');
+    var gk = gsel ? (gsel.value || 'all') : 'all';
     var q = $('orderSearch').value.trim().toLowerCase();
     var list = O.filter(function (o) {
       if (!matchScope(orderBiz, o.biz, o.g)) return false;
       if (rk !== 'all') { var ri = routeInfoOf(o); if (!ri || ri.key !== rk) return false; }
       if (ak !== 'all' && String(o.pcode || '').toUpperCase() !== ak) return false;
+      if (gk !== 'all' && o.golf !== gk) return false;
       if (st !== 'all' && o.status !== st) return false;
       if (q) { var hay = (o.no + ' ' + o.title + ' ' + o.party + ' ' + o.pcode).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       return true;
@@ -6514,8 +6599,9 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var routeGo = $('orderRouteGo'); if (routeGo) routeGo.textContent = '🌏 지역별 담당 배정 ' + routeAssignedCount() + '/' + ROUTE_REGIONS.length;
     var active = O.filter(function (o) { return ['확정', '진행중', '행사중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
     var plan = O.filter(function (o) { return o.settle === '정산예정'; }).length;
+    var nGolfAll = O.filter(function (o) { return !!o.golf; }).length;
     $('oN').textContent = O.length + '건';
-    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사·기업 ' + O.filter(function (o) { return SC_RE.test(String(o.pcode || '')); }).length;
+    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사·기업 ' + O.filter(function (o) { return SC_RE.test(String(o.pcode || '')); }).length + (nGolfAll ? ' · ⛳ 골프 견적 ' + nGolfAll : '');
     $('oActive').textContent = active + '건';
     $('oActiveSub').textContent = '확정·진행·방송·배송';
     $('oPlan').textContent = plan + '건';
@@ -6539,11 +6625,13 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var admin = isAdmin();
     var eoMeta = ERP1.meta[o.no] || {};
     var manage = admin ? '<button type="button" class="docbtn" data-eo-open="' + esc(o.no) + '" title="원가 입력 · 고객 입금 · 상태·메모 편집">💰 원가·입금</button>' : '';
+    /* ⛳ 골프 1분 간편 견적 문의 배지 (2026-12-22 · 일반 #golf / 기업 /corp/) */
+    var golfChip = o.golf ? ' <span class="biztag" style="background:' + (o.golf === 'corp' ? '#EFEAFB;color:#5B3EA8' : '#E7F6F4;color:#0B6B67') + ';font-weight:800" title="맨투맨 골프 1분 간편 견적 접수">' + (o.golf === 'corp' ? '🏢 기업 골프' : '⛳ 골프 견적') + '</span>' : '';
     var docs = manage + '<button type="button" class="docbtn" data-nc-order="' + esc(o.no) + '">🔔 알림</button>' + (o.amount > 0 ? (
       '<button type="button" class="docbtn" data-doc="voucher" data-no="' + esc(o.no) + '">🧾 바우처</button>' +
       '<button type="button" class="docbtn" data-doc="invoice" data-no="' + esc(o.no) + '">📄 인보이스</button>' +
       '<button type="button" class="docbtn" data-doc="tax" data-no="' + esc(o.no) + '">🧮 세금계산서</button>'
-    ) : '<span class="chip chip-dom">' + (o.src === 'inquiry' ? '문의' : '금액 미정') + '</span>');
+    ) : '<span class="chip chip-dom">' + (o.golf ? (o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적') : (o.src === 'inquiry' ? '문의' : '금액 미정')) + '</span>');
     /* 📊 ERP 1단계 — 오더 카드에 원가 · 순이익 · 마진 · 입금 · 미수 요약 (관리자) */
     var pnlLine = '';
     if (admin && o.amount > 0) {
@@ -6559,8 +6647,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     }
     var taxChip = (eoMeta.taxType && eoMeta.taxType !== '과세') ? ' <span class="biztag" style="background:#FDF3DC;color:#8A5A00;font-weight:800" title="과세 구분 (세무사 확인 전 라벨)">' + esc(eoMeta.taxType) + '</span>' : '';
     var memoChip = (admin && eoMeta.memo) ? ' <span class="biztag" style="background:#EEF2F6;color:#334155;font-weight:700" title="' + esc(eoMeta.memo) + '">📝 메모</span>' : '';
-    return '<article class="ocard"' + (seller !== null && SC_RE.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + '>' +
-      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) + taxChip + memoChip +
+    return '<article class="ocard"' + (seller !== null && SC_RE.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + (o.golf ? ' data-golf="' + esc(o.golf) + '"' : '') + '>' +
+      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) + golfChip + taxChip + memoChip +
       (SC_RE.test(String(o.pcode || '')) ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="' + (isCorpCode(o.pcode) ? '기업 코드' : '판매사 코드') + '">' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode + (seller ? ' · ' + seller : '')) + '</span>' : '') + '</div>' +
       '<h3 class="oc-title">' + esc(o.title) + '</h3>' +
       '<div class="oc-meta"><span>출발 ' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>' + esc(o.party || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span></div>' +
@@ -8360,14 +8448,15 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var m2 = $('mtBadge2'); if (m2) { m2.textContent = String(un); m2.hidden = (un === 0); }
     var sb2 = $('snavBadgeMt'); if (sb2) { sb2.textContent = String(un); sb2.hidden = (un === 0); }
   }
+  function firstGlyph(s) { s = String(s || '?'); try { return Array.from(s)[0] || '?'; } catch (e) { return s.charAt(0); } }
   function renderThreads() {
     var box = $('mtThreads'); if (!box) return;
     if (!DATA.threads.length) { box.innerHTML = '<div class="empty" style="padding:14px">Mtalk 대화가 없습니다.</div>'; return; }
     box.innerHTML = DATA.threads.map(function (th) {
       var last = th.msgs[th.msgs.length - 1];
       var lastTxt = last ? ((last.me ? '나: ' : '') + String(last.t || '').slice(0, 60)) : '(메시지 없음)';
-      return '<button type="button" class="mt-th' + (th.id === curThread ? ' on' : '') + '" data-th="' + esc(th.id) + '" role="listitem">' +
-        '<span class="mt-av" aria-hidden="true">' + esc(String(th.name || '?').charAt(0)) + '</span>' +
+      return '<button type="button" class="mt-th' + (th.id === curThread ? ' on' : '') + (th.golf ? ' mt-th-golf' : '') + '" data-th="' + esc(th.id) + '" role="listitem">' +
+        '<span class="mt-av" aria-hidden="true">' + esc(firstGlyph(th.name || '?')) + '</span>' +
         '<span class="mt-thx"><b>' + esc(th.name) + '</b><small>' + esc(lastTxt) + '</small></span>' +
         (th.unread ? '<span class="mt-un">' + th.unread + '</span>' : '') + '</button>';
     }).join('');
@@ -8782,6 +8871,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     $('orderSearch').addEventListener('input', renderOrders);
     $('orderStatus').addEventListener('change', renderOrders);
     if ($('orderSeller')) $('orderSeller').addEventListener('change', renderOrders);
+    if ($('orderGolf')) $('orderGolf').addEventListener('change', renderOrders);
     $('orderList').addEventListener('click', function (e) {
       var eo = e.target.closest('button[data-eo-open]'); if (eo) { erp1OpenOrder(eo.getAttribute('data-eo-open')); return; }
       var nb = e.target.closest('button[data-nc-order]'); if (nb) { ncOpenForOrder(nb.getAttribute('data-nc-order')); return; }
@@ -9109,7 +9199,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       dry_run: !!dry,
       data: {
         code: o ? o.no : '',
-        kind: o && o.inqKind ? o.inqKind : '',
+        kind: (o && o.golf) ? (o.golf === 'corp' ? 'corp_golf_quote' : 'golf_quote') : (o && o.inqKind ? o.inqKind : ''),
         product_title: f.title || '', name: f.name || '', customer_name: f.name || '',
         phone: f.phone || '', email: f.email || '', tour_date: f.date || '',
         pax: Number(f.pax) || '', amount: Number(f.amount) || 0,
@@ -9326,6 +9416,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     bits.push(esc(o.pax || '-'));
     bits.push(o.amount ? krw(o.amount) : '금액 미정');
     bits.push(o.src === 'inquiry' ? '문의' : '예약');
+    if (o.golf) bits.push(o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적');
     if (o.pcode) bits.push((isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode));
     if (o.g) bits.push('🌏 ' + esc(ncRegionKo(o.g)));
     if (o.site) bits.push(esc(o.site));
@@ -9629,7 +9720,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   var CORP_KEY = 'mta_corp_clients_v1', CORP_DEC_KEY = 'mta_corp_decisions_v1';
   var CORP_CABINS = { economy: '이코노미', business: '비즈니스', first: '퍼스트' };
   var CORP_PAY_SHORT = { corp: '법인후불', points: '복지포인트', card: '법인카드' };
-  var CORP_AP = { auto_approved: '✓ 자동 승인', pending_approval: '⚠️ 팀장 승인 대기', approved: '✅ 승인 완료', rejected: '⛔ 승인 반려' };
+  var CORP_AP = { auto_approved: '✓ 자동 승인', pending_approval: '⚠️ 팀장 승인 대기', approved: '✅ 승인 완료', rejected: '⛔ 승인 반려', quote: '⛳ 기업 골프 견적' };
   var CORP_POL_DEF = { cabins: ['economy'], hotelCap: 200000, approvalThreshold: 500000, welfarePct: 50, settleDay: 25, businessExecOnly: true };
   var CORP_DEPTS_DEF = ['임원실', '경영지원팀', '영업팀', '기술팀'];
   var corpSelGen = '', corpEditCode = '', corpBillMonth = '';
@@ -9825,6 +9916,24 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
         dept: meta.dept || '—', emp: meta.emp_name || b.customer_name || '-', empno: meta.emp_no || '', payment: meta.payment || 'corp'
       });
     });
+    /* ⛳ 2026-12-22 — 맨투맨 /corp/ 「기업 골프 1분 간편 견적」(inquiries · [CORP_META] kind='corp_golf_quote')을 기업 전용관 승인 큐에 견적 문의 행으로 모읍니다.
+       · 승인·청구 대상이 아닌 견적 문의(approval='quote' · amount=0)라 팀장 승인 대기·월말 정산에는 잡히지 않습니다. */
+    (DATA.inquiries || []).forEach(function (q) {
+      var gq = golfQuoteOf(q); if (!gq || !gq.corp) return;
+      var code = String(gq.corp_code || q.agent_code || '').toUpperCase();
+      if (!/^CORP-/.test(code)) return;
+      var at = q.created_at || '';
+      var paxQ = gq.pax ? (Number(gq.pax) || 1) : 1;
+      var titleQ = [gq.type, gq.region].filter(Boolean).join(' · ') || '기업 골프 견적';
+      out.push({
+        id: 'inq:' + q.id, no: gq.ref || ('INQ-' + String(q.id || '').slice(0, 6).toUpperCase()), iq: q, quote: true, golf: 'corp', golfRef: gq.ref,
+        meta: { approval: 'quote', kind: 'corp_golf_quote', corp_code: code, company_name: gq.company || corpNameOf(code) || code, dept: gq.dept || '—', emp_name: q.name || gq.requester || '', pax: paxQ, payment: 'corp', flags: [] },
+        month: String(at).slice(0, 7), corp_code: code, corp_name: corpNameOf(code) || gq.company || code,
+        title: titleQ, product_code: '', date: gq.month || corpDate(at), created: at, pax: paxQ, amount: 0,
+        status: q.status === 'new' ? 'pending' : 'done', dept: gq.dept || '—', emp: q.name || gq.requester || '-', empno: '', payment: 'corp',
+        phone: q.phone || '', email: q.email || '', memo: gq.memo || ''
+      });
+    });
     out.sort(function (a, b) { return String(b.created || b.date).localeCompare(String(a.created || a.date)); });
     return out;
   }
@@ -9908,6 +10017,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function corpRenderKpis() {
     var box = $('corpKpis'); if (!box) return;
     var os = corpOrders();
+    var bk = os.filter(function (o) { return !o.quote; });
+    var qn = os.length - bk.length;
     var pend = os.filter(corpIsPending), bill = os.filter(corpIsBillable);
     var thisMonth = new Date().toISOString().slice(0, 7);
     var curMonth = corpBillMonth || thisMonth;
@@ -9916,7 +10027,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     box.innerHTML =
       '<div class="kpi"><span>기업 고객</span><b>' + (DATA.corpClients || []).length + '곳</b><small>' + (DATA.corpSource === 'db' ? 'Supabase corp_clients' : 'localStorage (SQL 전)') + '</small></div>' +
       '<div class="kpi' + (pend.length ? ' gold' : '') + '"><span>팀장 승인 대기</span><b>' + pend.length + '건</b><small>' + (pend.length ? krw(pend.reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0)) + ' · 규정 초과 대기' : '대기 중인 기업 예약 없음') + '</small></div>' +
-      '<div class="kpi"><span>기업 예약 (전체)</span><b>' + os.length + '건</b><small>자동승인 ' + os.filter(function (o) { return o.meta.approval === 'auto_approved'; }).length + ' · 승인 ' + os.filter(function (o) { return o.meta.approval === 'approved'; }).length + ' · 반려 ' + os.filter(corpIsRejected).length + '</small></div>' +
+      '<div class="kpi"><span>기업 예약 (전체)</span><b>' + bk.length + '건</b><small>자동승인 ' + bk.filter(function (o) { return o.meta.approval === 'auto_approved'; }).length + ' · 승인 ' + bk.filter(function (o) { return o.meta.approval === 'approved'; }).length + ' · 반려 ' + bk.filter(corpIsRejected).length + (qn ? ' · ⛳ 기업 골프 견적 ' + qn + '건' : '') + '</small></div>' +
       '<div class="kpi"><span>' + esc(curMonth) + ' 법인 후불 청구 대상</span><b>' + krw(mSum) + '</b><small>공급가액 ' + krw(corpSplit(mSum).supply) + ' · 부가세 ' + krw(corpSplit(mSum).vat) + '</small></div>';
   }
   function corpRenderBadges() {
@@ -9931,8 +10042,10 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     if (!list.length) { box.innerHTML = '<div class="empty">아직 등록된 기업이 없습니다. 「＋ 새 기업 1분 발급」으로 시작하세요.</div>'; return; }
     box.innerHTML = list.map(function (c) {
       var mine = os.filter(function (o) { return o.corp_code === c.corp_code; });
+      var bkMine = mine.filter(function (o) { return !o.quote; });
+      var qMine = mine.length - bkMine.length;
       var pend = mine.filter(corpIsPending).length;
-      var bill = mine.filter(corpIsBillable).reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0);
+      var bill = bkMine.filter(corpIsBillable).reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0);
       return '<div class="corp-card" data-corp-card="' + esc(c.corp_code) + '">' +
         '<div class="cc-top">' +
           '<span class="cc-dot" style="background:' + esc(corpColor(c.brand_color)) + '"></span>' +
@@ -9941,7 +10054,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
           (c.demo ? '<span class="cc-badge">샘플</span>' : '') +
           (c.source === 'local' && DATA.corpSource === 'db' ? '<span class="cc-badge warn">로컬 전용</span>' : '') +
           (pend ? '<span class="cc-badge warn">⚠️ 승인 대기 ' + pend + '건</span>' : '') +
-          '<span class="cc-badge">예약 ' + mine.length + '건' + (bill ? ' · 청구 ' + krw(bill) : '') + '</span>' +
+          '<span class="cc-badge">예약 ' + bkMine.length + '건' + (qMine ? ' · ⛳ 견적 ' + qMine + '건' : '') + (bill ? ' · 청구 ' + krw(bill) : '') + '</span>' +
         '</div>' +
         '<div class="cc-meta">' +
           '<span>인증코드 <code>' + esc(c.auth_code || '—') + '</code></span>' +
@@ -9991,6 +10104,30 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       qd.value = (cd === 'all' || deps.indexOf(cd) >= 0) ? cd : 'all';
     }
   }
+  /* ⛳ 2026-12-22 — 기업 골프 1분 간편 견적 문의 행 (승인·청구 대상 아님 · 접수번호 CGQ-YYMMDD-XXXX) */
+  function corpQuoteRow(o) {
+    var m = o.meta || {};
+    return '<div class="cq-row quote" data-corp-order="' + esc(o.no) + '" data-corp-code="' + esc(o.corp_code) + '" data-dept="' + esc(o.dept) + '" data-ap="quote" data-golf="corp">' +
+      '<div class="cq-top"><code class="oc-no">' + esc(o.no) + '</code>' +
+        '<span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800">🏢 ' + esc(o.corp_name) + ' · ' + esc(o.corp_code) + '</span>' +
+        '<span class="ap-badge quote">⛳ 기업 골프</span>' + badge(o.status === 'pending' ? '접수' : '완료') +
+      '</div>' +
+      '<div class="cq-title">🏢 기업 골프 견적 · ' + esc(o.title) + '</div>' +
+      '<div class="cq-meta">' +
+        '<span>부서 <b>' + esc(o.dept) + '</b></span>' +
+        '<span>담당자 <b>' + esc(o.emp || '-') + '</b></span>' +
+        (o.phone ? '<span>연락처 <b>' + esc(o.phone) + '</b></span>' : '') +
+        (o.email ? '<span>이메일 <b>' + esc(o.email) + '</b></span>' : '') +
+        '<span>인원 <b>' + esc(o.pax) + '명</b></span>' +
+        '<span>출발 희망월 <b>' + esc(o.date || '-') + '</b></span>' +
+        '<span>접수 <b>' + esc(String(o.created || '').slice(0, 16).replace('T', ' ')) + '</b></span>' +
+      '</div>' +
+      (o.memo ? '<div class="cq-flags"><span style="background:#F1FBFA;color:#0B6B67;border-color:#CFE9E6">📝 ' + esc(o.memo) + '</span></div>' : '') +
+      '<div class="cq-foot"><span class="cq-amt">견적 문의 · 금액 미정</span>' +
+        '<div class="cq-acts"><button type="button" class="mini-btn" data-nc-order="' + esc(o.no) + '">🔔 알림</button></div>' +
+      '</div>' +
+    '</div>';
+  }
   function corpRenderQueue() {
     var box = $('corpQueueList'); if (!box) return;
     var os = corpOrders();
@@ -10003,13 +10140,15 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
       if (fc !== 'all' && o.corp_code !== fc) return false;
       if (fd !== 'all' && o.dept !== fd) return false;
       if (fa !== 'all' && o.meta.approval !== fa) return false;
-      if (fe) { var hay = (o.no + ' ' + o.emp + ' ' + o.empno + ' ' + o.title + ' ' + o.dept + ' ' + o.corp_name).toLowerCase(); if (hay.indexOf(fe) < 0) return false; }
+      if (fe) { var hay = (o.no + ' ' + o.emp + ' ' + o.empno + ' ' + o.title + ' ' + o.dept + ' ' + o.corp_name + ' ' + (o.phone || '') + ' ' + (o.email || '') + ' ' + (o.memo || '')).toLowerCase(); if (hay.indexOf(fe) < 0) return false; }
       return true;
     });
-    if ($('corpQueueCnt')) $('corpQueueCnt').textContent = '오더 ' + list.length + '건' + (list.length !== os.length ? ' · 전체 ' + os.length + '건' : '') + (os.filter(corpIsPending).length ? ' · ⚠️ 대기 ' + os.filter(corpIsPending).length + '건' : '');
+    var qn = os.filter(function (o) { return !!o.quote; }).length;
+    if ($('corpQueueCnt')) $('corpQueueCnt').textContent = '오더 ' + list.length + '건' + (list.length !== os.length ? ' · 전체 ' + os.length + '건' : '') + (qn ? ' · ⛳ 기업 골프 견적 ' + qn + '건' : '') + (os.filter(corpIsPending).length ? ' · ⚠️ 대기 ' + os.filter(corpIsPending).length + '건' : '');
     if (!os.length) { box.innerHTML = '<div class="empty">아직 기업 전용관으로 들어온 예약이 없습니다.<br><span style="font-size:11px">위 전용 링크(mantomankorea.com/corp/?c=CORP-…)로 들어온 예약은 자동으로 여기에 모입니다.</span></div>'; return; }
     if (!list.length) { box.innerHTML = '<div class="empty">조건에 맞는 기업 오더가 없습니다.</div>'; return; }
     box.innerHTML = list.map(function (o) {
+      if (o.quote) return corpQuoteRow(o);
       var m = o.meta, ap = m.approval || 'auto_approved';
       var flags = (m.flags || []).map(function (f) { return '<span>⚠️ ' + esc(f.short || f.msg || f) + '</span>'; }).join('');
       var acts = '';
@@ -10046,11 +10185,11 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
   function corpMonths() {
     var set = {}; var nowM = new Date().toISOString().slice(0, 7); set[nowM] = 1;
-    corpOrders().forEach(function (o) { if (o.month) set[o.month] = 1; });
+    corpOrders().forEach(function (o) { if (o.month && !o.quote) set[o.month] = 1; });
     return Object.keys(set).sort().reverse();
   }
   function corpMonthly(month) {
-    var os = corpOrders().filter(function (o) { return o.month === month; });
+    var os = corpOrders().filter(function (o) { return o.month === month && !o.quote; });
     var groups = {}, order = [];
     var totals = { billable: 0, billableCount: 0, pending: 0, pendingCount: 0, rejected: 0, rejectedCount: 0, supply: 0, vat: 0 };
     os.forEach(function (o) {
@@ -10273,6 +10412,8 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var qe = $('corpQEmp'); if (qe) qe.addEventListener('input', function () { corpRenderQueue(); });
     var ql = $('corpQueueList');
     if (ql) ql.addEventListener('click', function (e) {
+      var nb = e.target.closest ? e.target.closest('button[data-nc-order]') : null;
+      if (nb) { ncOpenForOrder(nb.getAttribute('data-nc-order')); return; }
       var b = e.target.closest ? e.target.closest('[data-corp-decide]') : null;
       if (b) { corpDecide(b.getAttribute('data-id'), b.getAttribute('data-corp-decide')); return; }
       var d = e.target.closest ? e.target.closest('[data-corp-del-order]') : null;
