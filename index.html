@@ -1097,6 +1097,197 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .hist-note{display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:8px 10px;border-radius:10px;background:#F1F6F8;border:1px solid var(--line);font-size:11.5px;line-height:1.5}
 .hist-note b{font-size:10.5px;font-weight:800;color:var(--muted)}
 .hist-note span{color:var(--ink);white-space:pre-wrap;word-break:break-word}
+
+/* =====================================================================
+   ✨ 5메뉴 슬림 개편 (2026-12-22 · 견본 mt-b2b-slim-preview-20261222 반영)
+   좌측(모바일 가로 탭) 10탭 → 5그룹: 홈 · 상품 · 오더·견적 · 정산·ERP · 소통·승인
+   색: 청록 #0c7c7b + 딥네이비 #0e2540 + 샴페인골드 #c9a96a
+   ===================================================================== */
+:root{ --teal:#0c7c7b; --teal-2:#38a39d; --navy:#143a5a; --navy-d:#0e2540; --gold:#c9a96a; --gold-d:#8f6f33; --gold-bg:#faf4e6; }
+.tabs-legacy{display:none !important}
+.snav-badge.red{background:var(--danger);color:#fff}
+
+/* ---------- 하위 칩 (그룹 내 기존 탭 전환) ---------- */
+.subchips{max-width:1120px;margin:0 auto;padding:10px 14px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.subchips[hidden]{display:none !important}
+.subchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;transition:all .12s;box-shadow:var(--sh-sm)}
+.subchip:hover{border-color:#b9e0dd;color:#0a6664}
+.subchip.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 12px -8px rgba(12,123,123,.8)}
+@media(min-width:1080px){
+  .subchips{padding:12px 0 0;position:sticky;top:calc(var(--hd-h) + var(--role-h));z-index:34;background:rgba(242,246,248,.97);padding-bottom:6px}
+}
+@media(min-width:900px) and (max-width:1079px){
+  .subchips{position:sticky;top:calc(var(--hd-h) + var(--role-h) + 58px);z-index:34;background:rgba(242,246,248,.97);padding-bottom:6px}
+}
+
+/* ---------- 모바일·태블릿 가로 5메뉴 탭 ---------- */
+.tabs-in{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:7px 8px}
+.tabs-in .tab{padding:7px 2px;gap:3px;justify-content:center;border-radius:12px;overflow:hidden}
+.tabs-in .tab .tab-ic{font-size:14px}
+.tabs-in .tab .tab-tx{align-items:center}
+.tabs-in .tab .tab-tx b{font-size:11px;letter-spacing:-.05em}
+.tabs-in .tab.on{background:linear-gradient(135deg,#0c7c7b,#095e5d);border-color:#0c7c7b;color:#fff;box-shadow:0 6px 14px -6px rgba(12,123,123,.55)}
+.tabs-in .tab-badge{top:1px;right:2px;min-width:15px;height:15px;font-size:9px}
+@media(max-width:420px){ .tabs-in .tab{flex-direction:column;gap:1px;padding:6px 1px} .tabs-in .tab-badge{min-width:13px;height:13px;font-size:8.5px;padding:0 3px;top:0;right:1px} }
+@media(max-width:400px){ .tabs-in .tab .tab-tx b{font-size:10px} .tabs-in .tab .tab-ic{font-size:12px} .tabs-in{gap:4px;padding:6px 6px} }
+
+/* ---------- 데스크톱 좌측 사이드바 — 흰 카드 5메뉴 (견본 스타일) ---------- */
+@media(min-width:1080px){
+  .app-shell{grid-template-columns:236px minmax(0,1fr);gap:24px;max-width:1480px;padding:0 26px}
+  .app-shell .wrap{max-width:none;padding-top:14px;padding-left:0;padding-right:0}
+  .side-nav{
+    background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;
+    padding:10px;box-shadow:var(--sh-sm);gap:4px;margin:22px 0;
+    top:calc(var(--hd-h) + var(--role-h) + 22px);max-height:calc(100vh - var(--hd-h) - var(--role-h) - 44px);
+  }
+  .snav-hd{display:none}
+  .snav-list{gap:4px}
+  .snav-i{gap:11px;padding:11px;border-radius:14px;color:var(--ink);font-weight:800}
+  .snav-i:hover{background:#f6fafb;color:var(--ink)}
+  .snav-i.on{background:linear-gradient(135deg,#e8f4f3,#f2fbfa);box-shadow:inset 0 0 0 1px #c7e4e1;color:#095e5d}
+  .snav-i .snav-ic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:#f2f6f8;display:grid;place-items:center;font-size:17px}
+  .snav-i.on .snav-ic{background:var(--teal);color:#fff}
+  .snav-i .snav-tx b{font-size:13.5px;color:var(--ink);letter-spacing:-.02em}
+  .snav-i.on .snav-tx b{color:#095e5d}
+  .snav-i .snav-tx small{font-size:10px;color:var(--muted);opacity:1;font-weight:600;letter-spacing:0}
+  .snav-i .snav-badge{margin-left:auto;min-width:20px;height:20px;border-radius:999px;background:var(--gold);color:#3d2c07;font-size:10.5px;font-weight:800}
+  .snav-i .snav-badge.red{background:var(--danger);color:#fff}
+  .snav-foot{border-top:1px solid var(--line);padding-top:10px}
+  .snav-link{background:#f2f6f8;border:1px solid var(--line);color:var(--navy-d)}
+  .snav-link:hover{background:#e8f4f3;color:#095e5d}
+}
+
+/* ---------- ✨ 슬림 홈 (최고관리자 · 파트너) ---------- */
+.slim-hero{display:flex;flex-direction:column;gap:14px;margin:4px 0 16px;min-width:0}
+.sl-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--sh-sm);min-width:0}
+.sl-card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sl-card-h h2{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.sl-card-h small{font-size:11px;color:var(--muted);font-weight:600}
+.sl-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+
+/* 🚨 지금 확인 필요한 것 */
+.sl-alerts{background:linear-gradient(180deg,#fffdf8,#fff9ee);border:1px solid #ecdcb8;border-radius:20px;padding:15px 16px 16px;box-shadow:var(--sh-sm)}
+.sl-alerts-h{display:flex;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.sl-alerts-h .sl-bell{width:30px;height:30px;border-radius:9px;background:#fbe6cf;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.sl-alerts-h h2{font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:#3b2a09}
+.sl-alerts-h small{font-size:11px;color:#8a7650;font-weight:600;margin-left:auto}
+.sl-al-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sl-al-chip{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;background:#fff;border:1px solid #ecdcb8;border-radius:14px;padding:12px 13px;transition:transform .12s,box-shadow .15s,border-color .15s;min-width:0;position:relative;cursor:pointer}
+.sl-al-chip:hover{border-color:var(--gold);box-shadow:0 10px 20px -14px rgba(150,110,30,.55);transform:translateY(-1px)}
+.sl-al-chip .sl-k{font-size:11px;font-weight:800;color:#7c6636;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sl-al-chip b{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:#3b2a09}
+.sl-al-chip b em{font-style:normal;font-size:12px;font-weight:800;color:#7c6636;margin-left:2px}
+.sl-al-chip small{font-size:10.5px;font-weight:600;color:#8a7650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sl-al-chip .sl-go{margin-top:5px;font-size:10.5px;font-weight:800;color:#095e5d}
+.sl-al-chip.hot{background:#fff;border-color:#ecc5a0}
+.sl-al-chip.hot b{color:var(--danger)}
+.sl-al-chip.zero b{color:#b9a67e}
+
+/* 🔍 통합 검색 */
+.sl-search{padding:16px 18px 14px}
+.sl-search-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sl-search-h h2{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+.sl-hint{font-size:11px;color:var(--muted);font-weight:600}
+.sl-sbox{display:flex;align-items:center;gap:10px;background:#f7fafb;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;height:50px;transition:border-color .15s,box-shadow .15s,background .15s}
+.sl-sbox:focus-within{border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(12,123,123,.12)}
+.sl-sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;font-weight:700;color:var(--ink);height:100%}
+.sl-sbox input::placeholder{color:#93a2b4;font-weight:600;font-size:12.5px}
+.sl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.sl-chips button{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;transition:all .12s}
+.sl-chips button:hover{border-color:#b9e0dd;color:#095e5d}
+.sl-chips button.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 12px -8px rgba(12,123,123,.8)}
+.sl-qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.sl-qmeta b{font-size:12px;font-weight:800;color:var(--navy-d)}
+.sl-qmeta small{font-size:10.5px;color:var(--muted);font-weight:600}
+.sl-qmeta small code{background:#e8f4f3;color:#095e5d;border-radius:5px;padding:1px 5px;font-size:10.5px;font-weight:800}
+.sl-qlist{margin-top:8px;display:flex;flex-direction:column;border-top:1px solid #eef3f6;max-height:280px;overflow-y:auto;padding-right:4px}
+.sl-qlist::-webkit-scrollbar{width:6px}.sl-qlist::-webkit-scrollbar-thumb{background:#d4dee6;border-radius:6px}
+.sl-qrow{display:grid;grid-template-columns:112px minmax(0,1.2fr) 92px 78px minmax(0,1.5fr);gap:10px;align-items:center;text-align:left;padding:10px 6px;border-bottom:1px solid #eef3f6;transition:background .12s;border-radius:8px;width:100%}
+.sl-qrow:hover{background:#f6fafb}
+.sl-qrow .sl-qcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:800;color:#095e5d;background:#e8f4f3;border:1px solid #c7e4e1;border-radius:7px;padding:3px 7px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-qrow .sl-qname{font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-qrow .sl-qkind{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-qrow .sl-qsum{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-qrow .sl-qsum b{color:var(--ink);font-weight:800}
+.sl-qempty{padding:22px 8px;text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+.sl-qempty code{background:#e8f4f3;color:#095e5d;border-radius:5px;padding:1px 5px;font-weight:800}
+
+/* 배지 */
+.sl-bd,.sl-qbadge{display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;border:1px solid transparent}
+.sl-bd.ok,.sl-qbadge.ok{background:#e6f6ee;color:#0b8a5c;border-color:#bfe3d2}
+.sl-bd.warn,.sl-qbadge.warn{background:#fdf2dc;color:#a55a00;border-color:#efd8a2}
+.sl-bd.danger,.sl-qbadge.danger{background:#fdecea;color:#b4231f;border-color:#f1c3bf}
+.sl-bd.info,.sl-qbadge.info{background:#eaf1fb;color:#2257a8;border-color:#c5d8f2}
+.sl-bd.gray,.sl-qbadge.gray{background:#f1f4f7;color:#67768a;border-color:#e3eaef}
+
+/* 핵심 숫자 4개 */
+.sl-kpi4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sl-kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 17px 15px;box-shadow:var(--sh-sm);min-width:0;position:relative;overflow:hidden}
+.sl-kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(12,124,123,.09),transparent 70%);pointer-events:none}
+.sl-kpi .kl{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;display:flex;align-items:center;gap:5px}
+.sl-kpi .kv{display:block;font-size:28px;font-weight:800;letter-spacing:-.045em;line-height:1.12;margin-top:6px;color:var(--navy-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-kpi .ks{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-kpi .kbar{height:4px;border-radius:4px;background:#eef3f6;margin-top:9px;overflow:hidden}
+.sl-kpi .kbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),#37a8a4)}
+.sl-kpi.hero{background:linear-gradient(160deg,#0e2540,#143a5a 70%,#0d3046);border-color:#123a58;color:#fff}
+.sl-kpi.hero .kl{color:rgba(255,255,255,.7)} .sl-kpi.hero .kv{color:#fff} .sl-kpi.hero .ks{color:rgba(255,255,255,.72)}
+.sl-kpi.hero .kbar{background:rgba(255,255,255,.16)} .sl-kpi.hero .kbar i{background:linear-gradient(90deg,#e6cf9a,#fff2cf)}
+
+/* 행 목록 · 오늘 처리할 일 */
+.sl-rows{display:flex;flex-direction:column}
+.sl-row{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid #eef3f6;min-width:0;text-align:left;width:100%}
+.sl-row:first-child{border-top:0}
+.sl-row .ric{width:34px;height:34px;border-radius:10px;background:#f2f6f8;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.sl-row .rmid{flex:1;min-width:0}
+.sl-row .rmid b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-row .rmid small{display:block;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sl-row .rright{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.sl-row .ramt{font-size:12.5px;font-weight:800;white-space:nowrap}
+.sl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sl-task{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid #eef3f6;width:100%;text-align:left}
+.sl-task:first-child{border-top:0}
+.sl-task .tick{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff;flex:0 0 auto}
+.sl-task.done .tick{background:var(--teal);border-color:var(--teal)}
+.sl-task .ttx{flex:1;min-width:0;font-size:12.5px;font-weight:700}
+.sl-task .ttx small{display:block;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-task.done .ttx{color:var(--muted);text-decoration:line-through}
+.sl-rnote{display:flex;align-items:flex-start;gap:9px;padding:11px 14px;border-radius:14px;background:#e8f4f3;border:1px solid #c7e4e1;color:#095e5d;font-size:12px;font-weight:700;line-height:1.45;word-break:keep-all}
+.sl-rnote b{color:#0e2540;font-weight:800}
+.sl-flash{animation:slFlash 1.6s ease;outline:2px solid rgba(12,124,123,.55);outline-offset:2px;border-radius:14px}
+@keyframes slFlash{0%{box-shadow:0 0 0 0 rgba(12,124,123,.45)}70%{box-shadow:0 0 0 10px rgba(12,124,123,0)}100%{box-shadow:0 0 0 0 rgba(12,124,123,0)}}
+
+@media(max-width:980px){
+  .sl-al-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sl-kpi4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sl-grid2{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sl-card{padding:14px 13px;border-radius:18px}
+  .sl-search{padding:14px 13px 12px}
+  .sl-sbox{height:46px;padding:0 11px}
+  .sl-sbox input{font-size:13px}
+  .sl-sbox input::placeholder{font-size:11px}
+  .sl-alerts{padding:13px 12px 13px}
+  .sl-al-chip{padding:10px 11px}
+  .sl-al-chip b{font-size:20px}
+  .sl-al-chip small{font-size:10px;white-space:normal;line-height:1.35}
+  .sl-kpi{padding:13px 13px 12px;border-radius:18px}
+  .sl-kpi .kv{font-size:21px}
+  .sl-kpi .ks{font-size:10.5px}
+  .sl-qrow{grid-template-columns:88px minmax(0,1fr) auto;grid-template-areas:"code name badge" "kind sum sum";gap:4px 8px;padding:10px 4px}
+  .sl-qrow .sl-qcode{grid-area:code;font-size:10.5px;padding:3px 5px}
+  .sl-qrow .sl-qname{grid-area:name;font-size:12.5px}
+  .sl-qrow .sl-qbadge{grid-area:badge}
+  .sl-qrow .sl-qkind{grid-area:kind;font-size:10.5px}
+  .sl-qrow .sl-qsum{grid-area:sum;text-align:right;font-size:10.5px}
+  .sl-row .rmid b{font-size:12px}
+  .sl-row .rmid small{font-size:10.5px}
+  .sl-row .ramt{font-size:11.5px}
+  .sl-alerts-h small{display:none}
+}
+@media(max-width:420px){
+  .sl-kpi .kv{font-size:19px}
+  .sl-al-chip b{font-size:18px}
+}
+
 </style>
 </head>
 <body data-view="partner">
@@ -1376,18 +1567,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 <div class="app-shell">
 <aside class="side-nav" id="sideNav" aria-label="B2B 모듈 사이드바 내비게이션">
   <div class="snav-hd">MEMBERS ALL-IN-ONE<b>멤버스 올인원</b></div>
-  <nav class="snav-list">
-    <button type="button" class="snav-i on" data-stab="dash"><span class="snav-ic" aria-hidden="true">📊</span><span class="snav-tx"><b data-i18n="tab.dash">대시보드</b><small>Dashboard</small></span></button>
-    <button type="button" class="snav-i" data-stab="product"><span class="snav-ic" aria-hidden="true">📦</span><span class="snav-tx"><b data-i18n="tab.product">상품·AI 제작</b><small>Product Builder · AI</small></span></button>
-    <button type="button" class="snav-i" data-stab="orders"><span class="snav-ic" aria-hidden="true">📋</span><span class="snav-tx"><b data-i18n="tab.orders">예약·오더</b><small>Orders · Docs</small></span></button>
-    <button type="button" class="snav-i" data-stab="settle"><span class="snav-ic" aria-hidden="true">💱</span><span class="snav-tx"><b data-i18n="tab.settle">정산·ERP</b><small>Multi-Currency</small></span></button>
-    <button type="button" class="snav-i admin-only" data-stab="partners"><span class="snav-ic" aria-hidden="true">🤝</span><span class="snav-tx"><b data-i18n="tab.partners">거래처·판매사</b><small>Partners · Vendors</small></span></button>
-    <button type="button" class="snav-i" data-stab="corp"><span class="snav-ic" aria-hidden="true">🏢</span><span class="snav-tx"><b>기업 전용관</b><small>B2E · Policy · Billing</small></span><span class="snav-badge" id="snavBadgeCorp" hidden>0</span></button>
-    <button type="button" class="snav-i" data-stab="gold"><span class="snav-ic" aria-hidden="true">💍</span><span class="snav-tx"><b>골드 파트너</b><small>Members Gold · Seller</small></span></button>
-    <button type="button" class="snav-i admin-only" data-stab="approvals"><span class="snav-ic" aria-hidden="true">👑</span><span class="snav-tx"><b data-i18n="tab.approvals">승인센터</b><small>Super Admin</small></span><span class="snav-badge" id="snavBadgeAp" hidden>0</span></button>
-    <button type="button" class="snav-i" data-stab="mtalk"><span class="snav-ic" aria-hidden="true">✈️</span><span class="snav-tx"><b data-i18n="tab.mtalk">전세기·Mtalk</b><small>Charter · Chat</small></span><span class="snav-badge" id="snavBadgeMt" hidden>0</span></button>
-    <button type="button" class="snav-i" data-stab="notify"><span class="snav-ic" aria-hidden="true">🔔</span><span class="snav-tx"><b data-i18n="tab.notify">알림·메시징</b><small>Notifications</small></span></button>
-  </nav>
+  <nav class="snav-list" id="snavList" aria-label="5메뉴 내비게이션"></nav>
   <div class="snav-foot">
     <a class="snav-link" href="https://mantomankorea.com" target="_blank" rel="noopener">↗ 맨투맨(B2C) 상품창</a>
     <button type="button" class="snav-link" id="acctSwitchSide">⇄ 계정 전환</button>
@@ -1397,7 +1577,9 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 
 <!-- ===== 모듈 전환 (모바일·태블릿 상단 탭) ===== -->
 <nav class="tabs" aria-label="B2B 시스템 모듈">
-  <div class="tabs-in" role="tablist">
+  <div class="tabs-in" id="slimTabs" role="tablist" aria-label="5메뉴 내비게이션"></div>
+  <!-- 기존 10탭 버튼 — 하위 칩 매핑 호환용(숨김). setTab() 이 #tab-<k> 를 계속 갱신 -->
+  <div class="tabs-legacy" hidden aria-hidden="true">
     <button type="button" role="tab" class="tab on" id="tab-dash" aria-controls="panel-dash" aria-selected="true" data-tab="dash">
       <span class="tab-ic" aria-hidden="true">📊</span>
       <span class="tab-tx"><b data-i18n="tab.dash">대시보드</b><small>Dashboard</small></span>
@@ -1443,6 +1625,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     </button>
   </div>
 </nav>
+<nav class="subchips" id="subChips" aria-label="하위 메뉴" hidden></nav>
 
 <main class="wrap">
 
@@ -1459,6 +1642,11 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <div class="srcnote" id="dashSrc"></div>
       </div>
     </div>
+
+    <!-- ✨ 5메뉴 슬림 홈 (2026-12-22) — 최고관리자: 🚨 지금 확인 필요한 것 · 🔍 통합 검색(초성) · 핵심 숫자 4개 · 최근 처리 -->
+    <div class="admin-only slim-hero" id="slimAdminHero" aria-label="지금 확인 필요한 것 · 통합 검색 · 핵심 숫자"></div>
+    <!-- 파트너·판매사: 내 지표 4개 · 오늘 처리할 일 · 내 최근 오더 · 내 오더·내 상품 검색만 -->
+    <div class="partner-only slim-hero" id="slimPartnerHero" aria-label="내 지표 · 오늘 처리할 일 · 내 최근 오더"></div>
 
     <div class="rp-note" id="dashPartnerNote" role="note" hidden></div>
 
@@ -3639,7 +3827,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   function badge(txt) { return '<span class="badge ' + (BADGE[txt] || 'b-muted') + '">' + esc(txt) + '</span>'; }
 
   /* ================================================================ state & data */
-  var state = { view: 'partner', tab: 'product', lang: 'ko', loaded: false };
+  var state = { view: 'partner', tab: 'product', lang: 'ko', loaded: false, slQ: '', slFilter: 'all', slPQ: '', slRows: [], slPRows: [] };
   var DATA = {
     products: [], productRaw: {}, orders: [], ledgers: [], partners: [], apps: [], threads: [],
     inquiries: [], bookings: [], talks: [], talkMsgs: [], live: [], martOrders: [],
@@ -6564,7 +6752,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     var fin = $('dashFin'), ops = $('dashOps'); if (!fin || !ops) return;
     var O = DATA.orders || [], B = DATA.products || [];
     /* 🔐 역할 분리 — 파트너·판매사 뷰는 내 지표만 (전사 매출·원가·순이익·마진율 비노출) */
-    if (!isAdmin()) { renderDashPartner(fin, ops, O, B); return; }
+    if (!isAdmin()) { renderDashPartner(fin, ops, O, B); try { renderSlimHome(); } catch (e) { console.warn('[slim]', e && e.message); } return; }
     /* 최고관리자 뷰 복원 — 파트너 모드에서 숨겼던 손익 KPI·안내·제목을 되돌립니다 */
     var pnlReset = $('dashPnl'); if (pnlReset) pnlReset.style.display = '';
     var pnoteReset = $('dashPartnerNote'); if (pnoteReset) { pnoteReset.hidden = true; pnoteReset.innerHTML = ''; }
@@ -6647,6 +6835,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
 
     var ds = $('dashSrc');
     if (ds) ds.textContent = DATA.loaded ? ('Supabase 실연동 · 상품 ' + B.length + ' · 오더 ' + O.length + ' (bookings ' + DATA.bookings.length + ' · inquiries ' + DATA.inquiries.length + ' · live ' + DATA.live.length + ')' + (isAdmin() ? ' · ERP ' + DATA.erp.settlements.length : '')) : '불러오는 중…';
+    try { renderSlimHome(); } catch (e) { console.warn('[slim]', e && e.message); }
   }
 
   /* ================================================================ 🔐 파트너·판매사 대시보드 (2026-12-22)
@@ -8935,6 +9124,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     });
     if (updateHash !== false) { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }
     document.body.setAttribute('data-tab', tab);
+    try { syncSlimNav(); renderSlimChips(); } catch (e) {}
     window.scrollTo(0, 0);
   }
   function setView(v, silent) {
@@ -9352,6 +9542,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
 
   function renderAll() {
+    try { renderSlimNav(); renderSlimChips(); } catch (e) { /* 슬림 내비 갱신 실패가 다른 탭을 막지 않게 */ }
     renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash(); renderRouting();
     try { ncRenderNotify(); } catch (e) { /* 알림 센터 렌더 실패가 다른 탭을 막지 않게 */ }
     try { renderCorpB2E(); } catch (e) { /* 기업 전용관 렌더 실패가 다른 탭을 막지 않게 */ }
@@ -10782,6 +10973,571 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
   }
 
 
+
+  /* ================================================================ ✨ 5메뉴 슬림 개편 (2026-12-22)
+     견본 downloads/mt-b2b-slim-preview-20261222/index.html → 라이브 반영.
+     · 좌측(모바일 가로 탭) 10탭 → 5그룹: 홈 · 상품 · 오더·견적 · 정산·ERP · 소통·승인 (그룹 안은 하위 칩으로 기존 탭 전환)
+     · 기존 10개 패널의 기능 · 실DB · 권한 분리(42715bc)는 그대로 두고 메뉴와 홈 화면만 슬림화합니다.
+     · 최고관리자 홈: 🚨 지금 확인 필요한 것(실데이터 4카드) + 🔍 통합 검색(한글 초성) + 핵심 숫자 4개 + 최근 처리
+     · 파트너·판매사 홈: 내 지표 4개 + 오늘 처리할 일 + 내 최근 오더 (+ 내 오더·내 상품 검색만 — 타사 정보 노출 0건) */
+  var SLIM = [
+    { id: 'home',    ic: '🏠', label: '홈',       tabs: ['dash'], sub: { admin: '핵심 숫자 · 지금 확인 필요한 것', partner: '내 지표 · 오늘 처리할 일' } },
+    { id: 'product', ic: '📦', label: '상품',     tabs: ['product', 'gold'], sub: { admin: '상품 목록 · 위성지도 · 골드 파트너', partner: '상품 등록 · 위성지도 · 골드 파트너' } },
+    { id: 'orders',  ic: '📋', label: '오더·견적', tabs: ['orders', 'corp'], sub: { admin: '예약·오더 · 골프 1분 견적 · 기업 전용관', partner: '내 오더 · 내 골프 견적 · 기업 전용관' } },
+    { id: 'settle',  ic: '💱', label: '정산·ERP', tabs: ['settle'], sub: { admin: '손익 · 원장 · 엑셀', partner: '내 정산만' } },
+    { id: 'reach',   ic: '💬', label: '소통·승인', tabs: ['approvals', 'partners', 'mtalk', 'notify'], partnerTabs: ['mtalk', 'notify'], sub: { admin: '승인센터 · 거래처·판매사 · Mtalk · 알림', partner: 'Mtalk·내 문의 · 알림' } }
+  ];
+  var SLIM_CHIP = {
+    dash: '🏠 홈', product: '📦 상품 목록·등록', gold: '💍 골드 파트너', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
+    settle: '💱 정산·ERP', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '✈️ 전세기·Mtalk', notify: '🔔 알림·메시징'
+  };
+  var SL_FILTERS = [['all', '전체'], ['land', '파트너(랜드)'], ['seller', '판매사(AGT)'], ['corp', '기업(CORP)'], ['pending', '승인대기'], ['overdue', '정산 연체']];
+  var SL_FILTER_LABEL = { all: '전체', land: '파트너(랜드)', seller: '판매사(AGT)', corp: '기업(CORP)', pending: '승인대기', overdue: '정산 연체' };
+
+  function slimGroup(id) { for (var i = 0; i < SLIM.length; i++) if (SLIM[i].id === id) return SLIM[i]; return null; }
+  function slimGroupOf(tab) { for (var i = 0; i < SLIM.length; i++) if (SLIM[i].tabs.indexOf(tab) >= 0) return SLIM[i]; return SLIM[0]; }
+  function slimAllowedTabs(g) {
+    if (!g) return [];
+    if (isAdmin()) return g.tabs.slice();
+    var t = g.partnerTabs ? g.partnerTabs.slice() : g.tabs.slice();
+    return t.filter(function (k) { return ADMIN_TABS.indexOf(k) < 0; });
+  }
+  function goSlimMenu(gid) {
+    var g = slimGroup(gid); if (!g) return;
+    var tabs = slimAllowedTabs(g); if (!tabs.length) return;
+    setTab(tabs[0]);
+  }
+
+  /* ---------- 한글 초성 (IME 조합 ㅉ→ㅈㅈ · ㄲ→ㄱㄱ 등 정규화 포함) ---------- */
+  var SL_CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  function slChosung(str) {
+    var out = '', s = String(str || '');
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += SL_CHO[Math.floor((c - 0xAC00) / 588)];
+      else out += s.charAt(i);
+    }
+    return out;
+  }
+  function slNorm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function slChoNorm(s) { return slNorm(s).replace(/ㅉ/g, 'ㅈㅈ').replace(/ㄲ/g, 'ㄱㄱ').replace(/ㄸ/g, 'ㄷㄷ').replace(/ㅃ/g, 'ㅂㅂ').replace(/ㅆ/g, 'ㅅㅅ'); }
+  function slMatchRow(r, qRaw) {
+    var q = slNorm(qRaw); if (!q) return true;
+    var plain = slNorm([r.code, r.name, r.kindLabel, r.status, String(r.summary || '').replace(/<[^>]+>/g, ''), r.text || ''].join(' '));
+    if (plain.indexOf(q) >= 0) return true;
+    var cho = slChoNorm(slChosung([r.code, r.name, r.kindLabel].join(' ')));
+    if (cho.indexOf(slChoNorm(q)) >= 0) return true;
+    var mix = slNorm([r.name, slChosung(r.name)].join(' '));
+    if (mix.indexOf(q) >= 0) return true;
+    return false;
+  }
+  function slMatchFilter(r, f) {
+    if (f === 'all') return true;
+    if (f === 'land') return r.kind === 'land';
+    if (f === 'seller') return r.kind === 'seller' || /^AGT-/.test(r.code || '');
+    if (f === 'corp') return r.kind === 'corp' || /^CORP-/.test(r.code || '');
+    if (f === 'pending') return r.pending === true || r.status === '승인대기';
+    if (f === 'overdue') return r.overdue === true;
+    return true;
+  }
+  function slToneOfStatus(st) {
+    st = String(st || '');
+    if (/연체/.test(st)) return 'danger';
+    if (/정상|완료|판매중|active|확정|지급완료|정산완료|발송/.test(st)) return 'ok';
+    if (/승인대기|접수|신청|대기/.test(st)) return 'info';
+    if (/보류|예정|미수|지급대기/.test(st)) return 'warn';
+    if (/취소|반려|오류|불가/.test(st)) return 'danger';
+    return 'gray';
+  }
+
+  /* ---------- 실데이터 요약 (최고관리자) ---------- */
+  function slOverdueSums() {
+    var today = erp1Today(), n = 0, inSum = 0, outSum = 0, maxDays = 0;
+    (DATA.erp.settlements || []).forEach(function (s) {
+      if (s.status === 'done') return;
+      var due = String(s.due_date || '').slice(0, 10); if (!due) return;
+      var diff = Math.round((new Date(today + 'T00:00:00') - new Date(due + 'T00:00:00')) / 86400000);
+      if (diff <= 0) return;
+      n++; if (diff > maxDays) maxDays = diff;
+      if (s.direction === 'out') outSum += Number(s.amount) || 0; else inSum += Number(s.amount) || 0;
+    });
+    return { n: n, inSum: inSum, outSum: outSum, maxDays: maxDays };
+  }
+  function slNoCostOrders() {
+    return (DATA.orders || []).filter(function (o) { return o.status !== '취소' && dashKRW(o) > 0 && erp1CostOf(o.no) <= 0; });
+  }
+  function slGolfQuotes() {
+    var O = DATA.orders || [];
+    return {
+      golf: O.filter(function (o) { return o.golf === 'golf' && o.status === '접수'; }),
+      corp: O.filter(function (o) { return o.golf === 'corp' && o.status === '접수'; })
+    };
+  }
+  function slAlertsData() {
+    var O = DATA.orders || [], B = DATA.products || [];
+    var apps = (DATA.apps || []).length;
+    var pendPr = B.filter(function (p) { return p.status === '승인대기'; }).length;
+    var pt = { n: 0, rev: 0 }; try { pt = erp1PnlTotals(O); } catch (e) {}
+    var nc = slNoCostOrders();
+    var od = slOverdueSums();
+    var gq = slGolfQuotes();
+    var costed = Math.max(0, pt.n - nc.length);
+    return [
+      { key: 'pending', ic: '👑', k: '승인 대기', n: apps + pendPr, unit: '건', s: '파트너 ' + apps + ' · 상품 ' + pendPr, go: '→ 소통·승인', hot: false },
+      { key: 'nocost', ic: '💰', k: '원가 미입력 오더', n: nc.length, unit: '건', s: '금액 있는 오더 ' + (pt.n || 0) + '건 · 원가 ' + costed + '건 입력', go: '→ 오더·견적', hot: false },
+      { key: 'overdue', ic: '⏰', k: '연체 미수·미지급', n: od.n, unit: '건', s: od.n ? ('미수 ' + shortWon(od.inSum) + ' · 지급 ' + shortWon(od.outSum) + ' · 연체 D+' + od.maxDays) : '정산일 경과 없음', go: '→ 정산·ERP', hot: od.n > 0 },
+      { key: 'golf', ic: '⛳', k: '골프·기업 신규 견적', n: gq.golf.length + gq.corp.length, unit: '건', s: '⛳ 골프 ' + gq.golf.length + ' · 🏢 기업 ' + gq.corp.length + ' · 미처리', go: '→ 오더·견적', hot: false }
+    ];
+  }
+  function slNavBadges() {
+    if (isAdmin()) {
+      var al = slAlertsData(), act = 0;
+      al.forEach(function (a) { if (a.n > 0) act++; });
+      var reach = (DATA.apps || []).length + (DATA.products || []).filter(function (p) { return p.status === '승인대기'; }).length;
+      return { home: act, reach: reach };
+    }
+    var tasks = slPartnerTasks(slPartnerMetrics()), open = 0;
+    tasks.forEach(function (t) { if (!t.done) open++; });
+    return { home: open };
+  }
+
+  /* ---------- 통합 검색 (실데이터: seller_agents · corp_clients · erp_vendors · erp_channels · bookings/inquiries · products · erp_settlements) ---------- */
+  function slSearchRows() {
+    var rows = [];
+    if (!isAdmin()) {
+      /* 파트너·판매사 — 내 오더 · 내 상품만 (타사 정보 0건) */
+      var m = slPartnerMetrics();
+      m.mine.forEach(function (o) {
+        var amt = dashKRW(o);
+        rows.push({
+          code: o.no || '-', name: o.title || '오더', kindLabel: o.golf ? (o.golf === 'corp' ? '🏢 기업 골프' : '⛳ 골프 견적') : (o.src === 'inquiry' ? '내 문의' : '내 오더'),
+          status: o.status || '접수', tone: slToneOfStatus(o.status),
+          summary: esc(o.party || '-') + ' · ' + esc(o.date || '-') + (amt > 0 ? ' · <b>' + krw(amt) + '</b>' : ''),
+          text: [o.no, o.title, o.party, o.pcode, o.date, o.golfRef].join(' '),
+          jump: { type: 'order', no: o.no, scope: scopeOf(o.biz, o.g) }
+        });
+      });
+      m.myProds.forEach(function (p) {
+        rows.push({
+          code: p.code || '-', name: p.name || p.code || '상품', kindLabel: '내 상품', status: p.status === '정상' ? '판매중' : p.status, tone: slToneOfStatus(p.status === '정상' ? '판매중' : p.status),
+          summary: p.b2c > 0 ? '<b>' + krw(p.b2c) + '</b>' : '가격 미정', text: [p.code, p.name, p.region].join(' '),
+          jump: { type: 'product', code: p.code || '' }
+        });
+      });
+      return rows;
+    }
+    var today = erp1Today();
+    var odParty = {};
+    (DATA.erp.settlements || []).forEach(function (s) {
+      if (s.status === 'done') return;
+      var due = String(s.due_date || '').slice(0, 10); if (!due) return;
+      var diff = Math.round((new Date(today + 'T00:00:00') - new Date(due + 'T00:00:00')) / 86400000);
+      if (diff > 0 && s.party_name) odParty[String(s.party_name)] = 1;
+    });
+    (DATA.sellers || []).forEach(function (s) {
+      var st = s.status === 'active' ? '정상' : (s.status === 'pending' ? '승인대기' : (s.status ? '보류' : '정상'));
+      var g = regionG(s.region || '');
+      rows.push({
+        code: s.code || '-', name: s.company || s.code || '판매사', kind: 'seller', kindLabel: '판매사(AGT)', status: st, tone: slToneOfStatus(st), pending: st === '승인대기', overdue: !!odParty[String(s.company || '')],
+        summary: '지역 ' + esc(s.region || '-') + ' · <b>seller_agents</b>', text: [s.code, s.company, s.region, st].join(' '),
+        jump: { type: 'partner', code: s.code || '', name: s.company || '', scope: scopeOf('travel', g), search: s.code || s.company || '' }
+      });
+    });
+    (DATA.erp.channels || []).forEach(function (c) {
+      var ck = ({ b2b: 'B2B 파트너', corp: '기업·단체', leader: '인솔자', own: '자사몰' })[c.channel_kind] || c.channel_kind || '판매처';
+      var g = regionG(c.region || '');
+      rows.push({
+        code: c.id || '-', name: c.name || c.id || '판매처', kind: 'land', kindLabel: '파트너(채널)', status: '정상', tone: 'ok', pending: false, overdue: !!odParty[String(c.name || '')],
+        summary: esc(ck) + ' · 커미션 ' + esc(Number(c.commission) || 0) + '% · <b>erp_channels</b>', text: [c.id, c.name, ck, c.contact, c.memo].join(' '),
+        jump: { type: 'partner', code: c.id || '', name: c.name || '', scope: scopeOf('travel', g), search: c.name || c.id || '' }
+      });
+    });
+    (DATA.erp.vendors || []).forEach(function (v) {
+      var vk = ({ land: '랜드사', air: '항공', hotel: '호텔', move: '차량·가이드' })[v.vendor_kind] || v.vendor_kind || '거래처';
+      var g = regionG(v.region || '');
+      var stV = v.verified ? '정상' : '보류';
+      rows.push({
+        code: v.id || '-', name: v.name || v.id || '거래처', kind: 'land', kindLabel: '파트너(랜드)', status: stV, tone: stV === '정상' ? 'ok' : 'warn', pending: false, overdue: !!odParty[String(v.name || '')],
+        summary: esc(vk) + ' · ' + esc(v.region || '-') + ' · <b>erp_vendors</b>', text: [v.id, v.name, vk, v.region, v.contact].join(' '),
+        jump: { type: 'partner', code: v.id || '', name: v.name || '', scope: scopeOf('travel', g), search: v.name || v.id || '' }
+      });
+    });
+    (DATA.corpClients || []).forEach(function (c) {
+      var stC = c.status === 'active' ? '정상' : '보류';
+      rows.push({
+        code: c.corp_code || '-', name: c.company_name || c.corp_code || '기업', kind: 'corp', kindLabel: '기업(CORP)', status: stC, tone: stC === '정상' ? 'ok' : 'warn', pending: false, overdue: false,
+        summary: esc(c.manager_name || '-') + ' · ' + esc(c.email_domain || '-') + ' · <b>corp_clients</b>', text: [c.corp_code, c.company_name, c.manager_name, c.email_domain, c.auth_code].join(' '),
+        jump: { type: 'corp', code: c.corp_code || '' }
+      });
+    });
+    (DATA.orders || []).forEach(function (o) {
+      var amt = dashKRW(o);
+      var kl = o.golf ? (o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적') : (o.src === 'inquiry' ? (o.inqKind === 'cart_booking' ? '예약 접수' : '문의') : '오더');
+      var st = o.status || '접수';
+      rows.push({
+        code: o.no || '-', name: o.title || '오더', kind: 'order', kindLabel: kl, status: st, tone: slToneOfStatus(st), pending: false, overdue: false,
+        summary: esc(o.party || '-') + ' · ' + esc(o.date || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + (amt > 0 ? ' · <b>' + krw(amt) + '</b>' : ' · 금액 미정'),
+        text: [o.no, o.title, o.party, o.pcode, o.date, o.golfRef, o.golf === 'corp' ? '기업 골프' : (o.golf === 'golf' ? '골프 견적' : '')].join(' '),
+        jump: { type: 'order', no: o.no, scope: scopeOf(o.biz, o.g) }
+      });
+    });
+    (DATA.products || []).forEach(function (p) {
+      var st = p.status === '정상' ? '판매중' : (p.status || '판매중');
+      rows.push({
+        code: p.code || '-', name: p.name || p.code || '상품', kind: 'product', kindLabel: '상품', status: st, tone: slToneOfStatus(st), pending: st === '승인대기', overdue: false,
+        summary: (p.region ? esc(p.region) + ' · ' : '') + (Number(p.b2c) > 0 ? '<b>' + krw(Number(p.b2c)) + '</b>' : '가격 미정'), text: [p.code, p.name, p.region, p.title_en].join(' '),
+        jump: { type: 'product', code: p.code || '' }
+      });
+    });
+    (DATA.erp.settlements || []).forEach(function (s) {
+      var due = String(s.due_date || '').slice(0, 10), isDone = s.status === 'done', odDays = 0;
+      if (!isDone && due) odDays = Math.round((new Date(today + 'T00:00:00') - new Date(due + 'T00:00:00')) / 86400000);
+      var overdue = !isDone && odDays > 0, isOut = s.direction === 'out';
+      var stS = isDone ? '완료' : (overdue ? ('연체 D+' + odDays) : (isOut ? '지급대기' : '미수'));
+      rows.push({
+        code: 'ERP-' + String(s.id || '').slice(0, 8).toUpperCase(), name: (s.title || 'ERP 정산') + (s.party_name ? ' · ' + s.party_name : ''), kind: 'settle', kindLabel: isOut ? '지급 예정' : '미수금',
+        status: stS, tone: isDone ? 'ok' : (overdue ? 'danger' : 'warn'), pending: false, overdue: overdue,
+        summary: '정산예정 ' + esc(due || '-') + ' · <b>' + krw(Number(s.amount) || 0) + '</b> · erp_settlements', text: [s.id, s.title, s.party_name, s.party_id, due, stS, s.memo].join(' '),
+        jump: { type: 'settle', id: s.id || '' }
+      });
+    });
+    (DATA.apps || []).forEach(function (a) {
+      if (a.src === 'seller') return; /* seller_agents 행에서 승인대기로 표시 */
+      rows.push({
+        code: a.code || 'KYB', name: a.name || '(이름 없음)', kind: 'app', kindLabel: '승인대기 · ' + (a.kind || '입점 심사'), status: '승인대기', tone: 'info', pending: true, overdue: false,
+        summary: esc(a.region || '-') + ' · ' + esc(a.at || '') + ' · <b>승인센터</b>', text: [a.code, a.name, a.kind, a.region, a.mgr].join(' '),
+        jump: { type: 'approvals' }
+      });
+    });
+    return rows;
+  }
+  function slRenderSearch() {
+    var list = $('slQlist'); if (!list) return;
+    var all = slSearchRows(); state.slRows = all;
+    var q = state.slQ || '', f = state.slFilter || 'all';
+    var rows = all.filter(function (r) { return slMatchFilter(r, f) && slMatchRow(r, q); });
+    var cnt = $('slQcount');
+    if (cnt) cnt.textContent = '검색 결과 ' + rows.length + '건' + (q.trim() ? ' · "' + q.trim() + '"' : '') + (f !== 'all' ? ' · ' + SL_FILTER_LABEL[f] : '');
+    if (!rows.length) {
+      list.innerHTML = '<div class="sl-qempty">검색 결과가 없습니다 — 이름 · 코드(<code>AGT-</code> · <code>CORP-</code> · <code>LND-</code>) · 초성(<code>ㅇㅇㅁ</code>)으로 다시 찾아보세요.</div>';
+      return;
+    }
+    list.innerHTML = rows.map(function (r) {
+      return '<button type="button" class="sl-qrow" data-sl-row="' + all.indexOf(r) + '" role="listitem">' +
+        '<span class="sl-qcode">' + esc(r.code) + '</span>' +
+        '<b class="sl-qname">' + esc(r.name) + '</b>' +
+        '<span class="sl-qkind">' + esc(r.kindLabel) + '</span>' +
+        '<span class="sl-qbadge ' + r.tone + '">' + esc(r.status) + '</span>' +
+        '<span class="sl-qsum">' + r.summary + '</span>' +
+        '</button>';
+    }).join('');
+  }
+
+  /* ---------- 파트너·판매사 지표 · 오늘 처리할 일 ---------- */
+  function slPartnerMetrics() {
+    var myCode = myPartnerCode(), O = DATA.orders || [], B = DATA.products || [];
+    var mine = myCode ? O.filter(myOrderFilter()) : [];
+    var live = mine.filter(function (o) { return o.status !== '취소'; });
+    var total = live.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var plan = live.filter(function (o) { return o.settle === '정산예정'; });
+    var done = live.filter(function (o) { return o.settle === '지급완료'; });
+    var planSum = plan.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var doneSum = done.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    var pcs = myCode ? myProductCodes() : [];
+    var myProds = B.filter(function (p) { return pcs.indexOf(p.code) >= 0; });
+    var myProdOk = myProds.filter(function (p) { return p.status === '정상'; }).length;
+    var myProdWait = myProds.filter(function (p) { return p.status === '승인대기'; }).length;
+    var month = ymNow(0);
+    var mList = live.filter(function (o) { return String(o.date || o.created || '').indexOf(month) === 0; });
+    var monthRev = mList.reduce(function (a, o) { return a + dashKRW(o); }, 0);
+    return { myCode: myCode, myName: myPartnerName(), mine: mine, live: live, total: total, plan: plan, done: done, planSum: planSum, doneSum: doneSum, myProds: myProds, myProdOk: myProdOk, myProdWait: myProdWait, month: month, monthRev: monthRev, mList: mList };
+  }
+  function slPartnerTasks(m) {
+    var tasks = [], mine = m.mine;
+    var pending = mine.filter(function (o) { return o.status === '접수'; });
+    if (pending.length) tasks.push({ done: false, t: '예약 접수 확인 — 내 오더 ' + pending.length + '건', s: (pending[0].no || '') + ' · ' + (pending[0].title || ''), tab: 'orders' });
+    var golf = mine.filter(function (o) { return !!o.golf && o.status === '접수'; });
+    if (golf.length) tasks.push({ done: false, t: '골프 견적 회신 — ' + (golf[0].no || '골프 견적'), s: (golf[0].title || '').replace(/^[⛳🏢]\s*/, ''), tab: 'orders' });
+    if (m.plan.length) tasks.push({ done: false, t: '정산 예정 확인 — ' + m.plan.length + '건', s: krw(m.planSum) + ' · 행사 종료 후 정산', tab: 'settle' });
+    if (m.done.length) tasks.push({ done: true, t: '지급 완료 — ' + m.done.length + '건', s: krw(m.doneSum), tab: 'settle' });
+    if (!tasks.length) tasks.push({ done: true, t: '오늘 처리할 일 없음', s: m.myCode ? '새 예약·문의가 들어오면 여기에 표시됩니다' : '파트너 계정 연결 후 내 실적만 표시됩니다', tab: 'orders' });
+    return tasks;
+  }
+  function slKpiCard(k) {
+    return '<div class="sl-kpi' + (k.hero ? ' hero' : '') + '">' +
+      '<span class="kl">' + esc(k.l) + '</span>' +
+      '<b class="kv">' + esc(k.v) + '</b>' +
+      '<span class="ks">' + esc(k.s) + '</span>' +
+      '<div class="kbar"><i style="width:' + Math.max(2, Math.min(100, Number(k.bar) || 0)) + '%"></i></div>' +
+      '</div>';
+  }
+  function slRowHtml(r) {
+    return '<div class="sl-row">' +
+      '<span class="ric" aria-hidden="true">' + (r.ic || '•') + '</span>' +
+      '<span class="rmid"><b>' + esc(r.t) + '</b><small>' + esc(r.s) + '</small></span>' +
+      '<span class="rright"><span class="ramt">' + esc(r.amt || '') + '</span>' + (r.st ? '<span class="sl-bd ' + r.tone + '">' + esc(r.st) + '</span>' : '') + '</span></div>';
+  }
+
+  /* ---------- 최고관리자 홈 ---------- */
+  function slAdminHeroHtml() {
+    var al = slAlertsData();
+    var alerts = al.map(function (a) {
+      return '<button type="button" class="sl-al-chip' + (a.hot ? ' hot' : '') + (a.n ? '' : ' zero') + '" data-sl-alert="' + a.key + '">' +
+        '<span class="sl-k">' + a.ic + ' ' + esc(a.k) + '</span>' +
+        '<b>' + a.n + '<em>' + esc(a.unit) + '</em></b>' +
+        '<small title="' + esc(a.s) + '">' + esc(a.s) + '</small>' +
+        '<span class="sl-go">' + esc(a.go) + '</span></button>';
+    }).join('');
+    var O = DATA.orders || [];
+    var pt = { n: 0, costed: 0, rev: 0, cost: 0, comm: 0, profit: 0, paid: 0, unpaid: 0, margin: 0 };
+    try { pt = erp1PnlTotals(O); } catch (e) {}
+    var kp = [
+      { l: '매출', v: krw(pt.rev), s: '취소 제외 · 금액 있는 오더 ' + pt.n + '건', hero: true, bar: 100 },
+      { l: '총원가', v: krw(pt.cost), s: '원가 입력 ' + pt.costed + '/' + pt.n + '건 · 판매사 커미션 ' + krw(pt.comm), bar: pt.rev ? Math.max(1, pt.cost / pt.rev * 100) : 2 },
+      { l: '순이익', v: krw(pt.profit), s: '매출 − 원가 − 판매사 커미션', bar: pt.rev ? Math.max(1, pt.profit / pt.rev * 100) : 2 },
+      { l: '마진율', v: pt.margin.toFixed(1) + '%', s: '순이익 ÷ 매출 · 미수 ' + krw(pt.unpaid), bar: Math.max(2, pt.margin) }
+    ].map(slKpiCard).join('');
+    var recentItems = [];
+    (DATA.apps || []).slice(0, 1).forEach(function (a) {
+      recentItems.push({ ic: '🔐', t: '입점 심사 대기 — ' + (a.name || ''), s: '승인센터 · ' + (a.at || '') + ' · ' + (a.kind || ''), amt: '심사 대기', tone: 'info', st: '승인대기' });
+    });
+    O.slice(0, 5).forEach(function (o) {
+      var ic = o.biz === 'live' ? '📺' : o.biz === 'dist' ? '🛒' : o.biz === 'living' ? '🏠' : (o.golf ? '⛳' : (o.g === 'korea' ? '🇰🇷' : '✈️'));
+      var amt = dashKRW(o);
+      recentItems.push({ ic: ic, t: o.title || '오더', s: (o.no || '') + ' · ' + (o.party || '-') + ' · ' + (o.date || '-'), amt: amt > 0 ? krw(amt) : '금액 미정', tone: slToneOfStatus(o.status), st: o.status || '접수' });
+    });
+    var recent = recentItems.slice(0, 5).map(slRowHtml).join('');
+    var chips = SL_FILTERS.map(function (f) {
+      return '<button type="button" data-sl-f="' + f[0] + '" class="' + (state.slFilter === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>';
+    }).join('');
+    return '' +
+      '<section class="sl-alerts" aria-label="지금 확인 필요한 것">' +
+        '<div class="sl-alerts-h"><span class="sl-bell" aria-hidden="true">🚨</span><h2>지금 확인 필요한 것</h2><small>클릭하면 해당 메뉴로 바로 이동합니다</small></div>' +
+        '<div class="sl-al-grid">' + alerts + '</div>' +
+      '</section>' +
+      '<section class="sl-card sl-search" aria-label="통합 검색">' +
+        '<div class="sl-search-h"><span class="sl-eyebrow">1초 찾기</span><h2>통합 검색</h2><span class="sl-hint">거래처 · 판매사 · 기업 · 오더를 한 번에 — 한글 초성으로도 찾습니다</span></div>' +
+        '<div class="sl-sbox"><span aria-hidden="true">🔍</span><input id="slQ" type="search" autocomplete="off" spellcheck="false" value="' + esc(state.slQ || '') + '" placeholder="거래처 · 판매사 · 기업명 · 코드(AGT-/LND-/CORP-) · 오더번호 검색 (예: 에이맨 / ㅇㅇㅁ / AGT-)" aria-label="통합 검색"></div>' +
+        '<div class="sl-chips" id="slQchips" role="group" aria-label="빠른 필터">' + chips + '</div>' +
+        '<div class="sl-qmeta"><b id="slQcount"></b><small>초성 검색 ✓ <code>ㅇㅇㅁ</code> 에이맨 · <code>AGT-</code> 판매사 · <code>CORP-</code> 기업 · <code>LND-</code>/오더번호</small></div>' +
+        '<div class="sl-qlist" id="slQlist" role="list"></div>' +
+      '</section>' +
+      '<section aria-label="핵심 숫자"><div class="sl-kpi4">' + kp + '</div></section>' +
+      '<section class="sl-card"><div class="sl-card-h"><h2>최근 처리 목록</h2><small>최근 5건 · 실데이터</small></div><div class="sl-rows">' + (recent || '<div class="sl-qempty">표시할 최근 오더가 없습니다.</div>') + '</div></section>';
+  }
+
+  /* ---------- 파트너·판매사 홈 ---------- */
+  function slPartnerHeroHtml() {
+    var m = slPartnerMetrics();
+    var tasks = slPartnerTasks(m);
+    var kp = [
+      { l: '내 등록 상품', v: m.myCode ? (m.myProds.length + '개') : '0건', s: m.myCode ? (m.myProds.length ? ('판매중 ' + m.myProdOk + ' · 심사 대기 ' + m.myProdWait) : '내가 등록한 상품') : '파트너 계정 연결 후', bar: m.myProds.length ? 100 : 2, hero: true },
+      { l: '내 오더', v: m.myCode ? (m.mine.length + '건') : '0건', s: m.myCode ? (krw(m.total) + ' · 취소 제외 ' + m.live.length + '건') : '파트너 계정 미연결', bar: m.mine.length ? 100 : 2 },
+      { l: '내 정산 예정액', v: m.myCode ? krw(m.planSum) : '₩0', s: m.myCode ? (m.plan.length + '건 · 행사 종료 후 정산') : '—', bar: m.plan.length ? 60 : 2 },
+      { l: '지급 완료액', v: m.myCode ? krw(m.doneSum) : '₩0', s: m.myCode ? (m.done.length + '건 · 지급 완료') : '—', bar: m.done.length ? 100 : 2 }
+    ].map(slKpiCard).join('');
+    var taskHtml = tasks.map(function (t) {
+      return '<button type="button" class="sl-task' + (t.done ? ' done' : '') + '" data-sl-go-tab="' + esc(t.tab || 'orders') + '">' +
+        '<span class="tick" aria-hidden="true">' + (t.done ? '✓' : '') + '</span>' +
+        '<span class="ttx">' + esc(t.t) + '<small>' + esc(t.s) + '</small></span>' +
+        '<span class="sl-bd ' + (t.done ? 'ok' : 'warn') + '">' + (t.done ? '완료' : '할 일') + '</span></button>';
+    }).join('');
+    var recent = m.mine.slice(0, 4).map(function (o) {
+      var ic = o.golf ? '⛳' : (o.src === 'inquiry' ? '🏨' : '✈️');
+      var amt = dashKRW(o);
+      return '<button type="button" class="sl-row" data-sl-pjump="' + esc(o.no || '') + '">' +
+        '<span class="ric" aria-hidden="true">' + ic + '</span>' +
+        '<span class="rmid"><b>' + esc(o.title || '오더') + '</b><small>' + esc((o.no || '') + ' · ' + (o.date || '-') + ' · ' + (o.party || '-')) + '</small></span>' +
+        '<span class="rright"><span class="ramt">' + (amt > 0 ? krw(amt) : '금액 미정') + '</span><span class="sl-bd ' + slToneOfStatus(o.status) + '">' + esc(o.status || '접수') + '</span></span></button>';
+    }).join('') || '<div class="sl-qempty">' + (m.myCode ? '아직 접수된 내 오더가 없습니다.' : '파트너 계정을 연결하면 내 오더만 여기에 표시됩니다.') + '</div>';
+    var note = m.myCode
+      ? '🤝 <b>' + esc(m.myName) + '</b> — 내 등록 상품 · 내 오더 · 내 정산만 표시됩니다. 본사 전사 손익은 최고관리자 화면에서만 볼 수 있습니다.'
+      : '⚠️ 연결된 파트너 코드가 없습니다 — <b>0건 / ₩0</b> (파트너 계정 연결 후 본인 실적만 표시됩니다). 「⇄ 계정 전환」에서 승인된 파트너로 입장해 주세요.';
+    return '' +
+      '<div class="sl-rnote"><span aria-hidden="true">🤝</span><span>' + note + '</span></div>' +
+      '<div class="sl-kpi4">' + kp + '</div>' +
+      '<div class="sl-grid2">' +
+        '<section class="sl-card"><div class="sl-card-h"><h2>오늘 처리할 일</h2><small>' + tasks.filter(function (t) { return !t.done; }).length + '건</small></div>' + taskHtml + '</section>' +
+        '<section class="sl-card"><div class="sl-card-h"><h2>내 최근 오더</h2><small>최근 ' + Math.min(4, m.mine.length) + '건 / 내 오더 ' + m.mine.length + '건</small></div><div class="sl-rows">' + recent + '</div></section>' +
+      '</div>' +
+      '<section class="sl-card sl-search" aria-label="내 오더·내 상품 검색">' +
+        '<div class="sl-search-h"><span class="sl-eyebrow">1초 찾기</span><h2>내 오더 · 내 상품 검색</h2><span class="sl-hint">내 코드로 들어온 오더와 내가 등록한 상품만 찾습니다 — 한글 초성 지원</span></div>' +
+        '<div class="sl-sbox"><span aria-hidden="true">🔍</span><input id="slPQ" type="search" autocomplete="off" spellcheck="false" value="' + esc(state.slPQ || '') + '" placeholder="내 오더번호 · 상품명 검색 (예: 홍콩 / ㅎㅋ)" aria-label="내 오더·내 상품 검색"></div>' +
+        '<div class="sl-qmeta"><b id="slPQcount"></b><small>내 오더 ' + m.mine.length + '건 · 내 상품 ' + m.myProds.length + '개 범위에서만 검색</small></div>' +
+        '<div class="sl-qlist" id="slPQlist" role="list"></div>' +
+      '</section>' +
+      '<section class="sl-card"><div class="sl-card-h"><h2>빠른 시작</h2><small>내 등록 상품 ' + m.myProds.length + '개</small></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="product">📦 상품 등록 → 승인 요청</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="orders">📋 내 오더 보기</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="settle">💱 내 정산 보기</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="mtalk">💬 내 문의·알림</button>' +
+        '</div></section>';
+  }
+  function slRenderPartnerSearch() {
+    var list = $('slPQlist'); if (!list) return;
+    var all = slSearchRows(); state.slPRows = all;
+    var q = state.slPQ || '';
+    var rows = all.filter(function (r) { return slMatchRow(r, q); });
+    var cnt = $('slPQcount'); if (cnt) cnt.textContent = '검색 결과 ' + rows.length + '건' + (q.trim() ? ' · "' + q.trim() + '"' : '');
+    if (!rows.length) {
+      list.innerHTML = '<div class="sl-qempty">' + (all.length ? '검색 결과가 없습니다 — 내 오더번호 · 상품명 · 초성으로 다시 찾아보세요.' : '내 오더·내 상품이 아직 없습니다.') + '</div>';
+      return;
+    }
+    list.innerHTML = rows.map(function (r) {
+      return '<button type="button" class="sl-qrow" data-sl-prow="' + all.indexOf(r) + '" role="listitem">' +
+        '<span class="sl-qcode">' + esc(r.code) + '</span><b class="sl-qname">' + esc(r.name) + '</b>' +
+        '<span class="sl-qkind">' + esc(r.kindLabel) + '</span><span class="sl-qbadge ' + r.tone + '">' + esc(r.status) + '</span>' +
+        '<span class="sl-qsum">' + r.summary + '</span></button>';
+    }).join('');
+  }
+
+  /* ---------- 내비 · 하위 칩 ---------- */
+  function renderSlimNav() {
+    var admin = isAdmin(), role = admin ? 'admin' : 'partner';
+    var cur = slimGroupOf(state.tab);
+    var badges = {}; try { badges = slNavBadges(); } catch (e) { badges = {}; }
+    var side = SLIM.map(function (m) {
+      var on = cur && cur.id === m.id, n = Number(badges[m.id]) || 0;
+      return '<button type="button" class="snav-i' + (on ? ' on' : '') + '" data-menu="' + m.id + '"' + (on ? ' aria-current="page"' : '') + '>' +
+        '<span class="snav-ic" aria-hidden="true">' + m.ic + '</span>' +
+        '<span class="snav-tx"><b>' + esc(m.label) + '</b><small>' + esc(m.sub[role] || '') + '</small></span>' +
+        (n ? '<span class="snav-badge' + (m.id === 'home' && admin ? ' red' : '') + '">' + n + '</span>' : '') +
+        '</button>';
+    }).join('');
+    var top = SLIM.map(function (m) {
+      var on = cur && cur.id === m.id, n = Number(badges[m.id]) || 0;
+      return '<button type="button" role="tab" class="tab' + (on ? ' on' : '') + '" data-menu="' + m.id + '" aria-selected="' + (on ? 'true' : 'false') + '">' +
+        '<span class="tab-ic" aria-hidden="true">' + m.ic + '</span>' +
+        '<span class="tab-tx"><b>' + esc(m.label) + '</b></span>' +
+        (n ? '<span class="tab-badge' + (m.id === 'home' && admin ? '' : ' gold') + '">' + n + '</span>' : '') +
+        '</button>';
+    }).join('');
+    var sl = $('snavList'); if (sl) sl.innerHTML = side;
+    var st = $('slimTabs'); if (st) st.innerHTML = top;
+  }
+  function syncSlimNav() {
+    var g = slimGroupOf(state.tab);
+    Array.prototype.forEach.call(document.querySelectorAll('#snavList [data-menu], #slimTabs [data-menu]'), function (x) {
+      var on = x.getAttribute('data-menu') === g.id;
+      x.classList.toggle('on', on);
+      if (x.getAttribute('role') === 'tab') x.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current');
+    });
+  }
+  function renderSlimChips() {
+    var box = $('subChips'); if (!box) return;
+    var g = slimGroupOf(state.tab), tabs = slimAllowedTabs(g);
+    if (!tabs || tabs.length <= 1) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = tabs.map(function (t) {
+      var on = (t === state.tab);
+      return '<button type="button" class="subchip' + (on ? ' on' : '') + '" data-chip="' + t + '"' + (on ? ' aria-current="true"' : '') + '>' + esc(SLIM_CHIP[t] || t) + '</button>';
+    }).join('');
+  }
+  function renderSlimHome() {
+    if (isAdmin()) {
+      var box = $('slimAdminHero'); if (box) box.innerHTML = slAdminHeroHtml();
+      slRenderSearch();
+    } else {
+      var pb = $('slimPartnerHero'); if (pb) pb.innerHTML = slPartnerHeroHtml();
+      slRenderPartnerSearch();
+    }
+    renderSlimNav();
+    renderSlimChips();
+  }
+
+  /* ---------- 바로 이동 ---------- */
+  function slFlash(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('sl-flash'); setTimeout(function () { el.classList.remove('sl-flash'); }, 2000); } catch (e) {}
+  }
+  function slJumpOrders(opts) {
+    opts = opts || {};
+    var biz = opts.biz || 'in';
+    setTab('orders');
+    orderBiz = biz;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-obiz]'), function (x) { var on = (x.getAttribute('data-obiz') === biz); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if ($('orderStatus')) $('orderStatus').value = opts.status || 'all';
+    if ($('orderGolf')) $('orderGolf').value = opts.golf || 'all';
+    if ($('orderRegion')) $('orderRegion').value = 'all';
+    if ($('orderSeller')) $('orderSeller').value = 'all';
+    if ($('orderSearch')) $('orderSearch').value = opts.q || '';
+    renderOrders();
+  }
+  function slJumpNoCost() {
+    var nc = slNoCostOrders(), cnt = { in: 0, out: 0, dist: 0, live: 0, living: 0 }, best = 'out', mx = -1;
+    nc.forEach(function (o) { var k = scopeOf(o.biz, o.g); cnt[k] = (cnt[k] || 0) + 1; });
+    Object.keys(cnt).forEach(function (k) { if (cnt[k] > mx) { mx = cnt[k]; best = k; } });
+    slJumpOrders({ biz: best, golf: 'all', status: 'all', q: '' });
+  }
+  function slAlertClick(key) {
+    if (key === 'pending') { var tabs = slimAllowedTabs(slimGroup('reach')); if (tabs.indexOf('approvals') >= 0) setTab('approvals'); else setTab(tabs[0] || 'dash'); return; }
+    if (key === 'nocost') { slJumpNoCost(); return; }
+    if (key === 'overdue') { setTab('settle'); setTimeout(function () { try { var t = $('elTitle') || $('elList'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 150); return; }
+    if (key === 'golf') { var gq = slGolfQuotes(); slJumpOrders({ biz: 'out', golf: (gq.corp.length ? 'all' : 'golf'), status: 'all', q: '' }); return; }
+  }
+  function slJump(j) {
+    if (!j) return;
+    if (j.type === 'order') {
+      var o = null; for (var i = 0; i < (DATA.orders || []).length; i++) if (DATA.orders[i].no === j.no) { o = DATA.orders[i]; break; }
+      var biz = o ? scopeOf(o.biz, o.g) : (j.scope || 'in');
+      if (o && o.golf) biz = 'out';
+      slJumpOrders({ biz: biz, golf: 'all', status: 'all', q: j.no || '' });
+      return;
+    }
+    if (j.type === 'product') {
+      setTab('product');
+      try { setProdBiz('in'); } catch (e) {}
+      var p = null; for (var k = 0; k < (DATA.products || []).length; k++) if (DATA.products[k].code === j.code) { p = DATA.products[k]; break; }
+      if (p) { try { setProdBiz(scopeOf(p.biz, p.g)); } catch (e) {} }
+      if ($('prodStatus')) $('prodStatus').value = 'all';
+      if ($('prodSearch')) $('prodSearch').value = j.code || '';
+      renderProducts();
+      slFlash($('prodListCard'));
+      return;
+    }
+    if (j.type === 'partner') {
+      setTab('partners');
+      try { setPartnerBiz(j.scope || 'in'); } catch (e) {}
+      if ($('partnerStatus')) $('partnerStatus').value = 'all';
+      if ($('partnerSearch')) $('partnerSearch').value = j.search || j.code || j.name || '';
+      renderPartners();
+      slFlash($('partnerList'));
+      return;
+    }
+    if (j.type === 'corp') { setTab('corp'); setTimeout(function () { slFlash(document.querySelector('[data-corp-card="' + j.code + '"]')); }, 140); return; }
+    if (j.type === 'settle') { setTab('settle'); try { erpTab = 'settle'; erp1RenderLedger(); } catch (e) {} setTimeout(function () { slFlash(document.querySelector('#elList [data-el-id="' + j.id + '"]')); }, 140); return; }
+    if (j.type === 'approvals') { setTab('approvals'); slFlash($('appsList')); return; }
+  }
+
+  function slInitUI() {
+    renderSlimNav();
+    renderSlimChips();
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var m = t.closest('[data-menu]'); if (m) { goSlimMenu(m.getAttribute('data-menu')); return; }
+      var c = t.closest('[data-chip]'); if (c) { setTab(c.getAttribute('data-chip')); return; }
+      var al = t.closest('[data-sl-alert]'); if (al) { slAlertClick(al.getAttribute('data-sl-alert')); return; }
+      var f = t.closest('[data-sl-f]');
+      if (f) {
+        state.slFilter = f.getAttribute('data-sl-f');
+        var chips = $('slQchips');
+        if (chips) Array.prototype.forEach.call(chips.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === f); });
+        slRenderSearch(); return;
+      }
+      var row = t.closest('[data-sl-row]'); if (row) { var i = Number(row.getAttribute('data-sl-row')); var rr = (state.slRows || [])[i]; if (rr) slJump(rr.jump); return; }
+      var prow = t.closest('[data-sl-prow]'); if (prow) { var i2 = Number(prow.getAttribute('data-sl-prow')); var rr2 = (state.slPRows || [])[i2]; if (rr2) slJump(rr2.jump); return; }
+      var pj = t.closest('[data-sl-pjump]'); if (pj) { slJump({ type: 'order', no: pj.getAttribute('data-sl-pjump') }); return; }
+      var gt = t.closest('[data-sl-go-tab]'); if (gt) { setTab(gt.getAttribute('data-sl-go-tab')); return; }
+    });
+    document.addEventListener('input', function (e) {
+      if (!e.target) return;
+      if (e.target.id === 'slQ') { state.slQ = e.target.value; slRenderSearch(); }
+      else if (e.target.id === 'slPQ') { state.slPQ = e.target.value; slRenderPartnerSearch(); }
+    });
+  }
+
   /* ================================================================ boot */
   function boot() {
     loadAppReviews();
@@ -10822,7 +11578,7 @@ body[data-tab="gold"] .ai-fab{bottom:calc(78px + env(safe-area-inset-bottom))}
     document.addEventListener('input', function (e) { if (e.target && e.target.id === 'nsName') e.target.classList.remove('err'); });
 
     initBuilder(); initStudioUI(); initOrdersUI(); initSettleUI(); initPartnersUI(); initApprovalsUI(); initMtalkUI(); initAIUI(); initEntryUI(); initRoutingUI(); ncInitUI(); initCorpUI(); erp1InitUI();
-    Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (b) { b.addEventListener('click', function () { setTab(b.getAttribute('data-stab')); }); });
+    slInitUI();
     if ($('dashRecent')) $('dashRecent').addEventListener('click', function (e) { if (e.target.closest('[data-dash-go]')) setTab('orders'); });
 
     /* restore admin session (same tab only) */
