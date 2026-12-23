@@ -1412,6 +1412,64 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 @media(max-width:640px){.lv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lv-card{padding:10px}.lv-card h3{font-size:12.5px}.lv-card p{font-size:11px}}
 
 </style>
+
+<style id="sangjo-20261223">
+/* ==========================================================================
+   🕊️ 상조 · 라이프케어 제휴 채널 (2026-12-23) — B2B 입점·상담 관리 (실DB inquiries)
+   ========================================================================== */
+.sj-legal{border:1px solid #D9E7D8;border-left:4px solid #0B7F7A;background:#F4FAF8;border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-size:11.8px;line-height:1.6;color:#284B4A;word-break:keep-all}
+.sj-legal b{color:#0A5F5B;font-weight:900}
+.sj-legal .sj-red{display:inline-block;background:#FFF4E5;border:1px solid #F0D7AE;color:#8A5200;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:900;margin-right:5px}
+.sj-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sj-card{border:1px solid var(--line,#E1EAEE);border-radius:14px;padding:13px 12px 12px;background:#fff;display:flex;flex-direction:column;gap:5px;min-width:0;box-shadow:0 4px 14px -12px rgba(14,37,64,.35)}
+.sj-card .sj-ic{font-size:22px;line-height:1}
+.sj-card h3{margin:2px 0 0;font-size:13.5px;font-weight:800;color:var(--navy-d,#0e2540);letter-spacing:-.02em;word-break:keep-all}
+.sj-card p{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted,#63728A);word-break:keep-all}
+.sj-card ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+.sj-card li{position:relative;padding-left:9px;font-size:11px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.sj-card li:before{content:"·";position:absolute;left:0;color:var(--teal,#0c7c7b);font-weight:800}
+.sj-note{margin:4px 0 10px;font-size:10.5px;color:var(--muted,#63728A);line-height:1.5}
+.sj-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px;align-items:start;margin-top:12px}
+.sj-formcard{border:1px solid var(--line,#E1EAEE);border-radius:14px;padding:13px 14px;background:#fff;min-width:0}
+.sj-formcard h2{margin:0 0 4px;font-size:14px;font-weight:900;color:var(--navy-d,#0e2540);letter-spacing:-.02em}
+.sj-formcard .sj-sub{margin:0 0 10px;font-size:11.3px;line-height:1.55;color:var(--muted,#63728A)}
+.sj-two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sj-full{margin-top:9px}
+.sj-fld{display:block;min-width:0}
+.sj-fld .fl{display:block;font-size:10.5px;font-weight:800;color:var(--muted,#63728A);margin:0 0 3px}
+.sj-fld .inp,.sj-fld select,.sj-fld textarea{width:100%;box-sizing:border-box;min-width:0}
+.sj-fld textarea{min-height:74px;resize:vertical;padding:8px 10px;border:1px solid var(--line,#D7E0E6);border-radius:10px;font:inherit;font-size:12px;background:#fff;color:var(--ink)}
+.sj-checks{border:1px solid var(--line,#DCE6EC);border-radius:10px;padding:9px 10px 8px;margin:9px 0 0;min-width:0}
+.sj-checks legend{font-size:10.5px;font-weight:800;color:var(--muted,#63728A);padding:0 4px}
+.sj-checks label{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink);margin:2px 10px 2px 0;cursor:pointer}
+.sj-consent{display:flex;align-items:flex-start;gap:7px;margin:9px 0 0;font-size:11px;line-height:1.5;color:#5E7487;cursor:pointer}
+.sj-consent input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#0c7c7b}
+.sj-err{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:#FDECEA;color:#B4413A;font-size:11.5px;font-weight:700;line-height:1.45}
+.sj-ok{margin:8px 0 0;padding:9px 11px;border-radius:10px;background:#EFFAF7;border:1px dashed #9AD8CF;color:#0A5F5B;font-size:11.8px;font-weight:700;line-height:1.55}
+.sj-ok b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.sj-submit{margin-top:10px;width:100%;min-height:42px;border:0;border-radius:10px;background:linear-gradient(180deg,#14A8A1,#0A7774);color:#fff;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 10px 20px -14px rgba(9,110,105,.9)}
+.sj-submit:disabled{opacity:.55;box-shadow:none}
+.sj-admin{margin-top:12px}
+.sj-admin-head{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.sj-admin-head h2{margin:0 auto 0 0}
+.sj-inq-list{display:grid;gap:8px;margin-top:9px}
+.sj-inq{border:1px solid var(--line,#E1EAEE);border-radius:12px;padding:10px 12px;background:#fff}
+.sj-inq-hd{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-size:11.5px;font-weight:800;color:var(--navy-d,#0e2540)}
+.sj-inq-hd .sj-when{color:var(--muted,#63728A);font-weight:700;font-variant-numeric:tabular-nums}
+.sj-inq-hd .sj-kind{background:#EEF2F6;color:#334155;border-radius:5px;padding:1px 5px;font-size:10px;font-weight:900}
+.sj-inq-bd{margin-top:5px;font-size:11.8px;line-height:1.55;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.sj-inq-ft{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.sj-inq-ft .sj-ct{font-size:11px;font-weight:700;color:var(--muted,#63728A);margin-right:auto}
+.sj-inq-ft .mini-btn{min-height:27px}
+.sj-empty{padding:14px 10px;text-align:center;color:var(--muted,#63728A);font-size:11.8px;font-weight:600;line-height:1.55}
+.sj-badge{display:inline-flex;align-items:center;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:900;border:1px solid transparent}
+.sj-badge.new{background:#EEF6FF;color:#1B5E9E;border-color:#CDE3FA}
+.sj-badge.pending{background:#FFF6E5;color:#8A5200;border-color:#F1DDB7}
+.sj-badge.answered{background:#EAF9F2;color:#0A6B4A;border-color:#BFE8D5}
+.sj-badge.closed{background:#F1F4F7;color:#5A6B7B;border-color:#DCE3EA}
+@media(max-width:1080px){.sj-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sj-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.sj-two{grid-template-columns:1fr}.sj-cards{grid-template-columns:1fr}.sj-formcard{padding:11px 12px}}
+</style>
 </head>
 <body data-view="partner">
 
@@ -2307,7 +2365,8 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <p data-i18n="partners.lead">여행·유통·라이브·생활관 거래처와 판매사를 한 곳에서. 사업부·상태·검색으로 빠르게 찾고 AGT 코드를 발급합니다.</p>
         <div class="srcnote" id="partnerSrc"></div>
       </div>
-      <button type="button" class="btn btn-teal btn-auto" data-sl-go-tab="living">🏠 외국인 생활관 · 12대 서비스</button>
+      <button type="button" class="btn btn-teal btn-auto" data-sl-go-tab="living">🏠 외국인 생활관 · 13대 서비스</button>
+      <button type="button" class="btn btn-out btn-auto" data-sl-go-tab="sangjo">🕊️ 상조 · 라이프케어</button>
       <button type="button" class="btn btn-primary btn-auto" id="partnerAdd" data-i18n="partners.add">＋ 거래처 등록 · 코드 발급</button>
     </div>
 
@@ -2350,15 +2409,16 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <button type="button" data-vbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="vc-live">0</span></button>
       <button type="button" data-vbiz="living" aria-pressed="false">생활관 <span class="cchip" id="vc-living">0</span></button>
     </div>
-    <!-- 🏷️ 올인원 코드 체계 필터 — AGT-(여행·판매사) · CORP-(기업체) · LIV-(생활관 입점사) · GLD-(멤버스 골드) (2026-12-23 · 표시·필터용) -->
-    <div class="bizchips" id="pcodeChips" role="group" aria-label="코드 접두어 분류 필터 — 전체 · 여행·판매사(AGT) · 기업체(CORP) · 생활관(LIV) · 골드(GLD)">
+    <!-- 🏷️ 올인원 코드 체계 필터 — AGT-(여행·판매사) · CORP-(기업체) · LIV-(생활관 입점사) · GLD-(멤버스 골드) · SJ-(상조·라이프케어) (2026-12-23 · 표시·필터용) -->
+    <div class="bizchips" id="pcodeChips" role="group" aria-label="코드 접두어 분류 필터 — 전체 · 여행·판매사(AGT) · 기업체(CORP) · 생활관(LIV) · 골드(GLD) · 상조(SJ)">
       <button type="button" class="on" data-pcode="all" aria-pressed="true">전체 <span class="cchip" id="pcc-all">0</span></button>
       <button type="button" data-pcode="agt" aria-pressed="false">여행·판매사(AGT) <span class="cchip" id="pcc-agt">0</span></button>
       <button type="button" data-pcode="corp" aria-pressed="false">기업체(CORP) <span class="cchip" id="pcc-corp">0</span></button>
       <button type="button" data-pcode="liv" aria-pressed="false">생활관(LIV) <span class="cchip" id="pcc-liv">0</span></button>
       <button type="button" data-pcode="gld" aria-pressed="false">골드(GLD) <span class="cchip" id="pcc-gld">0</span></button>
+      <button type="button" data-pcode="sj" aria-pressed="false">상조(SJ) <span class="cchip" id="pcc-sj">0</span></button>
     </div>
-    <p class="pc-legend">코드 접두어 분류(표시·필터용 · 실DB 값은 바꾸지 않음): <code>AGT-</code> 여행·판매사 · <code>CORP-</code> 기업체(B2E) · <code>LIV-</code> 외국인 생활관 입점사 · <code>GLD-</code> 멤버스 골드 파트너</p>
+    <p class="pc-legend">코드 접두어 분류(표시·필터용 · 실DB 값은 바꾸지 않음): <code>AGT-</code> 여행·판매사 · <code>CORP-</code> 기업체(B2E) · <code>LIV-</code> 외국인 생활관 입점사 · <code>GLD-</code> 멤버스 골드 파트너 · <code>SJ-</code> 상조·라이프케어 제휴사</p>
     <div class="ftools">
       <input id="partnerSearch" class="inp inp-sm inp-search" type="search" placeholder="이름·코드·지역·담당자 검색" aria-label="거래처 검색">
       <select id="partnerStatus" class="inp inp-sm" aria-label="거래처 상태 필터">
@@ -2376,21 +2436,119 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   </section>
 
   <!-- =====================================================================
-       4-C · 🏠 외국인 생활관 (Korea Living Hub) — 12대 서비스 · 입점·문의 관리 (2026-12-23)
+       4-S · 🕊️ 상조 · 라이프케어 제휴 채널 (2026-12-23) — B2B 입점·상담 접수
        ===================================================================== -->
-  <section class="panel" id="panel-living" role="tabpanel" aria-label="외국인 생활관 12대 서비스 · 입점·문의 관리" data-panel="living" hidden>
+  <section class="panel" id="panel-sangjo" role="tabpanel" aria-label="상조 · 라이프케어 제휴 채널 · 입점·상담 관리" data-panel="sangjo" hidden>
+    <div class="phead">
+      <div>
+        <div class="eyebrow">SANGO · LIFE CARE · PARTNER CHANNEL · B2B</div>
+        <h1 id="sangjoTitle">🕊️ 상조 · 라이프케어 제휴 채널 <small class="lv-title-sub">입점 상조회사 · 상담 접수 관리</small></h1>
+        <p>선불식·후불제·해외 운구·장례지원 상조회사를 <b>B2B 제휴 파트너</b>로 입점·가입 받고, 고객은 <b>검증된 제휴 상조회사 연결(상담 접수)</b>로 안내합니다. 플랫폼은 상담을 접수·연결할 뿐 <b>선불식 상조 납입금을 직접 모집·수납하지 않습니다.</b></p>
+        <div class="srcnote" id="sangjoSrc"></div>
+      </div>
+      <a class="btn btn-primary btn-auto" href="https://mantomankorea.com/#sangjo" target="_blank" rel="noopener">↗ 고객 화면 보기</a>
+    </div>
+
+    <div class="sj-legal" role="note"><span class="sj-red">플랫폼 직접 선불 모집 없음</span><b>제휴·입점 상조회사 연결 · 상담 접수 전용</b> — 멤버스투어·에이맨컴퍼니는 선불식 상조 납입금을 직접 받지 않습니다. 실제 가입·계약·납입은 공정거래위원회에 등록된 해당 상조회사와 진행되며, 입점 심사에서 <b>공정위 선불식 등록번호</b>와 <b>선수금 보전기관(공제조합·은행 예치)</b>을 확인합니다.</div>
+
+    <div class="kpis" id="sangjoKpis">
+      <div class="kpi"><span>입점 상조회사 수</span><b id="sjPartnerN">—</b><small>SJ- 상조·라이프케어 제휴사</small></div>
+      <div class="kpi admin-only"><span>상담 접수</span><b id="sjInqN">—</b><small>inquiries kind=sangjo_inquiry</small></div>
+      <div class="kpi admin-only"><span>입점 신청 대기</span><b id="sjWaitN">—</b><small>sangjo_partner · 접수·검토중</small></div>
+      <div class="kpi admin-only"><span>승인 상조회사</span><b id="sjApprovedN">—</b><small>sangjo_partner · 승인</small></div>
+    </div>
+
+    <div class="sj-cards" id="sangjoCards" aria-label="상조 · 라이프케어 핵심 서비스 4축"></div>
+    <p class="sj-note">· 고객 화면(<b>mantomankorea.com/#sangjo</b>)과 같은 4대 서비스를 씁니다. 상담·입점 신청은 모두 실DB <code>inquiries</code>로 접수됩니다.</p>
+
+    <div class="sj-layout">
+      <section class="sj-formcard" id="sjFormCard" aria-labelledby="sjFormTitle">
+        <h2 id="sjFormTitle">🕊️ 상조회사 B2B 입점 신청</h2>
+        <p class="sj-sub">공정위 등록번호(선불식) · 선수금 보전기관(공제조합·은행 예치)을 확인한 뒤 승인합니다. 아래 내용은 실DB <code>inquiries(kind='sangjo_partner')</code>로 접수됩니다.</p>
+        <form id="sjPartnerForm" autocomplete="off" novalidate>
+          <div class="sj-two">
+            <label class="sj-fld"><span class="fl">회사명 *</span><input id="sjpCompany" class="inp" type="text" maxlength="60" placeholder="예: (주)한빛상조"></label>
+            <label class="sj-fld"><span class="fl">사업자등록번호 *</span><input id="sjpBizNo" class="inp" type="text" maxlength="20" placeholder="123-45-67890"></label>
+          </div>
+          <div class="sj-two sj-full">
+            <label class="sj-fld"><span class="fl">상조 유형 *</span>
+              <select id="sjpType" class="inp">
+                <option value="">선택해 주세요</option>
+                <option>선불식 할부거래업자 (공정위 등록)</option>
+                <option>후불제 상조 · 장례지원</option>
+                <option>해외 운구 · 본국 송환 · 장례지원</option>
+                <option>크루즈 · 여행 전환 제휴</option>
+                <option>웨딩 · 칠순 · 라이프케어</option>
+                <option>기타</option>
+              </select>
+            </label>
+            <label class="sj-fld"><span class="fl">공정위 선불식 등록번호</span><input id="sjpFtcNo" class="inp" type="text" maxlength="40" placeholder="선불식 할부거래업자만 입력"></label>
+          </div>
+          <label class="sj-fld sj-full"><span class="fl">선수금 보전기관</span><input id="sjpProtect" class="inp" type="text" maxlength="80" placeholder="예: 상조공제조합 · OO은행 예치 (선불식인 경우 필수)"></label>
+          <fieldset class="sj-checks">
+            <legend>주요 상품 · 가능 분야 *</legend>
+            <label><input type="checkbox" name="sjpProd" value="장례·후불제 상조"> 장례 · 후불제 상조</label>
+            <label><input type="checkbox" name="sjpProd" value="크루즈·여행 전환"> 크루즈 · 여행 전환</label>
+            <label><input type="checkbox" name="sjpProd" value="웨딩·칠순·라이프케어"> 웨딩 · 칠순 · 라이프케어</label>
+            <label><input type="checkbox" name="sjpProd" value="외국인 본국 송환·유해 운구"> 외국인 본국 송환 · 유해 운구</label>
+          </fieldset>
+          <div class="sj-two sj-full">
+            <label class="sj-fld"><span class="fl">담당자명 *</span><input id="sjpMgr" class="inp" type="text" maxlength="30" placeholder="예: 김민수"></label>
+            <label class="sj-fld"><span class="fl">연락처 *</span><input id="sjpPhone" class="inp" type="text" maxlength="40" placeholder="010-0000-0000"></label>
+          </div>
+          <label class="sj-fld sj-full"><span class="fl">이메일</span><input id="sjpEmail" class="inp" type="email" maxlength="80" placeholder="partner@company.com"></label>
+          <label class="sj-fld sj-full"><span class="fl">회사 소개 · 제휴 제안</span><textarea id="sjpMsg" maxlength="900" rows="3" placeholder="주요 상품, 서비스 지역, 실적 등을 간단히 적어 주세요."></textarea></label>
+          <label class="sj-consent" for="sjpConsent"><input id="sjpConsent" type="checkbox"><span>개인정보 수집·이용에 동의합니다 (입점 심사·제휴 상담 목적, 상담 완료 후 파기).</span></label>
+          <p class="sj-err" id="sjpErr" hidden></p>
+          <p class="sj-ok" id="sjpOk" hidden></p>
+          <button type="submit" class="sj-submit" id="sjpSubmit">B2B 입점 신청 접수</button>
+          <p class="hint" style="margin:6px 0 0">· 플랫폼은 직접 선불 모집을 하지 않습니다. 입점 승인 후 상조회사 코드(<code>SJ-</code>)와 상담 연결이 열립니다.</p>
+        </form>
+      </section>
+
+      <!-- 최고관리자 전용 — 상조 상담·입점 신청 실DB 목록 (파트너·판매사 비노출) -->
+      <section class="sj-formcard admin-only sj-admin" id="sangjoAdminCard" aria-labelledby="sjAdminTitle">
+        <div class="sj-admin-head">
+          <h2 id="sjAdminTitle">📨 상조 접수 관리 <small style="font-size:10px;color:var(--muted);font-weight:700">실DB · inquiries</small></h2>
+          <select id="sjAdmKind" class="inp inp-sm" aria-label="상조 접수 구분 필터">
+            <option value="all">전체 (상담 · 입점)</option>
+            <option value="sangjo_inquiry">고객 상담</option>
+            <option value="sangjo_partner">상조회사 입점 신청</option>
+          </select>
+          <select id="sjAdmStatus" class="inp inp-sm" aria-label="상조 접수 상태 필터">
+            <option value="all">모든 상태</option>
+            <option value="new">접수</option>
+            <option value="pending">검토중</option>
+            <option value="answered">승인</option>
+            <option value="closed">종료</option>
+          </select>
+          <button type="button" class="mini-btn" id="sjAdmRefresh">🔄 새로고침</button>
+          <span class="cnt" id="sjAdmCount"></span>
+        </div>
+        <div id="sjAdmList" class="sj-inq-list"></div>
+        <p class="hint">· 최고관리자만 전체 조회·상태 변경이 가능합니다. 파트너·판매사 화면에는 이 목록과 접수 수치가 표시되지 않습니다.</p>
+      </section>
+    </div>
+
+    <p class="lv-legend" style="margin-top:10px">· 공정거래위원회 선불식 할부거래업자 등록번호와 선수금 보전기관(상조공제조합·은행 예치 등)이 확인된 상조회사만 승인 대상으로 안내합니다. 플랫폼은 직접 선불식 상조 납입금을 모집·수납하지 않습니다.</p>
+  </section>
+
+  <!-- =====================================================================
+       4-C · 🏠 외국인 생활관 (Korea Living Hub) — 13대 서비스 · 입점·문의 관리 (2026-12-23)
+       ===================================================================== -->
+  <section class="panel" id="panel-living" role="tabpanel" aria-label="외국인 생활관 13대 서비스 · 입점·문의 관리" data-panel="living" hidden>
     <div class="phead">
       <div>
         <div class="eyebrow">KOREA LIVING HUB · 12 SERVICES · B2B</div>
-        <h1 id="livingTitle">🏠 외국인 생활관 <small class="lv-title-sub">12대 서비스 · 입점·문의 관리</small></h1>
-        <p>한국에 사는 외국인·다문화 가정을 위한 12대 생활 서비스입니다. 고객 화면(<b>mantomankorea.com/#living</b>)과 같은 문구로 동기화되어 있습니다.</p>
+        <h1 id="livingTitle">🏠 외국인 생활관 <small class="lv-title-sub">13대 서비스 · 입점·문의 관리</small></h1>
+        <p>한국에 사는 외국인·다문화 가정을 위한 13대 생활 서비스입니다. 고객 화면(<b>mantomankorea.com/#living</b>)과 같은 문구로 동기화되어 있습니다.</p>
         <div class="srcnote" id="livingSrc"></div>
       </div>
       <a class="btn btn-primary btn-auto" href="https://mantomankorea.com/#living" target="_blank" rel="noopener">↗ 고객 화면 보기</a>
     </div>
 
     <div class="kpis" id="livingKpis">
-      <div class="kpi"><span>12대 서비스</span><b id="lvCatN">12</b><small>mm #living 동일 · 3×4</small></div>
+      <div class="kpi"><span>13대 서비스</span><b id="lvCatN">13</b><small>mm #living 동일 · 상조 포함</small></div>
       <div class="kpi admin-only"><span>생활관 문의</span><b id="lvInqN">—</b><small>inquiries kind=living_inquiry</small></div>
       <div class="kpi admin-only"><span>신규 (접수)</span><b id="lvInqNew">—</b><small>status = new</small></div>
       <div class="kpi admin-only"><span>답변 · 종료</span><b id="lvInqDone">—</b><small>answered · closed</small></div>
@@ -2417,7 +2575,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       <p class="hint">최고관리자만 전체 조회·상태 변경이 가능합니다. 파트너·판매사 화면에는 표시되지 않습니다.</p>
     </section>
 
-    <p class="lv-legend">· 고객 화면 12대 서비스 문구는 맨투맨 <code>#living</code>과 같은 원문을 씁니다 — <code>교통 · 택시 · 렌터카</code>(공항픽업 · 단기 렌트 · 기사 포함 차량 · 장기 렌트) · <code>주거 · 숙소 · 이사</code>(원룸 · 단기/장기 임대 · 소형 이사 · 해외 화물).</p>
+    <p class="lv-legend">· 고객 화면 13대 서비스 문구는 맨투맨 <code>#living</code>과 같은 원문을 씁니다 — <code>교통 · 택시 · 렌터카</code> · <code>주거 · 숙소 · 이사</code> · <code>상조 · 장례 · 본국 송환</code>(다국어 장례 통역 · 대사관 서류 · 유해 운구 · 후불제 제휴).</p>
   </section>
 
   <!-- =====================================================================
@@ -4240,7 +4398,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function hasLang(code) { return langIdx[code] != null; }
 
   /* ================================================================ constants */
-  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'hflight', 'approvals', 'mtalk', 'notify', 'living'];
+  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'hflight', 'approvals', 'mtalk', 'notify', 'living', 'sangjo'];
   var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '생활관' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
@@ -5385,11 +5543,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     if (isAdmin()) {
       (DATA.erp.channels || []).forEach(function (c) {
-        var k = ({ b2b: 'B2B 파트너', corp: '기업·단체', leader: '인솔자', own: '자사몰' })[c.channel_kind] || c.channel_kind || '파트너';
+        var k = ({ b2b: 'B2B 파트너', corp: '기업·단체', leader: '인솔자', own: '자사몰', sangjo: '상조·라이프케어' })[c.channel_kind] || c.channel_kind || '파트너';
         out.push({ id: 'ch:' + c.id, name: c.name || c.id, biz: 'travel', g: regionG(c.region || ''), kind: k, region: c.region || '-', code: c.id || '', comm: (Number(c.commission) || 0) + '%', month: '-', status: '정상', mgr: c.contact || '-', phone: c.phone || '', email: c.email || '', src: 'channel' });
       });
       (DATA.erp.vendors || []).forEach(function (v) {
-        var k = ({ land: '랜드사', air: '항공', hotel: '호텔', move: '차량·가이드' })[v.vendor_kind] || v.vendor_kind || '벤더';
+        var k = ({ land: '랜드사', air: '항공', hotel: '호텔', move: '차량·가이드', sangjo: '상조·라이프케어' })[v.vendor_kind] || v.vendor_kind || '벤더';
         out.push({ id: 'vn:' + v.id, name: v.name || v.id, biz: 'travel', g: regionG(v.region || ''), kind: k, region: v.region || '-', code: v.id || '', comm: '원가 계약', month: '-', status: v.verified ? '정상' : '보류', mgr: v.contact || '-', phone: v.phone || '', email: v.email || '', src: 'vendor' });
       });
     }
@@ -9069,6 +9227,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (/^CORP-/.test(c)) return 'corp';
     if (/^LIV-/.test(c)) return 'liv';
     if (/^GLD-/.test(c)) return 'gld';
+    if (/^SJ-/.test(c)) return 'sj';
     if (p.src === 'channel') { if (/기업|corp/i.test(String(p.kind || ''))) return 'corp'; return 'agt'; }
     if (p.src === 'vendor') return 'agt';
     if (p.biz === 'living') return 'liv';
@@ -9117,7 +9276,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (q) { var hay = (p.name + ' ' + p.code + ' ' + p.region + ' ' + p.kind + ' ' + (p.mgr || '')).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       return true;
     });
-    ['all', 'agt', 'corp', 'liv', 'gld'].forEach(function (k) {
+    ['all', 'agt', 'corp', 'liv', 'gld', 'sj'].forEach(function (k) {
       var el = $('pcc-' + k); if (el) el.textContent = String(k === 'all' ? P.length : P.filter(function (p) { return partnerClassOf(p) === k; }).length);
     });
     if (!partnerAuto && DATA.loaded && P.length) {
@@ -9661,6 +9820,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     /* 🏠 외국인 생활관(#living) — 5메뉴 슬림 하위 화면(소통·승인 › 🏠 생활관) · 전용 탭 버튼 없이 panel-living 만 표시 */
     var lvPan = $('panel-living'); if (lvPan) lvPan.hidden = (tab !== 'living');
+    /* 🕊️ 상조 · 라이프케어(#sangjo) — 5메뉴 슬림 하위 화면(소통·승인 › 🕊️ 상조) */
+    var sjPan = $('panel-sangjo'); if (sjPan) sjPan.hidden = (tab !== 'sangjo');
     Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (x) {
       var on = (x.getAttribute('data-stab') === tab);
       x.classList.toggle('on', on);
@@ -9670,6 +9831,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     document.body.setAttribute('data-tab', tab);
     try { syncSlimNav(); renderSlimChips(); } catch (e) {}
     if (tab === 'living') { try { livingOnShow(); } catch (e) {} }
+    if (tab === 'sangjo') { try { sangjoOnShow(); } catch (e) {} }
     window.scrollTo(0, 0);
   }
   function setView(v, silent) {
@@ -10095,6 +10257,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     try { ncRenderNotify(); } catch (e) { /* 알림 센터 렌더 실패가 다른 탭을 막지 않게 */ }
     try { renderCorpB2E(); } catch (e) { /* 기업 전용관 렌더 실패가 다른 탭을 막지 않게 */ }
     try { livingRender(); } catch (e) { /* 생활관 렌더 실패가 다른 탭을 막지 않게 */ }
+    try { sangjoRender(); } catch (e) { /* 상조 채널 렌더 실패가 다른 탭을 막지 않게 */ }
     try { updateSyncBadge(); } catch (e) {}
   }
   function updateSyncBadge() {
@@ -11534,12 +11697,13 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     { id: 'product', ic: '📦', label: '상품',     tabs: ['product', 'gold', 'hflight'], sub: { admin: '상품 목록 · 위성지도 · 골드 · 호텔·항공 조회', partner: '상품 등록 · 위성지도 · 골드 · 호텔·항공 조회' } },
     { id: 'orders',  ic: '📋', label: '오더·견적', tabs: ['orders', 'corp'], sub: { admin: '예약·오더 · 골프 1분 견적 · 기업 전용관', partner: '내 오더 · 내 골프 견적 · 기업 전용관' } },
     { id: 'settle',  ic: '💱', label: '정산·ERP', tabs: ['settle'], sub: { admin: '손익 · 원장 · 엑셀', partner: '내 정산만' } },
-    { id: 'reach',   ic: '💬', label: '소통·승인', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living'], partnerTabs: ['mtalk', 'notify', 'living'], sub: { admin: '승인센터 · 거래처·판매사 · Mtalk · 알림 · 생활관', partner: 'Mtalk·내 문의 · 알림 · 생활관' } }
+    { id: 'reach',   ic: '💬', label: '소통·승인', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living', 'sangjo'], partnerTabs: ['mtalk', 'notify', 'living', 'sangjo'], sub: { admin: '승인센터 · 거래처·판매사 · Mtalk · 알림 · 생활관 · 상조', partner: 'Mtalk·내 문의 · 알림 · 생활관 · 상조' } }
   ];
   var SLIM_CHIP = {
     dash: '🏠 홈', product: '📦 상품 목록·등록', gold: '💍 골드 파트너', hflight: '✈️ 호텔·항공 조회', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
     settle: '💱 정산·ERP', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '✈️ 전세기·Mtalk', notify: '🔔 알림·메시징',
-    living: '🏠 외국인 생활관'
+    living: '🏠 외국인 생활관',
+    sangjo: '🕊️ 상조·라이프케어'
   };
   var SL_FILTERS = [['all', '전체'], ['land', '파트너(랜드)'], ['seller', '판매사(AGT)'], ['corp', '기업(CORP)'], ['pending', '승인대기'], ['overdue', '정산 연체']];
   var SL_FILTER_LABEL = { all: '전체', land: '파트너(랜드)', seller: '판매사(AGT)', corp: '기업(CORP)', pending: '승인대기', overdue: '정산 연체' };
@@ -11674,7 +11838,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
           jump: { type: 'product', code: p.code || '' }
         });
       });
-      rows.push({ code: 'LIVING', name: '외국인 생활관', kindLabel: '🏠 12대 서비스', status: '열기', tone: 'info', summary: '주거·숙소·이사 · 교통·택시·렌터카 등 12대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '외국인 생활관 12대 서비스 입점 문의 living inquiry 렌터카 이사', jump: { type: 'living' } });
+      rows.push({ code: 'LIVING', name: '외국인 생활관', kindLabel: '🏠 13대 서비스', status: '열기', tone: 'info', summary: '주거·숙소·이사 · 교통·택시·렌터카 · 상조·장례·본국 송환 등 13대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '외국인 생활관 13대 서비스 입점 문의 living inquiry 렌터카 이사 상조 장례', jump: { type: 'living' } });
+      rows.push({ code: 'SANGJO', name: '상조 · 라이프케어 제휴관', kindLabel: '🕊️ 상조·장례', status: '열기', tone: 'info', summary: '제휴·검증 상조회사 연결 · 상담 접수 (플랫폼 직접 선불 모집 없음)', text: '상조 라이프케어 ㅅㅈ 장례 후불제 크루즈 전환 웨딩 칠순 외국인 본국 송환 유해 운구 다국어 장례 통역 상조회사 입점 신청', jump: { type: 'sangjo' } });
       return rows;
     }
     var today = erp1Today();
@@ -11760,7 +11925,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         jump: { type: 'approvals' }
       });
     });
-    rows.push({ code: 'LIVING', name: '외국인 생활관', kindLabel: '🏠 12대 서비스', status: '열기', tone: 'info', summary: '주거·숙소·이사 · 교통·택시·렌터카 등 12대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '외국인 생활관 12대 서비스 입점 문의 living inquiry 렌터카 이사', jump: { type: 'living' } });
+    rows.push({ code: 'LIVING', name: '외국인 생활관', kindLabel: '🏠 13대 서비스', status: '열기', tone: 'info', summary: '주거·숙소·이사 · 교통·택시·렌터카 · 상조·장례·본국 송환 등 13대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '외국인 생활관 13대 서비스 입점 문의 living inquiry 렌터카 이사 상조 장례', jump: { type: 'living' } });
+      rows.push({ code: 'SANGJO', name: '상조 · 라이프케어 제휴관', kindLabel: '🕊️ 상조·장례', status: '열기', tone: 'info', summary: '제휴·검증 상조회사 연결 · 상담 접수 (플랫폼 직접 선불 모집 없음)', text: '상조 라이프케어 ㅅㅈ 장례 후불제 크루즈 전환 웨딩 칠순 외국인 본국 송환 유해 운구 다국어 장례 통역 상조회사 입점 신청', jump: { type: 'sangjo' } });
     return rows;
   }
   /* 홈 통합 검색 — '호텔' · '항공' · 'ㅎㅌ' · 'ㅎㄱ' 을 치면 맨 위에 「호텔·항공 실시간 조회」 바로가기 한 줄 */
@@ -11894,6 +12060,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '<div class="sl-qbtns">' +
           '<button type="button" class="btn btn-teal btn-sm" data-ai-itin-open>✨ AI 일정표 → 오더·견적</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="living">🏠 외국인 생활관</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="sangjo">🕊️ 상조·라이프케어</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="hflight">✈️ 호텔·항공 조회</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="product">📦 상품 목록</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="orders">📋 예약·오더</button>' +
@@ -11947,6 +12114,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
           '<button type="button" class="btn btn-teal btn-sm" data-ai-itin-open>✨ AI 일정표 → 오더·견적</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="living">🏠 외국인 생활관</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="sangjo">🕊️ 상조·라이프케어</button>' +
           '<button type="button" class="btn btn-teal btn-sm" data-sl-go-tab="hflight">✈️ 호텔·항공 조회</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="product">📦 상품 등록 → 승인 요청</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="orders">📋 내 오더 보기</button>' +
@@ -12062,6 +12230,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (!j) return;
     if (j.type === 'hflight') { setTab('hflight'); return; }
     if (j.type === 'living') { setTab('living'); return; }
+    if (j.type === 'sangjo') { setTab('sangjo'); return; }
     if (j.type === 'order') {
       var o = null; for (var i = 0; i < (DATA.orders || []).length; i++) if (DATA.orders[i].no === j.no) { o = DATA.orders[i]; break; }
       var biz = o ? scopeOf(o.biz, o.g) : (j.scope || 'in');
@@ -12165,6 +12334,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     slInitUI();
     aiItinInit();
     livingInit();
+    sangjoInit();
     if ($('dashRecent')) $('dashRecent').addEventListener('click', function (e) { if (e.target.closest('[data-dash-go]')) setTab('orders'); });
 
     /* restore admin session (same tab only) */
@@ -12830,12 +13000,203 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (nEl && dEl) nEl.addEventListener('input', function () { var n = parseInt(nEl.value, 10); if (!isNaN(n) && n >= 0) dEl.value = Math.min(30, n + 1); });
   }
 
-  /* ================================================================ 🏠 외국인 생활관 (Korea Living Hub) — B2B 12대 서비스 · 입점·문의 관리 (2026-12-23)
+
+  /* ================================================================ 🕊️ 상조 · 라이프케어 제휴 채널 (2026-12-23)
+     · memberstourkorea.com/#sangjo — 5메뉴 슬림 포털의 하위 화면(소통·승인 › 🕊️ 상조·라이프케어)
+     · B2B 상조회사 입점 신청(실DB inquiries kind='sangjo_partner') · 고객 상담 접수(kind='sangjo_inquiry')
+     · 플랫폼 직접 선불 모집 없음 — 제휴·입점 상조회사 연결·상담 접수 전용
+     · 목록·상태 변경·접수 수치는 최고관리자 전용 (파트너·판매사 비노출) */
+  var SANGJO_SERVICES = [
+    { id: 'funeral', ic: '🕯️', name: '장례 · 후불제 상조', desc: '장례 절차·후불제 상조·장례 지원 상담을 검증된 제휴 상조회사로 연결합니다.', list: '장례 절차 안내 · 후불제 상조 상담 · 장례 지원' },
+    { id: 'cruise', ic: '🚢', name: '크루즈 · 여행 전환 제휴', desc: '기존 상조 상품의 크루즈·여행 전환 가능 여부를 제휴 상조회사와 상담합니다.', list: '크루즈 전환 상담 · 여행 전환 안내' },
+    { id: 'life', ic: '💍', name: '웨딩 · 칠순 · 라이프케어', desc: '웨딩·칠순·가족 행사와 라이프케어 서비스를 제휴사와 함께 상담합니다.', list: '웨딩 · 칠순 · 가족 행사 · 라이프케어' },
+    { id: 'repat', ic: '✈️', name: '외국인 본국 송환 · 유해 운구 · 다국어 장례 통역', desc: '외국인 본국 송환, 유해 운구, 대사관 서류와 다국어 장례 통역을 제휴사와 연결합니다.', list: '본국 송환 · 유해 운구 · 대사관 서류 · 다국어 장례 통역' }
+  ];
+  var SJ_STATUS_LABEL = { new: '접수', pending: '검토중', answered: '승인', closed: '종료' };
+  var SJ_KIND_LABEL = { sangjo_inquiry: '고객 상담', sangjo_partner: '상조회사 입점 신청' };
+  var sjState = { loaded: false, busy: false, list: [], kind: 'all', status: 'all', err: '' };
+
+  function sjStatusLabel(v) { return SJ_STATUS_LABEL[v || 'new'] || v || '접수'; }
+  function sjRef(prefix) {
+    var d = new Date(), p = function (n) { return ('0' + n).slice(-2); };
+    return prefix + '-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + ('00' + Math.floor(Math.random() * 1000)).slice(-3);
+  }
+  function sangjoCardsHtml() {
+    return SANGJO_SERVICES.map(function (c, i) {
+      return '<article class="sj-card" id="sj-card-' + esc(c.id) + '"><span class="sj-ic" aria-hidden="true">' + c.ic + '</span>' +
+        '<h3>' + (i + 1) + '. ' + esc(c.name) + '</h3>' +
+        '<p>' + esc(c.desc) + '</p><ul>' + String(c.list || '').split(' · ').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></article>';
+    }).join('');
+  }
+  function sangjoPartnerCount() {
+    var names = {};
+    (DATA.partners || []).forEach(function (p) { if (partnerClassOf(p) === 'sj' && p.name) names[String(p.name).trim().toLowerCase()] = 1; });
+    /* 최고관리자: 입점 신청이 '승인'된 상조회사도 입점 상조회사 수에 포함 (SJ 코드와 같은 회사면 한 번만) */
+    if (isAdmin()) {
+      (sjState.list || []).forEach(function (q) { if (q.kind === 'sangjo_partner' && q.status === 'answered' && q.name) names[String(q.name).trim().toLowerCase()] = 1; });
+    }
+    return Object.keys(names).length;
+  }
+  function sangjoStats() {
+    var L = sjState.list || [];
+    var inq = L.filter(function (q) { return q.kind === 'sangjo_inquiry'; });
+    var par = L.filter(function (q) { return q.kind === 'sangjo_partner'; });
+    var wait = par.filter(function (q) { return q.status === 'new' || q.status === 'pending' || !q.status; });
+    var appr = par.filter(function (q) { return q.status === 'answered'; });
+    return { inq: inq, par: par, wait: wait, appr: appr };
+  }
+  function sangjoRender() {
+    var cards = $('sangjoCards');
+    if (cards && !cards.getAttribute('data-done')) { cards.innerHTML = sangjoCardsHtml(); cards.setAttribute('data-done', '1'); }
+    var pc = sangjoPartnerCount();
+    if ($('sjPartnerN')) $('sjPartnerN').textContent = pc + '곳';
+    var src = $('sangjoSrc');
+    if (isAdmin()) {
+      if (src) src.textContent = '실DB inquiries(kind in sangjo_inquiry, sangjo_partner) ' + (sjState.loaded ? (sjState.list.length + '건') : '불러오는 중…') + (sjState.err ? ' · 오류: ' + sjState.err : '');
+      var st = sangjoStats();
+      if ($('sjInqN')) $('sjInqN').textContent = st.inq.length + '건';
+      if ($('sjWaitN')) $('sjWaitN').textContent = st.wait.length + '건';
+      if ($('sjApprovedN')) $('sjApprovedN').textContent = st.appr.length + '건';
+      if (!sjState.loaded && !sjState.busy) sangjoLoad();
+      sangjoRenderAdmin();
+    } else {
+      if (src) src.textContent = '입점 상조회사 ' + pc + '곳 · 접수 목록·상태는 최고관리자 화면에서만 확인합니다.';
+      /* 🔐 파트너·판매사 화면에서는 관리자 전용 목록을 DOM 에서도 비운다 */
+      var admBox = $('sjAdmList'); if (admBox) admBox.innerHTML = '';
+    }
+  }
+  function sangjoOnShow() {
+    sangjoRender();
+    if (isAdmin() && !sjState.loaded) sangjoLoad();
+  }
+  function sangjoLoad() {
+    if (!isAdmin() || sjState.busy) return;
+    sjState.busy = true;
+    sbGet('inquiries?select=id,kind,name,phone,email,message,lang,status,site,created_at&kind=in.(sangjo_inquiry,sangjo_partner)&order=created_at.desc&limit=200')
+      .then(function (rows) { sjState.list = Array.isArray(rows) ? rows : []; sjState.err = ''; })
+      .catch(function (e) { sjState.err = String((e && e.message) || e); })
+      .then(function () { sjState.busy = false; sjState.loaded = true; sangjoRender(); });
+  }
+  function sangjoRenderAdmin() {
+    var box = $('sjAdmList'); if (!box) return;
+    if (!isAdmin()) { box.innerHTML = ''; return; }
+    var L = sjState.list || [], kf = sjState.kind || 'all', sf = sjState.status || 'all';
+    var F = L.filter(function (q) {
+      if (kf !== 'all' && q.kind !== kf) return false;
+      if (sf !== 'all' && (q.status || 'new') !== sf) return false;
+      return true;
+    });
+    if ($('sjAdmCount')) $('sjAdmCount').textContent = '접수 ' + F.length + '건' + (F.length !== L.length ? ' · 총 ' + L.length + '건' : '');
+    if (sjState.err) { box.innerHTML = '<div class="sj-empty">상조 접수 목록을 불러오지 못했습니다 — ' + esc(sjState.err) + '</div>'; return; }
+    if (!L.length) { box.innerHTML = '<div class="sj-empty">아직 상조 접수 건이 없습니다.<br><span style="font-size:11px">멤버스투어 입점 신청 폼 또는 맨투맨 #sangjo 상담 폼에서 접수되면 여기에 자동으로 모입니다.</span></div>'; return; }
+    if (!F.length) { box.innerHTML = '<div class="sj-empty">조건에 맞는 상조 접수 건이 없습니다.</div>'; return; }
+    box.innerHTML = F.map(function (q) {
+      var stx = q.status || 'new', kind = q.kind || '';
+      var when = String(q.created_at || '').replace('T', ' ').slice(0, 16);
+      var acts = '';
+      ['new', 'pending', 'answered', 'closed'].forEach(function (s) {
+        if (s === stx) return;
+        acts += '<button type="button" class="mini-btn" data-sj-st="' + s + '" data-sj-id="' + esc(q.id) + '">' + esc(sjStatusLabel(s)) + '로</button>';
+      });
+      return '<div class="sj-inq" data-sj-row="' + esc(q.id) + '">' +
+        '<div class="sj-inq-hd"><span class="sj-when">' + esc(when) + '</span>' +
+        '<span class="sj-badge ' + esc(stx) + '">' + esc(sjStatusLabel(stx)) + '</span>' +
+        '<span class="sj-kind">' + esc(SJ_KIND_LABEL[kind] || kind) + '</span>' +
+        '<b>' + esc(q.name || '이름 없음') + '</b>' +
+        '<span class="sj-when">' + esc(String(q.lang || 'ko').toUpperCase()) + '</span>' +
+        (q.site ? '<span class="sj-when">site ' + esc(q.site) + '</span>' : '') + '</div>' +
+        '<div class="sj-inq-bd">' + esc(String(q.message || '').slice(0, 1400)) + '</div>' +
+        '<div class="sj-inq-ft"><span class="sj-ct">' + esc([q.phone, q.email].filter(Boolean).join(' · ') || '연락처 없음') + '</span>' + acts + '</div>' +
+        '</div>';
+    }).join('');
+  }
+  function sangjoSetStatus(id, st) {
+    if (!isAdmin() || !id) return;
+    sbSend('PATCH', 'inquiries?id=eq.' + encodeURIComponent(id), { status: st }, { prefer: 'return=minimal' })
+      .then(function () {
+        sjState.list.forEach(function (q) { if (String(q.id) === String(id)) q.status = st; });
+        sangjoRender(); toast('💾 상조 접수 상태를 저장했습니다 — ' + sjStatusLabel(st));
+      })
+      .catch(function (e) { toast('⚠️ 상태 저장 실패 — ' + (e && e.message ? e.message : e)); });
+  }
+  function sangjoFormErr(msg) {
+    var el = $('sjpErr'); if (!el) return;
+    el.hidden = !msg; el.textContent = msg || '';
+  }
+  function sangjoSubmit(e) {
+    if (e) e.preventDefault();
+    var company = String(($('sjpCompany') || {}).value || '').trim();
+    var bizno = String(($('sjpBizNo') || {}).value || '').trim();
+    var type = String(($('sjpType') || {}).value || '').trim();
+    var ftc = String(($('sjpFtcNo') || {}).value || '').trim();
+    var protect = String(($('sjpProtect') || {}).value || '').trim();
+    var prods = [];
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="sjpProd"]:checked'), function (x) { prods.push(x.value); });
+    var mgr = String(($('sjpMgr') || {}).value || '').trim();
+    var phone = String(($('sjpPhone') || {}).value || '').trim();
+    var email = String(($('sjpEmail') || {}).value || '').trim();
+    var msg = String(($('sjpMsg') || {}).value || '').trim();
+    var consent = !!($('sjpConsent') && $('sjpConsent').checked);
+    if (!company) { sangjoFormErr('회사명을 입력해 주세요.'); return; }
+    if (!bizno) { sangjoFormErr('사업자등록번호를 입력해 주세요.'); return; }
+    if (!type) { sangjoFormErr('상조 유형을 선택해 주세요.'); return; }
+    if (/선불식/.test(type) && !ftc) { sangjoFormErr('선불식 할부거래업자는 공정위 선불식 등록번호를 반드시 입력해 주세요.'); return; }
+    if (/선불식/.test(type) && !protect) { sangjoFormErr('선불식 할부거래업자는 선수금 보전기관(공제조합·은행 예치)을 반드시 입력해 주세요.'); return; }
+    if (!prods.length) { sangjoFormErr('주요 상품·가능 분야를 하나 이상 선택해 주세요.'); return; }
+    if (!mgr) { sangjoFormErr('담당자명을 입력해 주세요.'); return; }
+    if (!phone) { sangjoFormErr('연락처를 입력해 주세요.'); return; }
+    if (!consent) { sangjoFormErr('개인정보 수집·이용에 동의해 주세요.'); return; }
+    sangjoFormErr('');
+    var okBox0 = $('sjpOk'); if (okBox0) okBox0.hidden = true;
+    var ref = sjRef('SJP');
+    var body = [
+      '[상조 · 라이프케어 상조회사 B2B 입점 신청] ' + ref,
+      '회사명: ' + company,
+      '사업자등록번호: ' + bizno,
+      '상조 유형: ' + type,
+      '공정위 선불식 등록번호: ' + (ftc || '-'),
+      '선수금 보전기관: ' + (protect || '-'),
+      '주요 상품: ' + prods.join(', '),
+      '담당자: ' + mgr,
+      '연락처: ' + phone,
+      '이메일: ' + (email || '-'),
+      '소개·제안: ' + (msg || '-'),
+      '접수: ' + new Date().toISOString() + ' · site memberstour · (플랫폼 직접 선불 모집 없음)'
+    ].join('\n');
+    var row = { kind: 'sangjo_partner', site: 'memberstour', name: company, phone: phone, email: email, message: body, lang: 'ko', status: 'new', created_at: new Date().toISOString() };
+    var btn = $('sjpSubmit'); if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
+    sbSend('POST', 'inquiries?select=id,kind,name,phone,email,message,lang,status,site,created_at', row, { prefer: 'return=representation' })
+      .then(function (r) {
+        var rec = Array.isArray(r) ? r[0] : r;
+        if (rec && rec.id) { sjState.list.unshift(rec); sjState.loaded = false; }
+        var ok = $('sjpOk'); if (ok) { ok.hidden = false; ok.innerHTML = '✓ 입점 신청이 접수되었습니다 — 접수번호 <b>' + esc(ref) + '</b><br>공정위 등록번호·선수금 보전기관 확인 후 담당자가 연락드립니다.'; }
+        try { $('sjPartnerForm').reset(); } catch (e) {}
+        toast('🕊️ 상조 입점 신청 접수 완료 — ' + ref);
+        sangjoLoad();
+        sangjoRender();
+      })
+      .catch(function (e) { sangjoFormErr('접수에 실패했습니다: ' + (e && e.message ? e.message : e) + ' — 잠시 후 다시 시도해 주세요.'); })
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'B2B 입점 신청 접수'; } });
+  }
+  function sangjoInit() {
+    var f = $('sjPartnerForm');
+    if (f) f.addEventListener('submit', sangjoSubmit);
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var b = t.closest('[data-sj-st]'); if (b) { sangjoSetStatus(b.getAttribute('data-sj-id'), b.getAttribute('data-sj-st')); return; }
+      if (t.closest('#sjAdmRefresh')) { if (isAdmin()) { sjState.loaded = false; sjState.busy = false; sjState.err = ''; sangjoLoad(); } return; }
+    });
+    if ($('sjAdmKind')) $('sjAdmKind').addEventListener('change', function () { sjState.kind = this.value || 'all'; sangjoRenderAdmin(); });
+    if ($('sjAdmStatus')) $('sjAdmStatus').addEventListener('change', function () { sjState.status = this.value || 'all'; sangjoRenderAdmin(); });
+  }
+
+  /* ================================================================ 🏠 외국인 생활관 (Korea Living Hub) — B2B 13대 서비스 · 입점·문의 관리 (2026-12-23 · 상조·장례·본국 송환 추가)
      · memberstourkorea.com/#living — 5메뉴 슬림 포털 안의 하위 화면(panel-living, 소통·승인 › 🏠 생활관)
-     · 12대 서비스 문구는 mm(mantomankorea.com/#living) LV_KO 와 100% 동일하게 동기화
+     · 13대 서비스 문구는 mm(mantomankorea.com/#living) LV_KO 와 100% 동일하게 동기화
      · 고객 화면 보기: https://mantomankorea.com/#living
      · 실DB inquiries(kind='living_inquiry') 접수 건수·목록은 최고관리자만 조회(파트너·판매사 비노출) */
   var LIVING_LINK = 'https://mantomankorea.com/#living';
+  var LIVING_SANGJO_LINK = 'https://mantomankorea.com/#sangjo';
   var LIVING_CATS = [
     { id: 'housing', ic: '🏠', name: '주거 · 숙소 · 이사', desc: '원룸부터 레지던스·장기숙소까지, 체류 기간과 예산에 맞는 집을 찾아 드립니다. 소형 이사와 해외 화물까지 한 번에 연결합니다.', list: '원룸·오피스텔 · 레지던스·셰어하우스 · 보증금·계약 상담 · 단기/장기 임대 · 소형 이사 · 해외 화물' },
     { id: 'mobile', ic: '📱', name: '모바일 · 통신 · 금융', desc: '도착하자마자 쓸 수 있는 유심부터 외국인등록증 후불 개통까지.', list: '선불 USIM·eSIM · 외국인등록증 후불 개통 · 요금제·데이터 상담 · 통신사 제휴' },
@@ -12848,16 +13209,18 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     { id: 'legal', ic: '⚖️', name: '법률 · 세무', desc: '비자·체류 자격 변경과 연장, 임대차·근로계약·생활 분쟁 상담, 종합소득세·부가세·연말정산 세무 안내, 외국인 사업자·법인 설립까지 법률·세무 전문 파트너와 연결합니다.', list: '비자·체류 자격 변경·연장 · 임대차·근로계약·생활 분쟁 상담 · 종합소득세·부가세·연말정산 안내 · 외국인 사업자·법인 설립 세무·법률 연계' },
     { id: 'beauty', ic: '💄', name: '뷰티 · 웰니스 · K-Beauty', desc: '강남·청담·신사 제휴 클리닉에서 성형·피부 시술을 상담하고, 청담·홍대·명동의 헤어·메이크업·네일과 필라테스·요가 클래스를 통역 예약으로 이용하세요.', list: '성형·피부 클리닉 상담/예약 · 헤어·메이크업·네일 · 퍼스널컬러 진단 · 필라테스·요가 클래스' },
     { id: 'transport', ic: '🚕', name: '교통 · 택시 · 렌터카', desc: '외국인 전용 교통카드부터 카카오T/K-ride 택시 호출, 공항픽업·단기 렌트·기사 포함 차량·장기 렌트, KTX·공항철도 예매와 짐 배송까지 한 번에 안내합니다.', list: '외국인 교통카드(기후동행/티머니/와우패스) · 카카오T/K-ride 택시 호출 · 공항픽업 · 단기 렌트 · 기사 포함 차량 · 장기 렌트 · KTX/공항철도 예매 · 짐 배송' },
-    { id: 'taxfree', ic: '💳', name: '면세 · 할인 · Tax Refund', desc: '시내·공항 면세점 VIP 할인 쿠폰과 즉시환급(Tax Free) 매장, 외국인 전용 관광패스와 K-패스 할인 혜택을 모아 안내합니다.', list: '시내/공항 면세점 할인 쿠폰 · 즉시환급(Tax Free) 매장 안내 · 외국인 전용 관광패스 · K-패스/제휴 할인' }
+    { id: 'taxfree', ic: '💳', name: '면세 · 할인 · Tax Refund', desc: '시내·공항 면세점 VIP 할인 쿠폰과 즉시환급(Tax Free) 매장, 외국인 전용 관광패스와 K-패스 할인 혜택을 모아 안내합니다.', list: '시내/공항 면세점 할인 쿠폰 · 즉시환급(Tax Free) 매장 안내 · 외국인 전용 관광패스 · K-패스/제휴 할인' },
+    { id: 'sangjo', ic: '🕊️', name: '상조 · 장례 · 본국 송환', desc: '장례·후불제 상조부터 외국인 본국 송환·유해 운구·대사관 서류·다국어 장례 통역까지, 검증된 제휴 상조회사 연결로 안내합니다. 플랫폼은 상담 접수만 하며 선불 납입금을 직접 받지 않습니다.', list: '장례·후불제 상조 상담 · 외국인 본국 송환·유해 운구 · 대사관 서류·다국어 장례 통역 · 크루즈·여행 전환 · 웨딩·칠순·라이프케어', link: LIVING_SANGJO_LINK }
   ];
   var lvInq = { loaded: false, busy: false, list: [], status: 'all', err: '' };
 
   function livingCatsHtml() {
     return LIVING_CATS.map(function (c, i) {
+      var href = c.link || LIVING_LINK, label = c.link ? '🕊️ 상조 · 라이프케어 상담 열기 ↗' : '고객 화면 보기 ↗';
       return '<article class="lv-card" id="lv-' + esc(c.id) + '"><span class="lv-ic" aria-hidden="true">' + c.ic + '</span>' +
         '<h3>' + (i + 1) + '. ' + esc(c.name) + '</h3>' +
         '<p>' + esc(c.desc) + '</p><ul>' + String(c.list || '').split(' · ').map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        '<div class="lv-more"><a href="' + LIVING_LINK + '" target="_blank" rel="noopener">고객 화면 보기 ↗</a></div></article>';
+        '<div class="lv-more"><a href="' + href + '" target="_blank" rel="noopener">' + label + '</a></div></article>';
     }).join('');
   }
   function livingRender() {
@@ -12866,8 +13229,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('lvCatN')) $('lvCatN').textContent = String(LIVING_CATS.length);
     var src = $('livingSrc');
     if (src) src.textContent = isAdmin()
-      ? ('mm #living 12대 서비스와 동기화 · 실DB inquiries(kind=living_inquiry) ' + (lvInq.loaded ? (lvInq.list.length + '건') : '불러오는 중…'))
-      : 'mm #living 12대 서비스와 동기화 · 문의 접수·관리는 최고관리자 화면에서 확인합니다.';
+      ? ('mm #living 13대 서비스와 동기화 · 실DB inquiries(kind=living_inquiry) ' + (lvInq.loaded ? (lvInq.list.length + '건') : '불러오는 중…'))
+      : 'mm #living 13대 서비스와 동기화 · 문의 접수·관리는 최고관리자 화면에서 확인합니다.';
     if (isAdmin()) {
       if (!lvInq.loaded && !lvInq.busy) livingLoadInq();
       livingRenderInq();
