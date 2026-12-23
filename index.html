@@ -1572,6 +1572,68 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .prow .pab .pab2{flex-basis:100%;color:#3E5A57;font-weight:800}
 .prow .pab .pab2 i{font-style:normal;color:#5B3FA8}
 </style>
+<style id="ui-simplify-20261224">
+/* =====================================================================
+   2026-12-24 · 1차 UI 단순화 — mt v91
+   ① 입장 화면 3갈래(01 관리자 · 02 파트너 · 03 입점 신청 KYB)
+   ② 파트너 대시보드 — 「오늘 할 일」 3칸 + 핵심 바로가기 4개 · 빈 0건 카드 최소화
+   ===================================================================== */
+/* ── ① 입장 화면 3갈래 ─────────────────────────────────────────── */
+.en-ways{display:flex;flex-direction:column;gap:8px}
+.en-way{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff}
+.en-way .en-way-no{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  font-size:10.5px;font-weight:800;letter-spacing:.03em;background:rgba(255,255,255,.16);color:rgba(255,255,255,.88)}
+.en-way .en-ic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.16)}
+.en-way .en-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0;flex:1 1 auto}
+.en-way .en-tx b{font-size:14px;letter-spacing:-.01em}
+.en-way .en-tx small{font-size:10.5px;font-weight:600;opacity:.82;margin-top:1px}
+.en-way .en-arrow{margin-left:auto;font-size:16px;opacity:.55;flex:0 0 auto}
+button.en-way{cursor:pointer;transition:filter .15s,transform .1s}
+button.en-way:hover{filter:brightness(1.06);border-color:rgba(255,255,255,.4)}
+button.en-way:active{transform:scale(.99)}
+button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
+.en-way.en-admin{background:linear-gradient(135deg,#E8826B 0%,#F2A07B 100%);border-color:transparent;box-shadow:0 12px 24px -12px rgba(232,130,107,.85)}
+.en-way.en-admin .en-way-no,.en-way.en-admin .en-ic{background:rgba(255,255,255,.22)}
+.en-way.en-partner{flex-direction:column;align-items:stretch;gap:8px;padding:12px 12px 11px}
+.en-way.en-partner .en-way-hd{display:flex;align-items:center;gap:10px}
+.en-way.en-partner .en-partners{margin:0;gap:6px}
+.en-way.en-partner .en-pbtn{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.en-way.en-partner .en-pbtn:hover,.en-way.en-partner .en-pbtn:focus-visible{background:rgba(255,255,255,.17)}
+.en-way.en-kyb{background:#fff;color:#123F50;border-color:transparent;box-shadow:0 10px 22px -14px rgba(0,0,0,.55)}
+.en-way.en-kyb .en-way-no{background:#EAF6F4;color:#123F50}
+.en-way.en-kyb .en-ic{background:#EAF6F4;color:#164E63}
+.en-way.en-kyb .en-tx small{color:#63728A;opacity:1}
+.en-way.en-kyb .en-arrow{color:#63728A;opacity:1}
+
+/* ── ② 파트너 대시보드 — 오늘 할 일 3칸 · 핵심 바로가기 4개 ────── */
+.sl-rnote-line{align-items:center;padding:9px 13px;border-radius:12px;font-size:11.5px}
+.sl-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sl-tile{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;padding:11px 12px;border-radius:14px;
+  border:1px solid var(--line);background:#FBFDFE;transition:border-color .12s,background .12s}
+.sl-tile:hover{border-color:#9FD9D2;background:#F4FBFA}
+.sl-tile .tile-ic{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:#EEF5F7}
+.sl-tile .tile-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.sl-tile .tile-tx b{font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-tile .tile-tx small{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.sl-tile .tile-n{flex:0 0 auto;min-width:40px;text-align:center;font-size:11px;font-weight:800;border-radius:999px;padding:4px 8px;
+  background:#EEF3F6;color:#67768A;border:1px solid #E3EAEF;white-space:nowrap}
+.sl-tile.on{border-color:#BFE3DA;background:#F2FBF9}
+.sl-tile.on .tile-n{background:var(--teal);border-color:var(--teal);color:#fff}
+.sl-empty-strip{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:#F4FBFA;border:1px solid #CDE6E1;color:#0A5F58}
+.sl-empty-strip .es-ic{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:#fff;border:1px solid #D5EBE7}
+.sl-empty-strip .es-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.sl-empty-strip .es-tx b{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.sl-empty-strip .es-tx small{font-size:11px;font-weight:600;color:#4E7A76;margin-top:1px}
+.sl-empty-strip .btn{flex:0 0 auto}
+@media(max-width:860px){
+  .sl-tiles{grid-template-columns:minmax(0,1fr);gap:8px}
+  .sl-empty-strip{flex-wrap:wrap}
+}
+@media(max-width:1080px) and (min-width:761px){
+  .sl-tiles{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body data-view="partner">
 <body data-view="partner">
@@ -1608,24 +1670,33 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <span class="en-mark"><img src="icons/icon-192.png" alt="MEMBERS ALL-IN-ONE" width="40" height="40"></span>
         <div><b>MEMBERS ALL-IN-ONE</b><i>멤버스 올인원 · B2B 시스템 포털</i></div>
       </div>
-      <h1 id="enTitle">B2B 파트너 포털 · 통합 ERP</h1>
-      <p class="en-sub">입점 심사부터 상품 승인, 오더, 정산까지 — 한 곳에서 시작합니다.</p>
+      <h1 id="enTitle">멤버스 올인원 입장</h1>
+      <p class="en-sub">입장 방법을 선택하세요 — 관리자 · 파트너 · 입점 신청(KYB)</p>
 
-      <button type="button" class="en-btn en-admin" id="enAdmin">
-        <span class="en-ic" aria-hidden="true">🛡</span>
-        <span class="en-tx"><b>최고 관리자 (본사 총괄) 입장</b><small>입점 심사 · 상품 승인 · 전사 정산</small></span>
-      </button>
+      <div class="en-ways" role="group" aria-label="입장 방법 3가지">
+        <button type="button" class="en-way en-admin" id="enAdmin">
+          <span class="en-way-no" aria-hidden="true">01</span>
+          <span class="en-ic" aria-hidden="true">🛡</span>
+          <span class="en-tx"><b>관리자</b><small>최고 관리자 · 입점 심사 · 상품 승인 · 전사 정산</small></span>
+          <span class="en-arrow" aria-hidden="true">›</span>
+        </button>
 
-      <div class="en-sec">
-        <div class="en-sec-h">파트너·판매사 입장</div>
-        <div class="en-sec-s">승인된 파트너사로 입장해 내 상품·오더·정산 관리</div>
-        <div class="en-partners" id="enPartners"></div>
+        <div class="en-way en-partner" id="enPartnerBox" aria-label="파트너 입장">
+          <div class="en-way-hd">
+            <span class="en-way-no" aria-hidden="true">02</span>
+            <span class="en-ic" aria-hidden="true">🤝</span>
+            <span class="en-tx"><b>파트너</b><small>승인된 파트너·판매사 · 내 상품·오더·정산</small></span>
+          </div>
+          <div class="en-partners" id="enPartners"></div>
+        </div>
+
+        <button type="button" class="en-way en-kyb" id="enKyb">
+          <span class="en-way-no" aria-hidden="true">03</span>
+          <span class="en-ic" aria-hidden="true">⬆</span>
+          <span class="en-tx"><b>입점 신청 (KYB)</b><small>신규 파트너 · 증빙 제출 → 본사 심사 → 승인 후 판매</small></span>
+          <span class="en-arrow" aria-hidden="true">›</span>
+        </button>
       </div>
-
-      <button type="button" class="en-btn en-kyb" id="enKyb">
-        <span class="en-ic" aria-hidden="true">⬆</span>
-        <span class="en-tx"><b>신규 파트너 입점 신청 (KYB)</b><small>국내·해외 2트랙 · 증빙 제출 → 본사 심사 → 승인 후 판매 개시</small></span>
-      </button>
 
       <a class="en-link" href="https://mantomankorea.com" target="_blank" rel="noopener">↗ 맨투맨(B2C) 상품창 열기</a>
       <p class="en-note">🔒 관계자 전용 · memberstourkorea.com<br>Supabase 실데이터 연동 · 멤버스투어 B2B 시스템 포털</p>
@@ -4859,6 +4930,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function entryOpen() {
     var g = $('entryGate'); if (!g) return;
     g.hidden = false;
+    try { checkSessionBanner(); } catch (e) {}
     document.documentElement.classList.add('entry-held');
     document.body.classList.add('entry-open');
     entryLock();
@@ -4870,6 +4942,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function entryClose() {
     var g = $('entryGate'); if (!g || g.hidden) return;
     g.hidden = true;
+    try { checkSessionBanner(); } catch (e) {}
     document.documentElement.classList.remove('entry-held');
     document.body.classList.remove('entry-open');
     entryUnlock();
@@ -8543,7 +8616,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     if ($('dashEyebrow')) $('dashEyebrow').textContent = 'MY DASHBOARD · PARTNER';
     if ($('dashH1')) $('dashH1').textContent = '내 대시보드';
-    if ($('dashLead')) $('dashLead').textContent = '내 등록 상품·내 오더·내 정산 현황만 표시됩니다.';
+    if ($('dashLead')) $('dashLead').textContent = '오늘 할 일과 내 상품·오더·정산을 한눈에 봅니다.';
     if ($('dashMonthTitle')) $('dashMonthTitle').textContent = '내 월별 매출 추이';
     if ($('dashMonthSub')) $('dashMonthSub').textContent = '최근 6개월 · 내 오더 기준';
     if ($('dashChanTitle')) $('dashChanTitle').textContent = '내 채널별 매출';
@@ -8598,7 +8671,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 
     var ds = $('dashSrc');
     if (ds) ds.textContent = DATA.loaded
-      ? ('Supabase 실연동 · 내 오더 ' + mine.length + '건 · 내 등록 상품 ' + myProds.length + '개' + (myCode ? ' · ' + myName : ' · 파트너 계정 미연결'))
+      ? ('Supabase 실연동' + (myCode ? (' · ' + myName) : ''))
       : '불러오는 중…';
   }
 
@@ -12814,16 +12887,17 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
      · 기존 10개 패널의 기능 · 실DB · 권한 분리(42715bc)는 그대로 두고 메뉴와 홈 화면만 슬림화합니다.
      · 최고관리자 홈: 🚨 지금 확인 필요한 것(실데이터 4카드) + 🔍 통합 검색(한글 초성) + 핵심 숫자 4개 + 최근 처리
      · 파트너·판매사 홈: 내 지표 4개 + 오늘 처리할 일 + 내 최근 오더 (+ 내 오더·내 상품 검색만 — 타사 정보 노출 0건) */
+  /* 2026-12-24 · 1차 UI 단순화 — 좌측 5메뉴: 오늘 · 상품 · 예약 · 정산 · 설정 */
   var SLIM = [
-    { id: 'home',    ic: '🏠', label: '홈',       tabs: ['dash'], sub: { admin: '핵심 숫자 · 지금 확인 필요한 것', partner: '내 지표 · 오늘 처리할 일' } },
-    { id: 'product', ic: '📦', label: '상품',     tabs: ['product', 'gold', 'hflight'], sub: { admin: '상품 목록 · 위성지도 · 골드 · 호텔·항공 조회', partner: '상품 등록 · 위성지도 · 골드 · 호텔·항공 조회' } },
-    { id: 'orders',  ic: '📋', label: '오더·견적', tabs: ['orders', 'corp'], sub: { admin: '예약·오더 · 골프 1분 견적 · 기업 전용관', partner: '내 오더 · 내 골프 견적 · 기업 전용관' } },
-    { id: 'settle',  ic: '💱', label: '정산·ERP', tabs: ['settle'], sub: { admin: '손익 · 원장 · 엑셀', partner: '내 정산만' } },
-    { id: 'reach',   ic: '💬', label: '소통·승인', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living', 'sangjo'], partnerTabs: ['mtalk', 'notify', 'living', 'sangjo'], sub: { admin: '승인센터 · 거래처·판매사 · Mtalk · 알림 · 생활관 · 상조', partner: 'Mtalk·내 문의 · 알림 · 생활관 · 상조' } }
+    { id: 'home',    ic: '🏠', label: '오늘', tabs: ['dash'], sub: { admin: '확인 필요한 것 · 검색 · 핵심 숫자', partner: '오늘 할 일 · 내 지표' } },
+    { id: 'product', ic: '📦', label: '상품', tabs: ['product', 'gold', 'hflight'], sub: { admin: '상품 · 골드 파트너 · 호텔·항공', partner: '상품 등록 · 골드 · 호텔·항공' } },
+    { id: 'orders',  ic: '📋', label: '예약', tabs: ['orders', 'corp'], sub: { admin: '예약·오더 · 기업 전용관', partner: '내 예약·오더 · 기업 전용관' } },
+    { id: 'settle',  ic: '💱', label: '정산', tabs: ['settle'], sub: { admin: '손익 · 원장 · 엑셀', partner: '내 정산' } },
+    { id: 'reach',   ic: '⚙️', label: '설정', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living', 'sangjo'], partnerTabs: ['mtalk', 'notify', 'living', 'sangjo'], sub: { admin: '승인 · 거래처 · Mtalk · 알림 · 생활관 · 상조', partner: 'Mtalk · 알림 · 생활관 · 상조' } }
   ];
   var SLIM_CHIP = {
-    dash: '🏠 홈', product: '📦 상품 목록·등록', gold: '💍 골드 파트너', hflight: '✈️ 호텔·항공 조회', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
-    settle: '💱 정산·ERP', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '✈️ 전세기·Mtalk', notify: '🔔 알림·메시징',
+    dash: '🏠 오늘', product: '📦 상품 등록·목록', gold: '💍 골드 파트너', hflight: '✈️ 호텔·항공', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
+    settle: '💱 정산', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '💬 Mtalk·전세기', notify: '🔔 알림',
     living: '🏠 외국인 생활관',
     sangjo: '🕊️ 상조·라이프케어'
   };
@@ -12933,7 +13007,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       return { home: act, reach: reach };
     }
     var tasks = slPartnerTasks(slPartnerMetrics()), open = 0;
-    tasks.forEach(function (t) { if (!t.done) open++; });
+    tasks.forEach(function (t) { if (t.n > 0) open++; });
     return { home: open };
   }
 
@@ -13107,16 +13181,17 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var monthRev = mList.reduce(function (a, o) { return a + dashKRW(o); }, 0);
     return { myCode: myCode, myName: myPartnerName(), mine: mine, live: live, total: total, plan: plan, done: done, planSum: planSum, doneSum: doneSum, myProds: myProds, myProdOk: myProdOk, myProdWait: myProdWait, month: month, monthRev: monthRev, mList: mList };
   }
+  /* 2026-12-24 · 1차 UI 단순화 — 「오늘 할 일」 3칸 (접수 확인 · 견적 회신 · 정산 예정). 없으면 0건/없음으로 표시 */
   function slPartnerTasks(m) {
-    var tasks = [], mine = m.mine;
-    var pending = mine.filter(function (o) { return o.status === '접수'; });
-    if (pending.length) tasks.push({ done: false, t: '예약 접수 확인 — 내 오더 ' + pending.length + '건', s: (pending[0].no || '') + ' · ' + (pending[0].title || ''), tab: 'orders' });
+    var mine = m.mine || [];
+    var pending = mine.filter(function (o) { return o.status === '접수' && !o.golf; });
     var golf = mine.filter(function (o) { return !!o.golf && o.status === '접수'; });
-    if (golf.length) tasks.push({ done: false, t: '골프 견적 회신 — ' + (golf[0].no || '골프 견적'), s: (golf[0].title || '').replace(/^[⛳🏢]\s*/, ''), tab: 'orders' });
-    if (m.plan.length) tasks.push({ done: false, t: '정산 예정 확인 — ' + m.plan.length + '건', s: krw(m.planSum) + ' · 행사 종료 후 정산', tab: 'settle' });
-    if (m.done.length) tasks.push({ done: true, t: '지급 완료 — ' + m.done.length + '건', s: krw(m.doneSum), tab: 'settle' });
-    if (!tasks.length) tasks.push({ done: true, t: '오늘 처리할 일 없음', s: m.myCode ? '새 예약·문의가 들어오면 여기에 표시됩니다' : '파트너 계정 연결 후 내 실적만 표시됩니다', tab: 'orders' });
-    return tasks;
+    var plan = m.plan || [], done = m.done || [];
+    return [
+      { ic: '📥', t: '예약 접수 확인', n: pending.length, s: pending.length ? ((pending[0].no || '') + ' · ' + (pending[0].title || '')) : '새 접수 없음', tab: 'orders' },
+      { ic: '⛳', t: '골프·기업 견적 회신', n: golf.length, s: golf.length ? ((golf[0].no || '골프 견적') + ' · ' + (golf[0].title || '').replace(/^[⛳🏢]\s*/, '')) : '회신 대기 없음', tab: 'orders' },
+      { ic: '💱', t: '정산 예정 확인', n: plan.length, s: plan.length ? (krw(m.planSum) + ' · 지급 완료 ' + done.length + '건') : '정산 예정 없음', tab: 'settle' }
+    ];
   }
   function slKpiCard(k) {
     return '<div class="sl-kpi' + (k.hero ? ' hero' : '') + '">' +
@@ -13195,18 +13270,30 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ---------- 파트너·판매사 홈 ---------- */
   function slPartnerHeroHtml() {
     var m = slPartnerMetrics();
-    var tasks = slPartnerTasks(m);
+    var tiles = slPartnerTasks(m);
+    var openN = tiles.filter(function (t) { return t.n > 0; }).length;
+    var anyData = !!(m.myCode && (m.myProds.length || m.mine.length || m.plan.length || m.done.length));
     var kp = [
       { l: '내 등록 상품', v: m.myCode ? (m.myProds.length + '개') : '0건', s: m.myCode ? (m.myProds.length ? ('판매중 ' + m.myProdOk + ' · 심사 대기 ' + m.myProdWait) : '내가 등록한 상품') : '파트너 계정 연결 후', bar: m.myProds.length ? 100 : 2, hero: true },
       { l: '내 오더', v: m.myCode ? (m.mine.length + '건') : '0건', s: m.myCode ? (krw(m.total) + ' · 취소 제외 ' + m.live.length + '건') : '파트너 계정 미연결', bar: m.mine.length ? 100 : 2 },
       { l: '내 정산 예정액', v: m.myCode ? krw(m.planSum) : '₩0', s: m.myCode ? (m.plan.length + '건 · 행사 종료 후 정산') : '—', bar: m.plan.length ? 60 : 2 },
       { l: '지급 완료액', v: m.myCode ? krw(m.doneSum) : '₩0', s: m.myCode ? (m.done.length + '건 · 지급 완료') : '—', bar: m.done.length ? 100 : 2 }
     ].map(slKpiCard).join('');
-    var taskHtml = tasks.map(function (t) {
-      return '<button type="button" class="sl-task' + (t.done ? ' done' : '') + '" data-sl-go-tab="' + esc(t.tab || 'orders') + '">' +
-        '<span class="tick" aria-hidden="true">' + (t.done ? '✓' : '') + '</span>' +
-        '<span class="ttx">' + esc(t.t) + '<small>' + esc(t.s) + '</small></span>' +
-        '<span class="sl-bd ' + (t.done ? 'ok' : 'warn') + '">' + (t.done ? '완료' : '할 일') + '</span></button>';
+    /* 0건뿐이면 KPI 카드 4장 대신 한 줄 안내로 (빈 0건 카드 묶음 최소화) */
+    var kpiHtml = anyData
+      ? ('<div class="sl-kpi4">' + kp + '</div>')
+      : ('<div class="sl-empty-strip" role="note">' +
+          '<span class="es-ic" aria-hidden="true">📊</span>' +
+          '<span class="es-tx"><b>' + (m.myCode ? '아직 표시할 실적이 없습니다' : '내 실적은 승인된 파트너로 입장하면 표시됩니다') + '</b>' +
+          '<small>내 상품 ' + m.myProds.length + ' · 내 오더 ' + m.mine.length + ' · 정산 예정 ' + krw(m.planSum) + ' · 지급 완료 ' + krw(m.doneSum) + '</small></span>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="product">📦 상품 등록</button>' +
+        '</div>');
+    var note = '<b>' + esc(m.myName) + '</b> — 내 상품 · 내 오더 · 내 정산만 표시됩니다.';
+    var tileHtml = tiles.map(function (t) {
+      return '<button type="button" class="sl-tile' + (t.n ? ' on' : '') + '" data-sl-go-tab="' + esc(t.tab || 'orders') + '">' +
+        '<span class="tile-ic" aria-hidden="true">' + t.ic + '</span>' +
+        '<span class="tile-tx"><b>' + esc(t.t) + '</b><small>' + esc(t.s) + '</small></span>' +
+        '<span class="tile-n">' + (t.n ? (t.n + '건') : '없음') + '</span></button>';
     }).join('');
     var recent = m.mine.slice(0, 4).map(function (o) {
       var ic = o.golf ? '⛳' : (o.src === 'inquiry' ? '🏨' : '✈️');
@@ -13215,35 +13302,30 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '<span class="ric" aria-hidden="true">' + ic + '</span>' +
         '<span class="rmid"><b>' + esc(o.title || '오더') + '</b><small>' + esc((o.no || '') + ' · ' + (o.date || '-') + ' · ' + (o.party || '-')) + '</small></span>' +
         '<span class="rright"><span class="ramt">' + (amt > 0 ? krw(amt) : '금액 미정') + '</span><span class="sl-bd ' + slToneOfStatus(o.status) + '">' + esc(o.status || '접수') + '</span></span></button>';
-    }).join('') || '<div class="sl-qempty">' + (m.myCode ? '아직 접수된 내 오더가 없습니다.' : '파트너 계정을 연결하면 내 오더만 여기에 표시됩니다.') + '</div>';
-    var note = m.myCode
-      ? '🤝 <b>' + esc(m.myName) + '</b> — 내 등록 상품 · 내 오더 · 내 정산만 표시됩니다. 본사 전사 손익은 최고관리자 화면에서만 볼 수 있습니다.'
-      : '⚠️ 연결된 파트너 코드가 없습니다 — <b>0건 / ₩0</b> (파트너 계정 연결 후 본인 실적만 표시됩니다). 「⇄ 계정 전환」에서 승인된 파트너로 입장해 주세요.';
+    }).join('');
+    var recentCard = m.mine.length
+      ? ('<section class="sl-card" aria-label="내 최근 오더"><div class="sl-card-h"><h2>내 최근 오더</h2><small>최근 ' + Math.min(4, m.mine.length) + '건 / 내 오더 ' + m.mine.length + '건</small></div><div class="sl-rows">' + recent + '</div></section>')
+      : '';
     return '' +
-      '<div class="sl-rnote"><span aria-hidden="true">🤝</span><span>' + note + '</span></div>' +
-      '<div class="sl-kpi4">' + kp + '</div>' +
-      '<div class="sl-grid2">' +
-        '<section class="sl-card"><div class="sl-card-h"><h2>오늘 처리할 일</h2><small>' + tasks.filter(function (t) { return !t.done; }).length + '건</small></div>' + taskHtml + '</section>' +
-        '<section class="sl-card"><div class="sl-card-h"><h2>내 최근 오더</h2><small>최근 ' + Math.min(4, m.mine.length) + '건 / 내 오더 ' + m.mine.length + '건</small></div><div class="sl-rows">' + recent + '</div></section>' +
-      '</div>' +
+      '<div class="sl-rnote sl-rnote-line"><span aria-hidden="true">🤝</span><span>' + note + '</span></div>' +
+      kpiHtml +
+      '<section class="sl-card" aria-label="오늘 할 일"><div class="sl-card-h"><h2>오늘 할 일</h2><small>' + (openN ? (openN + '건 대기') : '대기 없음') + '</small></div><div class="sl-tiles">' + tileHtml + '</div></section>' +
+      '<section class="sl-card" aria-label="핵심 바로가기"><div class="sl-card-h"><h2>핵심 바로가기</h2><small>바로 4개</small></div>' +
+        '<div class="sl-qbtns">' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-airblock>✈️ 항공 좌석 블록 올리기</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="product">📦 상품 등록</button>' +
+          '<button type="button" class="btn btn-teal btn-sm" data-ai-itin-open>✨ AI 일정표</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="orders">📋 오더·견적</button>' +
+        '</div></section>' +
+      recentCard +
       '<section class="sl-card sl-search" aria-label="내 오더·내 상품 검색">' +
         '<div class="sl-search-h"><span class="sl-eyebrow">1초 찾기</span><h2>내 오더 · 내 상품 검색</h2><span class="sl-hint">내 코드로 들어온 오더와 내가 등록한 상품만 찾습니다 — 한글 초성 지원</span></div>' +
         '<div class="sl-sbox"><span aria-hidden="true">🔍</span><input id="slPQ" type="search" autocomplete="off" spellcheck="false" value="' + esc(state.slPQ || '') + '" placeholder="내 오더번호 · 상품명 검색 (예: 홍콩 / ㅎㅋ)" aria-label="내 오더·내 상품 검색"></div>' +
         '<div class="sl-qmeta"><b id="slPQcount"></b><small>내 오더 ' + m.mine.length + '건 · 내 상품 ' + m.myProds.length + '개 범위에서만 검색</small></div>' +
         '<div class="sl-qlist" id="slPQlist" role="list"></div>' +
-      '</section>' +
-      '<section class="sl-card"><div class="sl-card-h"><h2>빠른 시작</h2><small>내 등록 상품 ' + m.myProds.length + '개</small></div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-          '<button type="button" class="btn btn-teal btn-sm" data-ai-itin-open>✨ AI 일정표 → 오더·견적</button>' +
-          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="living">🏠 외국인 생활관</button>' +
-          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="sangjo">🕊️ 상조·라이프케어</button>' +
-          '<button type="button" class="btn btn-teal btn-sm" data-sl-go-tab="hflight">✈️ 호텔·항공 조회</button>' +
-          '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="product">📦 상품 등록 → 승인 요청</button>' +
-          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="orders">📋 내 오더 보기</button>' +
-          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="settle">💱 내 정산 보기</button>' +
-          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="mtalk">💬 내 문의·알림</button>' +
-        '</div></section>';
+      '</section>';
   }
+
   function slRenderPartnerSearch() {
     var list = $('slPQlist'); if (!list) return;
     var all = slSearchRows(); state.slPRows = all;
@@ -13298,8 +13380,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
   function renderSlimChips() {
     var box = $('subChips'); if (!box) return;
-    var g = slimGroupOf(state.tab), tabs = slimAllowedTabs(g);
-    if (!tabs || tabs.length <= 1) { box.hidden = true; box.innerHTML = ''; return; }
+    var g = slimGroupOf(state.tab), allTabs = slimAllowedTabs(g);
+    /* 2026-12-24 · 메뉴 자체가 여는 첫 탭은 칩에서 뺀다 — 메뉴 이름과 같은 칩이 두 번 보이지 않게 (하위 칩 단순화) */
+    var tabs = (allTabs && allTabs.length > 1) ? allTabs.slice(1) : [];
+    if (!tabs.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.innerHTML = tabs.map(function (t) {
       var on = (t === state.tab);
@@ -13403,6 +13487,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var row = t.closest('[data-sl-row]'); if (row) { var i = Number(row.getAttribute('data-sl-row')); var rr = (state.slRows || [])[i]; if (rr) slJump(rr.jump); return; }
       var prow = t.closest('[data-sl-prow]'); if (prow) { var i2 = Number(prow.getAttribute('data-sl-prow')); var rr2 = (state.slPRows || [])[i2]; if (rr2) slJump(rr2.jump); return; }
       var pj = t.closest('[data-sl-pjump]'); if (pj) { slJump({ type: 'order', no: pj.getAttribute('data-sl-pjump') }); return; }
+      var abq = t.closest('[data-sl-airblock]'); if (abq) { setTab('product'); setTimeout(function () { var q = $('qAirBlock'); if (q) q.click(); }, 40); return; }
       var gt = t.closest('[data-sl-go-tab]'); if (gt) { setTab(gt.getAttribute('data-sl-go-tab')); return; }
     });
     document.addEventListener('input', function (e) {
@@ -14435,6 +14520,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
      B2B 입금가·저장이 제한됩니다. 게이트를 바꾸지 않고 안내만 띄우며, 누르면 입장 코드를 다시 받습니다. */
   function checkSessionBanner() {
     var old = $('secCodeBanner'); if (old) old.parentNode.removeChild(old);
+    /* 2026-12-24 · 입장 모달(3갈래 입장 화면)이 열려 있는 동안에는 상단 세션 안내 배너를 겹쳐 보이지 않게 숨김 */
+    if (entryShowing()) return;
+    if (document.documentElement.classList.contains('mt-gate-held')) return;
     if (sessionCode()) return;
     try {
       var b = document.createElement('div');

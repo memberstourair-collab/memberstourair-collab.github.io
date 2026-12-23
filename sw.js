@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v90';  /* 2026-12-23 v90 — ✈️ 항공 좌석 블록 4단 요금(달별·기간·특정일·요일) + 운항 패턴·운항기간·최소/최대 인원·정규노선 미등재 안내 */
+var CACHE = 'mta-pwa-v91';  /* 2026-12-24 v91 — 1차 UI 단순화: 파트너 대시보드(오늘 할 일 3칸 + 핵심 버튼 4개) · 좌측 5메뉴(오늘·상품·예약·정산·설정) · 3갈래 입장 화면 · 입장 모달 중 세션 배너 숨김 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
