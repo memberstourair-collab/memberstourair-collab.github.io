@@ -1497,7 +1497,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   </div>
 </div>
 
-<!-- ===== 3-way B2B 입장 화면 — mta0330 잠금 통과 후 · 헤더 「계정 전환」으로 언제든 복귀 ===== -->
+<!-- ===== 3-way B2B 입장 화면 — 잠금 통과 후 · 헤더 「계정 전환」으로 언제든 복귀 ===== -->
 <div id="entryGate" role="dialog" aria-modal="true" aria-labelledby="enTitle" hidden>
   <div class="en-wrap">
     <section class="en-card" id="entryMain">
@@ -2441,7 +2441,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
   <section class="panel" id="panel-sangjo" role="tabpanel" aria-label="상조 · 라이프케어 제휴 채널 · 입점·상담 관리" data-panel="sangjo" hidden>
     <div class="phead">
       <div>
-        <div class="eyebrow">SANGO · LIFE CARE · PARTNER CHANNEL · B2B</div>
+        <div class="eyebrow">SANGJO · LIFE CARE · PARTNER CHANNEL · B2B</div>
         <h1 id="sangjoTitle">🕊️ 상조 · 라이프케어 제휴 채널 <small class="lv-title-sub">입점 상조회사 · 상담 접수 관리</small></h1>
         <p>선불식·후불제·해외 운구·장례지원 상조회사를 <b>B2B 제휴 파트너</b>로 입점·가입 받고, 고객은 <b>검증된 제휴 상조회사 연결(상담 접수)</b>로 안내합니다. 플랫폼은 상담을 접수·연결할 뿐 <b>선불식 상조 납입금을 직접 모집·수납하지 않습니다.</b></p>
         <div class="srcnote" id="sangjoSrc"></div>
@@ -4201,7 +4201,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
      옮길 때는 genie-api 워커에 POST /api/admin-verify {code} 를 두고 시크릿 ADMIN_PIN 과
      비교하게 하면 이 해시도 지울 수 있습니다 (새 엔드포인트 코드는 작업 보고에 첨부).
    - 해시 재생성: sha256Hex(코드.replace(/[^A-Za-z0-9]/g,'').toUpperCase())
-     예) python3 -c "import hashlib;print(hashlib.sha256(b'MTA0330').hexdigest())" */
+     해시 예시 값은 보안상 소스에 남기지 않습니다. */
 (function () {
   /* 동기 SHA-256 (ASCII) — crypto.subtle 은 async 라서 기존 동기 판정부를 그대로 씁니다. */
   function sha256Hex(ascii) {
@@ -4260,7 +4260,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     return result;
   }
-  var H_ADMIN = 'ac07abf99c805b79d34bab8200d6c3e09b6d1df9596c75bdd502dbd8cfbac8ef'; /* SHA-256('MTA0330') — mta0330 / MTA0330 대소문자 무관 */
+  var H_ADMIN = 'ac07abf99c805b79d34bab8200d6c3e09b6d1df9596c75bdd502dbd8cfbac8ef'; /* SHA-256(정규화 관리자 코드) — 대소문자·하이픈 무관 대조 */
   function norm(code) { return String(code == null ? '' : code).replace(/[^A-Za-z0-9]/g, '').toUpperCase(); }
   function adminOk(code) {
     var n = norm(code);
@@ -4405,7 +4405,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 
   /* live Supabase project (publishable key only — same as the rest of the site) */
   var SB = { url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co', key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT', pin: 'MTA0330' };
-  var ADMIN_HASH = 'ac07abf99c805b79d34bab8200d6c3e09b6d1df9596c75bdd502dbd8cfbac8ef'; /* SHA-256('MTA0330') (정규화 관리자 코드) — 평문 없음 */
+  var ADMIN_HASH = 'ac07abf99c805b79d34bab8200d6c3e09b6d1df9596c75bdd502dbd8cfbac8ef'; /* SHA-256(정규화 관리자 코드) */
   var SS_ADMIN = 'mta_erp_admin_ok_v1', SS_CODE = 'mta_erp_admin_code_v1';
   /* 표시용 기준 환율 — 실시간 환율(genie-api /api/rates · 맨투맨과 같은 소스)을 먼저 쓰고,
      실패하면 아래 폴백 상수를 씁니다. 폴백 값은 맨투맨(맨투맨 WFX·pass)과 동일합니다. */
@@ -4565,6 +4565,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var p = null;
     if (id && id !== 'quick') { var list = entryPartnerList(); for (var i = 0; i < list.length; i++) if (list[i].id === id) p = list[i]; }
     state.partner = p ? { id: p.id, name: p.name, quick: false } : { id: '', name: '빠른 파트너 모드', quick: true };
+    legacyPending = '';
     entrySave({ role: 'partner', partnerId: p ? p.id : '', partnerName: p ? p.name : '' });
     clearAdminSession();
     entryApplyPartnerView();
@@ -4580,7 +4581,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'admin'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if ($('roleNote')) $('roleNote').textContent = t('role.admin');
     entryClose();
-    setTab('dash');
+    if (!applyLegacyHash()) {
+      /* 2026-12-23 — 잠금 전 옛 해시(#golf 등)로 이미 연 탭은 유지, 아니면 대시보드 */
+      if (state.tab === 'dash' || !state.tab) setTab('dash');
+    }
+    legacyPending = '';
     renderAll();
   }
   function entryApply(v) {
@@ -4604,7 +4609,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (entryDecided) return;
     entryDecided = true;
     var v = entryRead();
-    if (v) entryApply(v); else entryOpen();
+    if (v) entryApply(v);
+    else {
+      entryOpen();
+      /* 2026-12-23 — #partner · #sellers 로 들어오면 입장 화면의 파트너 입점 신청(KYB) 양식을 바로 엽니다 */
+      var lh = String(location.hash || '').replace(/^#/, '').toLowerCase();
+      if (lh === 'partner' || lh === 'sellers') { try { entryShowKyb(); } catch (e) {} legacyPending = (LEGACY_HASH[lh] ? lh : ''); }
+      else if (lh === 'parkgolf') { try { toast('🏌️ 파크골프 채널은 맨투맨(mantomankorea.com/#parkgolf)에 있습니다'); } catch (e) {} }
+    }
   }
   function entryReset() { entryDecided = false; entryClose(); entryClear(); }
   function entrySwitchAccount() {
@@ -9834,6 +9846,74 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (tab === 'sangjo') { try { sangjoOnShow(); } catch (e) {} }
     window.scrollTo(0, 0);
   }
+
+  /* ================================================================ 2026-12-23 · 옛 해시 딥링크 라우팅 (전수 QA #5)
+     옛 공개 사이트(memberstourkorea.com, B2C 시절)의 해시 주소가 멤버스 올인원 포털 개편 뒤
+     전부 대시보드로 떨어지며 무반응이던 문제 → 현재 존재하는 패널·섹션으로 연결합니다.
+     · 없는 메뉴(파크골프)는 이동 안내만 표시하고, 관리자/파트너 입장을 거치는 #partner·#sellers 는
+       관리자면 거래처·판매사 탭, 아니면 입장 화면의 「신규 파트너 입점 신청 (KYB)」 양식을 엽니다. */
+  var LEGACY_HASH = {
+    golf:     { tab: 'orders', golf: 'golf', biz: 'out', note: '⛳ 골프 견적 — 예약·오더 › 골프 견적 필터로 열었습니다' },
+    tours:    { tab: 'product', biz: 'out', note: '✈️ 투어 상품 — 상품 목록으로 열었습니다' },
+    outbound: { tab: 'product', biz: 'out' },
+    flights:  { tab: 'hflight', note: '✈️ 항공·호텔 조회로 열었습니다' },
+    hotels:   { tab: 'hflight' },
+    studio:   { tab: 'product', studio: true, note: '🗂 일정표·문서 스튜디오를 열었습니다' },
+    docs:     { tab: 'product', studio: true, note: '🗂 일정표·문서 스튜디오를 열었습니다' },
+    live:     { tab: 'product', biz: 'live', note: '📺 엠라이브 상품으로 열었습니다' },
+    mkmart:   { tab: 'product', biz: 'dist', note: '🛒 유통·마트 상품으로 열었습니다' },
+    relay:    { tab: 'mtalk', note: '💬 릴레이 채팅에서 Mtalk(전세기·Mtalk)로 이동했습니다' },
+    erp:      { tab: 'settle' },
+    quote:    { tab: 'orders', note: '📋 맞춤 견적 — 예약·오더로 이동했습니다' },
+    partner:  { partner: true },
+    sellers:  { partner: true }
+  };
+  var legacyPending = '';
+  function applyLegacyRoute(h0) {
+    h0 = String(h0 || '').toLowerCase();
+    if (!h0) return false;
+    if (h0 === 'parkgolf') {
+      legacyPending = '';
+      if (!document.documentElement.classList.contains('mt-gate-held')) {
+        try { toast('🏌️ 파크골프 채널은 맨투맨(mantomankorea.com/#parkgolf)에 있습니다'); } catch (e) {}
+      }
+      return true;
+    }
+    if (!LEGACY_HASH[h0]) return false;
+    legacyPending = h0;
+    return applyLegacyHash();
+  }
+  function applyLegacyHash() {
+    var h = String(location.hash || '').replace(/^#/, '').toLowerCase();
+    if (!h || TABS.indexOf(h) >= 0 || !LEGACY_HASH[h]) h = legacyPending;
+    if (!h || !LEGACY_HASH[h]) return false;
+    var m = LEGACY_HASH[h];
+    if (m.partner) {
+      if (isAdmin()) { legacyPending = ''; setTab('partners'); if (h === 'sellers') { try { var pc = document.querySelector('[data-pcode="agt"]'); if (pc) pc.click(); } catch (e) {} } return true; }
+      if (entryShowing()) {
+        legacyPending = '';
+        try { entryShowKyb(); } catch (e) {}
+        return true;
+      }
+      return true;   /* 잠금·입장 화면 전 — 게이트 통과 시 entryOnGateOpen 이 KYB 양식을 엽니다 */
+    }
+    if (entryDecided || isAdmin()) legacyPending = '';   /* 입장/로그인이 끝난 뒤 적용이면 소비 완료 */
+    if (m.tab === 'product') {
+      setTab('product');
+      if (m.biz) { try { setProdBiz(m.biz); renderProducts(); } catch (e) {} }
+      if (m.studio) {
+        if (DATA.loaded) { setTimeout(function () { try { openStudio(); } catch (e) {} }, 60); }
+        else window.__mtOpenStudioAfterLoad = true;
+      }
+    } else if (m.tab === 'orders') {
+      try { slJumpOrders({ biz: m.biz || 'out', golf: m.golf || 'all', status: 'all', q: '' }); }
+      catch (e) { setTab('orders'); }
+    } else {
+      setTab(m.tab);
+    }
+    if (m.note) { try { toast(m.note); } catch (e) {} }
+    return true;
+  }
   function setView(v, silent) {
     if (v === 'admin' && !isAdmin()) { requestAdmin(); return; }
     /* 🔐 최고관리자 세션이 있는데 파트너 뷰로 전환하면 관리자 세션을 종료(exitAdmin) */
@@ -9878,6 +9958,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     renderAll();
     if (entryShowing()) entryEnterAdmin();
     toast('👑 최고 관리자 인증 완료 — 승인센터·ERP 원장이 열립니다');
+    try { applyLegacyHash(); } catch (e) {}
+    legacyPending = '';
   }
   function exitAdmin() {
     clearAdminSession();
@@ -12319,7 +12401,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var lb = $('langBtn'); if (lb) lb.addEventListener('click', function (e) { e.stopPropagation(); var s = $('langSheet'); var on = s.classList.toggle('on'); lb.setAttribute('aria-expanded', on ? 'true' : 'false'); });
     var ls = $('langSheet'); if (ls) ls.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) setLang(b.getAttribute('data-lang')); });
     document.addEventListener('click', function (e) { var s = $('langSheet'); if (s && s.classList.contains('on') && !e.target.closest('#langSheet, #langBtn')) { s.classList.remove('on'); if (lb) lb.setAttribute('aria-expanded', 'false'); } });
-    window.addEventListener('hashchange', function () { var h = location.hash.replace(/^#/, ''); if (TABS.indexOf(h) >= 0) setTab(h, false); });
+    window.addEventListener('hashchange', function () {
+      var h = location.hash.replace(/^#/, '');
+      if (TABS.indexOf(h) >= 0) { legacyPending = ''; setTab(h, false); return; }
+      applyLegacyHash();   /* 2026-12-23 — 옛 해시 딥링크(#golf·#flights·#partner …) → 현재 패널 */
+    });
     document.addEventListener('click', function (e) { var c = e.target.closest('[data-close]'); if (c) closeModal(c.getAttribute('data-close')); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
@@ -12343,8 +12429,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'admin'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     } else setView('partner', true);
     applyLang();
-    var h0 = location.hash.replace(/^#/, '');
-    setTab(TABS.indexOf(h0) >= 0 ? h0 : 'dash', false);
+    var h0 = location.hash.replace(/^#/, '').toLowerCase();
+    if (TABS.indexOf(h0) >= 0) setTab(h0, false);
+    else if (h0 === 'parkgolf') { setTab('dash', false); applyLegacyRoute(h0); }
+    else if (!applyLegacyRoute(h0)) setTab('dash', false);
 
     /* service worker (same as the previous site) */
     if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
@@ -12360,13 +12448,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }).then(function () {
       buildOrders(); buildPartners(); buildLedger(); buildApps();
       renderAll(); updateSyncBadge();
+      if (window.__mtOpenStudioAfterLoad) { window.__mtOpenStudioAfterLoad = false; try { openStudio(); } catch (e) {} }
       if (entryShowing()) renderEntryPartners();
     }).catch(function (e) { DATA.loaded = true; renderAll(); updateSyncBadge(); try { console.warn('[portal] load:', e && e.message); } catch (x) {} });
     /* admin pin → reload erp on start */
     if (isAdmin()) { loadErp().then(function () { renderAll(); }); loadCorpClients().then(function () { renderAll(); }); }
   }
 
-  /* 3-way entry screen handle (mta0330 gate script calls onGateOpen after unlock) */
+  /* 3-way entry screen handle (gate script calls onGateOpen after unlock) */
   /* ================================================================ ✨ AI 일정표 → 오더·견적 (2026-12-23)
      · 목적지·기간·인원·여행 유형·메모 → genie-api /api/chat (실제 AI) 로 Day별 일정 초안
        · 실패·타임아웃 시 즉시 로컬 「기본 템플릿 초안」 폴백 — 실제 AI / 템플릿을 배지로 솔직 표시
@@ -13542,7 +13631,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 </script>
 <script id="mt-gate-js">
 (function () {
-  var GATE_HASH = '0fbd54a489a40d09c951e7f5620d89028618d07beeb2caca9d2ecc114e519895'; /* SHA-256('mta0330') — 입력은 소문자로 정규화해 대소문자 무관 대조 */
+  var GATE_HASH = '0fbd54a489a40d09c951e7f5620d89028618d07beeb2caca9d2ecc114e519895'; /* SHA-256(입장 코드) — 입력은 대소문자 무관하게 대조 */
   var STORE = 'mta_site_gate_v1';
   var root = document.documentElement;
   var gate = document.getElementById('mtGate');
