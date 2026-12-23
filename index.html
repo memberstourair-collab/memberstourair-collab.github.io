@@ -4570,7 +4570,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     clearAdminSession();
     entryApplyPartnerView();
     entryClose();
-    setTab('dash');
+    /* 2026-12-23 — 잠금 전 옛 해시(#golf 등)로 이미 연 탭이 있으면 유지, 아니면 대시보드 */
+    setTab((state.tab && state.tab !== 'dash') ? state.tab : 'dash', false);
     renderAll();
     toast(p ? ('🤝 ' + p.name + ' — 파트너·판매사로 입장했습니다') : '⚡ 빠른 파트너 모드 — 파트너·판매사로 입장했습니다');
   }
