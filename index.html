@@ -1528,6 +1528,40 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .dep-month{margin-left:auto}
 .dep-month input{height:30px;font-size:11.5px}
 .dep-empty{font-size:11px;color:var(--muted);padding:4px 2px}
+/* ✈️ 지방 출발·도착 + 항공 좌석 블록 (전세기 · 하드블록 · 소프트블럭) 2026-12-23 */
+.badge.ab-b{font-weight:900;border:1px solid transparent}
+.badge.ab-b.ab-charter{background:#EAF2FD;color:#1B5E96;border-color:#CBE0F6}
+.badge.ab-b.ab-hard{background:#FFF1E0;color:#8A4B00;border-color:#F3D2A6}
+.badge.ab-b.ab-soft{background:#E4F6EF;color:#0B6E55;border-color:#B6E3D2}
+.badge.b-dep-port{background:#F1EEFF;color:#4B3AA8;border:1px solid #D8D0F5}
+.qbtn-ab{flex:0 1 270px;background:#EFFAF9;border:2px solid #0A8F8B;color:#0A6B69;box-shadow:0 6px 16px rgba(10,143,139,.14)}
+.ab-mode{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:4px;background:#F1F8F6;border:1px solid #DCEDE9;border-radius:13px}
+.ab-mode button{flex:1 1 220px;height:40px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:12.5px;font-weight:900;color:#3C5B58;cursor:pointer}
+.ab-mode button.on{background:linear-gradient(160deg,#F7E9B8 0%,#E2C56A 55%,#CBA435 100%);color:#3B2A05;box-shadow:0 6px 14px -8px rgba(176,134,26,.8)}
+.ab-mode button[data-ab-mode="airblock"].on{background:linear-gradient(135deg,#12B7B0 0%,#089490 100%);color:#fff}
+.ab-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 8px}
+@media(max-width:700px){.ab-types{grid-template-columns:1fr}}
+.ab-type{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line-2);border-radius:11px;padding:8px 10px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.ab-type b{font-size:12px;color:var(--navy-d)}
+.ab-type small{font-size:10.5px;color:var(--muted);font-weight:700}
+.ab-type.on{border-color:#0A8F8B;background:#EFFAF9;box-shadow:0 0 0 2px rgba(10,143,139,.12)}
+.ab-type.on b{color:#0A6B69}
+.ab-ports{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 6px}
+.ab-port{height:28px;padding:0 9px;border-radius:999px;border:1.5px solid #CFE7E3;background:#fff;font-size:11px;font-weight:800;color:#26514E;cursor:pointer;white-space:nowrap}
+.ab-port.on{background:#0A8F8B;border-color:#0A8F8B;color:#fff}
+.ab-port em{font-style:normal;font-size:9.5px;opacity:.75;margin-left:3px}
+.ab-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;margin-bottom:6px}
+@media(max-width:700px){.ab-route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ab-route .fld{margin:0}
+.ab-route .fl{font-size:10px}
+.ab-route .inp{height:34px;font-size:12px;padding:0 8px}
+.ab-note{font-size:10.5px;font-weight:800;border-radius:9px;padding:6px 8px;margin:4px 0 0}
+.ab-note.soft{background:#E4F6EF;color:#0B6E55;border:1px solid #B6E3D2}
+.ab-note.hard{background:#FFF1E0;color:#8A4B00;border:1px solid #F3D2A6}
+.ab-note.charter{background:#EAF2FD;color:#1B5E96;border:1px solid #CBE0F6}
+.prow .pab{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:2px 0 1px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.prow .pab b{color:var(--navy-d)}
+.prow .pab span{font-weight:700}
 </style>
 </head>
 <body data-view="partner">
@@ -1936,12 +1970,19 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
     <div class="qact" id="quickActions" role="group" aria-label="상품 빠른 실행">
       <button type="button" class="qbtn qbtn-up" id="qUpload"><span class="qic" aria-hidden="true">＋</span><span data-i18n="quick.upload">상품 올리기</span></button>
       <button type="button" class="qbtn qbtn-manage" id="qManage"><span class="qic" aria-hidden="true">🗑️</span><span data-i18n="quick.manage">등록 상품 관리 · 삭제</span><span class="qcnt">(<b id="qProdN">0</b>)</span></button>
+      <button type="button" class="qbtn qbtn-ab" id="qAirBlock"><span class="qic" aria-hidden="true">✈️</span><span>항공 좌석 블록 올리기</span></button>
     </div>
 
     <div class="builder">
 
       <!-- ---------- 상품 빌더 폼 ---------- -->
       <form class="card pb-card" id="pbForm" novalidate autocomplete="off">
+
+        <!-- ✈️ 등록 구분 — 일반 상품 / 항공 좌석 블록 (전세기 · 하드 · 소프트블럭) (2026-12-23) -->
+        <div class="ab-mode" id="abMode" role="group" aria-label="등록 구분 — 일반 상품 또는 항공 좌석 블록">
+          <button type="button" class="on" data-ab-mode="normal" aria-pressed="true">📦 일반 상품</button>
+          <button type="button" data-ab-mode="airblock" aria-pressed="false">✈️ 항공 좌석 블록 (전세기·하드·소프트)</button>
+        </div>
 
         <!-- 🤖 AI 자동 세팅 -->
         <div class="ai-box" id="aiBox">
@@ -2047,6 +2088,46 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
             </label>
           </div>
           <div class="hint">B2B 입금가·커미션은 승인된 파트너(여행사)에게만 보이고, 맨투맨(B2C)에는 판매가만 노출됩니다.</div>
+          <!-- 🛫 출발지(복수 선택) · 도착지 — 일반 상품·항공 블록 공용 (2026-12-23) — "__mta" 메타에 dep_ports / arr_port 저장 -->
+          <div id="routeBox">
+            <div class="fsec-h" style="margin-top:8px"><h2 style="font-size:13px">🛫 출발지 · 도착지</h2><em>국내 · 해외 공통 · 지방공항·항구</em></div>
+            <div class="fl" style="font-size:10.5px;font-weight:800;color:var(--muted)">출발지 <em style="font-style:normal;font-weight:700">복수 선택 가능 — 예: 인천, 부산·김해, 청주</em></div>
+            <div class="ab-ports" id="depChips" role="group" aria-label="출발지 복수 선택"></div>
+            <div class="ab-route">
+              <label class="fld"><span class="fl">도착지 <em>자유 입력 · 주요 공항 추천</em></span>
+                <input id="fArr" class="inp" type="text" list="fArrList" maxlength="40" placeholder="예: DAD · 다낭 / 제주 / 후쿠오카" aria-label="도착지" autocomplete="off">
+                <datalist id="fArrList"><option value="ICN · 인천"></option><option value="GMP · 김포"></option><option value="CJU · 제주"></option><option value="PUS · 부산·김해"></option><option value="TAE · 대구"></option><option value="CJJ · 청주"></option><option value="MWX · 무안"></option><option value="YNY · 양양"></option><option value="KWJ · 광주"></option><option value="RSU · 여수"></option><option value="USN · 울산"></option><option value="KPO · 포항경주"></option><option value="HIN · 사천"></option><option value="WJU · 원주"></option><option value="ICNP · 인천항"></option><option value="KUNP · 군산항"></option><option value="PUSP · 부산항"></option><option value="DAD · 다낭"></option><option value="HAN · 하노이"></option><option value="SGN · 호치민"></option><option value="PQC · 푸꾸옥"></option><option value="NHA · 나트랑"></option><option value="BKK · 방콕"></option><option value="CNX · 치앙마이"></option><option value="KIX · 오사카"></option><option value="NRT · 도쿄 나리타"></option><option value="HND · 도쿄 하네다"></option><option value="FUK · 후쿠오카"></option><option value="CTS · 삿포로"></option><option value="OKA · 오키나와"></option><option value="TAK · 다카마쓰"></option><option value="HIJ · 히로시마"></option><option value="TPE · 타이베이"></option><option value="KHH · 가오슝"></option><option value="HKG · 홍콩"></option><option value="MFM · 마카오"></option><option value="PEK · 베이징"></option><option value="PVG · 상하이"></option><option value="CAN · 광저우"></option><option value="HAK · 하이커우"></option><option value="SYX · 싼야"></option><option value="TNA · 지난"></option><option value="WUS · 우이산"></option><option value="DLC · 다롄"></option><option value="SIN · 싱가포르"></option><option value="KUL · 쿠알라룸푸르"></option><option value="DPS · 발리"></option><option value="MNL · 마닐라"></option><option value="CEB · 세부"></option><option value="SYD · 시드니"></option><option value="OOL · 골드코스트"></option><option value="GUM · 괌"></option><option value="HNL · 하와이"></option><option value="LAX · 로스앤젤레스"></option><option value="JFK · 뉴욕"></option><option value="YVR · 밴쿠버"></option><option value="CDG · 파리"></option><option value="FRA · 프랑크푸르트"></option><option value="LHR · 런던"></option><option value="FCO · 로마"></option><option value="PRG · 프라하"></option><option value="IST · 이스탄불"></option><option value="SVO · 모스크바"></option><option value="VVO · 블라디보스토크"></option><option value="ALA · 알마티"></option><option value="TAS · 타슈켄트"></option><option value="DXB · 두바이"></option><option value="CPT · 케이프타운"></option><option value="NBO · 나이로비"></option><option value="CAI · 카이로"></option><option value="DEL · 델리"></option><option value="UBN · 울란바토르"></option></datalist>
+              </label>
+            </div>
+            <div class="hint" id="routeHint">고른 출발지는 목록의 「출발지」 필터와 카드 배지(예: 부산·김해 출발)에 그대로 쓰이고, 도착지는 항공 블록 표시(부산·김해 → 다낭)에 쓰입니다.</div>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             ✈️ 항공 좌석 블록 (전세기 · 하드블록 · 소프트블럭) (2026-12-23)
+             저장: itinerary 끝 { "__mta": { kind:"air_block", block_type:"charter|hard|soft", … } }
+             스키마 변경 없음 · 기존 3단 요금기(기간/특정일/요일)와 판매중/마감/내림 3단 권한 재사용
+             ============================================================ -->
+        <div class="fsec" id="abSec" hidden>
+          <div class="fsec-h"><span class="step">✈</span><h2>항공 좌석 블록 정보</h2><em>전세기 · 하드블록 · 소프트블럭</em></div>
+          <div class="ab-types" id="abTypes" role="radiogroup" aria-label="블록 유형 3종">
+            <button type="button" class="ab-type on" data-ab-type="charter" role="radio" aria-checked="true"><b>✈️ 전세기 블록</b><small>charter · 항공기 통째 임차</small></button>
+            <button type="button" class="ab-type" data-ab-type="hard" role="radio" aria-checked="false"><b>🔒 하드블록</b><small>hard · 확정 매입</small></button>
+            <button type="button" class="ab-type" data-ab-type="soft" role="radio" aria-checked="false"><b>🕊️ 소프트블럭</b><small>soft · 반납 TL 있음</small></button>
+          </div>
+          <div class="ab-route">
+            <label class="fld"><span class="fl">항공사</span><input id="abAirline" class="inp" type="text" maxlength="30" placeholder="예: 베트남항공 · 비엣젯" aria-label="항공사"></label>
+            <label class="fld"><span class="fl">출국 편명</span><input id="abFltOut" class="inp" type="text" maxlength="12" placeholder="예: VN427" aria-label="출국 편명"></label>
+            <label class="fld"><span class="fl">출국 시각</span><input id="abFltOutTime" class="inp" type="time" aria-label="출국 시각"></label>
+            <label class="fld"><span class="fl">귀국 편명</span><input id="abFltIn" class="inp" type="text" maxlength="12" placeholder="예: VN426" aria-label="귀국 편명"></label>
+            <label class="fld"><span class="fl">귀국 시각</span><input id="abFltInTime" class="inp" type="time" aria-label="귀국 시각"></label>
+            <label class="fld"><span class="fl">전체 좌석수</span><input id="abTotal" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 180" aria-label="전체 좌석수"></label>
+            <label class="fld"><span class="fl">잔여 좌석수</span><input id="abRemain" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 24" aria-label="잔여 좌석수"></label>
+            <label class="fld"><span class="fl">TL (발권·반납 마감일)</span><input id="abTl" class="inp" type="date" aria-label="TL 발권·반납 마감일"></label>
+            <label class="fld"><span class="fl">TL 메모</span><input id="abTlNote" class="inp" type="text" maxlength="40" placeholder="예: 반납 14일 전 18:00까지" aria-label="TL 메모"></label>
+          </div>
+          <div class="ab-note charter" id="abNote">✈️ 전세기 블록 — 항공기를 통째로 임차한 좌석입니다. 잔여석이 소진되면 목록에서 마감으로 표시됩니다.</div>
+          <div class="dep-hint" style="margin-top:6px">좌석·요금은 아래 <b>6 · 📅 날짜별 · 요일별 출발/요금 관리</b>(기간 구간 · 특정 일자 · 요일별)와 <b>판매중 / 마감 / 내림</b> 3단 권한을 그대로 씁니다. B2C 판매가를 비우면 「상담 후 확정가」로 표시됩니다.</div>
         </div>
 
         <div class="fsec">
@@ -2071,7 +2152,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           <input id="fPhotos" type="file" accept="image/*" multiple hidden>
         </div>
 
-        <div class="fsec">
+        <div class="fsec" id="itinSec">
           <div class="fsec-h"><span class="step">5</span><h2>일정 4탭</h2><em>맨투맨 상세일정과 같은 구성</em></div>
           <div class="itabs" role="tablist" aria-label="일정 4탭">
             <button type="button" role="tab" class="itab on" data-it="itin" aria-selected="true">상세일정</button>
@@ -2265,6 +2346,22 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           <option value="내림">내림 (비노출)</option>
           <option value="승인대기">승인대기</option>
           <option value="보류">보류</option>
+        </select>
+        <select id="prodDep" class="inp inp-sm" aria-label="출발지 필터">
+          <option value="all">출발지 — 전체</option>
+          <option value="icn">인천·김포 출발</option>
+          <option value="pus">부산·김해 출발</option>
+          <option value="tae">대구 출발</option>
+          <option value="cjj">청주 출발</option>
+          <option value="mwx">무안 출발</option>
+          <option value="cju">제주 출발</option>
+          <option value="other">기타·항구 출발</option>
+        </select>
+        <select id="prodBlock" class="inp inp-sm" aria-label="블록 유형 필터">
+          <option value="all">블록 유형 — 전체</option>
+          <option value="charter">✈️ 전세기</option>
+          <option value="hard">🔒 하드블록</option>
+          <option value="soft">🕊️ 소프트블럭</option>
         </select>
       </div>
       <div class="bulkbar admin-only" id="bulkBar" role="group" aria-label="카테고리·지역별 일괄 숨김·노출">
@@ -5423,6 +5520,168 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function depSrcBadge(src) { return '<span class="dep-b src-' + esc(src) + '">' + esc(DEP_SRC_KO[src] || src) + '</span>'; }
   function depDaysKo(days) { days = (days || []).map(Number).sort(function (a, b) { return a - b; }); return days.map(function (d) { return DOW_KO[d] || ''; }).join('·'); }
 
+  /* ================================================================ ✈️ 지방 출발·도착 + 항공 좌석 블록 (2026-12-23)
+     · 출발지·도착지(모든 상품 공용): { "__mta": { dep_ports:["PUS"], arr_port:"DAD", arr_label:"다낭" } }
+     · 항공 좌석 블록: { "__mta": { kind:"air_block", block_type:"charter|hard|soft", airline, flt_out, flt_out_time,
+                                   flt_in, flt_in_time, total_seats, remain_seats, tl, tl_note, dep:{…} } } */
+  var AB_PORTS = [
+    { c: 'ICN', ko: '인천', grp: 'icn', kind: 'air' }, { c: 'GMP', ko: '김포', grp: 'icn', kind: 'air' },
+    { c: 'PUS', ko: '부산·김해', grp: 'pus', kind: 'air' }, { c: 'TAE', ko: '대구', grp: 'tae', kind: 'air' },
+    { c: 'CJJ', ko: '청주', grp: 'cjj', kind: 'air' }, { c: 'MWX', ko: '무안', grp: 'mwx', kind: 'air' },
+    { c: 'CJU', ko: '제주', grp: 'cju', kind: 'air' }, { c: 'YNY', ko: '양양', grp: 'other', kind: 'air' },
+    { c: 'KWJ', ko: '광주', grp: 'other', kind: 'air' }, { c: 'RSU', ko: '여수', grp: 'other', kind: 'air' },
+    { c: 'USN', ko: '울산', grp: 'other', kind: 'air' }, { c: 'KPO', ko: '포항경주', grp: 'other', kind: 'air' },
+    { c: 'HIN', ko: '사천', grp: 'other', kind: 'air' }, { c: 'WJU', ko: '원주', grp: 'other', kind: 'air' },
+    { c: 'ICNP', ko: '인천항', grp: 'other', kind: 'port' }, { c: 'KUNP', ko: '군산항', grp: 'other', kind: 'port' },
+    { c: 'PUSP', ko: '부산항', grp: 'other', kind: 'port' }
+  ];
+  var AB_GRP_KO = { icn: '인천·김포', pus: '부산·김해', tae: '대구', cjj: '청주', mwx: '무안', cju: '제주', other: '기타·항구' };
+  var AB_TYPE_KO = { charter: '전세기', hard: '하드블록', soft: '소프트블럭' };
+  var AB_TYPE_IC = { charter: '✈️', hard: '🔒', soft: '🕊️' };
+  var AB = { mode: false, type: 'charter', depPorts: [] };
+  function abPort(code) { code = String(code || '').toUpperCase(); for (var i = 0; i < AB_PORTS.length; i++) if (AB_PORTS[i].c === code) return AB_PORTS[i]; return null; }
+  function abPortLabel(code) { var p = abPort(code); return p ? p.ko : String(code || ''); }
+  function abPortsOfMeta(meta) {
+    meta = meta || {};
+    var out = [];
+    (Array.isArray(meta.dep_ports) ? meta.dep_ports : []).forEach(function (c) { c = String(c || '').toUpperCase(); if (c && out.indexOf(c) < 0) out.push(c); });
+    return out;
+  }
+  function abInferPorts(text) {
+    var s = String(text || ''), out = [];
+    var map = [['인천항', 'ICNP'], ['군산항', 'KUNP'], ['부산항', 'PUSP'], ['부산·김해', 'PUS'], ['인천', 'ICN'], ['김포', 'GMP'], ['부산', 'PUS'], ['김해', 'PUS'], ['대구', 'TAE'], ['청주', 'CJJ'], ['무안', 'MWX'], ['제주', 'CJU'], ['양양', 'YNY'], ['광주', 'KWJ'], ['여수', 'RSU'], ['울산', 'USN'], ['포항경주', 'KPO'], ['포항', 'KPO'], ['사천', 'HIN'], ['원주', 'WJU'], ['군산', 'KUNP']];
+    map.forEach(function (m) {
+      var re = new RegExp(m[0] + '\\s*(?:공항|항)?\\s*(?:출발|발)');
+      if (re.test(s) && out.indexOf(m[1]) < 0) out.push(m[1]);
+    });
+    return out;
+  }
+  function abGroupsOfPorts(ports) {
+    var out = [];
+    (ports || []).forEach(function (c) { var p = abPort(c); if (p && out.indexOf(p.grp) < 0) out.push(p.grp); });
+    return out;
+  }
+  function abProductPorts(p) {
+    if (!p) return [];
+    if (Array.isArray(p.depPorts) && p.depPorts.length) return p.depPorts;
+    return abInferPorts((p.name || '') + ' ' + (p.summary || '') + ' ' + (p.title_en || '') + ' ' + (p.itinerary || []).join(' '));
+  }
+  function parseArrInput(v) {
+    v = String(v || '').trim();
+    if (!v) return { code: '', label: '' };
+    var m = v.match(/^([A-Za-z]{3})\s*(?:[·\-—]\s*|\s+)?(.*)$/);
+    if (m) { var lab = (m[2] || '').trim(); return { code: m[1].toUpperCase(), label: lab || m[1].toUpperCase() }; }
+    return { code: v, label: v };
+  }
+  function abMetaInto(meta) {
+    meta = meta || {};
+    meta.dep = depNorm(meta.dep);
+    var ports = [];
+    (AB.depPorts || []).forEach(function (c) { c = String(c || '').toUpperCase(); if (c && ports.indexOf(c) < 0) ports.push(c); });
+    if (ports.length) meta.dep_ports = ports; else delete meta.dep_ports;
+    var arr = parseArrInput($('fArr') ? $('fArr').value : '');
+    if (arr.code) { meta.arr_port = arr.code; meta.arr_label = arr.label; } else { delete meta.arr_port; delete meta.arr_label; }
+    if (AB.mode) {
+      meta.kind = 'air_block';
+      meta.block_type = AB.type || 'charter';
+      meta.airline = ($('abAirline') ? $('abAirline').value.trim() : '');
+      meta.flt_out = ($('abFltOut') ? $('abFltOut').value.trim().toUpperCase() : '');
+      meta.flt_out_time = ($('abFltOutTime') ? $('abFltOutTime').value : '');
+      meta.flt_in = ($('abFltIn') ? $('abFltIn').value.trim().toUpperCase() : '');
+      meta.flt_in_time = ($('abFltInTime') ? $('abFltInTime').value : '');
+      meta.total_seats = depNum('abTotal'); meta.remain_seats = depNum('abRemain');
+      meta.tl = ($('abTl') ? $('abTl').value : ''); meta.tl_note = ($('abTlNote') ? $('abTlNote').value.trim() : '');
+    } else {
+      ['kind', 'block_type', 'airline', 'flt_out', 'flt_out_time', 'flt_in', 'flt_in_time', 'total_seats', 'remain_seats', 'tl', 'tl_note'].forEach(function (k) { delete meta[k]; });
+    }
+    return meta;
+  }
+  function renderDepChips() {
+    var box = $('depChips'); if (!box) return;
+    box.innerHTML = AB_PORTS.map(function (p) {
+      var on = AB.depPorts.indexOf(p.c) >= 0;
+      return '<button type="button" class="ab-port' + (on ? ' on' : '') + '" data-port="' + p.c + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (p.kind === 'port' ? '⚓ ' : '') + esc(p.ko) + '<em>' + p.c + '</em></button>';
+    }).join('');
+  }
+  function syncAbCode() {
+    if (editingId || !$('fCode') || !AB.mode) return;
+    var dep = (AB.depPorts[0] || 'KR').toUpperCase();
+    var arr = parseArrInput($('fArr') ? $('fArr').value : '');
+    var ac = String(arr.code || '').toUpperCase();
+    ac = /^[A-Z]{3}$/.test(ac) ? ac : (ac.replace(/[^A-Z0-9]/g, '').slice(0, 4) || 'CITY');
+    $('fCode').value = uniqueCode('MTA-AB-' + dep + '-' + ac);
+  }
+  function applyAbMode() {
+    var box = $('abSec'); if (box) box.hidden = !AB.mode;
+    if ($('aiBox')) $('aiBox').hidden = !!AB.mode;
+    if ($('itinSec')) $('itinSec').hidden = !!AB.mode;
+    Array.prototype.forEach.call(document.querySelectorAll('#abMode [data-ab-mode]'), function (b) {
+      var on = (b.getAttribute('data-ab-mode') === (AB.mode ? 'airblock' : 'normal'));
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#abTypes [data-ab-type]'), function (b) {
+      var on = (b.getAttribute('data-ab-type') === AB.type);
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var nt = $('abNote');
+    if (nt) {
+      nt.className = 'ab-note ' + AB.type;
+      nt.textContent = AB.type === 'soft'
+        ? '🕊️ 소프트블럭 — 반납 TL(마감일) 안에 확정하지 않으면 좌석이 반납됩니다. TL을 꼭 적어 주세요.'
+        : (AB.type === 'hard'
+          ? '🔒 하드블록 — 확정 매입 좌석입니다. 확정 매입 · 반납 조건 별도 확인이 필요합니다.'
+          : '✈️ 전세기 블록 — 항공기를 통째로 임차한 좌석입니다. 잔여석이 소진되면 목록에서 마감으로 표시됩니다.');
+    }
+    var sub = $('pbSubmit');
+    if (sub && !sub.disabled) sub.textContent = editingId ? '✏️ 수정 저장' : (AB.mode ? '✈️ 항공 블록 등록 → 승인 요청' : '📦 상품 등록 → 승인 요청');
+  }
+  function setAbMode(next) {
+    AB.mode = (next === 'airblock');
+    if (!editingId && $('fCode')) {
+      if (AB.mode) syncAbCode();
+      else if (/^MTA-AB-/.test($('fCode').value)) $('fCode').value = codeFor($('fGroup').value || 'japan', $('fSub').value || 'kansai');
+    }
+    applyAbMode();
+  }
+  function fillAbFields(p) {
+    var a = (p && p.ab) || {};
+    if ($('abAirline')) $('abAirline').value = a.airline || '';
+    if ($('abFltOut')) $('abFltOut').value = a.fltOut || '';
+    if ($('abFltOutTime')) $('abFltOutTime').value = a.fltOutTime || '';
+    if ($('abFltIn')) $('abFltIn').value = a.fltIn || '';
+    if ($('abFltInTime')) $('abFltInTime').value = a.fltInTime || '';
+    if ($('abTotal')) $('abTotal').value = (a.totalSeats != null ? a.totalSeats : '');
+    if ($('abRemain')) $('abRemain').value = (a.remainSeats != null ? a.remainSeats : '');
+    if ($('abTl')) $('abTl').value = a.tl || '';
+    if ($('abTlNote')) $('abTlNote').value = a.tlNote || '';
+    if ($('fArr')) {
+      var code = p.arrPort || '', lab = p.arrLabel || '';
+      $('fArr').value = (!code && !lab) ? '' : ((lab && code && lab.toUpperCase() !== code.toUpperCase()) ? (code + ' · ' + lab) : (lab || code));
+    }
+    renderDepChips();
+  }
+  function abBadgesHtml(p) {
+    var h = '';
+    if (p.isAirBlock && p.ab) h += '<span class="badge ab-b ab-' + esc(p.ab.type) + '">' + AB_TYPE_IC[p.ab.type] + ' ' + esc(AB_TYPE_KO[p.ab.type]) + '</span>';
+    var ports = (p.depPorts || []);
+    ports.slice(0, 3).forEach(function (c) { h += '<span class="badge b-dep-port">🛫 ' + esc(abPortLabel(c)) + ' 출발</span>'; });
+    if (ports.length > 3) h += '<span class="badge b-dep-port">+' + (ports.length - 3) + '</span>';
+    return h;
+  }
+  function abDetailHtml(p) {
+    if (!p.isAirBlock || !p.ab) return '';
+    var a = p.ab;
+    var dep = (a.depPorts.length ? a.depPorts.map(abPortLabel).join(' · ') : '-');
+    var arr = (a.arrLabel && a.arrPort && a.arrLabel.toUpperCase() !== a.arrPort.toUpperCase()) ? (a.arrLabel + ' (' + a.arrPort + ')') : (a.arrLabel || a.arrPort || '-');
+    var seg = [];
+    if (a.airline) seg.push(esc(a.airline));
+    if (a.fltOut) seg.push('출국 ' + esc(a.fltOut) + (a.fltOutTime ? ' ' + esc(a.fltOutTime) : ''));
+    if (a.fltIn) seg.push('귀국 ' + esc(a.fltIn) + (a.fltInTime ? ' ' + esc(a.fltInTime) : ''));
+    if (a.totalSeats != null || a.remainSeats != null) seg.push('잔여 ' + (a.remainSeats != null ? esc(a.remainSeats) : '?') + (a.totalSeats != null ? ' / ' + esc(a.totalSeats) : '') + '석');
+    if (a.tl) seg.push('TL ' + esc(a.tl) + (a.tlNote ? ' · ' + esc(a.tlNote) : ''));
+    return '<div class="pab"><b>' + esc(dep) + ' → ' + esc(arr) + '</b>' + (seg.length ? '<span>' + seg.join(' · ') + '</span>' : '') + '</div>';
+  }
+
   function mapProduct(r, b2bVal, commRow) {
     var tx = taxOfRow(r);
     var bizKey = (r.region === 'dist' || r.region === 'live' || r.region === 'living') ? r.region : 'travel';
@@ -5444,6 +5703,17 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       src: ((meta.src === 'partner' || meta.owner) ? 'partner' : 'sample'),
       meta: meta, mstate: mstate,
       departures: depNorm(meta.dep), hasDep: depAny(meta.dep),
+      kind: (meta.kind === 'air_block') ? 'air_block' : '', isAirBlock: meta.kind === 'air_block',
+      ab: (meta.kind === 'air_block') ? {
+        type: (meta.block_type === 'hard' || meta.block_type === 'soft') ? meta.block_type : 'charter',
+        depPorts: abPortsOfMeta(meta), arrPort: meta.arr_port || '', arrLabel: meta.arr_label || '',
+        airline: meta.airline || '', fltOut: meta.flt_out || '', fltOutTime: meta.flt_out_time || '',
+        fltIn: meta.flt_in || '', fltInTime: meta.flt_in_time || '',
+        totalSeats: (meta.total_seats != null && meta.total_seats !== '') ? Number(meta.total_seats) : null,
+        remainSeats: (meta.remain_seats != null && meta.remain_seats !== '') ? Number(meta.remain_seats) : null,
+        tl: meta.tl || '', tlNote: meta.tl_note || ''
+      } : null,
+      depPorts: abPortsOfMeta(meta), arrPort: meta.arr_port || '', arrLabel: meta.arr_label || '',
       region: r.region || '', days: Number(r.days) || 0, nights: Number(r.nights) || 0,
       min_pax: Number(r.min_pax) || 2, sort: Number(r.sort) || 900,
       site: r.site || 'both', is_active: r.is_active !== false, is_hidden: !!r.is_hidden,
@@ -6386,7 +6656,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (owner) src = 'partner';
     var by = (base && base.by) ? base.by : (owner ? (agentName(owner) || (state.partner && state.partner.name) || owner) : (isAdmin() ? '멤버스투어' : ((state.partner && state.partner.name) || '파트너')));
     var meta = { src: src, owner: owner, by: by, state: (base && base.state) || '', dep: depNorm(DEP) };
-    if (!depAny(meta.dep) && !meta.owner && !meta.state && src === 'sample') return null;
+    meta = abMetaInto(meta);
+    if (!depAny(meta.dep) && !meta.owner && !meta.state && !meta.kind && !(meta.dep_ports && meta.dep_ports.length) && !meta.arr_port && src === 'sample') return null;
     return meta;
   }
   function metaForDep() {
@@ -6398,6 +6669,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (!meta.by) meta.by = meta.owner ? (agentName(meta.owner) || (state.partner && state.partner.name) || meta.owner) : (isAdmin() ? '멤버스투어' : ((state.partner && state.partner.name) || '파트너'));
     meta.state = meta.state || '';
     meta.dep = depNorm(DEP);
+    meta = abMetaInto(meta);
     return meta;
   }
   function patchProductItin(code, meta) {
@@ -6650,8 +6922,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       '<div class="pmain">' +
         '<img class="pthumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
         '<div class="ptx">' +
-          '<b class="pname">' + esc(p.name) + '</b>' +
-          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + prodSrcBadge(p) + (fy ? '<span class="badge b-info">' + esc(fy) + '</span>' : '') + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + (p.hasDep ? '<span class="badge b-dep">📅 날짜별 ' + depCount(p.departures) + '개</span>' : '') + sBadge + '</div>' +
+          '<b class="pname">' + esc(p.name) + '</b>' + abDetailHtml(p) +
+          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + prodSrcBadge(p) + abBadgesHtml(p) + (fy ? '<span class="badge b-info">' + esc(fy) + '</span>' : '') + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + (p.hasDep ? '<span class="badge b-dep">📅 날짜별 ' + depCount(p.departures) + '개</span>' : '') + sBadge + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
@@ -6676,11 +6948,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       return;
     }
     var st = $('prodStatus').value || 'all';
+    var depF = $('prodDep') ? ($('prodDep').value || 'all') : 'all';
+    var blkF = $('prodBlock') ? ($('prodBlock').value || 'all') : 'all';
     var q = $('prodSearch').value.trim().toLowerCase();
     var list = DATA.products.filter(function (p) {
       if (!matchScope(prodBiz, p.biz, p.g)) return false;
       if (prodSrcFilter !== 'all' && p.src !== prodSrcFilter) return false;
       if (st !== 'all' && p.status !== st) return false;
+      if (depF !== 'all' && abGroupsOfPorts(abProductPorts(p)).indexOf(depF) < 0) return false;
+      if (blkF !== 'all' && !(p.isAirBlock && p.ab && p.ab.type === blkF)) return false;
       if (q) {
         var hay = (p.name + ' ' + p.code + ' ' + (p.by || '') + ' ' + (p.region || '') + ' ' + groupByKey(p.g).label).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
@@ -6737,6 +7013,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     photos = []; renderShots(); syncPreview();
     if ($('ddDate')) $('ddDate').value = ''; if ($('ddMemo')) $('ddMemo').value = '';
     if ($('drLabel')) $('drLabel').value = ''; if ($('drFrom')) $('drFrom').value = ''; if ($('drTo')) $('drTo').value = '';
+    AB.mode = false; AB.type = 'charter'; AB.depPorts = [];
+    ['abAirline', 'abFltOut', 'abFltOutTime', 'abFltIn', 'abFltInTime', 'abTotal', 'abRemain', 'abTl', 'abTlNote', 'fArr'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    renderDepChips(); applyAbMode();
     renderDepEditor();
   }
   function onLangsChange() {
@@ -6755,6 +7034,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     editingMeta = p.meta || {};
     DEP = depClone(p.departures || editingMeta.dep || {});
     DEP_EDIT.date = null; DEP_EDIT.range = -1;
+    AB.mode = !!p.isAirBlock;
+    AB.type = (p.ab && p.ab.type) || 'charter';
+    AB.depPorts = abPortsOfMeta(editingMeta);
+    fillAbFields(p);
+    applyAbMode();
     var biz0 = p.biz || 'travel';
     $('fBiz').value = biz0;
     $('classTravel').hidden = (biz0 !== 'travel'); $('classOther').hidden = (biz0 === 'travel');
@@ -7857,6 +8141,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var titleEl = $('fTitle');
     var name = titleEl.value.trim();
     if (!name) { titleEl.classList.add('err'); titleEl.focus(); toast('상품명을 입력해 주세요'); return; }
+    if (AB.mode) {
+      if (!AB.depPorts.length) { toast('항공 블록 출발지를 하나 이상 골라 주세요 (예: 부산·김해)'); return; }
+      if (!parseArrInput($('fArr') ? $('fArr').value : '').code) { if ($('fArr')) { $('fArr').classList.add('err'); $('fArr').focus(); } toast('도착지를 입력해 주세요 — 예: DAD · 다낭'); return; }
+    }
     if ($('fBiz').value === 'live' && $('fVideoUrl') && $('fVideoUrl').value.trim() && !liveVideoNorm($('fVideoUrl').value)) {
       $('fVideoUrl').classList.add('err'); $('fVideoUrl').focus();
       toast('영상 주소를 확인해 주세요 — 유튜브 · 인스타 릴스 · 틱톡 주소 또는 영상 파일(.mp4 / .mov / .webm)을 올리거나 붙여넣어 주세요 (youtu.be/… · instagram.com/reel/… · tiktok.com/@…/video/…)');
@@ -7868,7 +8156,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var wasEdit = !!editingId;
     if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
     function done(ok, msg) {
-      if (btn) { btn.disabled = false; btn.textContent = wasEdit ? '✏️ 수정 저장' : '📦 상품 등록 → 승인 요청'; }
+      if (btn) { btn.disabled = false; btn.textContent = wasEdit ? '✏️ 수정 저장' : (AB.mode ? '✈️ 항공 블록 등록 → 승인 요청' : '📦 상품 등록 → 승인 요청'); }
       toast(msg);
       if (ok) { try { saveRegionTags(payload.code || $('fCode').value); } catch (e) {} try { if (!isAdmin()) myRegisterProduct(payload.code || $('fCode').value); } catch (e) {} try { setProdBiz(saveScope); } catch (e) {} reloadAfterSave(); }
     }
@@ -7910,7 +8198,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
   function reloadAfterSave() {
     editingId = null; editingMeta = null;
-    $('pbSubmit').textContent = '📦 상품 등록 → 승인 요청';
+    $('pbSubmit').textContent = AB.mode ? '✈️ 항공 블록 등록 → 승인 요청' : '📦 상품 등록 → 승인 요청';
     loadProducts().then(function () { renderProducts(); renderApprovals(); renderOrders(); renderSettle(); renderCharters(); if (state.view === 'product') { try { $('prodListCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }).catch(function () {});
   }
   function approveProduct(code) {
@@ -10725,6 +11013,24 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     $('prodSearch').addEventListener('input', renderProducts);
     $('prodStatus').addEventListener('change', renderProducts);
+    if ($('prodDep')) $('prodDep').addEventListener('change', renderProducts);
+    if ($('prodBlock')) $('prodBlock').addEventListener('change', renderProducts);
+    if ($('abMode')) $('abMode').addEventListener('click', function (e) { var b = e.target.closest('button[data-ab-mode]'); if (!b) return; setAbMode(b.getAttribute('data-ab-mode')); });
+    if ($('abTypes')) $('abTypes').addEventListener('click', function (e) { var b = e.target.closest('button[data-ab-type]'); if (!b) return; AB.type = b.getAttribute('data-ab-type'); applyAbMode(); });
+    if ($('depChips')) $('depChips').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-port]'); if (!b) return;
+      var c = b.getAttribute('data-port'), i = AB.depPorts.indexOf(c);
+      if (i >= 0) AB.depPorts.splice(i, 1); else AB.depPorts.push(c);
+      renderDepChips(); if (AB.mode) syncAbCode();
+    });
+    if ($('fArr')) $('fArr').addEventListener('input', function () { if (AB.mode) syncAbCode(); });
+    if ($('qAirBlock')) $('qAirBlock').addEventListener('click', function () {
+      setTab('product');
+      if (editingId) resetForm();
+      setAbMode('airblock');
+      try { $('pbForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      toast('✈️ 항공 좌석 블록 모드 — 블록 유형 · 출발지 → 도착지 · 편명 · TL · 잔여석을 넣어 주세요');
+    });
     Array.prototype.forEach.call(document.querySelectorAll('#prodSrcFilter [data-psrc]'), function (b) {
       b.addEventListener('click', function () {
         prodSrcFilter = b.getAttribute('data-psrc') || 'all';
@@ -10789,7 +11095,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       new MutationObserver(syncStickyBtn).observe($('pbSubmit'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
       syncStickyBtn();
     }
-    renderShots(); syncPreview();
+    renderShots(); syncPreview(); renderDepChips(); applyAbMode();
   }
   var AI_SAMPLE_TEXT = '무이산 전세기 3박 4일 / 중국 무이산 / 1월 15일 출발\n1일차 인천 출발 → 우이산 공항 → 호텔 체크인\n2일차 천유봉 · 구곡계 유람 → 다홍포\n3일차 일출 관람 → 무이산 차밭 · 자유 일정\n4일차 쇼핑 후 인천 귀국\n포함: 왕복 항공, 3박 숙박, 일정 차량, 가이드\n불포함: 개인 경비, 선택 관광\nB2B 입금가 889,000원 / B2C 판매가 1,090,000원 / 커미션 5%';
 

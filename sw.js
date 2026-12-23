@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v88';  /* 2026-12-23 v88 — SB.pin 평문 제거(입장 세션 코드) · 샘플/파트너 구분과 카테고리·지역별 일괄 숨김 · 📅 날짜별·요일별 출발/요금(기간/특정일/요일) · 파트너 판매중/마감/내림 3단 권한 */
+var CACHE = 'mta-pwa-v89';  /* 2026-12-23 v89 — ✈️ 지방 출발·도착(출발지 복수 선택·도착지 추천·출발지 필터·배지) · 항공 좌석 블록(전세기·하드블록·소프트블럭: 편명·시각·좌석·TL·3단 요금기) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
