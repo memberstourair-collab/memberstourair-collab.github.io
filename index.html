@@ -14369,6 +14369,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         writeToken(); try { if (window.MTA_SESSION_CODE) window.MTA_SESSION_CODE.set(raw); } catch (e) {}
         /* 세션 코드가 비어 안내 배너에서 다시 입력한 경우 — 새 세션 코드로 데이터를 다시 불러옵니다 */
         try { if (sessionStorage.getItem('mta_gate_reload_v1') === '1') { sessionStorage.removeItem('mta_gate_reload_v1'); location.reload(); return; } } catch (e) {}
+        /* 첫 화면 로드가 게이트 통과 전에 끝났다면 x-partner-pin 없이 조회됐으므로 — 세션 코드로 다시 불러옵니다 */
+        try { if (window.MTA_PORTAL && window.MTA_PORTAL.reload) window.MTA_PORTAL.reload(); } catch (e) {}
         unlock(); if (window.MTA_ENTRY) window.MTA_ENTRY.onGateOpen(); if (btn) btn.blur();
       }
       else {
