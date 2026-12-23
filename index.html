@@ -1497,6 +1497,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .dep-b{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
 .dep-b.src-date{background:#FDECEC;color:#B4413A}
 .dep-b.src-range{background:#EAF2FD;color:#1B5E96}
+.dep-b.src-month{background:#F3EEFF;color:#5B3FA8}
 .dep-b.src-weekday{background:#E4F6EF;color:#0B6E55}
 .dep-b.src-base{background:#EEF2F5;color:#516378}
 .dep-card{border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin:8px 0;background:#fff}
@@ -1559,9 +1560,17 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .ab-note.soft{background:#E4F6EF;color:#0B6E55;border:1px solid #B6E3D2}
 .ab-note.hard{background:#FFF1E0;color:#8A4B00;border:1px solid #F3D2A6}
 .ab-note.charter{background:#EAF2FD;color:#1B5E96;border:1px solid #CBE0F6}
+.ab-pattern-chips{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 6px}
+.ab-pchip{height:27px;padding:0 10px;border-radius:999px;border:1.5px solid #D8D0F5;background:#fff;font-size:11px;font-weight:800;color:#4B3AA8;cursor:pointer;white-space:nowrap}
+.ab-pchip.on{background:#5B3FA8;border-color:#5B3FA8;color:#fff}
+.ab-regnote{font-size:10.5px;font-weight:800;border-radius:9px;padding:6px 8px;margin:0 0 6px;border:1px solid #DCE7EF;background:#F4F8FB;color:#516378}
+.ab-regnote.charter{background:#FFF7E0;border-color:#F0D590;color:#7A5A12}
+.ab-regnote b{font-weight:900}
 .prow .pab{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:2px 0 1px;font-size:10.5px;font-weight:800;color:var(--muted)}
 .prow .pab b{color:var(--navy-d)}
 .prow .pab span{font-weight:700}
+.prow .pab .pab2{flex-basis:100%;color:#3E5A57;font-weight:800}
+.prow .pab .pab2 i{font-style:normal;color:#5B3FA8}
 </style>
 </head>
 <body data-view="partner">
@@ -2126,8 +2135,25 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
             <label class="fld"><span class="fl">TL (발권·반납 마감일)</span><input id="abTl" class="inp" type="date" aria-label="TL 발권·반납 마감일"></label>
             <label class="fld"><span class="fl">TL 메모</span><input id="abTlNote" class="inp" type="text" maxlength="40" placeholder="예: 반납 14일 전 18:00까지" aria-label="TL 메모"></label>
           </div>
+          <!-- 🧭 운항 패턴 · 운항 기간 · 최소/최대 인원 (2026-12-23 4단 보강) -->
+          <div class="ab-route">
+            <label class="fld"><span class="fl">운항 패턴 <em>추천 칩 또는 자유 입력</em></span><input id="abPattern" class="inp" type="text" maxlength="24" placeholder="예: 3박4일 · 월·수·금 운항" aria-label="운항 패턴" autocomplete="off"></label>
+            <label class="fld"><span class="fl">운항 시작일</span><input id="abOpStart" class="inp" type="date" aria-label="운항 시작일"></label>
+            <label class="fld"><span class="fl">운항 종료일</span><input id="abOpEnd" class="inp" type="date" aria-label="운항 종료일"></label>
+            <label class="fld"><span class="fl">최소 인원 (명)</span><input id="abMinPax" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 20" aria-label="최소 인원"></label>
+            <label class="fld"><span class="fl">최대 인원 (명)</span><input id="abMaxPax" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 180" aria-label="최대 인원"></label>
+          </div>
+          <div class="ab-pattern-chips" id="abPatternChips" role="group" aria-label="운항 패턴 추천 칩">
+            <button type="button" class="ab-pchip" data-ab-pattern="3박4일">3박4일</button>
+            <button type="button" class="ab-pchip" data-ab-pattern="4박5일">4박5일</button>
+            <button type="button" class="ab-pchip" data-ab-pattern="2박3일">2박3일</button>
+            <button type="button" class="ab-pchip" data-ab-pattern="5박6일">5박6일</button>
+            <button type="button" class="ab-pchip" data-ab-pattern="월·수·금 운항">월·수·금 운항</button>
+            <button type="button" class="ab-pchip" data-ab-pattern="주말 운항">주말 운항</button>
+          </div>
+          <div class="ab-regnote charter" id="abRegNote">✈️ <b>전세기는 정규노선 조회에 나오지 않습니다.</b> 항공사·편명·출도착 시각을 파트너사가 직접 기입해 주세요.</div>
           <div class="ab-note charter" id="abNote">✈️ 전세기 블록 — 항공기를 통째로 임차한 좌석입니다. 잔여석이 소진되면 목록에서 마감으로 표시됩니다.</div>
-          <div class="dep-hint" style="margin-top:6px">좌석·요금은 아래 <b>6 · 📅 날짜별 · 요일별 출발/요금 관리</b>(기간 구간 · 특정 일자 · 요일별)와 <b>판매중 / 마감 / 내림</b> 3단 권한을 그대로 씁니다. B2C 판매가를 비우면 「상담 후 확정가」로 표시됩니다.</div>
+          <div class="dep-hint" style="margin-top:6px">좌석·요금은 아래 <b>6 · 📅 날짜별 · 요일별 출발/요금 관리</b>(특정 일자 ＞ 기간 구간 ＞ 달별 ＞ 요일별 ＞ 기본 요금)와 <b>판매중 / 마감 / 내림</b> 3단 권한을 그대로 씁니다. B2C 판매가를 비우면 「상담 후 확정가」로 표시됩니다.</div>
         </div>
 
         <div class="fsec">
@@ -2197,16 +2223,32 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <!-- ============================================================
              📅 날짜별 · 요일별 출발/요금 관리 (2026-12-23)
              구정·추석·국경절·성수기처럼 나라마다 다른 날짜·요일별 요금을
-             기간 구간 / 특정 일자 / 요일별 3가지로 등록합니다.
-             적용 우선순위: 특정 일자 > 기간 구간 > 요일별 > 기본 요금
+             달별 / 기간 구간 / 특정 일자 / 요일별 4가지로 등록합니다.
+             적용 우선순위: 특정 일자 > 기간 구간 > 달별 > 요일별 > 기본 요금
              저장: itinerary(jsonb) 끝 { "__mta": { dep: {…} } } 객체
              ============================================================ -->
         <div class="fsec" id="depSec">
-          <div class="fsec-h"><span class="step">6</span><h2>📅 날짜별 · 요일별 출발/요금 관리</h2><em>기간 · 특정일 · 요일별 3단 구분</em></div>
-          <div class="dep-prio">적용 우선순위 <span class="dep-b src-date">특정 일자</span> &gt; <span class="dep-b src-range">기간 구간</span> &gt; <span class="dep-b src-weekday">요일별</span> &gt; <span class="dep-b src-base">기본 요금</span><small>(요금 없는 날짜는 상담 후 확정가)</small></div>
+          <div class="fsec-h"><span class="step">6</span><h2>📅 날짜별 · 요일별 출발/요금 관리</h2><em>달별 · 기간 · 특정일 · 요일별 4단 구분</em></div>
+          <div class="dep-prio">적용 우선순위 <span class="dep-b src-date">특정 일자</span> &gt; <span class="dep-b src-range">기간 구간</span> &gt; <span class="dep-b src-month">달별</span> &gt; <span class="dep-b src-weekday">요일별</span> &gt; <span class="dep-b src-base">기본 요금</span><small>(요금 없는 날짜는 상담 후 확정가)</small></div>
+
+          <!-- ① 달별(월별) 요금 — 2027-02 처럼 한 달 전체에 적용 (2026-12-23 4단 보강) -->
+          <div class="dep-card" id="dmCard">
+            <div class="dep-h"><span class="dep-b src-month">달별</span><b>① 달별(월별) 요금</b><small>예: 2027-02 (2027년 2월) · 그 달 전체 적용</small></div>
+            <div class="dep-grid">
+              <label class="fld"><span class="fl">적용 월</span><input id="dmMonth" class="inp" type="month" aria-label="달별 적용 월"></label>
+              <label class="fld"><span class="fl">상태</span><select id="dmSt" class="inp" aria-label="달별 상태"><option value="open">예약가능</option><option value="soldout">마감</option><option value="closed">휴항</option></select></label>
+              <label class="fld"><span class="fl">B2B 입금가 (원)</span><input id="dmB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="달별 B2B 입금가"></label>
+              <label class="fld"><span class="fl">B2C 판매가 (원)</span><input id="dmB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="달별 B2C 판매가"></label>
+              <label class="fld"><span class="fl">잔여석</span><input id="dmSeats" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="선택" aria-label="달별 잔여석"></label>
+              <label class="fld"><span class="fl">메모</span><input id="dmMemo" class="inp" type="text" maxlength="30" placeholder="예: 동계 성수기" aria-label="달별 메모"></label>
+            </div>
+            <div class="dep-hint">그 달 전체 날짜에 적용됩니다. 같은 달에서 ＜기간 구간·특정 일자＞ 규칙이 있으면 그 규칙이 우선하고, ＜요일별＞ 규칙보다는 달별이 우선합니다.</div>
+            <button type="button" class="btn btn-sm btn-ghost" id="dmAdd">＋ 달별 요금 추가</button>
+            <div class="dep-list" id="dmList"></div>
+          </div>
 
           <div class="dep-card">
-            <div class="dep-h"><span class="dep-b src-range">기간</span><b>① 기간 구간(시즌) 요금</b><small>예: 2027-02-05 ~ 2027-02-12 · 구정 연휴</small></div>
+            <div class="dep-h"><span class="dep-b src-range">기간</span><b>② 기간 구간(시즌) 요금</b><small>예: 2027-02-05 ~ 2027-02-12 · 구정 연휴</small></div>
             <div class="dep-grid">
               <label class="fld"><span class="fl">구간명</span><input id="drLabel" class="inp" type="text" maxlength="20" placeholder="예: 구정 연휴" aria-label="기간 구간명"></label>
               <label class="fld"><span class="fl">시작일</span><input id="drFrom" class="inp" type="date" aria-label="기간 시작일"></label>
@@ -2222,7 +2264,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           </div>
 
           <div class="dep-card">
-            <div class="dep-h"><span class="dep-b src-date">특정일</span><b>② 특정 일자(단건) 요금</b><small>예: 2027-02-07 설 당일 특가</small></div>
+            <div class="dep-h"><span class="dep-b src-date">특정일</span><b>③ 특정 일자(단건) 요금</b><small>예: 2027-02-07 설 당일 특가</small></div>
             <div class="dep-grid">
               <label class="fld"><span class="fl">날짜</span><input id="ddDate" class="inp" type="date" aria-label="특정 일자"></label>
               <label class="fld"><span class="fl">상태</span><select id="ddSt" class="inp" aria-label="특정일 상태"><option value="open">예약가능</option><option value="soldout">마감</option><option value="closed">휴항</option></select></label>
@@ -2236,7 +2278,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           </div>
 
           <div class="dep-card">
-            <div class="dep-h"><span class="dep-b src-weekday">요일</span><b>③ 요일별(반복) 요금</b><small>예: 매주 금·토 주말 요금 / 월~목 주중 요금</small></div>
+            <div class="dep-h"><span class="dep-b src-weekday">요일</span><b>④ 요일별(반복) 요금</b><small>예: 매주 금·토 주말 요금 / 월~목 주중 요금</small></div>
             <div class="dep-dows" id="dwDows" role="group" aria-label="요일 선택">
               <label><input type="checkbox" value="1"><span>월</span></label>
               <label><input type="checkbox" value="2"><span>화</span></label>
@@ -2261,7 +2303,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           </div>
 
           <div class="dep-card dep-cal">
-            <div class="dep-h"><span class="dep-b src-base">현황</span><b>④ 출발일 현황 — 우선순위 적용 결과</b>
+            <div class="dep-h"><span class="dep-b src-base">현황</span><b>⑤ 출발일 현황 — 우선순위 적용 결과</b>
               <span class="dep-month"><input id="depMonth" class="inp inp-sm" type="month" aria-label="현황 월 선택"></span></div>
             <div class="dep-hint">날짜별 <b>가능</b> / <b>마감</b> / <b>삭제</b>를 누르면 그 날짜만 <b>특정일</b> 규칙으로 바뀝니다 — 다른 날짜는 그대로!</div>
             <div class="dep-list dep-days" id="depDays"></div>
@@ -5464,24 +5506,24 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
      일정 문자열 줄은 그대로 두고 객체 1개만 덧붙이므로 기존 상품·맨투맨 화면과 호환됩니다.
      · src: 'partner' | 'sample' · owner: 파트너 코드(AGT-…) · by: 회사명
      · state: '' 정상 | 'soldout' 마감 | 'off' 내림
-     · dep: { weekday:[{days:[0..6], from, to, st, b2b, b2c, seats, memo}], range:[{label, from, to, st, b2b, b2c, seats, memo}], date:[{date, st, b2b, b2c, seats, memo}] }
-     적용 우선순위: 특정 일자(date) > 기간 구간(range) > 요일별(weekday) > 기본 요금(없으면 상담 후 확정가) */
+     · dep: { month:[{month:'YYYY-MM', st, b2b, b2c, seats, memo}], weekday:[{days:[0..6], from, to, st, b2b, b2c, seats, memo}], range:[{label, from, to, st, b2b, b2c, seats, memo}], date:[{date, st, b2b, b2c, seats, memo}] }
+     적용 우선순위: 특정 일자(date) > 기간 구간(range) > 달별(month) > 요일별(weekday) > 기본 요금(없으면 상담 후 확정가) */
   var META_KEY = '__mta';
   var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
   var DEP_ST_KO = { open: '예약가능', soldout: '마감', closed: '휴항' };
-  var DEP_SRC_KO = { date: '특정일', range: '기간', weekday: '요일', base: '기본' };
-  var DEP_EDIT = { date: null, range: -1 };
+  var DEP_SRC_KO = { date: '특정일', range: '기간', month: '달별', weekday: '요일', base: '기본' };
+  var DEP_EDIT = { date: null, range: -1, month: -1 };
   var editingMeta = null;
   var DEP = depEmpty();
-  function depEmpty() { return { weekday: [], range: [], date: [] }; }
+  function depEmpty() { return { month: [], weekday: [], range: [], date: [] }; }
   function depNorm(d) {
     d = d || {};
     var lst = function (a) { return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === 'object'; }) : []; };
-    return { weekday: lst(d.weekday), range: lst(d.range), date: lst(d.date) };
+    return { month: lst(d.month), weekday: lst(d.weekday), range: lst(d.range), date: lst(d.date) };
   }
   function depClone(d) { try { return depNorm(JSON.parse(JSON.stringify(d || {}))); } catch (e) { return depEmpty(); } }
-  function depAny(d) { d = depNorm(d); return !!(d.weekday.length || d.range.length || d.date.length); }
-  function depCount(d) { d = depNorm(d); return d.weekday.length + d.range.length + d.date.length; }
+  function depAny(d) { d = depNorm(d); return !!(d.month.length || d.weekday.length || d.range.length || d.date.length); }
+  function depCount(d) { d = depNorm(d); return d.month.length + d.weekday.length + d.range.length + d.date.length; }
   function metaWrap(meta) { var o = {}; o[META_KEY] = meta; return o; }
   function itinSplit(itin) {
     var lines = [], meta = null;
@@ -5505,6 +5547,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var i, x;
     for (i = dep.date.length - 1; i >= 0; i--) { x = dep.date[i]; if (x.date === dateStr) return { src: 'date', st: x.st || 'open', b2b: x.b2b, b2c: x.b2c, seats: x.seats, memo: x.memo || '', label: x.label || '', item: x }; }
     for (i = dep.range.length - 1; i >= 0; i--) { x = dep.range[i]; if (x.from && x.to && dateStr >= x.from && dateStr <= x.to) return { src: 'range', st: x.st || 'open', b2b: x.b2b, b2c: x.b2c, seats: x.seats, memo: x.memo || '', label: x.label || '', item: x }; }
+    /* 달별(월별) — 2027-02 처럼 그 달 전체에 적용 (기간 다음, 요일보다 먼저) */
+    var ym = String(dateStr || '').slice(0, 7);
+    for (i = dep.month.length - 1; i >= 0; i--) { x = dep.month[i]; if (x.month && x.month === ym) return { src: 'month', st: x.st || 'open', b2b: x.b2b, b2c: x.b2c, seats: x.seats, memo: x.memo || '', label: x.label || '', item: x }; }
     var w = ymdDow(dateStr);
     for (i = dep.weekday.length - 1; i >= 0; i--) {
       x = dep.weekday[i]; var ds = Array.isArray(x.days) ? x.days.map(Number) : [];
@@ -5523,7 +5568,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ================================================================ ✈️ 지방 출발·도착 + 항공 좌석 블록 (2026-12-23)
      · 출발지·도착지(모든 상품 공용): { "__mta": { dep_ports:["PUS"], arr_port:"DAD", arr_label:"다낭" } }
      · 항공 좌석 블록: { "__mta": { kind:"air_block", block_type:"charter|hard|soft", airline, flt_out, flt_out_time,
-                                   flt_in, flt_in_time, total_seats, remain_seats, tl, tl_note, dep:{…} } } */
+                                   flt_in, flt_in_time, total_seats, remain_seats, tl, tl_note,
+                                   pattern, op_start, op_end, min_pax, max_pax, dep:{ month, range, date, weekday } } } */
   var AB_PORTS = [
     { c: 'ICN', ko: '인천', grp: 'icn', kind: 'air' }, { c: 'GMP', ko: '김포', grp: 'icn', kind: 'air' },
     { c: 'PUS', ko: '부산·김해', grp: 'pus', kind: 'air' }, { c: 'TAE', ko: '대구', grp: 'tae', kind: 'air' },
@@ -5591,10 +5637,19 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       meta.flt_in_time = ($('abFltInTime') ? $('abFltInTime').value : '');
       meta.total_seats = depNum('abTotal'); meta.remain_seats = depNum('abRemain');
       meta.tl = ($('abTl') ? $('abTl').value : ''); meta.tl_note = ($('abTlNote') ? $('abTlNote').value.trim() : '');
+      meta.pattern = ($('abPattern') ? $('abPattern').value.trim() : '');
+      meta.op_start = ($('abOpStart') ? $('abOpStart').value : ''); meta.op_end = ($('abOpEnd') ? $('abOpEnd').value : '');
+      meta.min_pax = depNum('abMinPax'); meta.max_pax = depNum('abMaxPax');
     } else {
-      ['kind', 'block_type', 'airline', 'flt_out', 'flt_out_time', 'flt_in', 'flt_in_time', 'total_seats', 'remain_seats', 'tl', 'tl_note'].forEach(function (k) { delete meta[k]; });
+      ['kind', 'block_type', 'airline', 'flt_out', 'flt_out_time', 'flt_in', 'flt_in_time', 'total_seats', 'remain_seats', 'tl', 'tl_note', 'pattern', 'op_start', 'op_end', 'min_pax', 'max_pax'].forEach(function (k) { delete meta[k]; });
     }
     return meta;
+  }
+  function renderAbPatternChips() {
+    var cur = ($('abPattern') ? $('abPattern').value.trim() : '');
+    Array.prototype.forEach.call(document.querySelectorAll('#abPatternChips [data-ab-pattern]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-ab-pattern') === cur);
+    });
   }
   function renderDepChips() {
     var box = $('depChips'); if (!box) return;
@@ -5632,6 +5687,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
           ? '🔒 하드블록 — 확정 매입 좌석입니다. 확정 매입 · 반납 조건 별도 확인이 필요합니다.'
           : '✈️ 전세기 블록 — 항공기를 통째로 임차한 좌석입니다. 잔여석이 소진되면 목록에서 마감으로 표시됩니다.');
     }
+    var rn = $('abRegNote'); if (rn) rn.classList.toggle('charter', AB.type === 'charter');
+    renderAbPatternChips();
     var sub = $('pbSubmit');
     if (sub && !sub.disabled) sub.textContent = editingId ? '✏️ 수정 저장' : (AB.mode ? '✈️ 항공 블록 등록 → 승인 요청' : '📦 상품 등록 → 승인 요청');
   }
@@ -5654,6 +5711,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('abRemain')) $('abRemain').value = (a.remainSeats != null ? a.remainSeats : '');
     if ($('abTl')) $('abTl').value = a.tl || '';
     if ($('abTlNote')) $('abTlNote').value = a.tlNote || '';
+    if ($('abPattern')) $('abPattern').value = a.pattern || '';
+    if ($('abOpStart')) $('abOpStart').value = a.opStart || '';
+    if ($('abOpEnd')) $('abOpEnd').value = a.opEnd || '';
+    if ($('abMinPax')) $('abMinPax').value = (a.minPax != null ? a.minPax : '');
+    if ($('abMaxPax')) $('abMaxPax').value = (a.maxPax != null ? a.maxPax : '');
+    renderAbPatternChips();
     if ($('fArr')) {
       var code = p.arrPort || '', lab = p.arrLabel || '';
       $('fArr').value = (!code && !lab) ? '' : ((lab && code && lab.toUpperCase() !== code.toUpperCase()) ? (code + ' · ' + lab) : (lab || code));
@@ -5679,7 +5742,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (a.fltIn) seg.push('귀국 ' + esc(a.fltIn) + (a.fltInTime ? ' ' + esc(a.fltInTime) : ''));
     if (a.totalSeats != null || a.remainSeats != null) seg.push('잔여 ' + (a.remainSeats != null ? esc(a.remainSeats) : '?') + (a.totalSeats != null ? ' / ' + esc(a.totalSeats) : '') + '석');
     if (a.tl) seg.push('TL ' + esc(a.tl) + (a.tlNote ? ' · ' + esc(a.tlNote) : ''));
-    return '<div class="pab"><b>' + esc(dep) + ' → ' + esc(arr) + '</b>' + (seg.length ? '<span>' + seg.join(' · ') + '</span>' : '') + '</div>';
+    /* 4단 보강 요약 — 패턴 · 운항기간 · 인원 · 달별/기간/날짜/요일 규칙 수 */
+    var ex = [];
+    if (a.pattern) ex.push('🎯 패턴 ' + esc(a.pattern));
+    if (a.opStart || a.opEnd) ex.push('📆 운항 ' + esc(a.opStart || '?') + ' ~ ' + esc(a.opEnd || '?'));
+    if (a.minPax != null || a.maxPax != null) ex.push('👥 인원 ' + (a.minPax != null ? esc(a.minPax) : '?') + ' ~ ' + (a.maxPax != null ? esc(a.maxPax) : '?') + '명');
+    var dd = depNorm(p.departures);
+    ex.push('📅 규칙 <i>달별 ' + dd.month.length + '</i> · 기간 ' + dd.range.length + ' · 특정일 ' + dd.date.length + ' · 요일 ' + dd.weekday.length);
+    return '<div class="pab"><b>' + esc(dep) + ' → ' + esc(arr) + '</b>' + (seg.length ? '<span>' + seg.join(' · ') + '</span>' : '') + '<span class="pab2">' + ex.join(' · ') + '</span></div>';
   }
 
   function mapProduct(r, b2bVal, commRow) {
@@ -5711,7 +5781,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         fltIn: meta.flt_in || '', fltInTime: meta.flt_in_time || '',
         totalSeats: (meta.total_seats != null && meta.total_seats !== '') ? Number(meta.total_seats) : null,
         remainSeats: (meta.remain_seats != null && meta.remain_seats !== '') ? Number(meta.remain_seats) : null,
-        tl: meta.tl || '', tlNote: meta.tl_note || ''
+        tl: meta.tl || '', tlNote: meta.tl_note || '',
+        pattern: meta.pattern || '',
+        opStart: meta.op_start || '', opEnd: meta.op_end || '',
+        minPax: (meta.min_pax != null && meta.min_pax !== '') ? Number(meta.min_pax) : null,
+        maxPax: (meta.max_pax != null && meta.max_pax !== '') ? Number(meta.max_pax) : null
       } : null,
       depPorts: abPortsOfMeta(meta), arrPort: meta.arr_port || '', arrLabel: meta.arr_label || '',
       region: r.region || '', days: Number(r.days) || 0, nights: Number(r.nights) || 0,
@@ -6693,7 +6767,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     toast(okMsg + ' — 상품 저장 시 함께 반영됩니다');
     return Promise.resolve();
   }
+  function depMonthKo(ym) { var p = String(ym || '').split('-'); return (p[0] || '?') + '년 ' + (Number(p[1]) || '?') + '월'; }
   function depRowHtml(kind, x, idx) {
+    if (kind === 'month') {
+      return '<div class="dep-row" data-dep-kind="month" data-i="' + idx + '">' + depSrcBadge('month') +
+        '<b>' + esc(depMonthKo(x.month)) + '</b><span>' + esc(x.month || '?') + '</span>' +
+        depStBadge(x.st) + '<span class="dep-pr">B2B ' + esc(depPriceTxt(x.b2b)) + ' · B2C ' + esc(depPriceTxt(x.b2c)) + '</span>' +
+        (x.seats != null && x.seats !== '' ? '<span>잔여 ' + esc(x.seats) + '석</span>' : '') + (x.memo ? '<em>' + esc(x.memo) + '</em>' : '') +
+        '<span class="dep-act"><button type="button" data-dep-act="edit">수정</button><button type="button" data-dep-act="del" class="rm">삭제</button></span></div>';
+    }
     if (kind === 'range') {
       return '<div class="dep-row" data-dep-kind="range" data-i="' + idx + '">' + depSrcBadge('range') +
         '<b>' + esc(x.label || '기간 구간') + '</b><span>' + esc(x.from || '?') + ' ~ ' + esc(x.to || '?') + '</span>' +
@@ -6717,9 +6799,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function renderDepEditor() {
     if (!$('depSec')) return;
     DEP = depNorm(DEP);
+    var lm = $('dmList'); if (lm) lm.innerHTML = DEP.month.length ? DEP.month.slice().sort(function (a, b) { return String(a.month).localeCompare(String(b.month)); }).map(function (x) { return depRowHtml('month', x, DEP.month.indexOf(x)); }).join('') : '<div class="dep-empty">등록된 달별 규칙이 없습니다.</div>';
     var lr = $('drList'); if (lr) lr.innerHTML = DEP.range.length ? DEP.range.map(function (x, i) { return depRowHtml('range', x, i); }).join('') : '<div class="dep-empty">등록된 기간 구간이 없습니다.</div>';
     var ld = $('ddList'); if (ld) ld.innerHTML = DEP.date.length ? DEP.date.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).map(function (x) { return depRowHtml('date', x, DEP.date.indexOf(x)); }).join('') : '<div class="dep-empty">등록된 특정 일자가 없습니다.</div>';
     var lw = $('dwList'); if (lw) lw.innerHTML = DEP.weekday.length ? DEP.weekday.map(function (x, i) { return depRowHtml('weekday', x, i); }).join('') : '<div class="dep-empty">등록된 요일별 규칙이 없습니다.</div>';
+    if ($('dmAdd')) $('dmAdd').textContent = DEP_EDIT.month >= 0 ? '✏️ 달별 요금 수정 저장' : '＋ 달별 요금 추가';
     if ($('ddAdd')) $('ddAdd').textContent = DEP_EDIT.date ? '✏️ 특정 일자 수정 저장' : '＋ 특정 일자 추가';
     if ($('drAdd')) $('drAdd').textContent = DEP_EDIT.range >= 0 ? '✏️ 기간 구간 수정 저장' : '＋ 기간 구간 추가';
     renderDepDays();
@@ -6741,16 +6825,24 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       rows.push('<div class="dep-row" data-dep-kind="day" data-date="' + ds + '">' + depSrcBadge(eff.src) +
         '<b>' + ds + '</b><span>(' + DOW_KO[ymdDow(ds)] + ')</span>' + depStBadge(eff.st) +
         '<span class="dep-pr">B2B ' + esc(depPriceTxt(eff.b2b)) + ' · B2C ' + esc(depPriceTxt(eff.b2c)) + '</span>' +
-        (eff.memo ? '<em>' + esc(eff.memo) + '</em>' : '') + (eff.label && eff.src === 'range' ? '<span>' + esc(eff.label) + '</span>' : '') +
+        (eff.memo ? '<em>' + esc(eff.memo) + '</em>' : '') + (eff.label && (eff.src === 'range' || eff.src === 'month') ? '<span>' + esc(eff.label) + '</span>' : '') +
         '<span class="dep-act">' +
           '<button type="button" data-dep-act="open" class="' + (eff.st === 'open' ? 'on' : '') + '">가능</button>' +
           '<button type="button" data-dep-act="soldout" class="' + (eff.st === 'soldout' ? 'on' : '') + '">마감</button>' +
-          '<button type="button" data-dep-act="del" class="rm"' + (sp ? '' : ' title="특정일 규칙이 없는 날짜예요 — 요일·기간 규칙에서 삭제해 주세요"') + '>삭제</button>' +
+          '<button type="button" data-dep-act="del" class="rm"' + (sp ? '' : ' title="특정일 규칙이 없는 날짜예요 — 요일·달별·기간 규칙에서 삭제해 주세요"') + '>삭제</button>' +
         '</span></div>');
     }
     box.innerHTML = rows.length ? rows.join('') : '<div class="dep-empty">' + esc(mon) + ' 에는 등록된 날짜 규칙이 없습니다 — 기본 요금(' + esc(base.b2c ? won(base.b2c) : '상담 후 확정가') + ')이 적용됩니다.</div>';
   }
   function depNum(id) { var el = $(id); if (!el || String(el.value).trim() === '') return null; var n = Number(el.value); return isNaN(n) ? null : n; }
+  function loadMonthToForm(i) {
+    var x = DEP.month[i]; if (!x) return;
+    DEP_EDIT.month = i;
+    $('dmMonth').value = x.month || ''; $('dmSt').value = x.st || 'open'; $('dmB2b').value = (x.b2b != null ? x.b2b : ''); $('dmB2c').value = (x.b2c != null ? x.b2c : '');
+    $('dmSeats').value = (x.seats != null ? x.seats : ''); $('dmMemo').value = x.memo || '';
+    renderDepEditor();
+    toast('달별 요금을 불러왔어요 — 고친 뒤 「수정 저장」을 눌러 주세요');
+  }
   function loadRangeToForm(i) {
     var x = DEP.range[i]; if (!x) return;
     DEP_EDIT.range = i;
@@ -6767,6 +6859,18 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('ddSeats').value = (x.seats != null ? x.seats : ''); $('ddMemo').value = x.memo || '';
     renderDepEditor();
     toast('특정 일자를 불러왔어요 — 고친 뒤 「수정 저장」을 눌러 주세요');
+  }
+  function dmAddHandler() {
+    var mv = $('dmMonth').value;
+    if (!/^\d{4}-\d{2}$/.test(String(mv || ''))) { toast('적용 월을 골라 주세요 — 예: 2027-02'); return; }
+    var item = { month: mv, st: $('dmSt').value || 'open', b2b: depNum('dmB2b'), b2c: depNum('dmB2c'), seats: depNum('dmSeats'), memo: $('dmMemo').value.trim() };
+    if (DEP_EDIT.month >= 0) { DEP.month[DEP_EDIT.month] = item; DEP_EDIT.month = -1; persistDep('달별 요금 수정 (' + item.month + ')'); }
+    else {
+      var ex = -1; DEP.month.forEach(function (x, k) { if (x.month === item.month) ex = k; });
+      if (ex >= 0) DEP.month[ex] = item; else DEP.month.push(item);
+      persistDep('달별 요금 추가 (' + item.month + ')');
+    }
+    $('dmB2b').value = ''; $('dmB2c').value = ''; $('dmSeats').value = ''; $('dmMemo').value = '';
   }
   function drAddHandler() {
     if (!$('drFrom').value || !$('drTo').value) { toast('기간 시작일과 종료일을 골라 주세요'); return; }
@@ -6807,6 +6911,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var btn = e.target.closest('button[data-dep-act]'); if (!btn) return;
     var row = btn.closest('[data-dep-kind]'); if (!row) return;
     var kind = row.getAttribute('data-dep-kind'), act = btn.getAttribute('data-dep-act');
+    if (kind === 'month') {
+      var mi = Number(row.getAttribute('data-i'));
+      if (act === 'del') { DEP.month.splice(mi, 1); persistDep('달별 요금 삭제'); } else if (act === 'edit') loadMonthToForm(mi);
+      return;
+    }
     if (kind === 'range') {
       var i = Number(row.getAttribute('data-i'));
       if (act === 'del') { DEP.range.splice(i, 1); persistDep('기간 구간 삭제'); } else if (act === 'edit') loadRangeToForm(i);
@@ -6986,7 +7095,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
 
   function resetForm() {
-    editingId = null; delArm = null; editingMeta = null; DEP = depEmpty(); DEP_EDIT.date = null; DEP_EDIT.range = -1;
+    editingId = null; delArm = null; editingMeta = null; DEP = depEmpty(); DEP_EDIT.date = null; DEP_EDIT.range = -1; DEP_EDIT.month = -1;
     $('pbSubmit').textContent = '📦 상품 등록 → 승인 요청';
     $('fBiz').value = 'travel';
     $('classTravel').hidden = false; $('classOther').hidden = true;
@@ -7011,11 +7120,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('fInc').value = ''; $('fExc').value = '';
     $('days').innerHTML = '<div class="day"><span class="dayl">Day 1</span><input class="inp day-input" type="text" placeholder="Day 1 일정" aria-label="Day 1 일정"></div>';
     photos = []; renderShots(); syncPreview();
+    if ($('dmMonth')) $('dmMonth').value = ''; if ($('dmB2b')) $('dmB2b').value = ''; if ($('dmB2c')) $('dmB2c').value = ''; if ($('dmSeats')) $('dmSeats').value = ''; if ($('dmMemo')) $('dmMemo').value = '';
     if ($('ddDate')) $('ddDate').value = ''; if ($('ddMemo')) $('ddMemo').value = '';
     if ($('drLabel')) $('drLabel').value = ''; if ($('drFrom')) $('drFrom').value = ''; if ($('drTo')) $('drTo').value = '';
     AB.mode = false; AB.type = 'charter'; AB.depPorts = [];
-    ['abAirline', 'abFltOut', 'abFltOutTime', 'abFltIn', 'abFltInTime', 'abTotal', 'abRemain', 'abTl', 'abTlNote', 'fArr'].forEach(function (id) { if ($(id)) $(id).value = ''; });
-    renderDepChips(); applyAbMode();
+    ['abAirline', 'abFltOut', 'abFltOutTime', 'abFltIn', 'abFltInTime', 'abTotal', 'abRemain', 'abTl', 'abTlNote', 'fArr', 'abPattern', 'abOpStart', 'abOpEnd', 'abMinPax', 'abMaxPax'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    renderDepChips(); renderAbPatternChips(); applyAbMode();
     renderDepEditor();
   }
   function onLangsChange() {
@@ -7033,7 +7143,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     editingId = p.code;
     editingMeta = p.meta || {};
     DEP = depClone(p.departures || editingMeta.dep || {});
-    DEP_EDIT.date = null; DEP_EDIT.range = -1;
+    DEP_EDIT.date = null; DEP_EDIT.range = -1; DEP_EDIT.month = -1;
     AB.mode = !!p.isAirBlock;
     AB.type = (p.ab && p.ab.type) || 'charter';
     AB.depPorts = abPortsOfMeta(editingMeta);
@@ -11042,7 +11152,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('bulkShowBtn')) $('bulkShowBtn').addEventListener('click', function () { openBulkPlan('show'); });
     if ($('bulkConfirm')) $('bulkConfirm').addEventListener('click', confirmBulk);
     if ($('depMonth')) { var dnow = new Date(); $('depMonth').value = dnow.getFullYear() + '-' + pad(dnow.getMonth() + 1, 2); $('depMonth').addEventListener('change', renderDepDays); }
+    if ($('dmAdd')) $('dmAdd').addEventListener('click', dmAddHandler);
     if ($('drAdd')) $('drAdd').addEventListener('click', drAddHandler);
+    if ($('abPatternChips')) $('abPatternChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ab-pattern]'); if (!b) return;
+      var v = b.getAttribute('data-ab-pattern') || '';
+      if ($('abPattern')) { $('abPattern').value = (($('abPattern').value.trim() === v) ? '' : v); renderAbPatternChips(); }
+    });
+    if ($('abPattern')) $('abPattern').addEventListener('input', renderAbPatternChips);
     if ($('ddAdd')) $('ddAdd').addEventListener('click', ddAddHandler);
     if ($('dwAdd')) $('dwAdd').addEventListener('click', dwAddHandler);
     if ($('depSec')) $('depSec').addEventListener('click', depSecClick);
