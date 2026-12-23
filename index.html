@@ -2148,7 +2148,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
       </div>
       <div id="ledgerList"></div>
     </section>
-    <p class="hint">정산 원칙: 행사 종료 후 정산 · 본사 선수금 후 월 1회 · 적용 환율은 정산일 기준(표시용 기준 환율: USD 1,380 · CNY 195 · JPY 9.3 · EUR 1,500).</p>
+    <p class="hint" id="erpFxHint">정산 원칙: 행사 종료 후 정산 · 본사 선수금 후 월 1회 · <span id="erpFxRef">표시용 기준 환율: USD 1,380 · CNY 195 · JPY 9.3 · EUR 1,500</span> — <b>참고용 · 실제 정산은 정산일 고시환율 기준</b></p>
 
     <!-- 📒 미수·미지급 원장 (erp_settlements·erp_vendors·erp_channels·erp_customers 실연동) — 신규 등록·수정·입금/지급 완료 처리 (2026-12-22) -->
     <section class="card" id="erpLedgerCard" aria-labelledby="elTitle">
@@ -3999,7 +3999,30 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   var SB = { url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co', key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT', pin: 'MTA0330' };
   var ADMIN_HASH = 'ac07abf99c805b79d34bab8200d6c3e09b6d1df9596c75bdd502dbd8cfbac8ef'; /* SHA-256('MTA0330') (정규화 관리자 코드) — 평문 없음 */
   var SS_ADMIN = 'mta_erp_admin_ok_v1', SS_CODE = 'mta_erp_admin_code_v1';
+  /* 표시용 기준 환율 — 실시간 환율(genie-api /api/rates · 맨투맨과 같은 소스)을 먼저 쓰고,
+     실패하면 아래 폴백 상수를 씁니다. 폴백 값은 맨투맨(맨투맨 WFX·pass)과 동일합니다. */
   var FX = { KRW: 1, USD: 1380, CNY: 195, JPY: 9.3, EUR: 1500 };
+  var FX_URL = 'https://genie-api.memberstourair.workers.dev/api/rates';
+  function fxRefText() {
+    var f0 = function (v) { return Math.round(Number(v) || 0).toLocaleString('ko-KR'); };
+    var f2 = function (v) { return String(Number(Number(v).toFixed(2))); };
+    return 'USD ' + f0(FX.USD) + ' · CNY ' + f0(FX.CNY) + ' · JPY ' + f2(FX.JPY) + ' · EUR ' + f0(FX.EUR);
+  }
+  function paintErpFxRef() {
+    var el = $('erpFxRef');
+    if (el) el.textContent = '표시용 기준 환율: ' + fxRefText();
+  }
+  function loadErpFx() {
+    paintErpFxRef();
+    try {
+      fetch(FX_URL, { method: 'GET', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var k = (d && d.krw_per) || null;
+        if (!k || !(Number(k.USD) > 0)) return;
+        ['USD', 'CNY', 'JPY', 'EUR'].forEach(function (c) { if (Number(k[c]) > 0) FX[c] = Number(k[c]); });
+        paintErpFxRef();
+      }).catch(function () { /* 실패 시 폴백 상수 유지 */ });
+    } catch (e) { /* fetch 미지원 */ }
+  }
   var CUR_LIST = ['KRW', 'USD', 'CNY', 'JPY', 'EUR'];
 
   var TAX = (typeof window !== 'undefined' && window.MTA_TAX) ? window.MTA_TAX : null;
@@ -9285,7 +9308,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         var nat = l.reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0);
         return '· ' + c + ' ' + fmtCur(c, nat) + ' (' + l.length + '건 · ≈ ' + krw(sumKRW(l)) + ')';
       });
-      return '다통화 정산 대상 합계 ' + krw(sumKRW(all)) + ' (' + all.length + '건)\n' + lines.join('\n') + '\n\n기준 환율: USD 1,380 · CNY 195 · JPY 9.3 · EUR 1,500 (고정 표시).';
+      return '다통화 정산 대상 합계 ' + krw(sumKRW(all)) + ' (' + all.length + '건)\n' + lines.join('\n') + '\n\n표시용 기준 환율: ' + fxRefText() + '\n참고용 · 실제 정산은 정산일 고시환율 기준.';
     }
     if (/마진|유통|라방|라이브/.test(txt)) {
       var out = ['dist', 'live'].map(function (b) {
@@ -11789,6 +11812,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ================================================================ boot */
   function boot() {
     loadAppReviews();
+    loadErpFx();
     /* language from ?lang= or localStorage */
     var qlang = ''; try { qlang = new URL(location.href).searchParams.get('lang') || ''; } catch (e) {}
     var saved = ''; try { saved = localStorage.getItem('mta_portal_lang') || ''; } catch (e) {}

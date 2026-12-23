@@ -588,7 +588,7 @@
   }
 
   /* 참고 환율(1단위 = ?원) — 실시간 환율이 없을 때만 씁니다 */
-  var REF = { USD: 1380, JPY: 9.2, CNY: 190, EUR: 1500, GBP: 1760, CHF: 1600, RUB: 17.4, TWD: 43, THB: 38.5,
+  var REF = { USD: 1380, JPY: 9.3, CNY: 195, EUR: 1500, GBP: 1760, CHF: 1600, RUB: 17.4, TWD: 43, THB: 38.5,
     VND: 0.054, KZT: 2.75, UZS: 0.11, KGS: 16.5, AUD: 920, NZD: 840, CAD: 1010, GEL: 500, AMD: 3.5, AZN: 810,
     ZAR: 76, KES: 10.7, TZS: 0.53, IDR: 0.087, MYR: 310, PHP: 24, SGD: 1020, AED: 376, TRY: 40, MNT: 0.40 };
 
