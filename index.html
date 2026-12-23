@@ -8173,8 +8173,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (res[3].ok) {
         ERP1.sb.audit = 'ok';
         var srvAudit = res[3].rows.map(function (r) { return { at: r.at || r.created_at || '', actor: r.actor || '', action: r.action || '', entity: r.entity || '', entityId: String(r.entity_id || ''), summary: r.summary || '' }; });
-        var srvKey = {}; srvAudit.forEach(function (x) { srvKey[x.at + '|' + x.summary] = 1; });
-        var localOnly = (ERP1.audit || []).filter(function (x) { return !srvKey[x.at + '|' + x.summary]; });
+        /* 같은 기록인지 비교할 때 시각 표기(Z ↔ +00:00) 차이를 없애기 위해 epoch(ms)로 정규화합니다 (2026-12-23 — 중복 POST 방지) */
+        var auKey = function (x) { var t = String((x && x.at) || ''), d = new Date(t); return (isNaN(d.getTime()) ? t : String(d.getTime())) + '|' + String((x && x.action) || '') + '|' + String((x && x.summary) || ''); };
+        var srvKey = {}; srvAudit.forEach(function (x) { srvKey[auKey(x)] = 1; });
+        var localOnly = (ERP1.audit || []).filter(function (x) { return !srvKey[auKey(x)]; });
         ERP1.audit = srvAudit.concat(localOnly).sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); }).slice(0, 300);
         localOnly.forEach(function (x) {
           try { sbSend('POST', 'erp_audit_log', { at: x.at, actor: x.actor, action: x.action, entity: x.entity, entity_id: x.entityId, summary: x.summary, detail: null }, { erp: true, prefer: 'return=minimal' }).catch(function () { }); } catch (e) { }
@@ -12646,7 +12648,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       }).catch(reject);
     });
   }
-  function aiItinAfterSave(rec) {
+  function aiItinAfterSave(rec, skipAudit) {
     try { aiItinPut(rec); } catch (e) {}
     try {
       ERP1.meta[rec.no] = {
@@ -12657,7 +12659,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     } catch (e) {}
     try { buildOrders(); } catch (e) {}
     try { erp1PushMeta(rec.no); } catch (e) {}
-    try { erp1Audit('ai_itinerary.save', 'booking', rec.no, '✨ AI 일정표 → 오더·견적 접수(초안) 저장 — ' + rec.dest + ' ' + aiDurTxt(rec.nights, rec.days) + ' · ' + rec.pax + '명 · ' + aiTypeLabel(rec.type)); } catch (e) {}
+    if (!skipAudit) { try { erp1Audit('ai_itinerary.save', 'booking', rec.no, '✨ AI 일정표 → 오더·견적 접수(초안) 저장 — ' + rec.dest + ' ' + aiDurTxt(rec.nights, rec.days) + ' · ' + rec.pax + '명 · ' + aiTypeLabel(rec.type)); } catch (e) {} }
     try { renderAll(); } catch (e) {}
   }
   function aiItinSaveDraft(recNo) {
@@ -12668,7 +12670,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var btn = $('aiSaveBtn'); if (btn) { btn.disabled = true; btn.textContent = '📥 저장 중…'; }
     var note = $('aiSaveNote'); if (note) { note.textContent = '저장 중…'; note.className = 'ai-status on'; }
     rec.saved = rec.saved || 'local'; /* 즉시 로컬 저장 → 새로고침에도 유지 */
-    aiItinAfterSave(rec);
+    aiItinAfterSave(rec, true); /* 감사 로그는 실DB 저장이 끝난 뒤 1회만 기록 */
     aiItinDbSave(rec).then(function (r) {
       rec._saving = false; rec.saved = 'db'; rec.dbId = r.id || ''; rec.dbAt = new Date().toISOString(); rec.dbErr = '';
       try {
