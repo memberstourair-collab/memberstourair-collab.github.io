@@ -4188,7 +4188,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 
 
 <script src="haikou-products.js?v=20261223a"></script>
-<script src="mta-taxonomy.js?v=20261223a"></script>
+<script src="ferry-products.js?v=20261223a"></script>
+<script src="mta-taxonomy.js?v=20261223b"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
 <script src="hotels-live.js?v=20261222b" defer></script>
 <script src="mt-flight-live.js?v=20261222a" defer></script>
@@ -5223,6 +5224,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         var haveHK = {}; DATA.products.forEach(function (p) { if (p && p.code) haveHK[p.code] = 1; });
         (window.MTA_HAIKOU3 || []).forEach(function (r) { if (r && r.code && !haveHK[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
       } catch (e) { }
+      /* 🎤 2026-12-23 노래교실 훼리 7종 — Supabase products 행이 아직 없어도 목록·검색(cruise › ferry)에 표시 (같은 코드가 DB에 있으면 DB 값 우선) */
+      try {
+        var haveFY = {}; DATA.products.forEach(function (p) { if (p && p.code) haveFY[p.code] = 1; });
+        (window.MTA_FERRY7 || []).forEach(function (r) { if (r && r.code && !haveFY[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
+      } catch (e) { }
       DATA.sources.products = 'ok';
       return rows.length;
     }).catch(function (e) {
@@ -6050,22 +6056,34 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     'MTA-OB-HAK34': { u: '/itineraries/haikou-3n4d.html', n: '노쇼핑·노옵션·노팁 (노노노)' },
     'MTA-OB-HAK45T': { u: '/itineraries/haikou-4n5d.html', n: '노쇼핑·노옵션·노팁 (노노노)' }
   };
+  /* 🎤 2026-12-23 노래교실 훼리 7종 — 「상담 후 확정가」 · 운항 현황 배지 */
+  var FERRY_BADGE = {
+    'MTA-CR-FERRY-WDW': '정상 운항 · 추천',
+    'MTA-CR-FERRY-WDQ': '2027-02 선령 확인',
+    'MTA-CR-FERRY-DD': '정상 운항',
+    'MTA-CR-FERRY-HD': '정상 운항',
+    'MTA-CR-FERRY-SD': '정상 운항 · 1,200명 대형선',
+    'MTA-CR-FERRY-HJ': '정상 운항 · 최신선',
+    'MTA-CR-FERRY-DI': '일시 휴항 · 신조선 준비 중'
+  };
   function productRow(p) {
     var cat = (p.g && p.g !== 'travel') ? (groupByKey(p.g).label + (p.s ? ' › ' + subLabelOf(p.g, p.s) : '')) : (p.cat || bizLabel(p.biz));
     var hk = HAIKOU_ITIN[p.code] || null;
     var hkPrice = hk ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">판매가 별도 기입 / 문의</b>' : null;
+    var fy = FERRY_BADGE[p.code] || null;
+    var fyPrice = fy ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
     var sBadge = p.status === '정상' ? '<span class="badge b-ok">게시중</span>' : p.status === '승인대기' ? '<span class="badge b-info">승인 대기</span>' : '<span class="badge b-warn">보류</span>';
     return '<div class="prow' + (p.sync ? '' : ' is-off') + '" data-id="' + esc(p.code) + '">' +
       '<div class="pmain">' +
         '<img class="pthumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
         '<div class="ptx">' +
           '<b class="pname">' + esc(p.name) + '</b>' +
-          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + sBadge + '</div>' +
+          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + (fy ? '<span class="badge b-info">' + esc(fy) + '</span>' : '') + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + sBadge + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
-        '<div class="pst"><span>B2B 입금가</span><b>' + (hkPrice || won(p.b2b)) + '</b></div>' +
-        '<div class="pst"><span>B2C 판매가</span><b>' + (hkPrice || won(p.b2c)) + '</b></div>' +
+        '<div class="pst"><span>B2B 입금가</span><b>' + (fyPrice || hkPrice || won(p.b2b)) + '</b></div>' +
+        '<div class="pst"><span>B2C 판매가</span><b>' + (fyPrice || hkPrice || won(p.b2c)) + '</b></div>' +
         '<div class="pst"><span>커미션</span><b>' + esc(commLabel(p)) + '</b></div>' +
         '<div class="pst"><span>B2C 노출</span><label class="mini-sw"><input type="checkbox" data-act="sync" aria-label="맨투맨 B2C 노출"' + (p.sync ? ' checked' : '') + '><span></span></label></div>' +
       '</div>' +
