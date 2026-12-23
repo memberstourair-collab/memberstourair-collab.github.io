@@ -1364,6 +1364,10 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .ai-frame{display:block;width:100%;height:min(68vh,620px);border:0;background:#fff}
 .ai-frame-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ai-eo-sec{margin-top:10px}
+/* 모달 겹침 순서 — AI 모달이 다른 모달(오더 상세·ERP) 위로 오도록 */
+#aiItinModal{z-index:94}
+#aiItinDetailModal{z-index:95}
+#aiItinHtmlModal{z-index:96}
 @media(max-width:640px){
   .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ai-f{grid-column:span 1}
