@@ -1469,8 +1469,68 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .sj-badge.closed{background:#F1F4F7;color:#5A6B7B;border-color:#DCE3EA}
 @media(max-width:1080px){.sj-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sj-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.sj-two{grid-template-columns:1fr}.sj-cards{grid-template-columns:1fr}.sj-formcard{padding:11px 12px}}
+<style id="partner-calendar-20261223">
+/* 🧪 샘플 / 🤝 파트너 실상품 · 3단 상태 토글 · 카테고리·지역별 일괄 숨김 · 📅 날짜별/요일별 출발·요금 (2026-12-23) */
+.badge.b-src-sample{background:#EEF2F5;color:#516378;border:1px solid #D7E0E8}
+.badge.b-src-partner{background:#E4F6EF;color:#0B6E55;border:1px solid #B6E3D2}
+.badge.b-dep{background:#EAF2FD;color:#1B5E96;border:1px solid #CBE0F6}
+.pacts{flex-wrap:wrap}
+.pst3{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;background:#fff}
+.pst3 .pst-b{height:28px;padding:0 8px;border:0;background:transparent;font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;cursor:pointer}
+.pst3 .pst-b + .pst-b{border-left:1px solid var(--line-2)}
+.pst3 .pst-b.on[data-state="active"]{background:var(--ok-bg);color:var(--ok)}
+.pst3 .pst-b.on[data-state="soldout"]{background:#FDECEC;color:#B4413A}
+.pst3 .pst-b.on[data-state="off"]{background:#EDF1F4;color:#4A5568}
+.pst-wait{font-size:10.5px;font-weight:800;color:var(--info)}
+.srcfilter{display:inline-flex;gap:3px;border:1px solid var(--line-2);border-radius:999px;padding:2px;background:#fff}
+.srcfilter button{height:26px;padding:0 10px;border:0;border-radius:999px;background:transparent;font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap;cursor:pointer}
+.srcfilter button.on{background:var(--navy);color:#fff}
+.srcfilter button i{font-style:normal;opacity:.72;margin-left:2px;font-size:10px}
+.bulkbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 8px;padding:8px 10px;border:1px dashed #C9D8E4;border-radius:12px;background:#F7FBFE}
+.bulkbar .bulk-ttl{font-size:11.5px;font-weight:800;color:var(--navy)}
+.bulkbar .bulk-ttl em{font-style:normal;font-weight:700;color:var(--muted);margin-left:4px;font-size:10.5px}
+.bulkbar select{max-width:230px}
+.bulk-body{max-height:260px;overflow:auto;font-size:12px;line-height:1.6}
+.bulk-body ul{margin:6px 0 0;padding-left:16px}
+.dep-prio{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11px;font-weight:800;color:var(--navy-d);background:#F4F8FB;border:1px solid #DCE7EF;border-radius:10px;padding:7px 9px;margin:2px 0 8px}
+.dep-prio small{font-weight:700;color:var(--muted)}
+.dep-b{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:6px;font-size:10px;font-weight:900;white-space:nowrap}
+.dep-b.src-date{background:#FDECEC;color:#B4413A}
+.dep-b.src-range{background:#EAF2FD;color:#1B5E96}
+.dep-b.src-weekday{background:#E4F6EF;color:#0B6E55}
+.dep-b.src-base{background:#EEF2F5;color:#516378}
+.dep-card{border:1px solid var(--line);border-radius:12px;padding:10px 11px;margin:8px 0;background:#fff}
+.dep-h{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-size:12.5px}
+.dep-h b{color:var(--navy-d)}
+.dep-h small{color:var(--muted);font-weight:700;font-size:10.5px}
+.dep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin-bottom:6px}
+@media(max-width:700px){.dep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dep-grid .fld{margin:0}
+.dep-grid .fl{font-size:10px}
+.dep-grid .inp{height:34px;font-size:12px;padding:0 8px}
+.dep-dows{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.dep-dows label{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line-2);border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:800;color:var(--navy);cursor:pointer}
+.dep-dows input{accent-color:#2A8C82}
+.dep-list{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.dep-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:11.5px;background:#FBFDFE}
+.dep-row b{color:var(--navy-d)}
+.dep-row em{font-style:normal;color:#7A5A12;background:#FFF6E0;border-radius:5px;padding:1px 5px;font-size:10.5px;font-weight:800}
+.dep-row .dep-pr{font-weight:800;color:#0A6A5F}
+.dep-row .dep-act{margin-left:auto;display:inline-flex;gap:3px}
+.dep-row .dep-act button{height:24px;padding:0 7px;border-radius:6px;border:1px solid var(--line-2);background:#fff;font-size:10.5px;font-weight:800;color:var(--navy);cursor:pointer}
+.dep-row .dep-act button.on{background:#E4F6EF;border-color:#9DD5BF;color:#0B6E55}
+.dep-row .dep-act button.rm{color:#B4413A}
+.dep-st{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:6px;font-size:10px;font-weight:900}
+.dep-st-open{background:var(--ok-bg);color:var(--ok)}
+.dep-st-soldout{background:#FDECEC;color:#B4413A}
+.dep-st-closed{background:#EDF1F4;color:#516378}
+.dep-hint{font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.dep-month{margin-left:auto}
+.dep-month input{height:30px;font-size:11.5px}
+.dep-empty{font-size:11px;color:var(--muted);padding:4px 2px}
 </style>
 </head>
+<body data-view="partner">
 <body data-view="partner">
 
 <div id="mtGate" role="dialog" aria-modal="true" aria-labelledby="mtgTitle">
@@ -2053,6 +2113,80 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
           </div>
         </div>
 
+        <!-- ============================================================
+             📅 날짜별 · 요일별 출발/요금 관리 (2026-12-23)
+             구정·추석·국경절·성수기처럼 나라마다 다른 날짜·요일별 요금을
+             기간 구간 / 특정 일자 / 요일별 3가지로 등록합니다.
+             적용 우선순위: 특정 일자 > 기간 구간 > 요일별 > 기본 요금
+             저장: itinerary(jsonb) 끝 { "__mta": { dep: {…} } } 객체
+             ============================================================ -->
+        <div class="fsec" id="depSec">
+          <div class="fsec-h"><span class="step">6</span><h2>📅 날짜별 · 요일별 출발/요금 관리</h2><em>기간 · 특정일 · 요일별 3단 구분</em></div>
+          <div class="dep-prio">적용 우선순위 <span class="dep-b src-date">특정 일자</span> &gt; <span class="dep-b src-range">기간 구간</span> &gt; <span class="dep-b src-weekday">요일별</span> &gt; <span class="dep-b src-base">기본 요금</span><small>(요금 없는 날짜는 상담 후 확정가)</small></div>
+
+          <div class="dep-card">
+            <div class="dep-h"><span class="dep-b src-range">기간</span><b>① 기간 구간(시즌) 요금</b><small>예: 2027-02-05 ~ 2027-02-12 · 구정 연휴</small></div>
+            <div class="dep-grid">
+              <label class="fld"><span class="fl">구간명</span><input id="drLabel" class="inp" type="text" maxlength="20" placeholder="예: 구정 연휴" aria-label="기간 구간명"></label>
+              <label class="fld"><span class="fl">시작일</span><input id="drFrom" class="inp" type="date" aria-label="기간 시작일"></label>
+              <label class="fld"><span class="fl">종료일</span><input id="drTo" class="inp" type="date" aria-label="기간 종료일"></label>
+              <label class="fld"><span class="fl">상태</span><select id="drSt" class="inp" aria-label="기간 상태"><option value="open">예약가능</option><option value="soldout">마감</option><option value="closed">휴항</option></select></label>
+              <label class="fld"><span class="fl">B2B 입금가 (원)</span><input id="drB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="기간 B2B 입금가"></label>
+              <label class="fld"><span class="fl">B2C 판매가 (원)</span><input id="drB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="기간 B2C 판매가"></label>
+              <label class="fld"><span class="fl">잔여석</span><input id="drSeats" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="선택" aria-label="기간 잔여석"></label>
+              <label class="fld"><span class="fl">메모</span><input id="drMemo" class="inp" type="text" maxlength="30" placeholder="예: 구정 특가" aria-label="기간 메모"></label>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="drAdd">＋ 기간 구간 추가</button>
+            <div class="dep-list" id="drList"></div>
+          </div>
+
+          <div class="dep-card">
+            <div class="dep-h"><span class="dep-b src-date">특정일</span><b>② 특정 일자(단건) 요금</b><small>예: 2027-02-07 설 당일 특가</small></div>
+            <div class="dep-grid">
+              <label class="fld"><span class="fl">날짜</span><input id="ddDate" class="inp" type="date" aria-label="특정 일자"></label>
+              <label class="fld"><span class="fl">상태</span><select id="ddSt" class="inp" aria-label="특정일 상태"><option value="open">예약가능</option><option value="soldout">마감</option><option value="closed">휴항</option></select></label>
+              <label class="fld"><span class="fl">B2B 입금가 (원)</span><input id="ddB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="특정일 B2B 입금가"></label>
+              <label class="fld"><span class="fl">B2C 판매가 (원)</span><input id="ddB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="특정일 B2C 판매가"></label>
+              <label class="fld"><span class="fl">잔여석</span><input id="ddSeats" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="선택" aria-label="특정일 잔여석"></label>
+              <label class="fld"><span class="fl">특수 메모</span><input id="ddMemo" class="inp" type="text" maxlength="30" placeholder="예: 설 당일 특가" aria-label="특정일 메모"></label>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="ddAdd">＋ 특정 일자 추가</button>
+            <div class="dep-list" id="ddList"></div>
+          </div>
+
+          <div class="dep-card">
+            <div class="dep-h"><span class="dep-b src-weekday">요일</span><b>③ 요일별(반복) 요금</b><small>예: 매주 금·토 주말 요금 / 월~목 주중 요금</small></div>
+            <div class="dep-dows" id="dwDows" role="group" aria-label="요일 선택">
+              <label><input type="checkbox" value="1"><span>월</span></label>
+              <label><input type="checkbox" value="2"><span>화</span></label>
+              <label><input type="checkbox" value="3"><span>수</span></label>
+              <label><input type="checkbox" value="4"><span>목</span></label>
+              <label><input type="checkbox" value="5"><span>금</span></label>
+              <label><input type="checkbox" value="6"><span>토</span></label>
+              <label><input type="checkbox" value="0"><span>일</span></label>
+            </div>
+            <div class="dep-grid">
+              <label class="fld"><span class="fl">적용 시작일 (선택)</span><input id="dwFrom" class="inp" type="date" aria-label="요일 적용 시작일"></label>
+              <label class="fld"><span class="fl">적용 종료일 (선택)</span><input id="dwTo" class="inp" type="date" aria-label="요일 적용 종료일"></label>
+              <label class="fld"><span class="fl">상태</span><select id="dwSt" class="inp" aria-label="요일 상태"><option value="open">예약가능</option><option value="soldout">마감</option><option value="closed">휴항</option></select></label>
+              <label class="fld"><span class="fl">B2B 입금가 (원)</span><input id="dwB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="요일 B2B 입금가"></label>
+              <label class="fld"><span class="fl">B2C 판매가 (원)</span><input id="dwB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 상담 후 확정가" aria-label="요일 B2C 판매가"></label>
+              <label class="fld"><span class="fl">잔여석</span><input id="dwSeats" class="inp" type="number" inputmode="numeric" min="0" step="1" placeholder="선택" aria-label="요일 잔여석"></label>
+              <label class="fld"><span class="fl">메모</span><input id="dwMemo" class="inp" type="text" maxlength="30" placeholder="예: 주말 요금" aria-label="요일 메모"></label>
+            </div>
+            <div class="dep-hint">적용 기간을 비우면 오늘 이후 계속 반복됩니다. 같은 요일에 규칙이 겹치면 나중에 추가한 규칙이 우선합니다.</div>
+            <button type="button" class="btn btn-sm btn-ghost" id="dwAdd">＋ 요일별 일괄 추가</button>
+            <div class="dep-list" id="dwList"></div>
+          </div>
+
+          <div class="dep-card dep-cal">
+            <div class="dep-h"><span class="dep-b src-base">현황</span><b>④ 출발일 현황 — 우선순위 적용 결과</b>
+              <span class="dep-month"><input id="depMonth" class="inp inp-sm" type="month" aria-label="현황 월 선택"></span></div>
+            <div class="dep-hint">날짜별 <b>가능</b> / <b>마감</b> / <b>삭제</b>를 누르면 그 날짜만 <b>특정일</b> 규칙으로 바뀝니다 — 다른 날짜는 그대로!</div>
+            <div class="dep-list dep-days" id="depDays"></div>
+          </div>
+        </div>
+
         <div class="fsec">
           <label class="swrow" for="fSync">
             <input type="checkbox" id="fSync" checked>
@@ -2118,13 +2252,31 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
         <button type="button" data-pbiz="living" aria-pressed="false">생활관 <span class="cchip" id="pc-living">0</span></button>
       </div>
       <div class="ftools">
+        <div class="srcfilter" id="prodSrcFilter" role="group" aria-label="샘플·파트너 구분 필터">
+          <button type="button" class="on" data-psrc="all" aria-pressed="true">전체 <i id="psrc-all">0</i></button>
+          <button type="button" data-psrc="sample" aria-pressed="false">샘플 <i id="psrc-sample">0</i></button>
+          <button type="button" data-psrc="partner" aria-pressed="false">파트너 <i id="psrc-partner">0</i></button>
+        </div>
         <input id="prodSearch" class="inp inp-sm inp-search" type="search" placeholder="상품명·코드·등록처 검색" aria-label="상품 검색">
         <select id="prodStatus" class="inp inp-sm" aria-label="상품 상태 필터">
           <option value="all">모든 상태</option>
-          <option value="정상">정상 (게시중)</option>
+          <option value="정상">판매중 (게시중)</option>
+          <option value="마감">마감</option>
+          <option value="내림">내림 (비노출)</option>
           <option value="승인대기">승인대기</option>
           <option value="보류">보류</option>
         </select>
+      </div>
+      <div class="bulkbar admin-only" id="bulkBar" role="group" aria-label="카테고리·지역별 일괄 숨김·노출">
+        <span class="bulk-ttl">🗂 카테고리·지역별 일괄 숨김 / 노출<em>삭제 아님 · is_active 비노출 전환</em></span>
+        <select id="bulkTarget" class="inp inp-sm" aria-label="일괄 대상 카테고리·지역"></select>
+        <select id="bulkSrc" class="inp inp-sm" aria-label="대상 구분">
+          <option value="all">전체 구분</option>
+          <option value="sample">샘플만</option>
+          <option value="partner">파트너 실상품만</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-ghost" id="bulkHideBtn">🙈 일괄 숨김</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="bulkShowBtn">👁 일괄 노출</button>
       </div>
       <div class="plist" id="prodList"></div>
     </section>
@@ -4187,6 +4339,26 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 </div>
 
 
+<!-- ===== 카테고리·지역별 일괄 숨김 / 노출 확인 ===== -->
+<div class="modal" id="bulkModal" hidden>
+  <div class="modal-bg" data-close="bulkModal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
+    <div class="sheet-hd">
+      <div>
+        <h2 id="bulkModalTitle">🗂 일괄 처리 확인</h2>
+        <p id="bulkModalLead">—</p>
+      </div>
+      <button type="button" class="x" data-close="bulkModal" aria-label="닫기">×</button>
+    </div>
+    <div class="bulk-body" id="bulkModalBody"></div>
+    <p class="adm-note" id="bulkModalNote">삭제가 아니라 <b>is_active 비노출 전환</b>입니다. 언제든 「일괄 노출」로 되돌릴 수 있습니다.</p>
+    <div class="sheet-ft">
+      <button type="button" class="btn btn-primary" id="bulkConfirm">확인</button>
+      <button type="button" class="btn btn-ghost" data-close="bulkModal">취소</button>
+    </div>
+  </div>
+</div>
+
 <script src="haikou-products.js?v=20261223a"></script>
 <script src="ferry-products.js?v=20261223a"></script>
 <script src="mta-taxonomy.js?v=20261223b"></script>
@@ -4404,8 +4576,21 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function bizTag(k) { return 't-' + (k || 'travel'); }
 
   /* live Supabase project (publishable key only — same as the rest of the site) */
-  var SB = { url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co', key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT', pin: 'MTA0330' };
+  var SB = { url: 'https://bbrdnbmhdpkxvzoqtbjs.supabase.co', key: 'sb_publishable_KRQt77DpmURpjOVdbA8Qpg_plVaDsHT', pin: '' };
   var SS_ADMIN = 'mta_erp_admin_ok_v1', SS_CODE = 'mta_erp_admin_code_v1';
+  /* 🔐 입장 코드(세션) — 사이트 입장 게이트에서 사용자가 직접 입력한 코드를 이 탭 세션(sessionStorage)에만
+     보관하고, Supabase 파트너 헤더(x-partner-pin)로 넘깁니다. 소스에는 평문 코드를 두지 않습니다. */
+  var SS_GATE_CODE = 'mta_site_code_v1';
+  var _gateCode = '';
+  function sessionCode() {
+    if (_gateCode) return _gateCode;
+    try { var v = sessionStorage.getItem(SS_GATE_CODE) || ''; if (v) _gateCode = v; return v; } catch (e) { return _gateCode || ''; }
+  }
+  function setSessionCode(v) {
+    _gateCode = String(v == null ? '' : v);
+    try { if (_gateCode) sessionStorage.setItem(SS_GATE_CODE, _gateCode); else sessionStorage.removeItem(SS_GATE_CODE); } catch (e) {}
+  }
+  window.MTA_SESSION_CODE = { get: sessionCode, set: setSessionCode, clear: function () { setSessionCode(''); } };
   /* 표시용 기준 환율 — 실시간 환율(genie-api /api/rates · 맨투맨과 같은 소스)을 먼저 쓰고,
      실패하면 아래 폴백 상수를 씁니다. 폴백 값은 맨투맨(맨투맨 WFX·pass)과 동일합니다. */
   var FX = { KRW: 1, USD: 1380, CNY: 195, JPY: 9.3, EUR: 1500 };
@@ -4842,7 +5027,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     opt = opt || {};
     if (!window.fetch) return Promise.reject(new Error('no fetch'));
     var h = { 'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key, 'Content-Type': 'application/json' };
-    if (opt.pin !== false) h['x-partner-pin'] = SB.pin;
+    if (opt.pin !== false) { var gp = sessionCode(); if (gp) h['x-partner-pin'] = gp; }
     if (opt.erp) { var ap = adminPin(); if (ap) h['x-erp-pin'] = ap; }
     if (opt.prefer) h['Prefer'] = opt.prefer;
     return fetch(SB.url + '/rest/v1/' + path, {
@@ -5177,31 +5362,102 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ================================================================ loaders */
   var P_COLS = 'id,code,title_ko,title_en,summary_ko,summary_en,region,days,nights,price_b2c,photo,badge,itinerary,includes,excludes,min_pax,seats_booked,is_hidden,is_active,sort,site,currency,updated_at,created_at';
 
+  /* ================================================================ 📅 상품 메타 — 출처(샘플/파트너) · 상태(마감/내림) · 날짜별 출발/요금 (2026-12-23)
+     products 테이블에 meta·departures 컬럼이 없어서 itinerary(jsonb 배열) 끝에 { "__mta": {…} } 객체 1개로 저장합니다.
+     일정 문자열 줄은 그대로 두고 객체 1개만 덧붙이므로 기존 상품·맨투맨 화면과 호환됩니다.
+     · src: 'partner' | 'sample' · owner: 파트너 코드(AGT-…) · by: 회사명
+     · state: '' 정상 | 'soldout' 마감 | 'off' 내림
+     · dep: { weekday:[{days:[0..6], from, to, st, b2b, b2c, seats, memo}], range:[{label, from, to, st, b2b, b2c, seats, memo}], date:[{date, st, b2b, b2c, seats, memo}] }
+     적용 우선순위: 특정 일자(date) > 기간 구간(range) > 요일별(weekday) > 기본 요금(없으면 상담 후 확정가) */
+  var META_KEY = '__mta';
+  var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var DEP_ST_KO = { open: '예약가능', soldout: '마감', closed: '휴항' };
+  var DEP_SRC_KO = { date: '특정일', range: '기간', weekday: '요일', base: '기본' };
+  var DEP_EDIT = { date: null, range: -1 };
+  var editingMeta = null;
+  var DEP = depEmpty();
+  function depEmpty() { return { weekday: [], range: [], date: [] }; }
+  function depNorm(d) {
+    d = d || {};
+    var lst = function (a) { return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === 'object'; }) : []; };
+    return { weekday: lst(d.weekday), range: lst(d.range), date: lst(d.date) };
+  }
+  function depClone(d) { try { return depNorm(JSON.parse(JSON.stringify(d || {}))); } catch (e) { return depEmpty(); } }
+  function depAny(d) { d = depNorm(d); return !!(d.weekday.length || d.range.length || d.date.length); }
+  function depCount(d) { d = depNorm(d); return d.weekday.length + d.range.length + d.date.length; }
+  function metaWrap(meta) { var o = {}; o[META_KEY] = meta; return o; }
+  function itinSplit(itin) {
+    var lines = [], meta = null;
+    arr(itin).forEach(function (x) {
+      if (x && typeof x === 'object' && !Array.isArray(x) && x[META_KEY]) { meta = x[META_KEY]; return; }
+      if (typeof x === 'string') lines.push(x);
+    });
+    return { lines: lines, meta: meta || {} };
+  }
+  function itinWithMeta(itin, meta) {
+    var out = itinSplit(itin).lines.slice();
+    if (meta) out.push(metaWrap(meta));
+    return out;
+  }
+  function ymdValid(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
+  function ymdDow(s) { var p = String(s || '').split('-'); var d = new Date(Date.UTC(+p[0], (+p[1] || 1) - 1, +p[2] || 1)); return isNaN(d.getTime()) ? 0 : d.getUTCDay(); }
+  function ymdAdd(s, n) { var p = String(s || '').split('-'); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); d.setUTCDate(d.getUTCDate() + (Number(n) || 0)); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1, 2) + '-' + pad(d.getUTCDate(), 2); }
+  function todayYmd() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2); }
+  function depEffective(dep, dateStr, base) {
+    dep = depNorm(dep); base = base || {};
+    var i, x;
+    for (i = dep.date.length - 1; i >= 0; i--) { x = dep.date[i]; if (x.date === dateStr) return { src: 'date', st: x.st || 'open', b2b: x.b2b, b2c: x.b2c, seats: x.seats, memo: x.memo || '', label: x.label || '', item: x }; }
+    for (i = dep.range.length - 1; i >= 0; i--) { x = dep.range[i]; if (x.from && x.to && dateStr >= x.from && dateStr <= x.to) return { src: 'range', st: x.st || 'open', b2b: x.b2b, b2c: x.b2c, seats: x.seats, memo: x.memo || '', label: x.label || '', item: x }; }
+    var w = ymdDow(dateStr);
+    for (i = dep.weekday.length - 1; i >= 0; i--) {
+      x = dep.weekday[i]; var ds = Array.isArray(x.days) ? x.days.map(Number) : [];
+      if (ds.indexOf(w) < 0) continue;
+      if (x.from && dateStr < x.from) continue;
+      if (x.to && dateStr > x.to) continue;
+      return { src: 'weekday', st: x.st || 'open', b2b: x.b2b, b2c: x.b2c, seats: x.seats, memo: x.memo || '', label: x.label || '', item: x };
+    }
+    return { src: 'base', st: 'open', b2b: base.b2b, b2c: base.b2c, seats: null, memo: '', label: '' };
+  }
+  function depPriceTxt(v) { return (v != null && v !== '' && Number(v) > 0) ? won(Number(v)) : '상담 후 확정가'; }
+  function depStBadge(st) { st = st || 'open'; return '<span class="dep-st dep-st-' + esc(st) + '">' + esc(DEP_ST_KO[st] || st) + '</span>'; }
+  function depSrcBadge(src) { return '<span class="dep-b src-' + esc(src) + '">' + esc(DEP_SRC_KO[src] || src) + '</span>'; }
+  function depDaysKo(days) { days = (days || []).map(Number).sort(function (a, b) { return a - b; }); return days.map(function (d) { return DOW_KO[d] || ''; }).join('·'); }
+
   function mapProduct(r, b2bVal, commRow) {
     var tx = taxOfRow(r);
     var bizKey = (r.region === 'dist' || r.region === 'live' || r.region === 'living') ? r.region : 'travel';
     var isTravel = bizKey === 'travel';
-    var st = r.is_hidden ? '보류' : (r.is_active === false ? '승인대기' : '정상');
+    var sp = itinSplit(r.itinerary);
+    var meta = sp.meta || {};
+    var mstate = (meta.state === 'soldout' || meta.state === 'off') ? meta.state : '';
     var pm = (commRow && Number(commRow.value)) ? commRow : null;
-    return {
+    var p = {
       id: r.code, code: r.code, name: r.title_ko || r.title_en || r.code,
       title_en: r.title_en || '', summary: liveCleanSummary(r.summary_ko || ''), videoUrl: liveVideoOf(r.summary_ko || ''),
       biz: bizKey, g: isTravel ? tx.g : '', s: isTravel ? tx.s : '', cat: '',
       b2b: b2bVal != null ? Number(b2bVal) || 0 : 0,
       b2c: Number(r.price_b2c) || 0,
       comm: pm ? Number(pm.value) : 0, commKind: pm ? (pm.kind || 'percent') : 'percent',
-      sync: !!(r.is_active !== false && !r.is_hidden && r.site !== 'members'),
-      status: st,
-      pstatus: r.is_hidden ? 'held' : (r.is_active === false ? 'pending_approval' : 'approved'),
+      status: '', pstatus: '', sync: false,
       img: r.photo || 'images/outbound-osaka.webp',
-      langs: true, by: '멤버스투어',
+      langs: true, by: (meta.by || '멤버스투어'), owner: String(meta.owner || '').toUpperCase(),
+      src: ((meta.src === 'partner' || meta.owner) ? 'partner' : 'sample'),
+      meta: meta, mstate: mstate,
+      departures: depNorm(meta.dep), hasDep: depAny(meta.dep),
       region: r.region || '', days: Number(r.days) || 0, nights: Number(r.nights) || 0,
       min_pax: Number(r.min_pax) || 2, sort: Number(r.sort) || 900,
       site: r.site || 'both', is_active: r.is_active !== false, is_hidden: !!r.is_hidden,
-      itinerary: arr(r.itinerary), includes: arr(r.includes), excludes: arr(r.excludes),
+      itinerary: sp.lines, includes: arr(r.includes), excludes: arr(r.excludes),
       badge: r.badge || '', currency: r.currency || 'KRW',
       updated_at: r.updated_at || '', created_at: r.created_at || ''
     };
+    applyProdState(p);
+    return p;
+  }
+  function applyProdState(p) {
+    p.status = p.is_hidden ? '보류' : (p.mstate === 'soldout' ? '마감' : (p.mstate === 'off' ? '내림' : (p.is_active === false ? '승인대기' : '정상')));
+    p.pstatus = p.status === '보류' ? 'held' : (p.status === '마감' ? 'soldout' : (p.status === '내림' ? 'off' : (p.status === '승인대기' ? 'pending_approval' : 'approved')));
+    p.sync = !!(p.is_active !== false && !p.is_hidden && p.site !== 'members' && p.mstate !== 'off');
   }
 
   function loadProducts() {
@@ -5293,9 +5549,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function myProdRegistry() { try { var v = JSON.parse(localStorage.getItem(MY_PROD_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; } catch (e) { return {}; } }
   function myProductCodes() {
     var code = myPartnerCode(); if (!code) return [];
-    var reg = myProdRegistry()[code]; if (!Array.isArray(reg)) return [];
+    var reg = myProdRegistry()[code]; if (!Array.isArray(reg)) reg = [];
+    var out = [];
+    (DATA.products || []).forEach(function (p) { if (p && p.owner && String(p.owner).toUpperCase() === code && out.indexOf(p.code) < 0) out.push(p.code); });
     var have = {}; (DATA.products || []).forEach(function (p) { have[p.code] = 1; });
-    return reg.filter(function (c) { return !!have[c]; });
+    reg.forEach(function (c) { if (have[c] && out.indexOf(c) < 0) out.push(c); });
+    return out;
   }
   function myRegisterProduct(code) {
     var me = myPartnerCode(); if (!me || !code) return;
@@ -6066,19 +6325,333 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     'MTA-CR-FERRY-HJ': '정상 운항 · 최신선',
     'MTA-CR-FERRY-DI': '일시 휴항 · 신조선 준비 중'
   };
+  /* ---- 🧪 샘플 / 🤝 파트너 실상품 · 3단 상태(판매중/마감/내림) · 카테고리·지역별 일괄 숨김 (2026-12-23) ---- */
+  var prodSrcFilter = 'all';
+  function prodOf(code) { for (var i = 0; i < (DATA.products || []).length; i++) if (DATA.products[i].code === code) return DATA.products[i]; return null; }
+  function isOwnPartnerProduct(p) {
+    var me = myPartnerCode();
+    if (!me || !p) return false;
+    if (p.owner && String(p.owner).toUpperCase() === me) return true;
+    if (p.src === 'partner' && myProductCodes().indexOf(p.code) >= 0) return true;
+    return false;
+  }
+  function canManageProduct(p) { return isAdmin() || isOwnPartnerProduct(p); }
+  function prodSrcBadge(p) {
+    if (p.src === 'partner') return '<span class="badge b-src-partner" title="파트너가 등록한 실상품">🤝 파트너 실상품' + (p.owner ? ' · ' + esc(p.owner) : '') + '</span>';
+    return '<span class="badge b-src-sample" title="본사 기본 내장·데모 상품">🧪 샘플</span>';
+  }
+  function prodStatusBadge(p) {
+    if (p.status === '정상') return '<span class="badge b-ok">판매중</span>';
+    if (p.status === '마감') return '<span class="badge b-danger">마감</span>';
+    if (p.status === '내림') return '<span class="badge b-muted">내림 · 비노출</span>';
+    if (p.status === '승인대기') return '<span class="badge b-info">승인 대기</span>';
+    return '<span class="badge b-warn">' + esc(p.status || '보류') + '</span>';
+  }
+  function prodStateToggle(p) {
+    if (!canManageProduct(p)) return '';
+    if (!isAdmin() && p.status === '승인대기') return '<span class="pst-wait">승인 대기 — 승인 후 판매 가능</span>';
+    return '<div class="pst3" role="group" aria-label="판매 상태 전환 (판매중 · 마감 · 내림)">' +
+      '<button type="button" class="pst-b' + (p.status === '정상' ? ' on' : '') + '" data-state="active" aria-pressed="' + (p.status === '정상' ? 'true' : 'false') + '">판매중</button>' +
+      '<button type="button" class="pst-b' + (p.status === '마감' ? ' on' : '') + '" data-state="soldout" aria-pressed="' + (p.status === '마감' ? 'true' : 'false') + '">마감</button>' +
+      '<button type="button" class="pst-b' + (p.status === '내림' ? ' on' : '') + '" data-state="off" aria-pressed="' + (p.status === '내림' ? 'true' : 'false') + '">내림</button>' +
+      '</div>';
+  }
+  function setProductState(code, st) {
+    var p = prodOf(code); if (!p) return;
+    if (!canManageProduct(p)) { toast('본인 상품 또는 최고관리자만 상태를 바꿀 수 있어요'); return; }
+    if (st === 'active' && !isAdmin() && p.status === '승인대기') { toast('최고관리자 승인 후 판매를 시작할 수 있어요'); return; }
+    var meta = Object.assign({}, p.meta || {});
+    if (st === 'active') delete meta.state; else meta.state = st;
+    var raw = DATA.productRaw[code] || {};
+    var itin = itinWithMeta(raw.itinerary, meta);
+    var patch = { is_active: st !== 'off', is_hidden: false, itinerary: itin };
+    sbSend('PATCH', 'products?code=eq.' + encodeURIComponent(code), patch, { prefer: 'return=minimal' })
+      .then(function () {
+        raw.itinerary = itin; p.meta = meta; p.mstate = (st === 'active' ? '' : st);
+        p.is_active = st !== 'off'; p.is_hidden = false;
+        applyProdState(p);
+        renderProducts(); renderApprovals(); renderDash();
+        toast(st === 'active'
+          ? ('▶️ “' + p.name + '” 판매중 — 맨투맨(B2C)에 노출됩니다')
+          : st === 'soldout'
+            ? ('🚫 “' + p.name + '” 마감 — 맨투맨에 「마감 · 대기 상담」으로 표시됩니다')
+            : ('🙈 “' + p.name + '” 내림 — 맨투맨(B2C)에서 비노출됩니다 (언제든 다시 판매중 가능)'));
+      })
+      .catch(function (e) { toast('상태 변경 실패: ' + (e.message || e)); });
+  }
+  function currentProductMeta() {
+    var base = editingId ? (editingMeta || {}) : null;
+    var src = base ? (base.src === 'partner' ? 'partner' : 'sample') : (isAdmin() ? 'sample' : 'partner');
+    var owner = base ? String(base.owner || '').toUpperCase() : (isAdmin() ? '' : myPartnerCode());
+    if (owner) src = 'partner';
+    var by = (base && base.by) ? base.by : (owner ? (agentName(owner) || (state.partner && state.partner.name) || owner) : (isAdmin() ? '멤버스투어' : ((state.partner && state.partner.name) || '파트너')));
+    var meta = { src: src, owner: owner, by: by, state: (base && base.state) || '', dep: depNorm(DEP) };
+    if (!depAny(meta.dep) && !meta.owner && !meta.state && src === 'sample') return null;
+    return meta;
+  }
+  function metaForDep() {
+    var base = editingId ? (editingMeta || {}) : null;
+    var meta = Object.assign({}, base || {});
+    if (!meta.src) meta.src = isAdmin() ? 'sample' : 'partner';
+    if (!meta.owner && !isAdmin()) meta.owner = myPartnerCode();
+    if (meta.owner) meta.src = 'partner';
+    if (!meta.by) meta.by = meta.owner ? (agentName(meta.owner) || (state.partner && state.partner.name) || meta.owner) : (isAdmin() ? '멤버스투어' : ((state.partner && state.partner.name) || '파트너'));
+    meta.state = meta.state || '';
+    meta.dep = depNorm(DEP);
+    return meta;
+  }
+  function patchProductItin(code, meta) {
+    var raw = DATA.productRaw[code] || {};
+    var itin = itinWithMeta(raw.itinerary, meta);
+    return sbSend('PATCH', 'products?code=eq.' + encodeURIComponent(code), { itinerary: itin }, { prefer: 'return=minimal' })
+      .then(function () { raw.itinerary = itin; return itin; });
+  }
+  function persistDep(okMsg) {
+    if (editingId) {
+      var meta = metaForDep();
+      editingMeta = meta;
+      return patchProductItin(editingId, meta).then(function () {
+        var p = prodOf(editingId);
+        if (p) { p.meta = meta; p.departures = depNorm(DEP); p.hasDep = depAny(DEP); p.mstate = meta.state || ''; p.src = meta.src === 'partner' ? 'partner' : 'sample'; p.owner = String(meta.owner || '').toUpperCase(); applyProdState(p); }
+        renderDepEditor();
+        toast(okMsg + ' — 바로 저장됐어요');
+      }).catch(function (e) { toast('날짜별 요금 저장 실패: ' + (e.message || e)); });
+    }
+    renderDepEditor();
+    toast(okMsg + ' — 상품 저장 시 함께 반영됩니다');
+    return Promise.resolve();
+  }
+  function depRowHtml(kind, x, idx) {
+    if (kind === 'range') {
+      return '<div class="dep-row" data-dep-kind="range" data-i="' + idx + '">' + depSrcBadge('range') +
+        '<b>' + esc(x.label || '기간 구간') + '</b><span>' + esc(x.from || '?') + ' ~ ' + esc(x.to || '?') + '</span>' +
+        depStBadge(x.st) + '<span class="dep-pr">B2B ' + esc(depPriceTxt(x.b2b)) + ' · B2C ' + esc(depPriceTxt(x.b2c)) + '</span>' +
+        (x.seats != null && x.seats !== '' ? '<span>잔여 ' + esc(x.seats) + '석</span>' : '') + (x.memo ? '<em>' + esc(x.memo) + '</em>' : '') +
+        '<span class="dep-act"><button type="button" data-dep-act="edit">수정</button><button type="button" data-dep-act="del" class="rm">삭제</button></span></div>';
+    }
+    if (kind === 'date') {
+      return '<div class="dep-row" data-dep-kind="date" data-i="' + idx + '" data-date="' + esc(x.date) + '">' + depSrcBadge('date') +
+        '<b>' + esc(x.date) + '</b><span>(' + DOW_KO[ymdDow(x.date)] + ')</span>' +
+        depStBadge(x.st) + '<span class="dep-pr">B2B ' + esc(depPriceTxt(x.b2b)) + ' · B2C ' + esc(depPriceTxt(x.b2c)) + '</span>' +
+        (x.seats != null && x.seats !== '' ? '<span>잔여 ' + esc(x.seats) + '석</span>' : '') + (x.memo ? '<em>' + esc(x.memo) + '</em>' : '') +
+        '<span class="dep-act"><button type="button" data-dep-act="edit">수정</button><button type="button" data-dep-act="del" class="rm">삭제</button></span></div>';
+    }
+    return '<div class="dep-row" data-dep-kind="weekday" data-i="' + idx + '">' + depSrcBadge('weekday') +
+      '<b>매주 ' + esc(depDaysKo(x.days)) + '요일</b><span>' + ((x.from || x.to) ? (esc(x.from || '∞') + ' ~ ' + esc(x.to || '∞')) : '전체 기간 반복') + '</span>' +
+      depStBadge(x.st) + '<span class="dep-pr">B2B ' + esc(depPriceTxt(x.b2b)) + ' · B2C ' + esc(depPriceTxt(x.b2c)) + '</span>' +
+      (x.seats != null && x.seats !== '' ? '<span>잔여 ' + esc(x.seats) + '석</span>' : '') + (x.memo ? '<em>' + esc(x.memo) + '</em>' : '') +
+      '<span class="dep-act"><button type="button" data-dep-act="del" class="rm">삭제</button></span></div>';
+  }
+  function renderDepEditor() {
+    if (!$('depSec')) return;
+    DEP = depNorm(DEP);
+    var lr = $('drList'); if (lr) lr.innerHTML = DEP.range.length ? DEP.range.map(function (x, i) { return depRowHtml('range', x, i); }).join('') : '<div class="dep-empty">등록된 기간 구간이 없습니다.</div>';
+    var ld = $('ddList'); if (ld) ld.innerHTML = DEP.date.length ? DEP.date.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).map(function (x) { return depRowHtml('date', x, DEP.date.indexOf(x)); }).join('') : '<div class="dep-empty">등록된 특정 일자가 없습니다.</div>';
+    var lw = $('dwList'); if (lw) lw.innerHTML = DEP.weekday.length ? DEP.weekday.map(function (x, i) { return depRowHtml('weekday', x, i); }).join('') : '<div class="dep-empty">등록된 요일별 규칙이 없습니다.</div>';
+    if ($('ddAdd')) $('ddAdd').textContent = DEP_EDIT.date ? '✏️ 특정 일자 수정 저장' : '＋ 특정 일자 추가';
+    if ($('drAdd')) $('drAdd').textContent = DEP_EDIT.range >= 0 ? '✏️ 기간 구간 수정 저장' : '＋ 기간 구간 추가';
+    renderDepDays();
+  }
+  function renderDepDays() {
+    var box = $('depDays'); if (!box) return;
+    var mon = ($('depMonth') && $('depMonth').value) ? $('depMonth').value : '';
+    if (!mon) { var d0 = new Date(); mon = d0.getFullYear() + '-' + pad(d0.getMonth() + 1, 2); if ($('depMonth')) $('depMonth').value = mon; }
+    var y = Number(mon.slice(0, 4)), m = Number(mon.slice(5, 7));
+    if (!y || !m) return;
+    var daysInM = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    var base = { b2b: ($('fB2b') && Number($('fB2b').value)) || null, b2c: ($('fB2c') && Number($('fB2c').value)) || null };
+    var rows = [];
+    for (var i = 1; i <= daysInM; i++) {
+      var ds = mon + '-' + pad(i, 2);
+      var eff = depEffective(DEP, ds, base);
+      if (eff.src === 'base') continue;
+      var sp = (eff.src === 'date');
+      rows.push('<div class="dep-row" data-dep-kind="day" data-date="' + ds + '">' + depSrcBadge(eff.src) +
+        '<b>' + ds + '</b><span>(' + DOW_KO[ymdDow(ds)] + ')</span>' + depStBadge(eff.st) +
+        '<span class="dep-pr">B2B ' + esc(depPriceTxt(eff.b2b)) + ' · B2C ' + esc(depPriceTxt(eff.b2c)) + '</span>' +
+        (eff.memo ? '<em>' + esc(eff.memo) + '</em>' : '') + (eff.label && eff.src === 'range' ? '<span>' + esc(eff.label) + '</span>' : '') +
+        '<span class="dep-act">' +
+          '<button type="button" data-dep-act="open" class="' + (eff.st === 'open' ? 'on' : '') + '">가능</button>' +
+          '<button type="button" data-dep-act="soldout" class="' + (eff.st === 'soldout' ? 'on' : '') + '">마감</button>' +
+          '<button type="button" data-dep-act="del" class="rm"' + (sp ? '' : ' title="특정일 규칙이 없는 날짜예요 — 요일·기간 규칙에서 삭제해 주세요"') + '>삭제</button>' +
+        '</span></div>');
+    }
+    box.innerHTML = rows.length ? rows.join('') : '<div class="dep-empty">' + esc(mon) + ' 에는 등록된 날짜 규칙이 없습니다 — 기본 요금(' + esc(base.b2c ? won(base.b2c) : '상담 후 확정가') + ')이 적용됩니다.</div>';
+  }
+  function depNum(id) { var el = $(id); if (!el || String(el.value).trim() === '') return null; var n = Number(el.value); return isNaN(n) ? null : n; }
+  function loadRangeToForm(i) {
+    var x = DEP.range[i]; if (!x) return;
+    DEP_EDIT.range = i;
+    $('drLabel').value = x.label || ''; $('drFrom').value = x.from || ''; $('drTo').value = x.to || '';
+    $('drSt').value = x.st || 'open'; $('drB2b').value = (x.b2b != null ? x.b2b : ''); $('drB2c').value = (x.b2c != null ? x.b2c : '');
+    $('drSeats').value = (x.seats != null ? x.seats : ''); $('drMemo').value = x.memo || '';
+    renderDepEditor();
+    toast('기간 구간을 불러왔어요 — 고친 뒤 「수정 저장」을 눌러 주세요');
+  }
+  function loadDateToForm(i) {
+    var x = DEP.date[i]; if (!x) return;
+    DEP_EDIT.date = x.date;
+    $('ddDate').value = x.date || ''; $('ddSt').value = x.st || 'open'; $('ddB2b').value = (x.b2b != null ? x.b2b : ''); $('ddB2c').value = (x.b2c != null ? x.b2c : '');
+    $('ddSeats').value = (x.seats != null ? x.seats : ''); $('ddMemo').value = x.memo || '';
+    renderDepEditor();
+    toast('특정 일자를 불러왔어요 — 고친 뒤 「수정 저장」을 눌러 주세요');
+  }
+  function drAddHandler() {
+    if (!$('drFrom').value || !$('drTo').value) { toast('기간 시작일과 종료일을 골라 주세요'); return; }
+    if ($('drFrom').value > $('drTo').value) { toast('시작일이 종료일보다 늦어요'); return; }
+    var item = { label: $('drLabel').value.trim() || '시즌 구간', from: $('drFrom').value, to: $('drTo').value, st: $('drSt').value || 'open', b2b: depNum('drB2b'), b2c: depNum('drB2c'), seats: depNum('drSeats'), memo: $('drMemo').value.trim() };
+    if (DEP_EDIT.range >= 0) { DEP.range[DEP_EDIT.range] = item; DEP_EDIT.range = -1; persistDep('기간 구간 수정 (' + item.from + ' ~ ' + item.to + ')'); }
+    else { DEP.range.push(item); persistDep('기간 구간 추가 (' + item.from + ' ~ ' + item.to + ')'); }
+    $('drLabel').value = ''; $('drB2b').value = ''; $('drB2c').value = ''; $('drSeats').value = ''; $('drMemo').value = '';
+  }
+  function ddAddHandler() {
+    if (!$('ddDate').value) { toast('특정 날짜를 골라 주세요'); return; }
+    var item = { date: $('ddDate').value, st: $('ddSt').value || 'open', b2b: depNum('ddB2b'), b2c: depNum('ddB2c'), seats: depNum('ddSeats'), memo: $('ddMemo').value.trim() };
+    if (DEP_EDIT.date) {
+      var oi = -1; DEP.date.forEach(function (x, k) { if (x.date === DEP_EDIT.date) oi = k; });
+      if (oi >= 0) DEP.date.splice(oi, 1);
+      DEP_EDIT.date = null;
+      var same = -1; DEP.date.forEach(function (x, k) { if (x.date === item.date) same = k; });
+      if (same >= 0) DEP.date[same] = item; else DEP.date.push(item);
+      persistDep('특정 일자 수정 (' + item.date + ')');
+    } else {
+      var ex = -1; DEP.date.forEach(function (x, k) { if (x.date === item.date) ex = k; });
+      if (ex >= 0) DEP.date[ex] = item; else DEP.date.push(item);
+      persistDep('특정 일자 추가 (' + item.date + ')');
+    }
+    $('ddB2b').value = ''; $('ddB2c').value = ''; $('ddSeats').value = ''; $('ddMemo').value = '';
+  }
+  function dwAddHandler() {
+    var days = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#dwDows input:checked'), function (c) { days.push(Number(c.value)); });
+    if (!days.length) { toast('요일을 하나 이상 체크해 주세요'); return; }
+    if ($('dwFrom').value && $('dwTo').value && $('dwFrom').value > $('dwTo').value) { toast('적용 시작일이 종료일보다 늦어요'); return; }
+    var item = { days: days, from: $('dwFrom').value || '', to: $('dwTo').value || '', st: $('dwSt').value || 'open', b2b: depNum('dwB2b'), b2c: depNum('dwB2c'), seats: depNum('dwSeats'), memo: $('dwMemo').value.trim() };
+    DEP.weekday.push(item);
+    persistDep('요일별 규칙 추가 (매주 ' + depDaysKo(days) + ')');
+    $('dwB2b').value = ''; $('dwB2c').value = ''; $('dwSeats').value = ''; $('dwMemo').value = '';
+  }
+  function depSecClick(e) {
+    var btn = e.target.closest('button[data-dep-act]'); if (!btn) return;
+    var row = btn.closest('[data-dep-kind]'); if (!row) return;
+    var kind = row.getAttribute('data-dep-kind'), act = btn.getAttribute('data-dep-act');
+    if (kind === 'range') {
+      var i = Number(row.getAttribute('data-i'));
+      if (act === 'del') { DEP.range.splice(i, 1); persistDep('기간 구간 삭제'); } else if (act === 'edit') loadRangeToForm(i);
+      return;
+    }
+    if (kind === 'date') {
+      var di = Number(row.getAttribute('data-i'));
+      if (act === 'del') { DEP.date.splice(di, 1); persistDep('특정 일자 삭제'); } else if (act === 'edit') loadDateToForm(di);
+      return;
+    }
+    if (kind === 'weekday') {
+      var wi = Number(row.getAttribute('data-i'));
+      if (act === 'del') { DEP.weekday.splice(wi, 1); persistDep('요일별 규칙 삭제'); }
+      return;
+    }
+    if (kind === 'day') {
+      var ds = row.getAttribute('data-date');
+      var ex = -1; DEP.date.forEach(function (x, k) { if (x.date === ds) ex = k; });
+      if (act === 'del') {
+        if (ex < 0) { toast('이 날짜는 요일·기간 규칙에서 나온 날짜예요 — 규칙 목록에서 삭제해 주세요'); return; }
+        DEP.date.splice(ex, 1); persistDep(ds + ' 특정일 규칙 삭제 — 다른 날짜는 그대로'); return;
+      }
+      var base = { b2b: ($('fB2b') && Number($('fB2b').value)) || null, b2c: ($('fB2c') && Number($('fB2c').value)) || null };
+      var eff = depEffective(DEP, ds, base);
+      var item = ex >= 0 ? DEP.date[ex] : { date: ds, st: 'open', b2b: eff.b2b, b2c: eff.b2c, seats: (eff.seats != null ? eff.seats : null), memo: (eff.memo || '') };
+      item.st = (act === 'soldout') ? 'soldout' : 'open';
+      if (ex < 0) DEP.date.push(item); else DEP.date[ex] = item;
+      persistDep(ds + (act === 'soldout' ? ' 마감' : ' 예약가능') + ' — 다른 날짜는 그대로');
+    }
+  }
+  var REG_KO = { korea: '국내 전역', jeju: '제주', seoul: '서울', busan: '부산', daegu: '대구', incheon: '인천', gwangju: '광주', daejeon: '대전', ulsan: '울산', gyeonggi: '경기', gangwon: '강원', chungbuk: '충북', chungnam: '충남', jeonbuk: '전북', jeonnam: '전남', gyeongbuk: '경북', gyeongnam: '경남', jeonju: '전주', gyeongju: '경주', yeosu: '여수', ulleungdo: '울릉도', gapyeong: '가평', pyeongchang: '평창', taebaek: '태백', inbound: '인바운드' };
+  function bulkMatch(p, key) {
+    if (!key) return false;
+    if (key.indexOf('biz:') === 0) return p.biz === key.slice(4);
+    if (key.indexOf('gs:') === 0) { var parts = key.split(':'); return p.biz === 'travel' && p.g === parts[1] && p.s === parts[2]; }
+    if (key.indexOf('g:') === 0) return p.biz === 'travel' && p.g === key.slice(2);
+    if (key.indexOf('reg:') === 0) return p.biz === 'travel' && String(p.region || '') === key.slice(4);
+    return false;
+  }
+  function buildBulkOptions() {
+    var sel = $('bulkTarget'); if (!sel) return;
+    var cur = sel.value || '';
+    var all = DATA.products || [];
+    var out = [['', '— 카테고리·지역 선택 —']];
+    var cnt = function (fn) { return all.filter(fn).length; };
+    out.push(['biz:travel', '✈️ 여행 전체 (' + cnt(function (p) { return p.biz === 'travel'; }) + ')']);
+    ['dist', 'live', 'living'].forEach(function (b) { var n = cnt(function (p) { return p.biz === b; }); if (n) out.push(['biz:' + b, bizLabel(b) + ' (' + n + ')']); });
+    var gc = {}; all.forEach(function (p) { if (p.biz === 'travel' && p.g) gc[p.g] = (gc[p.g] || 0) + 1; });
+    Object.keys(gc).forEach(function (g) { out.push(['g:' + g, '🌍 ' + groupByKey(g).label + ' (' + gc[g] + ')']); });
+    var sc = {}; all.forEach(function (p) { if (p.biz === 'travel' && p.g && p.s) { var k = 'gs:' + p.g + ':' + p.s; sc[k] = (sc[k] || 0) + 1; } });
+    Object.keys(sc).forEach(function (k) { var parts = k.split(':'); out.push([k, '↳ ' + groupByKey(parts[1]).label + ' › ' + subLabelOf(parts[1], parts[2]) + ' (' + sc[k] + ')']); });
+    var rc = {}; all.forEach(function (p) { if (p.biz === 'travel' && p.g === 'korea' && p.region) rc[p.region] = (rc[p.region] || 0) + 1; });
+    Object.keys(rc).forEach(function (r) { out.push(['reg:' + r, '📍 국내 › ' + (REG_KO[r] || r) + ' (' + rc[r] + ')']); });
+    sel.innerHTML = out.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+    if (cur && out.some(function (o) { return o[0] === cur; })) sel.value = cur;
+  }
+  var bulkPlan = null;
+  function openBulkPlan(mode) {
+    if (!isAdmin()) { requestAdmin(); return; }
+    var key = $('bulkTarget') ? $('bulkTarget').value : '';
+    if (!key) { toast('일괄 처리할 카테고리·지역을 먼저 골라 주세요'); return; }
+    var srcF = $('bulkSrc') ? $('bulkSrc').value : 'all';
+    var selEl = $('bulkTarget');
+    var label = (selEl && selEl.options[selEl.selectedIndex]) ? selEl.options[selEl.selectedIndex].textContent : key;
+    var list = DATA.products.filter(function (p) {
+      if (!bulkMatch(p, key)) return false;
+      if (srcF === 'sample' && p.src !== 'sample') return false;
+      if (srcF === 'partner' && p.src !== 'partner') return false;
+      if (mode === 'hide') return p.status === '정상' || p.status === '마감';
+      return p.status === '내림';
+    });
+    if (!list.length) { toast(mode === 'hide' ? '숨길 수 있는 판매중·마감 상품이 없습니다' : '다시 노출할 내림 상품이 없습니다'); return; }
+    bulkPlan = { mode: mode, key: key, codes: list.map(function (p) { return p.code; }), label: label };
+    if ($('bulkModalTitle')) $('bulkModalTitle').textContent = (mode === 'hide' ? '🙈 카테고리·지역별 일괄 숨김' : '👁 카테고리·지역별 일괄 노출');
+    if ($('bulkModalLead')) $('bulkModalLead').innerHTML = '<b>' + esc(label) + '</b> · ' + list.length + '개 상품을 ' + (mode === 'hide' ? '비노출(내림)로 전환합니다' : '다시 판매중으로 노출합니다');
+    if ($('bulkModalBody')) $('bulkModalBody').innerHTML = '<div>대상 상품 (' + list.length + '개) · 삭제 아님 · is_active 비노출 전환</div><ul>' + list.slice(0, 14).map(function (p) { return '<li>' + esc(p.name) + ' <code>' + esc(p.code) + '</code> ' + (p.src === 'partner' ? '<span class="dep-b src-date">파트너</span>' : '<span class="dep-b src-base">샘플</span>') + '</li>'; }).join('') + (list.length > 14 ? '<li>… 외 ' + (list.length - 14) + '개</li>' : '') + '</ul>';
+    if ($('bulkConfirm')) { $('bulkConfirm').textContent = mode === 'hide' ? '확인 · ' + list.length + '개 일괄 숨김' : '확인 · ' + list.length + '개 일괄 노출'; $('bulkConfirm').disabled = false; }
+    openModal('bulkModal');
+  }
+  function confirmBulk() {
+    if (!bulkPlan) return;
+    var plan = bulkPlan, btn = $('bulkConfirm'); if (btn) btn.disabled = true;
+    var okN = 0, failN = 0, chain = Promise.resolve();
+    plan.codes.forEach(function (code) {
+      chain = chain.then(function () {
+        var p = prodOf(code); if (!p) { failN++; return; }
+        var meta = Object.assign({}, p.meta || {});
+        if (plan.mode === 'hide') meta.state = 'off'; else delete meta.state;
+        var raw = DATA.productRaw[code] || {};
+        var itin = itinWithMeta(raw.itinerary, meta);
+        var patch = { is_active: plan.mode !== 'hide', is_hidden: false, itinerary: itin };
+        return sbSend('PATCH', 'products?code=eq.' + encodeURIComponent(code), patch, { prefer: 'return=minimal' }).then(function () {
+          okN++; raw.itinerary = itin; p.meta = meta; p.mstate = meta.state || ''; p.is_active = plan.mode !== 'hide'; p.is_hidden = false; applyProdState(p);
+        }).catch(function () { failN++; });
+      });
+    });
+    chain.then(function () {
+      if (btn) btn.disabled = false;
+      bulkPlan = null; closeModal('bulkModal');
+      renderProducts(); renderApprovals(); renderDash();
+      toast((plan.mode === 'hide' ? '🙈 일괄 숨김 완료 — ' : '👁 일괄 노출 완료 — ') + okN + '개' + (failN ? ' · 실패 ' + failN + '개' : ''));
+    });
+  }
+
   function productRow(p) {
     var cat = (p.g && p.g !== 'travel') ? (groupByKey(p.g).label + (p.s ? ' › ' + subLabelOf(p.g, p.s) : '')) : (p.cat || bizLabel(p.biz));
     var hk = HAIKOU_ITIN[p.code] || null;
     var hkPrice = hk ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">판매가 별도 기입 / 문의</b>' : null;
     var fy = FERRY_BADGE[p.code] || null;
     var fyPrice = fy ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
-    var sBadge = p.status === '정상' ? '<span class="badge b-ok">게시중</span>' : p.status === '승인대기' ? '<span class="badge b-info">승인 대기</span>' : '<span class="badge b-warn">보류</span>';
+    var sBadge = prodStatusBadge(p);
     return '<div class="prow' + (p.sync ? '' : ' is-off') + '" data-id="' + esc(p.code) + '">' +
       '<div class="pmain">' +
         '<img class="pthumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
         '<div class="ptx">' +
           '<b class="pname">' + esc(p.name) + '</b>' +
-          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + (fy ? '<span class="badge b-info">' + esc(fy) + '</span>' : '') + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + sBadge + '</div>' +
+          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + prodSrcBadge(p) + (fy ? '<span class="badge b-info">' + esc(fy) + '</span>' : '') + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + (p.hasDep ? '<span class="badge b-dep">📅 날짜별 ' + depCount(p.departures) + '개</span>' : '') + sBadge + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
@@ -6089,9 +6662,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       '</div>' +
       '<div class="pacts">' +
         (hk ? '<a class="mini-btn itin" href="' + hk.u + '" target="_blank" rel="noopener">📱 모바일 일정표 열기</a>' : '') +
-        (p.status === '승인대기' ? '<button type="button" class="mini-btn go admin-only" data-act="approve">승인</button>' : '') +
-        '<button type="button" class="mini-btn" data-act="edit">수정</button>' +
-        '<button type="button" class="mini-btn" data-act="del">삭제</button>' +
+        (p.status === '승인대기' && isAdmin() ? '<button type="button" class="mini-btn go" data-act="approve">승인</button>' : '') +
+        prodStateToggle(p) +
+        (canManageProduct(p) ? '<button type="button" class="mini-btn" data-act="edit">수정</button>' : '') +
+        (isAdmin() ? '<button type="button" class="mini-btn" data-act="del">삭제</button>' : '') +
       '</div>' +
     '</div>';
   }
@@ -6105,9 +6679,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var q = $('prodSearch').value.trim().toLowerCase();
     var list = DATA.products.filter(function (p) {
       if (!matchScope(prodBiz, p.biz, p.g)) return false;
-      if (st === '정상' && p.status !== '정상') return false;
-      if (st === '승인대기' && p.status !== '승인대기') return false;
-      if (st === '보류' && p.status !== '보류') return false;
+      if (prodSrcFilter !== 'all' && p.src !== prodSrcFilter) return false;
+      if (st !== 'all' && p.status !== st) return false;
       if (q) {
         var hay = (p.name + ' ' + p.code + ' ' + (p.by || '') + ' ' + (p.region || '') + ' ' + groupByKey(p.g).label).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
@@ -6115,6 +6688,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       return true;
     });
     renderChipCounts('pc-', DATA.products, function (p) { return p.biz; }, function (p) { return p.g; });
+    (function () {
+      var sc = { all: DATA.products.length, sample: 0, partner: 0 };
+      DATA.products.forEach(function (p) { sc[p.src === 'partner' ? 'partner' : 'sample']++; });
+      ['all', 'sample', 'partner'].forEach(function (k) { var el = $('psrc-' + k); if (el) el.textContent = String(sc[k]); });
+    })();
     $('prodCount').textContent = String(list.length);
     if ($('qProdN')) $('qProdN').textContent = String(DATA.products.length);
     listEl.innerHTML = list.length ? list.map(productRow).join('') : '<div class="empty">' + (DATA.products.length ? '조건에 맞는 상품이 없습니다.' : '등록된 상품이 없습니다. 위에서 첫 상품을 등록해 보세요.') + '</div>';
@@ -6127,11 +6705,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       note.textContent = s === 'ok' ? ('Supabase products · ' + DATA.products.length + '개 상품 실연동') : (s === 'err' ? ('상품 불러오기 실패 — ' + (DATA.sources.productsMsg || '') ) : '');
       note.className = 'srcnote' + (s === 'err' ? ' bad' : '');
     }
+    if (isAdmin()) { try { buildBulkOptions(); } catch (e) {} }
     renderDash();
   }
 
   function resetForm() {
-    editingId = null; delArm = null;
+    editingId = null; delArm = null; editingMeta = null; DEP = depEmpty(); DEP_EDIT.date = null; DEP_EDIT.range = -1;
     $('pbSubmit').textContent = '📦 상품 등록 → 승인 요청';
     $('fBiz').value = 'travel';
     $('classTravel').hidden = false; $('classOther').hidden = true;
@@ -6156,6 +6735,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('fInc').value = ''; $('fExc').value = '';
     $('days').innerHTML = '<div class="day"><span class="dayl">Day 1</span><input class="inp day-input" type="text" placeholder="Day 1 일정" aria-label="Day 1 일정"></div>';
     photos = []; renderShots(); syncPreview();
+    if ($('ddDate')) $('ddDate').value = ''; if ($('ddMemo')) $('ddMemo').value = '';
+    if ($('drLabel')) $('drLabel').value = ''; if ($('drFrom')) $('drFrom').value = ''; if ($('drTo')) $('drTo').value = '';
+    renderDepEditor();
   }
   function onLangsChange() {
     var on = $('fLangs').checked;
@@ -6170,6 +6752,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
   function fillFormFromProduct(p) {
     editingId = p.code;
+    editingMeta = p.meta || {};
+    DEP = depClone(p.departures || editingMeta.dep || {});
+    DEP_EDIT.date = null; DEP_EDIT.range = -1;
     var biz0 = p.biz || 'travel';
     $('fBiz').value = biz0;
     $('classTravel').hidden = (biz0 !== 'travel'); $('classOther').hidden = (biz0 === 'travel');
@@ -6221,12 +6806,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('fInc').value = (p.includes || []).join(', ');
     $('fExc').value = (p.excludes || []).join(', ');
     photos = [p.img]; renderShots(); syncPreview();
-    $('pbSubmit').textContent = '✏️ 수정 저장 → 승인 재요청';
+    $('pbSubmit').textContent = '✏️ 수정 저장';
+    renderDepEditor();
   }
   function editProduct(code) {
     var p = null;
     for (var i = 0; i < DATA.products.length; i++) if (DATA.products[i].code === code) p = DATA.products[i];
     if (!p) return;
+    if (!canManageProduct(p)) { toast('본인 상품 또는 최고관리자만 수정할 수 있어요'); return; }
     fillFormFromProduct(p);
     $('pbForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     toast('‘' + p.name + '’ 불러왔어요 — 수정 후 저장해 주세요');
@@ -7239,6 +7826,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var mb = $('fMealB').value.trim(), ml = $('fMealL').value.trim(), md = $('fMealD').value.trim();
     if (mb || ml || md) days.push('식사: ' + [mb ? '조식 ' + mb : '', ml ? '중식 ' + ml : '', md ? '석식 ' + md : ''].filter(Boolean).join(' · '));
     var sync = $('fSync').checked;
+    var meta = currentProductMeta();
+    if (meta) days.push(metaWrap(meta));
     var region = biz === 'travel' ? regionFor(g, s) : (biz === 'dist' ? 'dist' : biz === 'live' ? 'live' : 'living');
     /* 🎬 엠라이브 영상 URL → summary_ko 끝의 [[mlive:URL]] 표식으로 저장 (별도 컬럼 없음) */
     var videoUrl = biz === 'live' ? liveVideoNorm($('fVideoUrl') ? $('fVideoUrl').value : '') : '';
@@ -7276,9 +7865,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var row = formToRow();
     var saveScope = scopeOf(row._biz, row._g);
     var btn = $('pbSubmit');
+    var wasEdit = !!editingId;
     if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
     function done(ok, msg) {
-      if (btn) { btn.disabled = false; btn.textContent = editingId ? '✏️ 수정 저장 → 승인 재요청' : '📦 상품 등록 → 승인 요청'; }
+      if (btn) { btn.disabled = false; btn.textContent = wasEdit ? '✏️ 수정 저장' : '📦 상품 등록 → 승인 요청'; }
       toast(msg);
       if (ok) { try { saveRegionTags(payload.code || $('fCode').value); } catch (e) {} try { if (!isAdmin()) myRegisterProduct(payload.code || $('fCode').value); } catch (e) {} try { setProdBiz(saveScope); } catch (e) {} reloadAfterSave(); }
     }
@@ -7293,39 +7883,33 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         .catch(function (e) { done(false, '저장 실패: ' + (e.message || e)); });
       return;
     }
-    /* edit existing product */
+    /* edit existing product — 내용·일정·날짜별 요금·출처 메타를 PATCH 로 바로 반영 (승인·마감 상태는 유지) */
     var oldRaw = DATA.productRaw[editingId] || {};
+    var code = editingId;
     var patch = {
       title_ko: row.title_ko, summary_ko: row.summary_ko, days: row.days, nights: row.nights,
       price_b2b: row.price_b2b, price_b2c: row.price_b2c, photo: row.photo,
-      is_hidden: false, is_active: false
+      region: row.region, itinerary: row.itinerary, includes: row.includes, excludes: row.excludes,
+      site: row.site
     };
-    var needReplace = (String(oldRaw.region || '') !== String(row.region || '')) ||
-      JSON.stringify(oldRaw.itinerary || []) !== JSON.stringify(row.itinerary || []) ||
-      JSON.stringify(oldRaw.includes || []) !== JSON.stringify(row.includes || []) ||
-      JSON.stringify(oldRaw.excludes || []) !== JSON.stringify(row.excludes || []) ||
-      String(oldRaw.site || 'both') !== String(row.site || 'both');
-    var code = editingId;
-    var chain;
-    if (needReplace) {
-      /* 일정·포함·지역·site 컬럼은 anon 컬럼 UPDATE 권한이 없어, 같은 코드로 교체 저장(삭제→재등록)합니다. */
-      var full = Object.assign({}, oldRaw, payload);
-      full.code = code; delete full.id; delete full.created_at; delete full.updated_at;
-      chain = sbSend('DELETE', 'products?code=eq.' + encodeURIComponent(code), null, { prefer: 'return=minimal' })
-        .then(function () { return sbSend('POST', 'products', full, { prefer: 'return=minimal' }); })
-        .catch(function (e) {
-          /* 실패 시 원본 복원 시도 */
-          return sbSend('POST', 'products', oldRaw, { prefer: 'return=minimal' }).catch(function () {}).then(function () { throw e; });
-        });
-    } else {
-      chain = sbSend('PATCH', 'products?code=eq.' + encodeURIComponent(code), patch, { prefer: 'return=minimal' });
-    }
-    chain.then(function () { return saveCommission(code, row._comm); })
-      .then(function () { editingId = null; done(true, '‘' + name + '’ 수정 저장 — 승인 대기열에 다시 올랐어요'); })
+    sbSend('PATCH', 'products?code=eq.' + encodeURIComponent(code), patch, { prefer: 'return=minimal' })
+      .catch(function (e) {
+        /* 컬럼 UPDATE 권한이 막힌 환경을 대비한 폴백 — 같은 코드로 교체 저장(삭제→재등록) */
+        if (!e || (e.status !== 400 && e.status !== 401 && e.status !== 403)) throw e;
+        var full = Object.assign({}, oldRaw, payload);
+        full.code = code; delete full.id; delete full.created_at; delete full.updated_at;
+        return sbSend('DELETE', 'products?code=eq.' + encodeURIComponent(code), null, { prefer: 'return=minimal' })
+          .then(function () { return sbSend('POST', 'products', full, { prefer: 'return=minimal' }); })
+          .catch(function (e2) {
+            return sbSend('POST', 'products', oldRaw, { prefer: 'return=minimal' }).catch(function () {}).then(function () { throw e2; });
+          });
+      })
+      .then(function () { return saveCommission(code, row._comm); })
+      .then(function () { editingId = null; done(true, '‘' + name + '’ 수정 저장 완료 — 변경 내용이 바로 반영됐습니다'); })
       .catch(function (e) { done(false, '수정 실패: ' + (e.message || e)); });
   }
   function reloadAfterSave() {
-    editingId = null;
+    editingId = null; editingMeta = null;
     $('pbSubmit').textContent = '📦 상품 등록 → 승인 요청';
     loadProducts().then(function () { renderProducts(); renderApprovals(); renderOrders(); renderSettle(); renderCharters(); if (state.view === 'product') { try { $('prodListCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }).catch(function () {});
   }
@@ -7336,8 +7920,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     sbSend('PATCH', 'products?code=eq.' + encodeURIComponent(code), { is_active: true, is_hidden: false }, { prefer: 'return=minimal' })
       .then(function () {
         p.is_active = true; p.is_hidden = false;
-        p.pstatus = 'approved'; p.status = '정상';
-        p.sync = (p.site !== 'members');
+        applyProdState(p);
         renderProducts(); renderApprovals(); renderOrders(); renderSettle(); renderCharters();
         toast('‘' + p.name + '’ 승인 완료 — ' + (p.sync ? '맨투맨(B2C) 판매 화면에 즉시 게시됐어요' : '승인됨 (B2B 전용 — site=members 라 맨투맨 비노출)'));
       }).catch(function (e) { toast('승인 실패: ' + (e.message || e)); });
@@ -7373,9 +7956,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       .catch(function (e) { /* if the first one succeeded this PATCH repeats the same value safely */ if (e) console.warn('[portal] sync toggle:', e.message); })
       .then(function () {
         p.is_hidden = !on;
-        p.status = p.is_hidden ? '보류' : (p.is_active === false ? '승인대기' : '정상');
-        p.pstatus = p.is_hidden ? 'held' : (p.is_active === false ? 'pending_approval' : 'approved');
-        p.sync = on ? (p.is_active !== false && p.site !== 'members') : false;
+        applyProdState(p);
         renderProducts(); renderApprovals();
         toast(on ? '맨투맨(B2C) 노출을 켰어요' + (p.is_active === false ? ' — 승인 대기 상태입니다' : '') : '맨투맨(B2C) 노출을 껐어요 (비공개)');
       });
@@ -10144,13 +10725,32 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     $('prodSearch').addEventListener('input', renderProducts);
     $('prodStatus').addEventListener('change', renderProducts);
+    Array.prototype.forEach.call(document.querySelectorAll('#prodSrcFilter [data-psrc]'), function (b) {
+      b.addEventListener('click', function () {
+        prodSrcFilter = b.getAttribute('data-psrc') || 'all';
+        Array.prototype.forEach.call(document.querySelectorAll('#prodSrcFilter [data-psrc]'), function (x) { var on = (x === b); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        renderProducts();
+      });
+    });
+    if ($('bulkHideBtn')) $('bulkHideBtn').addEventListener('click', function () { openBulkPlan('hide'); });
+    if ($('bulkShowBtn')) $('bulkShowBtn').addEventListener('click', function () { openBulkPlan('show'); });
+    if ($('bulkConfirm')) $('bulkConfirm').addEventListener('click', confirmBulk);
+    if ($('depMonth')) { var dnow = new Date(); $('depMonth').value = dnow.getFullYear() + '-' + pad(dnow.getMonth() + 1, 2); $('depMonth').addEventListener('change', renderDepDays); }
+    if ($('drAdd')) $('drAdd').addEventListener('click', drAddHandler);
+    if ($('ddAdd')) $('ddAdd').addEventListener('click', ddAddHandler);
+    if ($('dwAdd')) $('dwAdd').addEventListener('click', dwAddHandler);
+    if ($('depSec')) $('depSec').addEventListener('click', depSecClick);
+    ['fB2b', 'fB2c'].forEach(function (id) { if ($(id)) $(id).addEventListener('input', function () { try { renderDepDays(); } catch (e) {} }); });
     $('prodList').addEventListener('click', function (e) {
+      var sbt = e.target.closest('button[data-state]');
+      if (sbt) { var srow = sbt.closest('.prow'); if (srow) setProductState(srow.getAttribute('data-id'), sbt.getAttribute('data-state')); return; }
       var btn = e.target.closest('button[data-act]'); if (!btn) return;
       var row = btn.closest('.prow'); if (!row) return;
       var id = row.getAttribute('data-id'); var act = btn.getAttribute('data-act');
       if (act === 'edit') editProduct(id);
       else if (act === 'approve') approveProduct(id);
       else if (act === 'del') {
+        if (!isAdmin()) { toast('상품 삭제는 최고관리자만 할 수 있어요 — 마감·내림을 이용해 주세요'); return; }
         if (delArm === id) {
           sbSend('DELETE', 'products?code=eq.' + encodeURIComponent(id), null, { prefer: 'return:minimal' })
             .then(function () { return sbSend('DELETE', 'product_commission?code=eq.' + encodeURIComponent(id), null, { prefer: 'return:minimal' }).catch(function () {}); })
@@ -12465,9 +13065,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }).then(function () {
       buildOrders(); buildPartners(); buildLedger(); buildApps();
       renderAll(); updateSyncBadge();
+      try { checkSessionBanner(); } catch (e) {}
       if (window.__mtOpenStudioAfterLoad) { window.__mtOpenStudioAfterLoad = false; try { openStudio(); } catch (e) {} }
       if (entryShowing()) renderEntryPartners();
-    }).catch(function (e) { DATA.loaded = true; renderAll(); updateSyncBadge(); try { console.warn('[portal] load:', e && e.message); } catch (x) {} });
+    }).catch(function (e) { DATA.loaded = true; renderAll(); updateSyncBadge(); try { checkSessionBanner(); } catch (x) {} try { console.warn('[portal] load:', e && e.message); } catch (x) {} });
     /* admin pin → reload erp on start */
     if (isAdmin()) { loadErp().then(function () { renderAll(); }); loadCorpClients().then(function () { renderAll(); }); }
   }
@@ -13401,11 +14002,33 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
 
   window.MTA_ENTRY = {
-    onGateOpen: function () { whenDocReady(entryOnGateOpen); },
+    onGateOpen: function () { whenDocReady(entryOnGateOpen); try { checkSessionBanner(); } catch (e) {} },
     open: entryOpen,
     close: entryClose,
     reset: entryReset
   };
+
+  /* 🔑 세션 코드 배너 — 기기에 저장된 통과 토큰(localStorage)으로 열렸지만 이 탭 세션에 입장 코드가 없으면
+     B2B 입금가·저장이 제한됩니다. 게이트를 바꾸지 않고 안내만 띄우며, 누르면 입장 코드를 다시 받습니다. */
+  function checkSessionBanner() {
+    var old = $('secCodeBanner'); if (old) old.parentNode.removeChild(old);
+    if (sessionCode()) return;
+    try {
+      var b = document.createElement('div');
+      b.id = 'secCodeBanner'; b.setAttribute('role', 'status');
+      b.style.cssText = 'position:fixed;left:50%;top:62px;transform:translateX(-50%);z-index:96;max-width:640px;width:calc(100% - 24px);background:#FFF8E6;border:1px solid #E0C27A;color:#5a4310;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 6px 18px rgba(11,34,57,.12)';
+      b.innerHTML = '<span>🔑 이 탭은 입장 코드 세션이 비어 있어 B2B 입금가·저장이 제한됩니다</span>' +
+        '<button type="button" id="secCodeBtn" style="height:28px;padding:0 10px;border-radius:8px;border:1px solid #C9A96A;background:#fff;color:#5a4310;font-size:11.5px;font-weight:800;cursor:pointer">입장 코드 입력</button>';
+      document.body.appendChild(b);
+      var btn = $('secCodeBtn');
+      if (btn) btn.addEventListener('click', function () {
+        try { sessionStorage.setItem('mta_gate_reload_v1', '1'); } catch (e) {}
+        if (window.MTA_GATE && window.MTA_GATE.relock) window.MTA_GATE.relock();
+        else location.reload();
+      });
+    } catch (e) {}
+  }
+  window.MTA_SESSION_BANNER = checkSessionBanner;
 
   /* small public handle for later wiring / manual refresh */
   window.MTA_PORTAL = {
@@ -13742,7 +14365,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (h === GATE_HASH) return true;
       return sha256(raw.toUpperCase()).then(function (h2) { return h2 === GATE_HASH; });
     }).then(function (ok) {
-      if (ok) { writeToken(); unlock(); if (window.MTA_ENTRY) window.MTA_ENTRY.onGateOpen(); if (btn) btn.blur(); }
+      if (ok) {
+        writeToken(); try { if (window.MTA_SESSION_CODE) window.MTA_SESSION_CODE.set(raw); } catch (e) {}
+        /* 세션 코드가 비어 안내 배너에서 다시 입력한 경우 — 새 세션 코드로 데이터를 다시 불러옵니다 */
+        try { if (sessionStorage.getItem('mta_gate_reload_v1') === '1') { sessionStorage.removeItem('mta_gate_reload_v1'); location.reload(); return; } } catch (e) {}
+        unlock(); if (window.MTA_ENTRY) window.MTA_ENTRY.onGateOpen(); if (btn) btn.blur();
+      }
       else {
         setErr('입장 코드가 올바르지 않습니다. 다시 확인해 주세요.<span class="en">Incorrect access code. Please check and try again.</span>');
         shake();
@@ -13767,8 +14395,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 
   /* 🔒 화면 다시 잠그기 — 헤더 버튼(넓은 화면) + 전체 메뉴 항목(모든 화면).
      저장된 통과 토큰을 지우고 즉시 잠급니다. */
+  window.MTA_GATE = { relock: function () { relockNow(); } };
   function relockNow() {
     clearToken();
+    try { if (window.MTA_SESSION_CODE) window.MTA_SESSION_CODE.clear(); } catch (e) {}
     try { sessionStorage.removeItem('mta_entry_v1'); } catch (e) {}
     if (window.MTA_ENTRY && window.MTA_ENTRY.reset) window.MTA_ENTRY.reset();
     if (input) input.value = '';

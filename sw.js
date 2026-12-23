@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v87';  /* 2026-12-23 v87 — 🎤 노래교실 훼리여행 7종(ferry-products.js) · 크루즈 하위분류 ferry · 「상담 후 확정가」 표시 · 기존 크루즈 34종 유지 */
+var CACHE = 'mta-pwa-v88';  /* 2026-12-23 v88 — SB.pin 평문 제거(입장 세션 코드) · 샘플/파트너 구분과 카테고리·지역별 일괄 숨김 · 📅 날짜별·요일별 출발/요금(기간/특정일/요일) · 파트너 판매중/마감/내림 3단 권한 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
