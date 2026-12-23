@@ -12821,7 +12821,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var dl = t.closest('[data-ai-itin-download]'); if (dl) { e.preventDefault(); aiItinDownload(dl.getAttribute('data-ai-itin-download')); return; }
       var pr = t.closest('[data-ai-itin-print]'); if (pr) { e.preventDefault(); aiItinPrint(); return; }
       var rt = t.closest('[data-ai-itin-retry]'); if (rt) { e.preventDefault(); aiItinSaveDraft(rt.getAttribute('data-ai-itin-retry')); return; }
-      var er = t.closest('[data-ai-itin-erp]'); if (er) { e.preventDefault(); var no = er.getAttribute('data-ai-itin-erp'); closeModal('aiItinDetailModal'); if (isAdmin()) erp1OpenOrder(no); else toast('원가·입금 관리는 최고관리자 전용입니다.'); return; }
+      var er = t.closest('[data-ai-itin-erp]'); if (er) { e.preventDefault(); var no = er.getAttribute('data-ai-itin-erp'); closeModal('aiItinDetailModal'); closeModal('aiItinModal'); if (isAdmin()) erp1OpenOrder(no); else toast('원가·입금 관리는 최고관리자 전용입니다.'); return; }
     });
     var form = $('aiItinForm');
     if (form) form.addEventListener('submit', function (e) { e.preventDefault(); aiItinDoGenerate(false); });
