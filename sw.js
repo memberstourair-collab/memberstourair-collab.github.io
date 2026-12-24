@@ -8,9 +8,9 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v100';  /* 2026-12-24 v100 — ✈️ 에어서울(RS) 장가계 19개 출발일 블록 · 날짜별 B2B 요금·보유석·잔여석 표 · 유류세 메모 · airblock-series.js?v=20261224b */
+var CACHE = 'mta-pwa-v101';  /* 2026-12-24 v101 — 🕊️ 성지순례 테마관 (기독교·가톨릭·불교 12종 · 상담 후 확정가) · 성지순례 필터·배지 · pilgrimage-products.js?v=20261224a */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './mta-taxonomy.js', './copy-guard.css',
+  './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
   './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261222a',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];
