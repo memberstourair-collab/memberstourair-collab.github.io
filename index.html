@@ -1766,6 +1766,17 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <input class="en-inp" id="kybWebsite" type="text" maxlength="120" placeholder="https://company.com · 주요 실적">
         </label>
 
+        <!-- 🗺️ region_routing v2 — 3단 지역(복수) · 취급 유형(≥1) · 특수 테마(선택) (2026-12-25) -->
+        <div class="kyb-rrv" id="kybRRV">
+          <div class="kyb-rrv-hd"><b>주력 지역 · 취급 유형 · 특수 테마</b> <em>*</em></div>
+          <p class="kyb-rrv-sub">3단 지역(대륙·권역 › 국가 › 지역·도시)에서 <b>복수 선택</b> · 취급 유형은 <b>최소 1개</b>를 골라 주세요. 라우팅 v2 매칭(지역 × 유형)에 바로 쓰입니다.</p>
+          <div id="kybRRPicker"></div>
+          <input type="hidden" id="kybRegionCodes" value="">
+          <div class="kyb-rrv-row"><span class="kyb-rrv-lb">취급 유형 <em>*</em></span><div class="kyb-rrv-chips" id="kybRRTypes" role="group" aria-label="취급 유형"></div></div>
+          <div class="kyb-rrv-row"><span class="kyb-rrv-lb">특수 테마 <i>(선택)</i></span><div class="kyb-rrv-chips" id="kybRRThemes" role="group" aria-label="특수 테마"></div></div>
+          <p class="en-err" id="kybRRErr" role="alert"></p>
+        </div>
+
         <!-- 🇰🇷 국내 트랙 -->
         <div class="kyb-pane" id="kybPaneDomestic" role="tabpanel" aria-label="국내 여행사 · 공급사">
           <div class="en-two">
@@ -1794,9 +1805,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
                 <option value="생활관">글로벌 라이프</option>
               </select>
             </label>
-            <label class="en-fld"><span>주력 지역 · 취급 상품 <em>선택</em></span>
-              <input class="en-inp" id="kybRegion" type="text" maxlength="60" placeholder="예: 서울·경기 / K-FOOD">
-            </label>
+            <span hidden aria-hidden="true"><input type="hidden" id="kybRegion" value=""></span>
           </div>
           <div class="kyb-docs">
             <div class="kyb-docs-h"><span>📎 증빙 첨부</span><small>5종 · PDF · JPG · PNG</small></div>
@@ -1854,9 +1863,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <label class="en-fld"><span>해외계좌 (IBAN · 계좌번호)</span>
             <input class="en-inp" id="kybIban" type="text" maxlength="60" placeholder="IBAN 또는 해외 계좌번호">
           </label>
-          <label class="en-fld"><span>주력 지역 · 취급 상품 <em>선택</em></span>
-            <input class="en-inp" id="kybRegionGlobal" type="text" maxlength="60" placeholder="예: 동남아 / 유럽 / 인바운드 랜드">
-          </label>
+          <input type="hidden" id="kybRegionGlobal" value="">
           <div class="kyb-docs">
             <div class="kyb-docs-h"><span>📎 증빙 첨부</span><small>4종 · PDF · JPG · PNG</small></div>
             <label class="en-file" for="kybDoc_g_incorporation" data-doc-slot="g_incorporation">
@@ -1932,6 +1939,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
         <button type="button" data-view="admin" aria-pressed="false" data-i18n="view.admin">👑 최고관리자</button>
       </div>
       <span class="role-note" id="roleNote">파트너·판매사 화면 — 상품 등록·오더·정산 조회</span>
+      <span class="prf-open-wrap" id="prfOpenWrap" hidden><button type="button" class="prf-open-btn on" id="prfOpenBtn" aria-pressed="true" title="라우팅 v2 — 영업중 / 잠시 멈춤 (새 문의 배정 받기)">● 영업중</button></span>
       <button type="button" class="btn btn-sm btn-ghost admin-only" id="adminOut" style="margin-left:auto">🔒 관리자 종료</button>
       <button type="button" class="acct-switch" id="acctSwitch" title="입장 화면으로 돌아가 계정 전환 · Switch account" aria-label="계정 전환 · 입장 화면으로 돌아가기">⇄ 계정 전환</button>
     </div>
@@ -2677,6 +2685,46 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
     </div>
 
     <!-- 🏷️ 판매사 코드별 정산 — 커미션(Com) · 입금 확인 · 환불 · 패널티 차감 후 최종 정산액 (2026-12-18) -->
+<style id="rrv2-mt-20261225">
+/* 🗺️ region_routing v2 — KYB 3단 지역·유형·테마 · 파트너 1회 분류 팝업 · 영업중 토글 (2026-12-25) */
+.kyb-rrv{margin:4px 0 14px;padding:12px 12px 10px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.06)}
+.kyb-rrv-hd{font-size:12.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.kyb-rrv-hd em{font-style:normal;color:#F5B7A4;margin-left:3px}
+.kyb-rrv-sub{margin:3px 0 9px;font-size:11px;line-height:1.5;color:rgba(255,255,255,.68)}
+#kybRRV .rrv2-row .lb{color:rgba(255,255,255,.66)}
+#kybRRV .rrv2-crumbs .path{color:#7BD6C9}
+#kybRRV .rrv2-ph{color:rgba(255,255,255,.6)}
+#kybRRV .rrv2-chip{background:#fff}
+#kybRRV .rrv2-chip.on{background:#06807D;border-color:#06807D;color:#fff}
+#kybRRV .rrv2-add{background:rgba(255,255,255,.08);color:#9FE7DC;border-color:#7BD6C9}
+#kybRRV .rrv2-tag{background:#0A8F8B}
+.kyb-rrv-row{display:flex;gap:10px;align-items:flex-start;margin-top:9px}
+.kyb-rrv-lb{flex:0 0 82px;font-size:11px;font-weight:700;color:rgba(255,255,255,.78);padding-top:7px}
+.kyb-rrv-lb em{font-style:normal;color:#F5B7A4}
+.kyb-rrv-lb i{font-style:normal;font-weight:600;color:rgba(255,255,255,.5);font-size:10px}
+.kyb-rrv-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.kyb-rrv-chip{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1.25}
+.kyb-rrv-chip.on{background:#06807D;border-color:#06807D;color:#fff}
+#kybRRV .en-err{margin:6px 0 0}
+.prf-pop{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,24,30,.62)}
+.prf-pop[hidden]{display:none}
+.prf-pop-in{width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;color:#123;border-radius:18px;padding:18px 18px 14px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55)}
+.prf-pop h3{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.prf-pop p.sub{margin:0 0 10px;font-size:12px;line-height:1.5;color:#5b7472}
+.prf-pop .prf-row{margin-top:10px}
+.prf-pop .prf-row>b{display:block;font-size:12px;font-weight:800;margin-bottom:5px}
+.prf-pop .prf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.prf-pop .prf-chip{border:1px solid #cfd8d6;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;color:#234;cursor:pointer;line-height:1.25}
+.prf-pop .prf-chip.on{background:#06807D;border-color:#06807D;color:#fff}
+.prf-pop .prf-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.prf-pop .prf-btn{border:1px solid #cfd8d6;background:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;color:#123}
+.prf-pop .prf-btn.primary{background:#06807D;border-color:#06807D;color:#fff}
+.prf-pop .prf-err{margin:8px 0 0;font-size:12px;color:#b4231f;font-weight:700;min-height:16px}
+.prf-open-wrap{display:inline-flex;align-items:center;margin-left:8px}
+.prf-open-wrap[hidden]{display:none}
+.prf-open-btn{border:1px solid #cfd8d6;background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;color:#234}
+.prf-open-btn.on{background:#06807D;border-color:#06807D;color:#fff}
+</style>
     <style id="ss-css">
       .ss-wrap{display:grid;gap:8px}
       .ss-row{border:1px solid var(--line,#e2e8ec);border-radius:12px;padding:10px 12px;background:#fff}
@@ -4622,6 +4670,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 <!-- 🎓 학단·교육여행 테마관 12종 (상담 후 확정가) — 정적 대체 상품 (2026-12-24) · window.MTA_ED12 -->
 <script src="school-products.js?v=20261224a"></script>
 <script src="mta-taxonomy.js?v=20261224a"></script>
+<script src="region-routing-v2.js?v=20261225a"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
 <script src="hotels-live.js?v=20261222b" defer></script>
 <script src="mt-flight-live.js?v=20261222a" defer></script>
@@ -5007,6 +5056,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     document.body.setAttribute('data-view', 'partner');
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'partner'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if ($('roleNote')) $('roleNote').textContent = entryRoleNote();
+    try { prfRefreshOpenBtn(); } catch (eP) { }
   }
   function entryEnterPartner(id) {
     var p = null;
@@ -5021,6 +5071,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     setTab((state.tab && state.tab !== 'dash') ? state.tab : 'dash', false);
     renderAll();
     toast(p ? ('🤝 ' + p.name + ' — 파트너·판매사로 입장했습니다') : '⚡ 빠른 파트너 모드 — 파트너·판매사로 입장했습니다');
+    try { prfRefreshOpenBtn(); prfMaybePopup(); } catch (eP) { }
   }
   function entryEnterAdmin() {
     entrySave({ role: 'admin' });
@@ -5078,6 +5129,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('roleNote')) $('roleNote').textContent = t('role.partner');
     renderAll();
     entryDecided = true;
+    try { prfRefreshOpenBtn(); } catch (eP) { }
     entryOpen();
   }
   function whenDocReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { fn(); }, { once: true }); else fn(); }
@@ -5108,6 +5160,200 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     '대표자 연락·현장/레퍼런스 실사 확인'
   ];
   var kybState = { track: 'domestic' };
+
+  /* ================================================================ 🗺️ region_routing v2 (2026-12-25) */
+  var KYB_RRV = { picker: null, types: [], themes: [], codes: [] };
+  var KYB_RRV_TYPES = [['package', '패키지'], ['fit', '자유여행'], ['incentive', '인센티브·단체']];
+  var KYB_RRV_THEMES = [['golf', '골프'], ['pilgrimage', '성지순례'], ['school', '학단·교육'], ['mice', 'MICE']];
+  function kybRRTypeKo(k) { for (var i = 0; i < KYB_RRV_TYPES.length; i++) if (KYB_RRV_TYPES[i][0] === k) return KYB_RRV_TYPES[i][1]; return k; }
+  function kybRRThemeKo(k) { for (var i = 0; i < KYB_RRV_THEMES.length; i++) if (KYB_RRV_THEMES[i][0] === k) return KYB_RRV_THEMES[i][1]; return k; }
+  function kybRRSyncHidden() {
+    var labels = KYB_RRV.codes.map(function (c) { return window.RRV2 ? window.RRV2.pathLabel(c, 'ko') : c; }).join(' / ');
+    var txt = (labels + (KYB_RRV.types.length ? ' · ' + KYB_RRV.types.map(kybRRTypeKo).join(',') : '') + (KYB_RRV.themes.length ? ' · 테마 ' + KYB_RRV.themes.map(kybRRThemeKo).join(',') : '')).slice(0, 240);
+    var reg = $('kybRegion'), regG = $('kybRegionGlobal'), codes = $('kybRegionCodes');
+    if (reg) reg.value = txt;
+    if (regG) regG.value = txt;
+    if (codes) codes.value = KYB_RRV.codes.join(',');
+  }
+  function kybRRPaintChips() {
+    var ty = $('kybRRTypes'), th = $('kybRRThemes');
+    if (ty) Array.prototype.forEach.call(ty.querySelectorAll('[data-kyb-type]'), function (b) { var on = KYB_RRV.types.indexOf(b.getAttribute('data-kyb-type')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (th) Array.prototype.forEach.call(th.querySelectorAll('[data-kyb-theme]'), function (b) { var on = KYB_RRV.themes.indexOf(b.getAttribute('data-kyb-theme')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function kybRRInit() {
+    if (KYB_RRV.picker || !window.RRV2) return;
+    var host = $('kybRRPicker'); if (!host) return;
+    var ty = $('kybRRTypes'), th = $('kybRRThemes');
+    if (ty) ty.innerHTML = KYB_RRV_TYPES.map(function (x) {
+      return '<button type="button" class="kyb-rrv-chip" data-kyb-type="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>';
+    }).join('');
+    if (th) th.innerHTML = KYB_RRV_THEMES.map(function (x) {
+      return '<button type="button" class="kyb-rrv-chip" data-kyb-theme="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>';
+    }).join('');
+    if (ty) ty.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-kyb-type]') : null; if (!b) return;
+      var k = b.getAttribute('data-kyb-type'), i = KYB_RRV.types.indexOf(k);
+      if (i >= 0) KYB_RRV.types.splice(i, 1); else KYB_RRV.types.push(k);
+      kybRRPaintChips(); kybRRSyncHidden();
+      var err = $('kybRRErr'); if (err) err.textContent = '';
+    });
+    if (th) th.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-kyb-theme]') : null; if (!b) return;
+      var k = b.getAttribute('data-kyb-theme'), i = KYB_RRV.themes.indexOf(k);
+      if (i >= 0) KYB_RRV.themes.splice(i, 1); else KYB_RRV.themes.push(k);
+      kybRRPaintChips(); kybRRSyncHidden();
+    });
+    KYB_RRV.picker = window.RRV2.mount(host, {
+      lang: 'ko', multi: true, onChange: function (nodes, codes) {
+        KYB_RRV.codes = codes || [];
+        kybRRSyncHidden();
+        var err = $('kybRRErr'); if (err && KYB_RRV.codes.length) err.textContent = '';
+      }
+    });
+  }
+  function kybRRValidate() {
+    var err = $('kybRRErr');
+    if (!KYB_RRV.codes.length) { if (err) err.textContent = '주력 지역을 하나 이상 골라 주세요 (3단 지역 칩에서 검색·선택).'; return false; }
+    if (!KYB_RRV.types.length) { if (err) err.textContent = '취급 유형을 하나 이상 골라 주세요 (패키지 / 자유여행 / 인센티브·단체).'; return false; }
+    if (err) err.textContent = '';
+    return true;
+  }
+  function kybRRReset() {
+    KYB_RRV.codes = []; KYB_RRV.types = []; KYB_RRV.themes = [];
+    if (KYB_RRV.picker) KYB_RRV.picker.clear();
+    kybRRPaintChips(); kybRRSyncHidden();
+    var err = $('kybRRErr'); if (err) err.textContent = '';
+  }
+  function kybRRSaveProfile(code, company, email, phone) {
+    /* 라우팅 v2 SQL 실행 후에만 성공합니다 — 실행 전이면 조용히 무시(입점 접수는 그대로 성공). */
+    try {
+      if (!window.fetch || !SB || !SB.url) return;
+      fetch(SB.url + '/rest/v1/rpc/routing_save_profile', {
+        method: 'POST',
+        headers: { 'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p: { partner_code: code, display_name: company, email: email, phone: phone,
+          region_codes: KYB_RRV.codes, service_types: KYB_RRV.types, themes: KYB_RRV.themes, profile_done: true } })
+      }).catch(function () {});
+    } catch (e) { }
+  }
+
+  /* ---------- 파트너 라우팅 분류 (첫 로그인 1회 팝업 · 영업중/잠시 멈춤 토글) ---------- */
+  var PRF_STORE = 'mta_rrv_profile_';
+  var PRF_POP = { picker: null, codes: [], types: [], themes: [] };
+  function prfCode() { try { return state.partner && state.partner.id ? String(state.partner.id).replace(/^sa:/, '') : ''; } catch (e) { return ''; } }
+  function prfKey() { return PRF_STORE + prfCode(); }
+  function prfLoad() { try { return JSON.parse(localStorage.getItem(prfKey()) || 'null'); } catch (e) { return null; } }
+  function prfStore(obj) { try { localStorage.setItem(prfKey(), JSON.stringify(obj)); } catch (e) { } }
+  function prfRpc(body) {
+    try {
+      if (!window.fetch || !SB || !SB.url) return Promise.resolve(null);
+      return fetch(SB.url + '/rest/v1/rpc/routing_save_profile', {
+        method: 'POST',
+        headers: { 'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p: body })
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function prfIsOpen() { var pr = prfLoad(); return !pr || pr.is_open !== false; }
+  function prfRefreshOpenBtn() {
+    var wrap = $('prfOpenWrap'), btn = $('prfOpenBtn');
+    if (!wrap || !btn) return;
+    var show = !!(state.partner && state.partner.id && !state.partner.quick) && state.view === 'partner' && !isAdmin();
+    wrap.hidden = !show;
+    if (!show) return;
+    var open = prfIsOpen();
+    btn.classList.toggle('on', open);
+    btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    btn.textContent = open ? '● 영업중' : '⏸ 잠시 멈춤';
+    btn.title = open ? '라우팅 v2 — 새 문의 배정을 받는 중입니다 (누르면 잠시 멈춤)' : '라우팅 v2 — 잠시 멈춤 상태입니다 (누르면 영업 재개)';
+  }
+  function prfToggleOpen() {
+    var code = prfCode(); if (!code) return;
+    var next = !prfIsOpen();
+    var pr = prfLoad() || {};
+    pr.is_open = next; pr.at = new Date().toISOString();
+    prfStore(pr);
+    prfRefreshOpenBtn();
+    prfRpc({ partner_code: code, is_open: next });
+    toast(next ? '● 영업중 — 새 문의를 배정받습니다' : '⏸ 잠시 멈춤 — 새 문의 배정에서 빠집니다');
+  }
+  function prfPopPaint() {
+    var ty = $('prfPopTypes'), th = $('prfPopThemes');
+    if (ty) Array.prototype.forEach.call(ty.querySelectorAll('[data-prf-type]'), function (b) { var on = PRF_POP.types.indexOf(b.getAttribute('data-prf-type')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (th) Array.prototype.forEach.call(th.querySelectorAll('[data-prf-theme]'), function (b) { var on = PRF_POP.themes.indexOf(b.getAttribute('data-prf-theme')) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function prfEnsurePopup() {
+    if ($('prfPop')) return;
+    var d = document.createElement('div'); d.id = 'prfPop'; d.className = 'prf-pop'; d.hidden = true;
+    d.innerHTML = '<div class="prf-pop-in" role="dialog" aria-modal="true" aria-labelledby="prfPopH">' +
+      '<h3 id="prfPopH">🤝 파트너 라우팅 분류 — 1회만 설정해 주세요</h3>' +
+      '<p class="sub">주력 지역(3단 · 복수 선택)과 취급 유형(1개 이상), 특수 테마를 골라 두시면 새 견적 문의가 <b>지역 × 유형</b>으로 맞는 파트너에게만 배정됩니다. 나중에 언제든 바꿀 수 있습니다.</p>' +
+      '<div id="prfPopPicker"></div>' +
+      '<div class="prf-row"><b>취급 유형 <span style="color:#b4231f">*</span></b><div class="prf-chips" id="prfPopTypes"></div></div>' +
+      '<div class="prf-row"><b>특수 테마 <span style="font-weight:600;color:#6b8380">(선택)</span></b><div class="prf-chips" id="prfPopThemes"></div></div>' +
+      '<p class="prf-err" id="prfPopErr"></p>' +
+      '<div class="prf-acts"><button type="button" class="prf-btn" id="prfPopSkip">나중에</button><button type="button" class="prf-btn primary" id="prfPopSave">저장하고 시작</button></div>' +
+      '</div>';
+    document.body.appendChild(d);
+    var ty = $('prfPopTypes'), th = $('prfPopThemes');
+    ty.innerHTML = KYB_RRV_TYPES.map(function (x) { return '<button type="button" class="prf-chip" data-prf-type="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('');
+    th.innerHTML = KYB_RRV_THEMES.map(function (x) { return '<button type="button" class="prf-chip" data-prf-theme="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>'; }).join('');
+    ty.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-prf-type]') : null; if (!b) return;
+      var k = b.getAttribute('data-prf-type'), i = PRF_POP.types.indexOf(k);
+      if (i >= 0) PRF_POP.types.splice(i, 1); else PRF_POP.types.push(k);
+      prfPopPaint(); $('prfPopErr').textContent = '';
+    });
+    th.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-prf-theme]') : null; if (!b) return;
+      var k = b.getAttribute('data-prf-theme'), i = PRF_POP.themes.indexOf(k);
+      if (i >= 0) PRF_POP.themes.splice(i, 1); else PRF_POP.themes.push(k);
+      prfPopPaint();
+    });
+    $('prfPopSkip').addEventListener('click', function () {
+      var pr = prfLoad() || {}; pr.skipped = true; pr.at = new Date().toISOString(); prfStore(pr);
+      d.hidden = true;
+    });
+    $('prfPopSave').addEventListener('click', function () {
+      var err = $('prfPopErr');
+      if (!PRF_POP.codes.length) { if (err) err.textContent = '주력 지역을 하나 이상 골라 주세요.'; return; }
+      if (!PRF_POP.types.length) { if (err) err.textContent = '취급 유형을 하나 이상 골라 주세요.'; return; }
+      var code = prfCode(); if (!code) return;
+      var obj = { partner_code: code, display_name: state.partner ? state.partner.name : '', region_codes: PRF_POP.codes.slice(),
+        service_types: PRF_POP.types.slice(), themes: PRF_POP.themes.slice(), profile_done: true, is_open: prfIsOpen(), at: new Date().toISOString() };
+      prfStore(obj);
+      prfRpc({ partner_code: code, display_name: obj.display_name, region_codes: obj.region_codes, service_types: obj.service_types, themes: obj.themes, profile_done: true });
+      d.hidden = true;
+      prfRefreshOpenBtn();
+      toast('🤝 라우팅 분류를 저장했습니다 — 지역 ' + obj.region_codes.length + '곳 · 유형 ' + obj.service_types.length + '개');
+    });
+  }
+  function prfOpenPopup() {
+    try {
+      if (!window.RRV2 || !prfCode()) return;
+      prfEnsurePopup();
+      var pr = prfLoad() || {};
+      PRF_POP = { picker: null, codes: (pr.region_codes || []).slice(), types: (pr.service_types || []).slice(), themes: (pr.themes || []).slice() };
+      var host = $('prfPopPicker');
+      host.innerHTML = '';
+      PRF_POP.picker = window.RRV2.mount(host, {
+        lang: 'ko', multi: true, initialList: PRF_POP.codes,
+        onChange: function (nodes, codes) { PRF_POP.codes = codes || []; $('prfPopErr').textContent = ''; }
+      });
+      prfPopPaint();
+      $('prfPopErr').textContent = '';
+      $('prfPop').hidden = false;
+    } catch (e) { }
+  }
+  function prfMaybePopup() {
+    try {
+      var code = prfCode();
+      if (!code || isAdmin()) return;
+      var pr = prfLoad();
+      if (pr && (pr.profile_done || pr.skipped)) return;
+      setTimeout(function () { if ($('prfPop') && !$('prfPop').hidden) return; prfOpenPopup(); }, 450);
+    } catch (e) { }
+  }
 
   function kybCode() { var d = new Date(); var r = Math.random().toString(36).slice(2, 6).toUpperCase(); return 'KYB-' + d.getFullYear() + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + '-' + r; }
   function kybAgentCode() {
@@ -5189,6 +5435,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     } else {
       if (!bizno) { fail('사업자등록번호를 입력해 주세요.', 'kybBizNo'); return; }
     }
+    if (!kybRRValidate()) { try { $('kybRRV').scrollIntoView({ block: 'center' }); } catch (eS) { } return; }
     if (errEl) errEl.textContent = '';
     var ref = kybCode();
     var trackLabel = kybTrackLabel(track);
@@ -5210,6 +5457,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       lines.push('공식 홈페이지·실적 레퍼런스 : ' + (website || '-'));
       lines.push('정산 통화 : ' + currency);
       lines.push('주력 지역 : ' + (region || '-'));
+      lines.push('지역 코드 : ' + (KYB_RRV.codes.join(', ') || '-'));
+      lines.push('취급 유형 : ' + (KYB_RRV.types.map(kybRRTypeKo).join(', ') || '-'));
+      lines.push('특수 테마 : ' + (KYB_RRV.themes.map(kybRRThemeKo).join(', ') || '-'));
     } else {
       lines.push('사업자등록번호 : ' + bizno);
       lines.push('관광사업등록증 번호 : ' + (tourno || '-'));
@@ -5218,6 +5468,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       lines.push('공식 홈페이지·실적 레퍼런스 : ' + (website || '-'));
       lines.push('정산 통화 : ' + currency);
       lines.push('주력 지역 : ' + (region || '-'));
+      lines.push('지역 코드 : ' + (KYB_RRV.codes.join(', ') || '-'));
+      lines.push('취급 유형 : ' + (KYB_RRV.types.map(kybRRTypeKo).join(', ') || '-'));
+      lines.push('특수 테마 : ' + (KYB_RRV.themes.map(kybRRThemeKo).join(', ') || '-'));
     }
     docs.forEach(function (d) { lines.push('증빙 · ' + d.label + ' : ' + (d.attached ? d.file : '미첨부')); });
     var att = docs.filter(function (d) { return d.attached; });
@@ -5241,6 +5494,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var pVendor = sbSend('POST', 'seller_agents', vend, { prefer: 'return=minimal' }).then(function () { vendorOk = true; }).catch(function () { return null; });
     var pInq = sbSend('POST', 'inquiries', inq, { prefer: 'return=minimal' });
     Promise.all([pInq, pVendor]).then(function () {
+      try { kybRRSaveProfile(agentCode, company, email, phone); } catch (eK) { }
       try {
         DATA.inquiries.unshift({ id: 'local-' + ref, kind: 'partner_application', name: company, phone: phone, email: email, message: msg, lang: 'ko', status: 'new', site: 'memberstour', created_at: new Date().toISOString() });
         if (vendorOk) DATA.sellers.unshift({ code: agentCode, company: company, region: region || kind, status: 'pending', created_at: new Date().toISOString() });
@@ -5252,11 +5506,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       try { $('kybFormEl').reset(); } catch (e) {}
       setKybTrack('domestic');
       kybResetDocs();
+      try { kybRRReset(); } catch (eK2) { }
       toast('입점 신청 접수 완료 — ' + ref);
     }).catch(function (e) { if (errEl) errEl.textContent = '접수에 실패했습니다: ' + (e && e.message ? e.message : e) + ' — 잠시 후 다시 시도해 주세요.'; })
       .then(function () { if (btn) btn.disabled = false; });
   }
   function initEntryUI() {
+    try { kybRRInit(); } catch (eK) { }
+    if ($('prfOpenBtn')) $('prfOpenBtn').addEventListener('click', prfToggleOpen);
     if ($('enAdmin')) $('enAdmin').addEventListener('click', function () { if (isAdmin()) entryEnterAdmin(); else requestAdmin(); });
     if ($('enPartners')) $('enPartners').addEventListener('click', function (e) { var b = e.target.closest('[data-en-partner]'); if (!b) return; entryEnterPartner(b.getAttribute('data-en-partner')); });
     if ($('enKyb')) $('enKyb').addEventListener('click', entryShowKyb);
