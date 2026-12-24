@@ -1625,10 +1625,10 @@ window.MTA_CK36 = [
  },
  {
   "code": "MTA-AB-ICN-CK36",
-  "title_ko": "장가계 4박5일·5박6일·3박4일 — 에어서울 RS861/RS862",
-  "title_en": "Zhangjiajie 4N5D / 5N6D / 3N4D — Air Seoul RS861/RS862",
-  "summary_ko": "인천(ICN) 출발 장가계 시리즈 항공 좌석 블록 · 에어서울 RS861/RS862 · 4박5일·5박6일·3박4일 · 운항 2026-12 ~ 2027-03-27 · 패턴 화(4박5일) · 목(5박6일) · 토(3박4일 · 12/19~2/27) · 잔여 34 / 34석. 좌석과 요금은 상담 후 확정됩니다.",
-  "summary_en": "Series air seat block from Incheon (ICN) to Zhangjiajie · Air Seoul RS861/RS862 · 4N5D / 5N6D / 3N4D · Operating 2026-12 ~ 2027-03-27 · Pattern Tue (4N5D) · Thu (5N6D) · Sat (3N4D · 12/19–2/27) · 34 / 34 seats left. Seats and fares are confirmed after consultation.",
+  "title_ko": "장가계 3박4일·4박5일·5박6일 — 에어서울 RS811/RS812",
+  "title_en": "Zhangjiajie 3N4D / 4N5D / 5N6D — Air Seoul RS811/RS812",
+  "summary_ko": "인천(ICN) 출발 장가계 시리즈 항공 좌석 블록 · 에어서울 RS811/RS812 · 출국 12:20 → 15:00 · 귀국 16:00 → 19:55 · 운항 2027-01-12 ~ 2027-03-27 · 패턴 화(4박5일) · 목(5박6일) · 토(3박4일·5박6일) · 19개 출발일 · 잔여석은 출발일별 안내. 좌석과 요금은 상담 후 확정됩니다.",
+  "summary_en": "Series air seat block from Incheon (ICN) to Zhangjiajie · Air Seoul RS811/RS812 · Out 12:20 → 15:00 · Return 16:00 → 19:55 · Operating 2027-01-12 ~ 2027-03-27 · Pattern Tue (4N5D) · Thu (5N6D) · Sat (3N4D · 5N6D) · 19 departure dates · seats left by date. Seats and fares are confirmed after consultation.",
   "region": "china",
   "days": 5,
   "nights": 4,
@@ -1648,16 +1648,197 @@ window.MTA_CK36 = [
      "arr_port": "DYG",
      "arr_label": "장가계",
      "airline": "에어서울",
-     "flt_out": "RS861",
-     "flt_in": "RS862",
+     "flt_out": "RS811",
+     "flt_out_time": "12:20 → 15:00",
+     "flt_in": "RS812",
+     "flt_in_time": "16:00 → 19:55",
      "total_seats": 34,
      "remain_seats": 34,
      "tl": "",
      "tl_note": "시리즈 블록 · 좌석/요금 별도 문의",
-     "pattern": "화(4박5일) · 목(5박6일) · 토(3박4일 · 12/19~2/27)",
-     "op_start": "2026-12",
+     "pattern": "화(4박5일) · 목(5박6일) · 토(3박4일·5박6일)",
+     "op_start": "2027-01-12",
      "op_end": "2027-03-27",
-     "partner": "CK항공"
+     "dep": {
+      "month": [],
+      "weekday": [],
+      "range": [],
+      "date": [
+       {
+        "date": "2027-01-12",
+        "st": "open",
+        "b2b": 310000,
+        "b2c": null,
+        "seats": 23,
+        "memo": "4N5D",
+        "label": ""
+       },
+       {
+        "date": "2027-01-16",
+        "st": "open",
+        "b2b": 310000,
+        "b2c": null,
+        "seats": 25,
+        "memo": "3N4D",
+        "label": ""
+       },
+       {
+        "date": "2027-01-23",
+        "st": "open",
+        "b2b": 310000,
+        "b2c": null,
+        "seats": 25,
+        "memo": "3N4D",
+        "label": ""
+       },
+       {
+        "date": "2027-01-30",
+        "st": "open",
+        "b2b": 310000,
+        "b2c": null,
+        "seats": 34,
+        "memo": "3N4D",
+        "label": ""
+       },
+       {
+        "date": "2027-02-02",
+        "st": "open",
+        "b2b": 310000,
+        "b2c": null,
+        "seats": 30,
+        "memo": "4N5D",
+        "label": ""
+       },
+       {
+        "date": "2027-02-06",
+        "st": "open",
+        "b2b": 950000,
+        "b2c": null,
+        "seats": 22,
+        "memo": "3N4D",
+        "label": ""
+       },
+       {
+        "date": "2027-02-09",
+        "st": "open",
+        "b2b": 450000,
+        "b2c": null,
+        "seats": 22,
+        "memo": "4N5D",
+        "label": ""
+       },
+       {
+        "date": "2027-02-27",
+        "st": "open",
+        "b2b": 950000,
+        "b2c": null,
+        "seats": 23,
+        "memo": "3N4D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-02",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 24,
+        "memo": "4N5D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-04",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 34,
+        "memo": "5N6D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-06",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 34,
+        "memo": "5N6D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-09",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 14,
+        "memo": "4N5D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-11",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 34,
+        "memo": "5N6D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-13",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 32,
+        "memo": "5N6D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-18",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 34,
+        "memo": "5N6D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-20",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 34,
+        "memo": "5N6D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-23",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 29,
+        "memo": "4N5D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-25",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 28,
+        "memo": "5N6D",
+        "label": ""
+       },
+       {
+        "date": "2027-03-27",
+        "st": "open",
+        "b2b": 680000,
+        "b2c": null,
+        "seats": 34,
+        "memo": "5N6D",
+        "label": ""
+       }
+      ]
+     },
+     "partner": "CK항공",
+     "dep_note": "2027년 1월 유류세 인하 : 약 16만원"
     }
    }
   ],

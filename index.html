@@ -1575,6 +1575,23 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .prow .pab span{font-weight:700}
 .prow .pab .pab2{flex-basis:100%;color:#3E5A57;font-weight:800}
 .prow .pab .pab2 i{font-style:normal;color:#5B3FA8}
+/* ✈️ 2026-12-24 — 항공 좌석 블록 출발일별 B2B 요금표 (보유석·잔여석·기간) */
+.prow .abd-days{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:#F7FBFA;padding:8px 10px}
+.abd-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.abd-h b{font-size:12px;font-weight:900;color:var(--navy-d)}
+.abd-h .abd-c{font-size:10.5px;font-weight:900;background:rgba(10,143,139,.12);color:#0A6A5F;border-radius:999px;padding:1px 7px}
+.abd-h .abd-tot{font-size:10.5px;font-weight:800;color:var(--muted)}
+.abd-h .abd-note{margin-left:auto;font-size:11px;font-weight:900;color:#7A5A12;background:#FFF6E0;border:1px solid #F0D590;border-radius:8px;padding:2px 8px}
+.abd-t{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.abd-t th{font-size:10px;font-weight:800;color:var(--muted);text-align:left;padding:4px 8px;background:#F1F6F5;border-bottom:1px solid var(--line);white-space:nowrap}
+.abd-t td{padding:4px 8px;border-bottom:1px solid #EEF3F3;font-weight:700;color:var(--ink);white-space:nowrap}
+.abd-t tr:last-child td{border-bottom:0}
+.abd-t .r{text-align:right}
+.abd-t td.d{font-weight:900;color:var(--navy-d)}
+.abd-t td.m{font-weight:900;color:#4B3AA8}
+.abd-t td.s{font-weight:900;color:#0A6A5F}
+.abd-t td.p{font-weight:900;color:#0A6A5F}
+
 </style>
 <style id="ui-simplify-20261224">
 /* =====================================================================
@@ -4582,7 +4599,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 <!-- 🛫 부산 출발 10종 (상담 후 확정가) — 정적 대체 상품 (2026-12-24) · window.MTA_PUS10 -->
 <script src="pus-products.js?v=20261224a"></script>
 <!-- ✈️ CK항공 항공사별 시리즈 항공 좌석 블록 36종 — 정적 대체 상품 (2026-12-24) · window.MTA_CK36 -->
-<script src="airblock-series.js?v=20261224a"></script>
+<script src="airblock-series.js?v=20261224b"></script>
 <script src="mta-taxonomy.js?v=20261224a"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
 <script src="hotels-live.js?v=20261222b" defer></script>
@@ -5818,6 +5835,31 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (ports.length > 3) h += '<span class="badge b-dep-port">+' + (ports.length - 3) + '</span>';
     return h;
   }
+  /* ✈️ 2026-12-24 — 항공 좌석 블록 출발일별 B2B 요금표 (날짜·요일·기간·보유석·잔여석·B2B 입금가) — 특정일(date) 규칙이 있는 블록만 */
+  function abDateB2bRange(p) {
+    var arr = (p && p.departures && p.departures.date) || [], vs = [];
+    arr.forEach(function (x) { var v = Number(x && x.b2b); if (v > 0) vs.push(v); });
+    if (!vs.length) return null;
+    return { n: vs.length, min: Math.min.apply(null, vs), max: Math.max.apply(null, vs) };
+  }
+  function abDaysHtml(p) {
+    if (!p || !p.isAirBlock || !p.departures || !p.departures.date || !p.departures.date.length) return '';
+    var rows = p.departures.date.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    var tot = (p.ab && p.ab.totalSeats != null) ? p.ab.totalSeats : null;
+    var note = (p.ab && p.ab.depNote) ? p.ab.depNote : '';
+    var body = rows.map(function (x) {
+      var st = x.st || 'open';
+      var b2b = (Number(x.b2b) > 0) ? won(Number(x.b2b)) : '상담 후 확정가';
+      return '<tr data-date="' + esc(x.date) + '"><td class="d">' + esc(x.date) + '</td><td>' + esc(DOW_KO[ymdDow(x.date)] || '') + '</td><td class="m">' + esc(x.memo || '') + '</td>' +
+        '<td class="r">' + esc(tot != null ? tot : '—') + '</td><td class="r s">' + esc(x.seats != null && x.seats !== '' ? x.seats : '—') + '</td>' +
+        '<td class="p">' + esc(b2b) + '</td><td>' + depStBadge(st) + '</td></tr>';
+    }).join('');
+    return '<div class="abd-days" data-code="' + esc(p.code) + '">' +
+      '<div class="abd-h"><b>📅 출발일별 B2B 요금 · 보유석 · 잔여석</b><span class="abd-c">' + rows.length + '개 출발일</span>' +
+      (tot != null ? '<span class="abd-tot">보유석 ' + esc(tot) + '석</span>' : '') +
+      (note ? '<span class="abd-note">💡 ' + esc(note) + '</span>' : '') + '</div>' +
+      '<table class="abd-t"><thead><tr><th>날짜</th><th>요일</th><th>기간</th><th class="r">보유석</th><th class="r">잔여석</th><th>B2B 입금가</th><th>상태</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  }
   function abDetailHtml(p) {
     if (!p.isAirBlock || !p.ab) return '';
     var a = p.ab;
@@ -5873,7 +5915,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         pattern: meta.pattern || '',
         opStart: meta.op_start || '', opEnd: meta.op_end || '',
         minPax: (meta.min_pax != null && meta.min_pax !== '') ? Number(meta.min_pax) : null,
-        maxPax: (meta.max_pax != null && meta.max_pax !== '') ? Number(meta.max_pax) : null
+        maxPax: (meta.max_pax != null && meta.max_pax !== '') ? Number(meta.max_pax) : null,
+        depNote: meta.dep_note || ''
       } : null,
       depPorts: abPortsOfMeta(meta), arrPort: meta.arr_port || '', arrLabel: meta.arr_label || '',
       region: r.region || '', days: Number(r.days) || 0, nights: Number(r.nights) || 0,
@@ -5931,6 +5974,35 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       try {
         var havePUS = {}; DATA.products.forEach(function (p) { if (p && p.code) havePUS[p.code] = 1; });
         (window.MTA_PUS10 || []).forEach(function (r) { if (r && r.code && !havePUS[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
+      } catch (e) { }
+      /* ✈️ 2026-12-24 에어서울(RS) 장가계 19개 출발일 — 정적 폴백(v2)의 날짜별 B2B 요금·유류세 메모를 DB 행에 합칩니다.
+         · DB itinerary 에 dep.date 가 아직 없으면(아래 SQL 실행 전) 정적 출발일과 블록 정보(편명·시간·패턴)를 그대로 씁니다.
+         · DB 에 dep.date 가 들어오면(아래 SQL 실행 후) 날짜별 B2B 입금가와 유류세 메모만 비공개 정적 데이터에서 채웁니다. */
+      try {
+        var ckByCode = {}; (window.MTA_CK36 || []).forEach(function (r) { if (r && r.code) ckByCode[r.code] = r; });
+        DATA.products.forEach(function (p) {
+          var sr = ckByCode[p.code]; if (!sr || !p.isAirBlock) return;
+          var sm = (sr.itinerary && sr.itinerary[0] && sr.itinerary[0].__mta) || {};
+          var sd = depNorm(sm.dep); if (!sd.date.length) return;
+          if (!p.departures.date.length) {
+            p.departures = depClone(sd); p.hasDep = true;
+            if (p.ab) {
+              p.ab.fltOut = sm.flt_out || p.ab.fltOut; p.ab.fltOutTime = sm.flt_out_time || '';
+              p.ab.fltIn = sm.flt_in || p.ab.fltIn; p.ab.fltInTime = sm.flt_in_time || '';
+              p.ab.pattern = sm.pattern || p.ab.pattern; p.ab.opStart = sm.op_start || p.ab.opStart; p.ab.opEnd = sm.op_end || p.ab.opEnd;
+              p.ab.totalSeats = (sm.total_seats != null ? Number(sm.total_seats) : p.ab.totalSeats);
+              p.ab.remainSeats = (sm.remain_seats != null ? Number(sm.remain_seats) : p.ab.remainSeats);
+              p.ab.depNote = sm.dep_note || p.ab.depNote || '';
+            }
+            if (sr.title_ko) p.name = sr.title_ko; if (sr.summary_ko) p.summary = sr.summary_ko;
+          } else {
+            var bm = {}; sd.date.forEach(function (x) { if (x && x.date) bm[x.date] = x; });
+            p.departures.date.forEach(function (x) {
+              if (x && x.date && bm[x.date] && !(Number(x.b2b) > 0) && Number(bm[x.date].b2b) > 0) x.b2b = bm[x.date].b2b;
+            });
+            if (p.ab && !p.ab.depNote) p.ab.depNote = sm.dep_note || '';
+          }
+        });
       } catch (e) { }
       DATA.sources.products = 'ok';
       return rows.length;
@@ -7142,6 +7214,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var ps = PUS_BADGE[p.code] || null;
     var psPrice = ps ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
     var abp = p.isAirBlock ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
+    var abr = p.isAirBlock ? abDateB2bRange(p) : null;
+    var abpB2b = (p.isAirBlock && abr) ? ('<b style="font-size:11px;color:#0A6A5F;font-weight:900;line-height:1.3">' + won(abr.min) + (abr.max > abr.min ? ' ~ ' + won(abr.max) : '') + '</b><br><small style="font-size:9.5px;color:var(--muted);font-weight:700">출발일별 ' + abr.n + '개</small>') : abp;
     var sBadge = prodStatusBadge(p);
     return '<div class="prow' + (p.sync ? '' : ' is-off') + '" data-id="' + esc(p.code) + '">' +
       '<div class="pmain">' +
@@ -7152,7 +7226,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
-        '<div class="pst"><span>B2B 입금가</span><b>' + (abp || fyPrice || rbPrice || psPrice || hkPrice || won(p.b2b)) + '</b></div>' +
+        '<div class="pst"><span>B2B 입금가</span><b>' + (abpB2b || fyPrice || rbPrice || psPrice || hkPrice || won(p.b2b)) + '</b></div>' +
         '<div class="pst"><span>B2C 판매가</span><b>' + (abp || fyPrice || rbPrice || psPrice || hkPrice || won(p.b2c)) + '</b></div>' +
         '<div class="pst"><span>커미션</span><b>' + esc(commLabel(p)) + '</b></div>' +
         '<div class="pst"><span>B2C 노출</span><label class="mini-sw"><input type="checkbox" data-act="sync" aria-label="맨투맨 B2C 노출"' + (p.sync ? ' checked' : '') + '><span></span></label></div>' +
@@ -7164,6 +7238,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         (canManageProduct(p) ? '<button type="button" class="mini-btn" data-act="edit">수정</button>' : '') +
         (isAdmin() ? '<button type="button" class="mini-btn" data-act="del">삭제</button>' : '') +
       '</div>' +
+      abDaysHtml(p) +
     '</div>';
   }
   function renderProducts() {
