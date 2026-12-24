@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v104';  /* 2026-12-25 v104 — 🗺️ region_routing v2 Phase 1 (입점 KYB 3단 지역·유형·테마 · 파트너 1회 분류 팝업 · 영업중/잠시 멈춤 토글) · region-routing-v2.js */
+var CACHE = 'mta-pwa-v105';  /* 2026-12-25 v105 — 🗺️ region_routing v2 Phase 1 (입점 KYB 3단 지역·유형·테마 · 파트너 1회 분류 팝업 · 영업중/잠시 멈춤 토글) · region-routing-v2.js?v=20261225b (복수 선택 보완) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
