@@ -40,6 +40,7 @@
 <link rel="stylesheet" href="copy-guard.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="mta-regionmap.css">
+<link rel="stylesheet" href="bsp-console.css?v=20261225a">
 <style id="mt-gate-css">
 html.mt-gate-held,html.mt-gate-held body{overflow:hidden!important;height:100%!important;overscroll-behavior:none}
 html.mt-gate-held body>*:not(#mtGate){visibility:hidden!important}
@@ -4164,6 +4165,25 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     })();
     </script>
   </section>
+  <!-- =====================================================================
+       ✈️ BSP 콘솔 Phase 1 (2026-12-25) — 5메뉴 유지 · 예약 › 항공 발권 / 정산 › 예치금·ADM · 리포트
+       전부 bsp-console.js 가 그리는 [샘플 프리뷰] 패널 (SQL 초안 bsp_console_phase1.sql)
+       ===================================================================== -->
+  <section class="panel" id="panel-bsp-tickets" role="tabpanel" aria-label="항공 발권 (BSP) · 발권 요청" data-panel="bsp-tickets" data-bsp-panel="bsp-tickets" hidden>
+    <div id="bspTicketsRoot"></div>
+  </section>
+  <section class="panel" id="panel-bsp-desk" role="tabpanel" aria-label="발권 데스크 (관리자·발권 담당)" data-panel="bsp-desk" data-bsp-panel="bsp-desk" hidden>
+    <div id="bspDeskRoot"></div>
+  </section>
+  <section class="panel" id="panel-bsp-wallet" role="tabpanel" aria-label="예치금 · 원장 (BSP-01)" data-panel="bsp-wallet" data-bsp-panel="bsp-wallet" hidden>
+    <div id="bspWalletRoot"></div>
+  </section>
+  <section class="panel" id="panel-bsp-adm" role="tabpanel" aria-label="ADM · PBD 트래커 (BSP-03)" data-panel="bsp-adm" data-bsp-panel="bsp-adm" hidden>
+    <div id="bspAdmRoot"></div>
+  </section>
+  <section class="panel" id="panel-bsp-reports" role="tabpanel" aria-label="수수료 · 정산 리포트 (BSP-05)" data-panel="bsp-reports" data-bsp-panel="bsp-reports" hidden>
+    <div id="bspReportsRoot"></div>
+  </section>
 </main>
 
 <footer class="ft">
@@ -4868,6 +4888,54 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     'tab.dash': ['대시보드', 'Dashboard', '仪表盘', '儀表板', 'ダッシュボード', 'Панель', 'Panel', 'Bảng điều khiển', 'แดชบอร์ด', 'Dasbor', 'Tableau de bord', 'لوحة التحكم', 'डैशबोर्ड', 'Πίνακας ελέγχου', 'לוח בקרה'],
     'dash.h1': ['경영 대시보드', 'Executive dashboard', '经营仪表盘', '經營儀表板', '経営ダッシュボード', 'Панель руководителя', 'Panel ejecutivo', 'Bảng điều khiển điều hành', 'แดชบอร์ดผู้บริหาร', 'Dasbor eksekutif', 'Tableau de bord exécutif', 'لوحة القيادة التنفيذية', 'कार्यकारी डैशबोर्ड', 'Πίνακας διοίκησης', 'לוח בקרה ניהולי'],
     'dash.lead': ['Supabase 실데이터로 집계한 매출·운영 현황을 한눈에.', 'Sales and operations at a glance, computed from live Supabase data.', '一屏掌握基于 Supabase 实时数据汇总的销售额与运营状况。', '一屏掌握基於 Supabase 即時資料彙總的銷售額與營運狀況。', 'Supabase の実データで集計した売上・運営状況を一覧。', 'Продажи и операционная сводка по живым данным Supabase.', 'Ventas y operación de un vistazo, con datos reales de Supabase.', 'Doanh số và vận hành trong một màn hình, từ dữ liệu Supabase thực.', 'ยอดขายและสถานะปฏิบัติการจากข้อมูล Supabase จริงในหน้าเดียว', 'Penjualan dan operasional sekilas, dari data Supabase langsung.', 'Ventes et opérations en un coup d’œil, données Supabase en direct.', 'المبيعات والعمليات في لمحة من بيانات Supabase الحية.', 'लाइव Supabase डेटा से बिक्री व संचालन एक नज़र में।', 'Πωλήσεις και λειτουργία με μια ματιά, από ζωντανά δεδομένα Supabase.', 'מכירות ותפעול במבט אחד, מנתוני Supabase חיים.']
+    ,
+    /* ✈️ BSP 콘솔 Phase 1 (2026-12-25) — 신규 UI 라벨 15개 국어 키 */
+    "bsp.nav.tickets": ["✈️ 항공 발권(BSP)", "✈️ Flight Ticketing (BSP)", "✈️ 机票出票(BSP)", "✈️ 機票出票(BSP)", "✈️ 航空券発券(BSP)", "✈️ Авиабилеты (BSP)", "✈️ Emisión de boletos (BSP)", "✈️ Xuất vé máy bay (BSP)", "✈️ ออกตั๋วเครื่องบิน (BSP)", "✈️ Penerbitan tiket (BSP)", "✈️ Émission de billets (BSP)", "✈️ إصدار تذاكر الطيران (BSP)", "✈️ उड़ान टिकट (BSP)", "✈️ Έκδοση εισιτηρίων (BSP)", "✈️ הנפקת כרטיסי טיסה (BSP)"],
+    "bsp.nav.desk": ["🛫 발권 데스크", "🛫 Ticketing desk", "🛫 出票工作台", "🛫 出票工作台", "🛫 発券デスク", "🛫 Стол выписки", "🛫 Mesa de emisión", "🛫 Bàn xuất vé", "🛫 เคาน์เตอร์ออกตั๋ว", "🛫 Meja penerbitan", "🛫 Bureau d’émission", "🛫 مكتب الإصدار", "🛫 टिकट डेस्क", "🛫 Γραφείο έκδοσης", "🛫 דלפק הנפקה"],
+    "bsp.nav.wallet": ["💳 예치금·ADM", "💳 Deposit · ADM", "💳 预存款·ADM", "💳 預存款·ADM", "💳 預り金・ADM", "💳 Депозит · ADM", "💳 Depósito · ADM", "💳 Tiền ký gửi · ADM", "💳 เงินมัดจำ · ADM", "💳 Setoran · ADM", "💳 Dépôt · ADM", "💳 الوديعة · ADM", "💳 जमा राशि · ADM", "💳 Κατάθεση · ADM", "💳 פיקדון · ADM"],
+    "bsp.nav.reports": ["📊 수수료 리포트", "📊 Fee reports", "📊 手续费报表", "📊 手續費報表", "📊 手数料レポート", "📊 Отчёты по сборам", "📊 Informes de comisiones", "📊 Báo cáo phí", "📊 รายงานค่าธรรมเนียม", "📊 Laporan biaya", "📊 Rapports de frais", "📊 تقارير الرسوم", "📊 शुल्क रिपोर्ट", "📊 Αναφορές προμηθειών", "📊 דוחות עמלות"],
+    "bsp.preview": ["샘플 프리뷰", "Sample preview", "示例预览", "範例預覽", "サンプルプレビュー", "Предпросмотр", "Vista previa", "Xem trước", "ตัวอย่าง", "Pratinjau", "Aperçu", "معاينة تجريبية", "नमूना झलक", "Δείγμα προεπισκόπησης", "תצוגת דוגמה"],
+    "bsp.wallet.balance": ["예치금 잔액", "Deposit balance", "预存款余额", "預存款餘額", "預り金残高", "Баланс депозита", "Saldo de depósito", "Số dư ký gửi", "ยอดเงินมัดจำ", "Saldo setoran", "Solde de dépôt", "رصيد الوديعة", "जमा शेष", "Υπόλοιπο κατάθεσης", "יתרת פיקדון"],
+    "bsp.wallet.held": ["홀드·유보 금액", "Held · reserved", "冻结·预留金额", "凍結·預留金額", "ホールド・留保金額", "Удержано · зарезервировано", "Retenido · reservado", "Tạm giữ · dự trữ", "ยอดกันเงิน · สำรอง", "Ditahan · dicadangkan", "Bloqué · réservé", "محتجز · محجوز", "होल्ड · आरक्षित", "Δέσμευση · κράτηση", "מוקפא · שמור"],
+    "bsp.wallet.available": ["사용 가능 한도", "Available limit", "可用额度", "可用額度", "利用可能枠", "Доступный лимит", "Límite disponible", "Hạn mức khả dụng", "วงเงินที่ใช้ได้", "Batas tersedia", "Limite disponible", "الحد المتاح", "उपलब्ध सीमा", "Διαθέσιμο όριο", "מסגרת זמינה"],
+    "bsp.wallet.monthUse": ["이번 달 사용액", "Used this month", "本月使用额", "本月使用額", "今月の使用額", "Использовано за месяц", "Usado este mes", "Đã dùng tháng này", "ใช้เดือนนี้", "Terpakai bulan ini", "Utilisé ce mois", "المستخدم هذا الشهر", "इस माह उपयोग", "Χρήση μήνα", "שימוש החודש"],
+    "bsp.wallet.ledger": ["원장 이력", "Ledger history", "台账记录", "分類帳紀錄", "元帳履歴", "История операций", "Historial del libro", "Lịch sử sổ cái", "ประวัติบัญชีแยกประเภท", "Riwayat buku besar", "Historique du grand livre", "سجل الحركات", "खाता इतिहास", "Ιστορικό καθολικού", "היסטוריית ספר החשבונות"],
+    "bsp.wallet.guide": ["입금 안내", "Deposit guide", "入金指南", "入金指南", "入金案内", "Реквизиты для взноса", "Guía de depósito", "Hướng dẫn nộp tiền", "คำแนะนำการโอน", "Panduan setoran", "Guide de dépôt", "إرشادات الإيداع", "जमा मार्गदर्शन", "Οδηγίες κατάθεσης", "מדריך הפקדה"],
+    "bsp.wallet.insufficient": ["예치금 부족", "Insufficient deposit", "预存款不足", "預存款不足", "預り金不足", "Недостаточно средств", "Depósito insuficiente", "Thiếu tiền ký gửi", "เงินมัดจำไม่พอ", "Setoran kurang", "Dépôt insuffisant", "الوديعة غير كافية", "जमा अपर्याप्त", "Ανεπαρκές υπόλοιπο", "יתרת פיקדון חסרה"],
+    "bsp.ticket.request": ["발권 요청", "Ticket request", "出票申请", "出票申請", "発券依頼", "Заявка на выписку", "Solicitud de emisión", "Yêu cầu xuất vé", "คำขอออกตั๋ว", "Permintaan tiket", "Demande d’émission", "طلب إصدار تذكرة", "टिकट अनुरोध", "Αίτημα έκδοσης", "בקשת הנפקת כרטיס"],
+    "bsp.ticket.inbox": ["발권 인박스", "Ticketing inbox", "出票收件箱", "出票收件匣", "発券インボックス", "Входящие выписки", "Bandeja de emisión", "Hộp thư xuất vé", "กล่องงานออกตั๋ว", "Kotak masuk tiket", "Boîte d’émission", "صندوق الإصدار", "टिकट इनबॉक्स", "Εισερχόμενα έκδοσης", "דואר נכנס להנפקה"],
+    "bsp.ticket.timeline": ["진행 타임라인", "Timeline", "进度时间线", "進度時間軸", "進行タイムライン", "Хронология", "Línea de tiempo", "Dòng thời gian", "ไทม์ไลน์", "Linimasa", "Chronologie", "الخط الزمني", "समयरेखा", "Χρονολόγιο", "ציר זמן"],
+    "bsp.ticket.eticket": ["e-티켓 번호", "e-ticket number", "电子客票号", "電子機票號", "eチケット番号", "Номер e-ticket", "Número de e-ticket", "Số e-ticket", "หมายเลข e-ticket", "Nomor e-ticket", "Numéro e-billet", "رقم التذكرة الإلكترونية", "ई-टिकट नंबर", "Αριθμός e-ticket", "מספר כרטיס אלקטרוני"],
+    "bsp.ticket.quote": ["견적 입력", "Enter quote", "输入报价", "輸入報價", "見積入力", "Ввод предложения", "Ingresar cotización", "Nhập báo giá", "ป้อนใบเสนอราคา", "Masukkan penawaran", "Saisir l’offre", "إدخال العرض", "कोटेशन दर्ज करें", "Καταχώριση προσφοράς", "הזנת הצעה"],
+    "bsp.ticket.issue": ["발권 완료 등록", "Register issuance", "登记出票完成", "登記出票完成", "発券完了登録", "Регистрация выписки", "Registrar emisión", "Ghi nhận xuất vé", "บันทึกการออกตั๋ว", "Daftarkan penerbitan", "Enregistrer l’émission", "تسجيل الإصدار", "निर्गम पंजीकृत करें", "Καταχώριση έκδοσης", "רישום הנפקה"],
+    "bsp.adm.title": ["ADM·PBD 트래커", "ADM · PBD tracker", "ADM·PBD 跟踪", "ADM·PBD 追蹤", "ADM・PBD トラッカー", "Трекер ADM · PBD", "Rastreador ADM · PBD", "Theo dõi ADM · PBD", "ตัวติดตาม ADM · PBD", "Pelacak ADM · PBD", "Suivi ADM · PBD", "متتبع ADM · PBD", "ADM · PBD ट्रैकर", "Παρακολούθηση ADM · PBD", "מעקב ADM · PBD"],
+    "bsp.adm.pbd": ["PBD 마감", "PBD deadline", "PBD 截止", "PBD 截止", "PBD 期限", "Срок PBD", "Plazo PBD", "Hạn PBD", "กำหนด PBD", "Tenggat PBD", "Échéance PBD", "موعد PBD", "PBD समय-सीमा", "Προθεσμία PBD", "מועד PBD"],
+    "bsp.adm.reserve": ["유보", "Reserve", "预留", "預留", "留保", "Резерв", "Reservar", "Dự trữ", "สำรอง", "Cadangkan", "Réserver", "حجز", "आरक्षित करें", "Κράτηση", "שמור"],
+    "bsp.adm.deduct": ["상계", "Deduct", "抵扣", "抵扣", "相殺", "Зачесть", "Deducir", "Khấu trừ", "หักกลบ", "Potong", "Compenser", "خصم", "कटौती", "Συμψηφισμός", "קיזוז"],
+    "bsp.adm.waive": ["면제", "Waive", "免除", "免除", "免除", "Списать", "Condonar", "Miễn", "ยกเว้น", "Bebaskan", "Annuler", "إعفاء", "माफ़ करें", "Διαγραφή", "פטור"],
+    "bsp.adm.dispute": ["이의제기", "Dispute", "异议申请", "異議申請", "異議申立て", "Оспорить", "Reclamar", "Khiếu nại", "โต้แย้ง", "Sanggah", "Contester", "اعتراض", "आपत्ति", "Αμφισβήτηση", "ערעור"],
+    "bsp.report.title": ["수수료·정산 리포트", "Fee · settlement reports", "手续费·结算报表", "手續費·結算報表", "手数料・精算レポート", "Отчёты по сборам и расчётам", "Informes de comisiones y liquidación", "Báo cáo phí · quyết toán", "รายงานค่าธรรมเนียม · ชำระ", "Laporan biaya · penyelesaian", "Rapports frais · règlements", "تقارير الرسوم والتسوية", "शुल्क · निपटान रिपोर्ट", "Αναφορές προμηθειών · διακανονισμών", "דוחות עמלות · התחשבנות"],
+    "bsp.report.csv": ["CSV 다운로드", "Download CSV", "下载 CSV", "下載 CSV", "CSV ダウンロード", "Скачать CSV", "Descargar CSV", "Tải CSV", "ดาวน์โหลด CSV", "Unduh CSV", "Télécharger CSV", "تنزيل CSV", "CSV डाउनलोड", "Λήψη CSV", "הורדת CSV"],
+    "bsp.report.cost": ["원가 (관리자·발권 담당만)", "Cost (staff & admin only)", "成本（仅管理员·出票人员）", "成本（僅管理員·出票人員）", "原価（管理者・発券担当のみ）", "Себестоимость (только персонал)", "Coste (solo personal)", "Giá vốn (chỉ nhân viên)", "ต้นทุน (เฉพาะเจ้าหน้าที่)", "Biaya (hanya staf)", "Coût (personnel uniquement)", "التكلفة (للموظفين فقط)", "लागत (केवल स्टाफ़)", "Κόστος (μόνο προσωπικό)", "עלות (צוות בלבד)"],
+    "bsp.dash.wallet": ["예치금 잔액·가용 한도", "Deposit · available limit", "预存款余额·可用额度", "預存款餘額·可用額度", "預り金残高・利用可能枠", "Депозит · доступный лимит", "Depósito · límite disponible", "Ký gửi · hạn mức khả dụng", "เงินมัดจำ · วงเงินใช้ได้", "Setoran · batas tersedia", "Dépôt · limite disponible", "الوديعة · الحد المتاح", "जमा · उपलब्ध सीमा", "Κατάθεση · διαθέσιμο όριο", "פיקדון · מסגרת זמינה"],
+    "bsp.dash.open": ["진행 중 발권", "Tickets in progress", "进行中的出票", "進行中的出票", "進行中の発券", "Выписка в работе", "Emisiones en curso", "Xuất vé đang xử lý", "การออกตั๋วที่ดำเนินอยู่", "Tiket berjalan", "Émissions en cours", "إصدارات قيد التنفيذ", "प्रगति पर टिकट", "Εκδόσεις σε εξέλιξη", "הנפקות בתהליך"],
+    "bsp.dash.adm": ["ADM 마감 임박", "ADM due soon", "ADM 即将到期", "ADM 即將到期", "ADM 期限間近", "Скорый срок ADM", "ADM por vencer", "ADM sắp đến hạn", "ADM ใกล้ครบกำหนด", "ADM mendekati tenggat", "ADM bientôt échu", "ADM قريب الاستحقاق", "ADM निकट देय", "ADM πλησιάζει", "ADM בקרוב"],
+    "bsp.corp.badge": ["기업(B2E)", "Corporate (B2E)", "企业(B2E)", "企業(B2E)", "企業(B2E)", "Корпоративный (B2E)", "Corporativo (B2E)", "Doanh nghiệp (B2E)", "องค์กร (B2E)", "Korporat (B2E)", "Entreprise (B2E)", "الشركات (B2E)", "कॉर्पोरेट (B2E)", "Εταιρικό (B2E)", "ארגוני (B2E)"],
+    "bsp.corp.policyWarn": ["출장 규정 초과 — 사유를 입력해 주세요", "Travel policy exceeded — please enter a reason", "超出差旅规定 — 请填写原因", "超出差旅規定 — 請填寫原因", "出張規程を超過 — 理由を入力してください", "Превышение регламента — укажите причину", "Supera la política de viaje — indique el motivo", "Vượt quy định công tác — nhập lý do", "เกินระเบียบการเดินทาง — กรุณาระบุเหตุผล", "Melebihi kebijakan perjalanan — isi alasan", "Politique dépassée — indiquez le motif", "تجاوز سياسة السفر — أدخل السبب", "यात्रा नीति से अधिक — कारण लिखें", "Υπέρβαση πολιτικής — γράψτε τον λόγο", "חריגה ממדיניות הנסיעות — נא לציין סיבה"],
+    "bsp.status.requested": ["요청됨", "Requested", "已申请", "已申請", "依頼済み", "Запрошено", "Solicitado", "Đã yêu cầu", "ร้องขอแล้ว", "Diminta", "Demandé", "مطلوب", "अनुरोधित", "Ζητήθηκε", "התקבלה בקשה"],
+    "bsp.status.fare_review": ["운임확인", "Fare review", "运价确认", "運價確認", "運賃確認", "Проверка тарифа", "Revisión de tarifa", "Kiểm tra giá vé", "ตรวจสอบค่าโดยสาร", "Cek tarif", "Vérification tarif", "مراجعة السعر", "किराया समीक्षा", "Έλεγχος ναύλου", "בדיקת מחיר"],
+    "bsp.status.quoted": ["견적발송", "Quoted", "已报价", "已報價", "見積送付", "Предложение отправлено", "Cotización enviada", "Đã báo giá", "เสนอราคาแล้ว", "Penawaran terkirim", "Offre envoyée", "تم إرسال العرض", "कोटेशन भेजा", "Στάλθηκε προσφορά", "נשלחה הצעה"],
+    "bsp.status.held": ["홀드", "Held", "已冻结", "已凍結", "ホールド", "Удержано", "Retenido", "Đã tạm giữ", "กันเงินแล้ว", "Ditahan", "Bloqué", "محتجز", "होल्ड", "Δέσμευση", "מוקפא"],
+    "bsp.status.ticketed": ["발권완료", "Ticketed", "出票完成", "出票完成", "発券完了", "Выписано", "Emitido", "Đã xuất vé", "ออกตั๋วแล้ว", "Diterbitkan", "Émis", "تم الإصدار", "टिकट जारी", "Εκδόθηκε", "הונפק"],
+    "bsp.status.reissue_requested": ["재발행 요청", "Reissue requested", "申请改签", "申請改簽", "再発行依頼", "Запрошен перевыпуск", "Reemisión solicitada", "Yêu cầu xuất lại", "ขอออกตั๋วใหม่", "Minta terbit ulang", "Réémission demandée", "طلب إعادة إصدار", "पुनर्निर्गम अनुरोध", "Αίτημα επανέκδοσης", "התבקש הונפק מחדש"],
+    "bsp.status.reissued": ["재발행 완료", "Reissued", "改签完成", "改簽完成", "再発行完了", "Перевыпущено", "Reemitido", "Đã xuất lại", "ออกตั๋วใหม่แล้ว", "Diterbitkan ulang", "Réémis", "تمت إعادة الإصدار", "पुनर्निर्गम पूर्ण", "Επανεκδόθηκε", "הונפק מחדש"],
+    "bsp.status.refund_requested": ["환불 요청", "Refund requested", "申请退款", "申請退款", "払戻依頼", "Запрошен возврат", "Reembolso solicitado", "Yêu cầu hoàn tiền", "ขอคืนเงิน", "Minta refund", "Remboursement demandé", "طلب استرداد", "धनवापसी अनुरोध", "Αίτημα επιστροφής", "התבקש החזר"],
+    "bsp.status.airline_refund_pending": ["항공사 환불 신청", "Airline refund pending", "已向航司申请退款", "已向航司申請退款", "航空会社へ払戻申請", "Возврат у авиакомпании", "Reembolso a aerolínea", "Chờ hãng hoàn tiền", "ยื่นคืนเงินกับสายการบิน", "Menunggu refund maskapai", "Remboursement compagnie en cours", "استرداد من الناقل قيد الانتظار", "एयरलाइन धनवापसी लंबित", "Εκκρεμεί επιστροφή αεροπορικής", "ממתין להחזר מחברת התעופה"],
+    "bsp.status.airline_refunded": ["항공사 환불 수령", "Airline refund received", "已收到航司退款", "已收到航司退款", "航空会社の払戻受領", "Возврат получен", "Reembolso recibido", "Đã nhận hoàn tiền", "ได้รับเงินคืนแล้ว", "Refund diterima", "Remboursement reçu", "تم استلام الاسترداد", "एयरलाइन धनवापसी प्राप्त", "Ελήφθη επιστροφή", "התקבל החזר"],
+    "bsp.status.refund_settled": ["환불 정산 완료", "Refund settled", "退款结算完成", "退款結算完成", "払戻精算完了", "Возврат рассчитан", "Reembolso liquidado", "Đã quyết toán hoàn tiền", "ชำระคืนเสร็จสิ้น", "Refund selesai", "Remboursement réglé", "تمت تسوية الاسترداد", "धनवापसी निपटान पूर्ण", "Ολοκληρώθηκε η επιστροφή", "הושלם החזר"],
+    "bsp.status.rejected": ["반려", "Rejected", "已退回", "已退回", "差戻し", "Отклонено", "Rechazado", "Từ chối", "ถูกปฏิเสธ", "Ditolak", "Refusé", "مرفوض", "अस्वीकृत", "Απορρίφθηκε", "נדחה"],
+    "bsp.status.cancelled": ["취소", "Cancelled", "已取消", "已取消", "キャンセル", "Отменено", "Cancelado", "Đã hủy", "ยกเลิกแล้ว", "Dibatalkan", "Annulé", "ملغى", "रद्द", "Ακυρώθηκε", "בוטל"],
+    "bsp.status.expired": ["견적 만료", "Quote expired", "报价过期", "報價過期", "見積期限切れ", "Срок предложения истёк", "Cotización vencida", "Hết hạn báo giá", "ใบเสนอราคาหมดอายุ", "Penawaran kedaluwarsa", "Offre expirée", "انتهى العرض", "कोटेशन समाप्त", "Έληξε η προσφορά", "פג תוקף ההצעה"]
   };
   var langIdx = {};
   LANGS.forEach(function (l, i) { langIdx[l.code] = i; });
@@ -4880,7 +4948,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function hasLang(code) { return langIdx[code] != null; }
 
   /* ================================================================ constants */
-  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'hflight', 'approvals', 'mtalk', 'notify', 'living', 'sangjo'];
+  var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'hflight', 'approvals', 'mtalk', 'notify', 'living', 'sangjo',
+    /* ✈️ BSP 콘솔 Phase 1 (2026-12-25) — 5메뉴 하위 화면 (전용 탭 버튼 없이 panel-* 만 표시) */
+    'bsp-tickets', 'bsp-desk', 'bsp-wallet', 'bsp-adm', 'bsp-reports'];
   var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '글로벌 라이프' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
@@ -6333,7 +6403,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
      파트너·판매사 뷰(isAdmin() === false)는 '내 코드(AGT-·CORP-)' 또는 '본인이 등록한 상품'으로
      필터링된 내 실적만 봅니다. 전사 매출·총원가·순이익·마진율·타 파트너 데이터는 최고관리자 전용. */
   var MY_PROD_KEY = 'mta_partner_products_v1';
-  var ADMIN_TABS = ['partners', 'approvals'];
+  var ADMIN_TABS = ['partners', 'approvals', 'bsp-desk'];
   function myPartnerCode() {
     try {
       var v = JSON.parse(sessionStorage.getItem(ENTRY_KEY) || 'null');
@@ -11417,6 +11487,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var lvPan = $('panel-living'); if (lvPan) lvPan.hidden = (tab !== 'living');
     /* 🕊️ 상조 · 라이프케어(#sangjo) — 5메뉴 슬림 하위 화면(소통·승인 › 🕊️ 상조) */
     var sjPan = $('panel-sangjo'); if (sjPan) sjPan.hidden = (tab !== 'sangjo');
+    /* ✈️ BSP 콘솔 Phase 1 — 전용 탭 버튼 없는 패널 5개 (#bsp-tickets · #bsp-desk · #bsp-wallet · #bsp-adm · #bsp-reports) */
+    Array.prototype.forEach.call(document.querySelectorAll('.panel[data-bsp-panel]'), function (p) { p.hidden = (tab !== p.getAttribute('data-bsp-panel')); });
     Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (x) {
       var on = (x.getAttribute('data-stab') === tab);
       x.classList.toggle('on', on);
@@ -11427,6 +11499,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     try { syncSlimNav(); renderSlimChips(); } catch (e) {}
     if (tab === 'living') { try { livingOnShow(); } catch (e) {} }
     if (tab === 'sangjo') { try { sangjoOnShow(); } catch (e) {} }
+    if (String(tab).indexOf('bsp-') === 0) { try { window.BSP_CONSOLE && window.BSP_CONSOLE.onShow(tab); } catch (e) {} }
     window.scrollTo(0, 0);
   }
 
@@ -11511,6 +11584,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (state.view === 'admin' && routeSb === '') loadRouting().then(function () { renderRouting(); renderOrders(); });
     /* 🔐 뷰를 바꾸면 대시보드·정산·오더·Mtalk·알림까지 전부 다시 그림 (역할별 숫자 분리) */
     renderAll();
+    try { window.BSP_CONSOLE && window.BSP_CONSOLE.onView(); } catch (e) {}
     /* 파트너 뷰로 돌아오면 최고관리자 전용 탭에 열려 있던 화면을 대시보드로 */
     if (state.view === 'partner' && ADMIN_TABS.indexOf(state.tab) >= 0) setTab('dash', false);
     if (!silent) toast(state.view === 'admin' ? '👑 최고 관리자 뷰로 전환했어요 — 승인센터·ERP가 열립니다' : '파트너·판매사 뷰로 전환했어요 — 내 실적만 표시됩니다');
@@ -13467,15 +13541,19 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   var SLIM = [
     { id: 'home',    ic: '🏠', label: '오늘', tabs: ['dash'], sub: { admin: '확인 필요한 것 · 검색 · 핵심 숫자', partner: '오늘 할 일 · 내 지표' } },
     { id: 'product', ic: '📦', label: '상품', tabs: ['product', 'gold', 'hflight'], sub: { admin: '상품 · 골드 파트너 · 호텔·항공', partner: '상품 등록 · 골드 · 호텔·항공' } },
-    { id: 'orders',  ic: '📋', label: '예약', tabs: ['orders', 'corp'], sub: { admin: '예약·오더 · 기업 전용관', partner: '내 예약·오더 · 기업 전용관' } },
-    { id: 'settle',  ic: '💱', label: '정산', tabs: ['settle'], sub: { admin: '손익 · 원장 · 엑셀', partner: '내 정산' } },
+    /* ✈️ BSP 콘솔 Phase 1 (2026-12-25) — 예약 › 항공 발권(BSP) · (관리자·직원) 발권 데스크 */
+    { id: 'orders',  ic: '📋', label: '예약', tabs: ['orders', 'corp', 'bsp-tickets', 'bsp-desk'], sub: { admin: '예약·오더 · 기업 전용관 · ✈️ 항공 발권', partner: '내 예약·오더 · 기업 전용관 · ✈️ 항공 발권' } },
+    /* ✈️ BSP 콘솔 Phase 1 — 정산 › 예치금·ADM · 수수료 리포트 */
+    { id: 'settle',  ic: '💱', label: '정산', tabs: ['settle', 'bsp-wallet', 'bsp-adm', 'bsp-reports'], sub: { admin: '손익 · 원장 · 엑셀 · 💳 예치금·ADM · 리포트', partner: '내 정산 · 💳 예치금·ADM · 리포트' } },
     { id: 'reach',   ic: '⚙️', label: '설정', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living', 'sangjo'], partnerTabs: ['mtalk', 'notify', 'living', 'sangjo'], sub: { admin: '승인 · 거래처 · Mtalk · 알림 · 글로벌 라이프 · 상조', partner: 'Mtalk · 알림 · 글로벌 라이프 · 상조' } }
   ];
   var SLIM_CHIP = {
     dash: '🏠 오늘', product: '📦 상품 등록·목록', gold: '💍 골드 파트너', hflight: '✈️ 호텔·항공', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
     settle: '💱 정산', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '💬 Mtalk·전세기', notify: '🔔 알림',
     living: '🏠 글로벌 라이프관',
-    sangjo: '🕊️ 상조·라이프케어'
+    sangjo: '🕊️ 상조·라이프케어',
+    'bsp-tickets': '✈️ 항공 발권(BSP)', 'bsp-desk': '🛫 발권 데스크',
+    'bsp-wallet': '💳 예치금·ADM', 'bsp-adm': '⚠️ ADM·PBD', 'bsp-reports': '📊 수수료 리포트'
   };
   var SL_FILTERS = [['all', '전체'], ['land', '파트너(랜드)'], ['seller', '판매사(AGT)'], ['corp', '기업(CORP)'], ['pending', '승인대기'], ['overdue', '정산 연체']];
   var SL_FILTER_LABEL = { all: '전체', land: '파트너(랜드)', seller: '판매사(AGT)', corp: '기업(CORP)', pending: '승인대기', overdue: '정산 연체' };
@@ -13886,6 +13964,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     return '' +
       '<div class="sl-rnote sl-rnote-line"><span aria-hidden="true">🤝</span><span>' + note + '</span></div>' +
       kpiHtml +
+      /* ✈️ BSP 콘솔 Phase 1 — 예치금 잔액·가용 한도 / 진행 중 발권 / ADM 마감 임박 카드 3개 (bsp-console.js) */
+      '<div id="bspDashCards" class="bsp-dash" aria-label="항공 발권(BSP) 요약 — 예치금·진행 중 발권·ADM 마감 임박"></div>' +
       '<section class="sl-card" aria-label="오늘 할 일"><div class="sl-card-h"><h2>오늘 할 일</h2><small>' + (openN ? (openN + '건 대기') : '대기 없음') + '</small></div><div class="sl-tiles">' + tileHtml + '</div></section>' +
       '<section class="sl-card" aria-label="핵심 바로가기"><div class="sl-card-h"><h2>핵심 바로가기</h2><small>바로 4개</small></div>' +
         '<div class="sl-qbtns">' +
@@ -13959,11 +14039,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var box = $('subChips'); if (!box) return;
     var g = slimGroupOf(state.tab), allTabs = slimAllowedTabs(g);
     /* 2026-12-24 · 메뉴 자체가 여는 첫 탭은 칩에서 뺀다 — 메뉴 이름과 같은 칩이 두 번 보이지 않게 (하위 칩 단순화) */
-    var tabs = (allTabs && allTabs.length > 1) ? allTabs.slice(1) : [];
+    var tabs = (allTabs && allTabs.length > 1) ? allTabs.slice(1).filter(function (k) { return k !== 'bsp-adm'; }) : [];
     if (!tabs.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.innerHTML = tabs.map(function (t) {
-      var on = (t === state.tab);
+      var on = (t === state.tab) || (t === 'bsp-wallet' && state.tab === 'bsp-adm');
       return '<button type="button" class="subchip' + (on ? ' on' : '') + '" data-chip="' + t + '"' + (on ? ' aria-current="true"' : '') + '>' + esc(SLIM_CHIP[t] || t) + '</button>';
     }).join('');
   }
@@ -15120,6 +15200,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 
   /* small public handle for later wiring / manual refresh */
   window.MTA_PORTAL = {
+    t: t,
+    setTab: setTab,
+    getLang: function () { return state.lang; },
     setMart: function (v) { TRY_MART = !!v; if (TRY_MART) loadOrders().then(function () { renderOrders(); renderSettle(); }); },
     reload: function () { return Promise.allSettled([loadProducts(), loadOrders(), loadSellers(), loadTalk()]).then(function () { if (isAdmin()) return loadErp(); }).then(function () { renderAll(); updateSyncBadge(); }); }
   };
@@ -15129,6 +15212,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 })();
 
 </script>
+<!-- ✈️ BSP 콘솔 Phase 1 (2026-12-25) — FlightProvider 어댑터 + BSP 화면 (전부 [샘플 프리뷰], 실DB 0건) -->
+<script src="bsp-flight-provider.js?v=20261225a"></script>
+<script src="bsp-console.js?v=20261225a"></script>
 <script id="gold-js">
 (function () {
   /* =====================================================================

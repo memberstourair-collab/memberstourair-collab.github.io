@@ -8,10 +8,11 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v105';  /* 2026-12-25 v105 — 🗺️ region_routing v2 Phase 1 (입점 KYB 3단 지역·유형·테마 · 파트너 1회 분류 팝업 · 영업중/잠시 멈춤 토글) · region-routing-v2.js?v=20261225b (복수 선택 보완) */
+var CACHE = 'mta-pwa-v106';  /* 2026-12-25 v106 — ✈️ BSP 콘솔 Phase 1 (예치금·원장 · 발권 데스크 · ADM/PBD · 수수료 리포트 · FlightProvider/ManualProvider) — 5메뉴 유지 · bsp-console.css/js?v=20261225a */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
+  './bsp-console.css?v=20261225a', './bsp-flight-provider.js?v=20261225a', './bsp-console.js?v=20261225a',
   './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261222a',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];
 
