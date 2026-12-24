@@ -9,6 +9,8 @@
   · 소셜 4종(카카오 · 구글 · 네이버 · Apple) = Supabase /auth/v1/authorize 리다이렉트
     - 아직 Provider 가 켜지지 않았으면 /auth/v1/settings 로 먼저 확인하고,
       화면을 떠나지 않은 채 안내만 띄웁니다(크래시 없음).
+    - 네이버는 Supabase Custom Provider 「custom:naver」 (2026-12-25 개통 · naver-userinfo Edge Function 경유)
+      · /auth/v1/settings 의 external 목록에는 custom:* 이 오지 않으므로 설정 확인 없이 바로 authorize 로 보냅니다.
   · 비회원(게스트) 이용은 그대로 — 로그인은 선택입니다 (Apple App Store 심사 규정).
   · 로그인하면 이름·이메일·연락처가 「내 예약」과 Mtalk 에 자동으로 채워집니다.
   · member_profiles 저장(로그인한 본인 행만, RLS) — 표가 없으면 조용히 건너뜁니다.
@@ -16,7 +18,7 @@
 */
 (function () {
   'use strict';
-  var V = '20261216b';
+  var V = '20261225a';
   if (window.MTA_ACCOUNT && window.MTA_ACCOUNT.v === V) return;
 
   var SB = {
@@ -473,7 +475,10 @@
 
   function oauth(provider) {
     settings().then(function (ext) {
-      var ok = !!(ext && ext[provider]);
+      /* Supabase /auth/v1/settings 의 external 목록에는 custom:* 프로바이더(예: custom:naver)가 오지 않습니다.
+         (2026-12-25 확인: external = { apple, google, kakao … } 만 있고 custom:naver 키 없음)
+         그래서 custom:* 은 설정 목록 확인 없이 바로 /auth/v1/authorize 로 보냅니다. */
+      var ok = /^custom:/.test(provider) || !!(ext && ext[provider]);
       if (!ok) { S.err = ''; S.msg = T('socialSoon'); render(); return; }
       var back = location.origin + location.pathname;
       var url = SB.url + '/auth/v1/authorize?provider=' + encodeURIComponent(provider) +
@@ -716,7 +721,7 @@
     h += '<div class="mtaA-or">' + esc(T('or')) + '</div><div class="mtaA-soc">' +
       '<button type="button" class="mtaA-s k" data-mta-a-oauth="kakao"><i>K</i>' + esc(T('kakao')) + '</button>' +
       '<button type="button" class="mtaA-s g" data-mta-a-oauth="google"><i>G</i>' + esc(T('google')) + '</button>' +
-      '<button type="button" class="mtaA-s n" data-mta-a-oauth="naver"><i>N</i>' + esc(T('naver')) + '</button>' +
+      '<button type="button" class="mtaA-s n" data-mta-a-oauth="custom:naver"><i>N</i>' + esc(T('naver')) + '</button>' +
       '<button type="button" class="mtaA-s a" data-mta-a-oauth="apple"><i><svg viewBox="0 0 24 24" width="12" height="12" fill="#fff" aria-hidden="true"><path d="M16.7 12.9c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.7-3.2.7-.7 0-1.7-.7-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.2 2.6 2.1 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.4-.9-2.4-3.6zM14.6 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg></i>' + esc(T('apple')) + '</button>' +
       '</div>';
     if (S.msg) h += '<div class="mtaA-msg ok">' + esc(S.msg) + '</div>';

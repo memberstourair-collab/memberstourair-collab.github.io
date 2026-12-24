@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v106';  /* 2026-12-25 v106 — ✈️ BSP 콘솔 Phase 1 (예치금·원장 · 발권 데스크 · ADM/PBD · 수수료 리포트 · FlightProvider/ManualProvider) — 5메뉴 유지 · bsp-console.css/js?v=20261225a */
+var CACHE = 'mta-pwa-v107';  /* 2026-12-25 v107 — 🔐 네이버 소셜 로그인 custom:naver 연결 (mta-auth.js?v=20261225a · Supabase Custom Provider) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
