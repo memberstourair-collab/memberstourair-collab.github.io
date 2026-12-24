@@ -8,9 +8,9 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v96';  /* 2026-12-24 v96 — 📰 매거진 링크 명칭 → SL 글로벌 매거진(SL Global Magazine) · 좌측 사이드바·푸터·15개 국어 */
+var CACHE = 'mta-pwa-v97';  /* 2026-12-24 v97 — 🛫 부산 출발 10종 (상담 후 확정가) 지방출발 셋팅 — PUS 9종 + PUSP 선박 1종 · pus-products.js */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './mta-taxonomy.js', './copy-guard.css',
+  './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
   './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261222a',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];

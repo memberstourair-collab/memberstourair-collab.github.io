@@ -46,3 +46,12 @@ CC0 / Public Domain / CC BY / CC BY-SA 만 사용했고, CC BY·CC BY-SA 사진�
 | `overseas/vn04-b.webp` | Lanterns in Hoi An (40542858941).jpg | Mig Gilbert from Brighton | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_(40542858941).jpg |
 | `overseas/vn04-c.webp` | Hanoi - Turtle Tower (Tháp Rùa), Hoàn Kiếm Lake.jpg | P. Hughes | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Hanoi_-_Turtle_Tower_(Th%C3%A1p_R%C3%B9a),_Ho%C3%A0n_Ki%E1%BA%BFm_Lake.jpg |
 | `overseas/vn04-d.webp` | Ho Chi Minh City - Saigon1324.jpg | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_-_Saigon1324.jpg |
+
+## 부산 출발 10종 — 치앙마이(th01) · 코타키나발루(my02) (2026-12-24 추가)
+
+`overseas/th01-a.webp`(치앙마이) · `overseas/my02-a.webp`(코타키나발루) 는 부산 출발 상품의 대표 사진입니다. Wikimedia Commons 에서 1200px WebP 로 변환했고 `/credits.html` 에 표기했습니다.
+
+| 파일 | 원본 제목 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `overseas/th01-a.webp` | Wat Phra That Doi Suthep - Chiang Mai.jpg | JJ Harrison | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg |
+| `overseas/my02-a.webp` | Kinabalu Sabah Borneo Kampong Kundasang panorama 2.jpg | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kinabalu_Sabah_Borneo_Kampong_Kundasang_panorama_2.jpg |

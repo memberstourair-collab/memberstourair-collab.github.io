@@ -118,3 +118,11 @@ CC BY / CC BY-SA 사진이며, 두 사이트 `/credits.html`(푸터 「사진 �
 | `china/cn21-b.webp` | Mutianyu, grande muraglia cinese, veduta (autunno 2024) 11.jpg | Francesco Bini | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mutianyu,_grande_muraglia_cinese,_veduta_(autunno_2024)_11.jpg |
 | `china/cn21-c.webp` | Rows of terracota warriors are arranged in rows of pits (35648437816).jpg | shankar s. from Dubai, united arab emirates | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Rows_of_terracota_warriors_are_arranged_in_rows_of_pits_(35648437816).jpg |
 | `china/cn21-d.webp` | 20170130从上海中心大厦观景台眺望陆家嘴和外滩夜景.jpg | MasaneMiyaPA | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20170130%E4%BB%8E%E4%B8%8A%E6%B5%B7%E4%B8%AD%E5%BF%83%E5%A4%A7%E5%8E%A6%E8%A7%82%E6%99%AF%E5%8F%B0%E7%9C%BA%E6%9C%9B%E9%99%86%E5%AE%B6%E5%98%B4%E5%92%8C%E5%A4%96%E6%BB%A9%E5%A4%9C%E6%99%AF.jpg |
+
+## 부산 출발 10종 — 청도(qd01) (2026-12-24 추가)
+
+`china/qd01-a.webp` 는 부산 출발 청도 2박3일 상품의 대표 사진입니다. Wikimedia Commons 에서 1200px WebP 로 변환했고 `/credits.html` 에 표기했습니다.
+
+| 파일 | 원본 제목 | 저작자 | 라이선스 | 원본 |
+|---|---|---|---|---|
+| `china/qd01-a.webp` | 青岛栈桥 Ehemalige Landungsbrücke Qingdao.jpg | StefanTsingtauer | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%E9%9D%92%E5%B2%9B%E6%A0%88%E6%A1%A5_Ehemalige_Landungsbr%C3%BCcke_Qingdao.jpg |
