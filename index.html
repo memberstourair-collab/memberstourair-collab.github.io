@@ -130,12 +130,15 @@ html.mt-gate-held #mtGate{display:flex}
 @media (min-width:760px){.mt-lock-btn{display:inline-flex}}
 </style>
 <script id="mt-gate-early">
-/* 잠금 여부는 첫 페인트 전에 정합니다 — 본문이 잠깐이라도 보이는 일이 없도록. */
+/* 잠금 여부는 첫 페인트 전에 정합니다 — 본문이 잠깐이라도 보이는 일이 없도록.
+   2026-12-24 — 통과 토큰은 sessionStorage(탭 세션)에만 보관합니다. 새 탭·브라우저/앱 재실행(재접속) 시에는
+   반드시 입장 코드를 다시 입력합니다. 예전 localStorage 영구 토큰(mta_site_gate_v1)은 로드 즉시 삭제합니다. */
 (function () {
   var HASH = '0fbd54a489a40d09c951e7f5620d89028618d07beeb2caca9d2ecc114e519895';
   var open = false;
+  try { localStorage.removeItem('mta_site_gate_v1'); } catch (e) {}
   try {
-    var v = JSON.parse(localStorage.getItem('mta_site_gate_v1') || 'null');
+    var v = JSON.parse(sessionStorage.getItem('mta_site_gate_v1') || 'null');
     open = !!(v && v.ok === true && v.h === HASH);
   } catch (e) { open = false; }
   if (!open) document.documentElement.className += ' mt-gate-held';
@@ -14556,7 +14559,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     reset: entryReset
   };
 
-  /* 🔑 세션 코드 배너 — 기기에 저장된 통과 토큰(localStorage)으로 열렸지만 이 탭 세션에 입장 코드가 없으면
+  /* 🔑 세션 코드 배너 — 통과 토큰(sessionStorage)으로 열렸지만 이 탭 세션에 입장 코드가 없으면
      B2B 입금가·저장이 제한됩니다. 게이트를 바꾸지 않고 안내만 띄우며, 누르면 입장 코드를 다시 받습니다. */
   function checkSessionBanner() {
     var old = $('secCodeBanner'); if (old) old.parentNode.removeChild(old);
@@ -14837,17 +14840,23 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   var busy = false;
   var held = [];   /* [element, 잠금 전 aria-hidden 값] */
 
+  /* 2026-12-24 — 통과 토큰을 localStorage(영구) → sessionStorage(탭 세션)로 전환.
+     예전 기기에 남아 있는 localStorage 영구 토큰은 로드 즉시 지워 다음 방문부터 코드를 다시 받습니다. */
+  try { localStorage.removeItem(STORE); } catch (e) {}
   function readToken() {
     try {
-      var v = JSON.parse(localStorage.getItem(STORE) || 'null');
+      var v = JSON.parse(sessionStorage.getItem(STORE) || 'null');
       return !!(v && v.ok === true && v.h === GATE_HASH);
     } catch (e) { return false; }
   }
   function writeToken() {
-    try { localStorage.setItem(STORE, JSON.stringify({ ok: true, h: GATE_HASH, at: Date.now() })); }
+    try { sessionStorage.setItem(STORE, JSON.stringify({ ok: true, h: GATE_HASH, at: Date.now() })); }
     catch (e) { /* 사생활 보호 모드 — 이번 방문에서만 열립니다 */ }
   }
-  function clearToken() { try { localStorage.removeItem(STORE); } catch (e) {} }
+  function clearToken() {
+    try { sessionStorage.removeItem(STORE); } catch (e) {}
+    try { localStorage.removeItem(STORE); } catch (e) {}
+  }
 
   function setErr(html) {
     if (!html) { err.hidden = true; err.innerHTML = ''; input.classList.remove('is-bad'); return; }
@@ -14947,7 +14956,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   });
 
   /* 🔒 화면 다시 잠그기 — 헤더 버튼(넓은 화면) + 전체 메뉴 항목(모든 화면).
-     저장된 통과 토큰을 지우고 즉시 잠급니다. */
+     저장된 통과 토큰(sessionStorage)을 지우고 즉시 잠급니다. */
   window.MTA_GATE = { relock: function () { relockNow(); } };
   function relockNow() {
     clearToken();
