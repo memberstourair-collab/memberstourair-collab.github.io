@@ -782,7 +782,7 @@ a.mini-btn.itin{background:#FFF6E0;border:1px solid #E0C27A;color:#5a4310}
   .qbtn-manage .qcnt{margin-left:auto}
 }
 
-/* 필터 칩 개수 뱃지 — 국내/해외/유통·마트/엠라이브/생활관 (2026-12-17 · 2026-12-18 엠라이브) */
+/* 필터 칩 개수 뱃지 — 국내/해외/유통·마트/엠라이브/글로벌 라이프 (2026-12-17 · 2026-12-18 엠라이브) */
 .bizchips button .cchip{display:inline-block;margin-left:2px;font-size:10px;font-weight:800;opacity:.68;letter-spacing:0}
 .bizchips button.on .cchip{opacity:.92}
 @media(min-width:900px){.pb-card,#prodListCard{scroll-margin-top:164px}}
@@ -1380,7 +1380,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 </style>
 <style id="living-20261223">
 /* ==========================================================================
-   🏠 외국인 생활관 (Korea Living Hub) — B2B 12대 서비스 · 입점·문의 관리 (2026-12-23)
+   🏠 글로벌 라이프관 (Global Life Hub) — B2B 13대 서비스 · 입점·문의 관리 (2026-12-23)
    ========================================================================== */
 .lv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .lv-card{border:1px solid var(--line,#E1EAEE);border-radius:14px;padding:12px 12px 11px;background:#fff;display:flex;flex-direction:column;gap:5px;min-width:0;box-shadow:0 4px 14px -12px rgba(14,37,64,.35)}
@@ -1770,7 +1770,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
                 <option value="해외 파트너 (아웃바운드)">해외 파트너 (아웃바운드)</option>
                 <option value="유통·마트">유통·마트</option>
                 <option value="라이브방송">엠라이브 (M-Live)</option>
-                <option value="생활관">생활관</option>
+                <option value="생활관">글로벌 라이프</option>
               </select>
             </label>
             <label class="en-fld"><span>주력 지역 · 취급 상품 <em>선택</em></span>
@@ -2022,7 +2022,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <div class="card dcard">
         <div class="dcard-h"><span id="dashChanTitle">채널별 매출</span><small id="dashChanSub">5개 사업 채널</small></div>
         <div id="dashChannel"></div>
-        <div class="dcard-note">국내(인바운드) · 해외(아웃바운드) · 유통·마트 · 엠라이브 (M-Live) · 생활관</div>
+        <div class="dcard-note">국내(인바운드) · 해외(아웃바운드) · 유통·마트 · 엠라이브 (M-Live) · 글로벌 라이프</div>
       </div>
     </div>
 
@@ -2086,7 +2086,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
               <option value="travel">여행 (인바운드 · 국내 · 해외)</option>
               <option value="dist">유통·마트 (MK MART · K-FOOD)</option>
               <option value="live">엠라이브 (M-Live) — 라이브쇼핑 · 라이브커머스</option>
-              <option value="living">생활관 (외국인 생활관 · 부가서비스)</option>
+              <option value="living">글로벌 라이프관 (부가서비스)</option>
             </select>
           </label>
 
@@ -2438,12 +2438,12 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <button type="button" class="btn btn-sm btn-out admin-only" id="pbGoApprovals">👑 상품 승인센터에서 심사 →</button>
         </div>
       </div>
-      <div class="bizchips" id="pbizChips" role="group" aria-label="등록 상품 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
+      <div class="bizchips" id="pbizChips" role="group" aria-label="등록 상품 구분 필터 — 국내·해외·유통·마트·엠라이브·글로벌 라이프">
         <button type="button" class="on" data-pbiz="in" aria-pressed="true">국내 <span class="cchip" id="pc-in">0</span></button>
         <button type="button" data-pbiz="out" aria-pressed="false">해외 <span class="cchip" id="pc-out">0</span></button>
         <button type="button" data-pbiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="pc-dist">0</span></button>
         <button type="button" data-pbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="pc-live">0</span></button>
-        <button type="button" data-pbiz="living" aria-pressed="false">생활관 <span class="cchip" id="pc-living">0</span></button>
+        <button type="button" data-pbiz="living" aria-pressed="false">글로벌 라이프 <span class="cchip" id="pc-living">0</span></button>
       </div>
       <div class="ftools">
         <div class="srcfilter" id="prodSrcFilter" role="group" aria-label="샘플·파트너 구분 필터">
@@ -2506,7 +2506,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <div>
         <div class="eyebrow">ORDERS · BOOKING</div>
         <h1 data-i18n="orders.h1">예약·오더</h1>
-        <p data-i18n="orders.lead">여행 예약·문의와 유통·라이브·생활관 오더를 한 표에서. 바우처·인보이스·세금계산서를 바로 인쇄합니다.</p>
+        <p data-i18n="orders.lead">여행 예약·문의와 유통·라이브·글로벌 라이프 오더를 한 표에서. 바우처·인보이스·세금계산서를 바로 인쇄합니다.</p>
         <div class="srcnote" id="orderSrc"></div>
         <div class="ai-entry"><button type="button" class="btn btn-primary btn-sm" id="aiItinOpen" data-ai-itin-open>✨ AI 일정표 → 오더·견적</button><span class="hint">목적지·기간만 넣으면 Day별 일정 초안 → 클릭 1번으로 「접수(초안)」 오더·견적에 바로 저장</span></div>
       </div>
@@ -2519,12 +2519,12 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <div class="kpi"><span data-i18n="orders.amount">총 판매액 (KRW 환산)</span><b id="oAmt">₩0</b><small>실시간 오더 기준</small></div>
     </div>
 
-    <div class="bizchips" id="obizChips" role="group" aria-label="오더 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
+    <div class="bizchips" id="obizChips" role="group" aria-label="오더 구분 필터 — 국내·해외·유통·마트·엠라이브·글로벌 라이프">
       <button type="button" class="on" data-obiz="in" aria-pressed="true">국내 <span class="cchip" id="oc-in">0</span></button>
       <button type="button" data-obiz="out" aria-pressed="false">해외 <span class="cchip" id="oc-out">0</span></button>
       <button type="button" data-obiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="oc-dist">0</span></button>
       <button type="button" data-obiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="oc-live">0</span></button>
-      <button type="button" data-obiz="living" aria-pressed="false">생활관 <span class="cchip" id="oc-living">0</span></button>
+      <button type="button" data-obiz="living" aria-pressed="false">글로벌 라이프 <span class="cchip" id="oc-living">0</span></button>
     </div>
     <div class="ftools">
       <input id="orderSearch" class="inp inp-sm inp-search" type="search" placeholder="예약번호·상품명·거래처 검색" aria-label="오더 검색">
@@ -2598,7 +2598,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <div class="kpi"><span data-i18n="settle.plan">정산 예정</span><b id="sPlan">₩0</b><small id="sPlanSub">—</small></div>
       <div class="kpi"><span data-i18n="settle.done">지급 완료</span><b id="sDone">₩0</b><small id="sDoneSub">—</small></div>
       <div class="kpi"><span data-i18n="settle.open">정산 전 오더</span><b id="sOpen">0건</b><small id="sOpenSub">진행·예정 오더</small></div>
-      <div class="kpi gold"><span data-i18n="settle.partners">거래처 (통합)</span><b id="sPartners">0곳</b><small id="sPartnersSub">여행·유통·라이브·생활관 통합</small></div>
+      <div class="kpi gold"><span data-i18n="settle.partners">거래처 (통합)</span><b id="sPartners">0곳</b><small id="sPartnersSub">여행·유통·라이브·글로벌 라이프 통합</small></div>
     </div>
 
     <!-- 📊 ERP 1단계 — 손익 KPI (총매출 · 총원가 · 순이익 · 마진율) + 세무사 전달용 엑셀 (2026-12-22) -->
@@ -2611,12 +2611,12 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
 
     <div class="curstrip" id="curStrip"></div>
 
-    <div class="bizchips" id="sbizChips" role="group" aria-label="정산 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
+    <div class="bizchips" id="sbizChips" role="group" aria-label="정산 구분 필터 — 국내·해외·유통·마트·엠라이브·글로벌 라이프">
       <button type="button" class="on" data-sbiz="in" aria-pressed="true">국내 <span class="cchip" id="sc-in">0</span></button>
       <button type="button" data-sbiz="out" aria-pressed="false">해외 <span class="cchip" id="sc-out">0</span></button>
       <button type="button" data-sbiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="sc-dist">0</span></button>
       <button type="button" data-sbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="sc-live">0</span></button>
-      <button type="button" data-sbiz="living" aria-pressed="false">생활관 <span class="cchip" id="sc-living">0</span></button>
+      <button type="button" data-sbiz="living" aria-pressed="false">글로벌 라이프 <span class="cchip" id="sc-living">0</span></button>
     </div>
 
     <div class="card fbar">
@@ -2724,10 +2724,10 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <div>
         <div class="eyebrow">PARTNERS · SELLERS · VENDORS</div>
         <h1 data-i18n="partners.h1">거래처 · 판매사</h1>
-        <p data-i18n="partners.lead">여행·유통·라이브·생활관 거래처와 판매사를 한 곳에서. 사업부·상태·검색으로 빠르게 찾고 AGT 코드를 발급합니다.</p>
+        <p data-i18n="partners.lead">여행·유통·라이브·글로벌 라이프 거래처와 판매사를 한 곳에서. 사업부·상태·검색으로 빠르게 찾고 AGT 코드를 발급합니다.</p>
         <div class="srcnote" id="partnerSrc"></div>
       </div>
-      <button type="button" class="btn btn-teal btn-auto" data-sl-go-tab="living">🏠 외국인 생활관 · 13대 서비스</button>
+      <button type="button" class="btn btn-teal btn-auto" data-sl-go-tab="living">🏠 글로벌 라이프관 · 13대 서비스</button>
       <button type="button" class="btn btn-out btn-auto" data-sl-go-tab="sangjo">🕊️ 상조 · 라이프케어</button>
       <button type="button" class="btn btn-primary btn-auto" id="partnerAdd" data-i18n="partners.add">＋ 거래처 등록 · 코드 발급</button>
     </div>
@@ -2764,23 +2764,23 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <div class="kpi alert"><span data-i18n="partners.hold">보류</span><b id="pkHold">0곳</b><small id="pkHoldSub">—</small></div>
     </div>
 
-    <div class="bizchips" id="vbizChips" role="group" aria-label="거래처 구분 필터 — 국내·해외·유통·마트·엠라이브·생활관">
+    <div class="bizchips" id="vbizChips" role="group" aria-label="거래처 구분 필터 — 국내·해외·유통·마트·엠라이브·글로벌 라이프">
       <button type="button" class="on" data-vbiz="in" aria-pressed="true">국내 <span class="cchip" id="vc-in">0</span></button>
       <button type="button" data-vbiz="out" aria-pressed="false">해외 <span class="cchip" id="vc-out">0</span></button>
       <button type="button" data-vbiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="vc-dist">0</span></button>
       <button type="button" data-vbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="vc-live">0</span></button>
-      <button type="button" data-vbiz="living" aria-pressed="false">생활관 <span class="cchip" id="vc-living">0</span></button>
+      <button type="button" data-vbiz="living" aria-pressed="false">글로벌 라이프 <span class="cchip" id="vc-living">0</span></button>
     </div>
-    <!-- 🏷️ 올인원 코드 체계 필터 — AGT-(여행·판매사) · CORP-(기업체) · LIV-(생활관 입점사) · GLD-(멤버스 골드) · SJ-(상조·라이프케어) (2026-12-23 · 표시·필터용) -->
-    <div class="bizchips" id="pcodeChips" role="group" aria-label="코드 접두어 분류 필터 — 전체 · 여행·판매사(AGT) · 기업체(CORP) · 생활관(LIV) · 골드(GLD) · 상조(SJ)">
+    <!-- 🏷️ 올인원 코드 체계 필터 — AGT-(여행·판매사) · CORP-(기업체) · LIV-(글로벌 라이프관 입점사) · GLD-(멤버스 골드) · SJ-(상조·라이프케어) (2026-12-23 · 표시·필터용) -->
+    <div class="bizchips" id="pcodeChips" role="group" aria-label="코드 접두어 분류 필터 — 전체 · 여행·판매사(AGT) · 기업체(CORP) · 글로벌 라이프(LIV) · 골드(GLD) · 상조(SJ)">
       <button type="button" class="on" data-pcode="all" aria-pressed="true">전체 <span class="cchip" id="pcc-all">0</span></button>
       <button type="button" data-pcode="agt" aria-pressed="false">여행·판매사(AGT) <span class="cchip" id="pcc-agt">0</span></button>
       <button type="button" data-pcode="corp" aria-pressed="false">기업체(CORP) <span class="cchip" id="pcc-corp">0</span></button>
-      <button type="button" data-pcode="liv" aria-pressed="false">생활관(LIV) <span class="cchip" id="pcc-liv">0</span></button>
+      <button type="button" data-pcode="liv" aria-pressed="false">글로벌 라이프(LIV) <span class="cchip" id="pcc-liv">0</span></button>
       <button type="button" data-pcode="gld" aria-pressed="false">골드(GLD) <span class="cchip" id="pcc-gld">0</span></button>
       <button type="button" data-pcode="sj" aria-pressed="false">상조(SJ) <span class="cchip" id="pcc-sj">0</span></button>
     </div>
-    <p class="pc-legend">코드 접두어 분류(표시·필터용 · 실DB 값은 바꾸지 않음): <code>AGT-</code> 여행·판매사 · <code>CORP-</code> 기업체(B2E) · <code>LIV-</code> 외국인 생활관 입점사 · <code>GLD-</code> 멤버스 골드 파트너 · <code>SJ-</code> 상조·라이프케어 제휴사</p>
+    <p class="pc-legend">코드 접두어 분류(표시·필터용 · 실DB 값은 바꾸지 않음): <code>AGT-</code> 여행·판매사 · <code>CORP-</code> 기업체(B2E) · <code>LIV-</code> 글로벌 라이프관 입점사 · <code>GLD-</code> 멤버스 골드 파트너 · <code>SJ-</code> 상조·라이프케어 제휴사</p>
     <div class="ftools">
       <input id="partnerSearch" class="inp inp-sm inp-search" type="search" placeholder="이름·코드·지역·담당자 검색" aria-label="거래처 검색">
       <select id="partnerStatus" class="inp inp-sm" aria-label="거래처 상태 필터">
@@ -2896,13 +2896,13 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
   </section>
 
   <!-- =====================================================================
-       4-C · 🏠 외국인 생활관 (Korea Living Hub) — 13대 서비스 · 입점·문의 관리 (2026-12-23)
+       4-C · 🏠 글로벌 라이프관 (Global Life Hub) — 13대 서비스 · 입점·문의 관리 (2026-12-23)
        ===================================================================== -->
-  <section class="panel" id="panel-living" role="tabpanel" aria-label="외국인 생활관 13대 서비스 · 입점·문의 관리" data-panel="living" hidden>
+  <section class="panel" id="panel-living" role="tabpanel" aria-label="글로벌 라이프관 13대 서비스 · 입점·문의 관리" data-panel="living" hidden>
     <div class="phead">
       <div>
-        <div class="eyebrow">KOREA LIVING HUB · 12 SERVICES · B2B</div>
-        <h1 id="livingTitle">🏠 외국인 생활관 <small class="lv-title-sub">13대 서비스 · 입점·문의 관리</small></h1>
+        <div class="eyebrow">GLOBAL LIFE HUB · 13 SERVICES · B2B</div>
+        <h1 id="livingTitle">🏠 글로벌 라이프관 <small class="lv-title-sub">13대 서비스 · 입점·문의 관리</small></h1>
         <p>한국에 사는 외국인·다문화 가정을 위한 13대 생활 서비스입니다. 고객 화면(<b>mantomankorea.com/#living</b>)과 같은 문구로 동기화되어 있습니다.</p>
         <div class="srcnote" id="livingSrc"></div>
       </div>
@@ -2911,7 +2911,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
 
     <div class="kpis" id="livingKpis">
       <div class="kpi"><span>13대 서비스</span><b id="lvCatN">13</b><small>mm #living 동일 · 상조 포함</small></div>
-      <div class="kpi admin-only"><span>생활관 문의</span><b id="lvInqN">—</b><small>inquiries kind=living_inquiry</small></div>
+      <div class="kpi admin-only"><span>글로벌 라이프 문의</span><b id="lvInqN">—</b><small>inquiries kind=living_inquiry</small></div>
       <div class="kpi admin-only"><span>신규 (접수)</span><b id="lvInqNew">—</b><small>status = new</small></div>
       <div class="kpi admin-only"><span>답변 · 종료</span><b id="lvInqDone">—</b><small>answered · closed</small></div>
     </div>
@@ -2921,9 +2921,9 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
     <!-- 최고관리자 전용 — living_inquiry 실DB 접수 목록 (파트너·판매사 비노출) -->
     <section class="card admin-only" id="livingInqCard" style="margin-top:12px">
       <div class="ledger-top">
-        <h2 class="h2s">📨 생활관 문의 접수 <small style="font-size:10.5px;color:var(--muted);font-weight:700">실DB · inquiries kind='living_inquiry'</small></h2>
+        <h2 class="h2s">📨 글로벌 라이프 문의 접수 <small style="font-size:10.5px;color:var(--muted);font-weight:700">실DB · inquiries kind='living_inquiry'</small></h2>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <select id="lvInqStatus" class="inp inp-sm" aria-label="생활관 문의 상태 필터">
+          <select id="lvInqStatus" class="inp inp-sm" aria-label="글로벌 라이프 문의 상태 필터">
             <option value="all">모든 상태</option>
             <option value="new">신규 (new)</option>
             <option value="answered">답변 (answered)</option>
@@ -4188,7 +4188,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
             <option value="travel">여행</option>
             <option value="dist">유통·마트</option>
             <option value="live">엠라이브 (M-Live)</option>
-            <option value="living">생활관</option>
+            <option value="living">글로벌 라이프</option>
           </select>
         </label>
         <label class="fld"><span class="fl">구분</span>
@@ -4732,7 +4732,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     'quick.manage': ['등록 상품 관리 · 삭제', 'Manage · delete products', '管理 · 删除已登记商品', '管理 · 刪除已登記商品', '登録商品の管理・削除', 'Управление и удаление товаров', 'Gestionar · eliminar productos', 'Quản lý · xóa sản phẩm', 'จัดการ · ลบสินค้าที่ลงทะเบียน', 'Kelola · hapus produk', 'Gérer · supprimer les produits', 'إدارة · حذف المنتجات', 'उत्पाद प्रबंधन · हटाएँ', 'Διαχείριση · διαγραφή προϊόντων', 'ניהול · מחיקת מוצרים'],
     'product.list': ['등록된 상품', 'Registered products', '已登记商品', '已登記商品', '登録済み商品', 'Зарегистрированные товары', 'Productos registrados', 'Sản phẩm đã đăng ký', 'สินค้าที่ลงทะเบียน', 'Produk terdaftar', 'Produits enregistrés', 'المنتجات المسجلة', 'पंजीकृत उत्पाद', 'Καταχωρισμένα προϊόντα', 'מוצרים רשומים'],
     'orders.h1': ['예약·오더', 'Orders', '预订·订单', '預訂·訂單', '予約・オーダー', 'Брони · заказы', 'Reservas · pedidos', 'Đặt chỗ · Đơn', 'การจอง · ออเดอร์', 'Pesanan', 'Réservations · commandes', 'الحجوزات · الطلبات', 'बुकिंग · ऑर्डर', 'Κρατήσεις · παραγγελίες', 'הזמנות'],
-    'orders.lead': ['여행 예약·문의와 유통·라이브·생활관 오더를 한 표에서. 바우처·인보이스·세금계산서를 바로 인쇄합니다.', 'Travel bookings and inquiries alongside distribution, live and living orders. Print vouchers, invoices and tax invoices on the spot.', '旅行预订与咨询，加上流通、直播、生活馆订单一屏管理。可直接打印凭证、账单与税务发票。', '旅行預訂與諮詢，加上流通、直播、生活館訂單一屏管理。可直接列印憑證、帳單與稅務發票。', '旅行予約・問い合わせと流通・ライブ・生活館の注文を一画面で。バウチャー・請求書・税務計算書をその場で印刷。', 'Брони и заявки, а также заказы дистрибуции, эфиров и лайфхаба в одном списке. Печать ваучеров, счетов и налоговых счетов.', 'Reservas y consultas de viaje junto a pedidos de distribución, directo y residencia. Imprima vales, facturas y comprobantes fiscales.', 'Đặt chỗ, yêu cầu du lịch cùng đơn phân phối, livestream, nhà ở. In ngay voucher, hóa đơn, hóa đơn thuế.', 'การจองและสอบถามท่องเที่ยว พร้อมออเดอร์จัดจำหน่าย ไลฟ์ และที่พักต่างชาติ พิมพ์วอยเชอร์ ใบแจ้งหนี้ และใบกำกับภาษีได้ทันที', 'Pesanan & pertanyaan perjalanan plus pesanan distribusi, live, dan hunian. Cetak voucher, invoice, dan faktur pajak langsung.', 'Réservations et demandes voyage, avec commandes distribution, live et résidence. Imprimez bons, factures et factures fiscales.', 'حجوزات واستفسارات السفر مع طلبات التوزيع والبث المباشر والإقامة. اطبع القسائم والفواتير والفواتير الضريبية فوراً.', 'यात्रा बुकिंग व पूछताछ के साथ वितरण, लाइव और लिविंग ऑर्डर एक सूची में। वाउचर, इनवॉइस और टैक्स इनवॉइस तुरंत प्रिंट करें।', 'Κρατήσεις και ερωτήματα ταξιδιών μαζί με παραγγελίες διανομής, live και στέγασης. Εκτυπώστε αμέσως κουπόνια, τιμολόγια και φορολογικά τιμολόγια.', 'הזמנות ופניות נסיעה יחד עם הזמנות הפצה, לייב ומגורים. הדפסו מיד שוברים, חשבוניות וחשבוניות מס.'],
+    'orders.lead': ['여행 예약·문의와 유통·라이브·글로벌 라이프 오더를 한 표에서. 바우처·인보이스·세금계산서를 바로 인쇄합니다.', 'Travel bookings and inquiries alongside distribution, live and Global Life Hub orders. Print vouchers, invoices and tax invoices on the spot.', '旅行预订与咨询，加上流通、直播、全球生活馆订单一屏管理。可直接打印凭证、账单与税务发票。', '旅行預訂與諮詢，加上流通、直播、全球生活館訂單一屏管理。可直接列印憑證、帳單與稅務發票。', '旅行予約・問い合わせと流通・ライブ・グローバルライフ館の注文を一画面で。バウチャー・請求書・税務計算書をその場で印刷。', 'Брони и заявки, а также заказы дистрибуции, эфиров и Глобального центра жизни в одном списке. Печать ваучеров, счетов и налоговых счетов.', 'Reservas y consultas de viaje junto a pedidos de distribución, directo y Centro de Vida Global. Imprima vales, facturas y comprobantes fiscales.', 'Đặt chỗ, yêu cầu du lịch cùng đơn phân phối, livestream, Trung tâm Cuộc sống Toàn cầu. In ngay voucher, hóa đơn, hóa đơn thuế.', 'การจองและสอบถามท่องเที่ยว พร้อมออเดอร์จัดจำหน่าย ไลฟ์ และศูนย์บริการชีวิตสากล พิมพ์วอยเชอร์ ใบแจ้งหนี้ และใบกำกับภาษีได้ทันที', 'Pesanan & pertanyaan perjalanan plus pesanan distribusi, live, dan Pusat Hidup Global. Cetak voucher, invoice, dan faktur pajak langsung.', 'Réservations et demandes voyage, avec commandes distribution, live et Centre de vie global. Imprimez bons, factures et factures fiscales.', 'حجوزات واستفسارات السفر مع طلبات التوزيع والبث المباشر ومركز الحياة العالمي. اطبع القسائم والفواتير والفواتير الضريبية فوراً.', 'यात्रा बुकिंग व पूछताछ के साथ वितरण, लाइव और ग्लोबल लाइफ हब ऑर्डर एक सूची में। वाउचर, इनवॉइस और टैक्स इनवॉइस तुरंत प्रिंट करें।', 'Κρατήσεις και ερωτήματα ταξιδιών μαζί με παραγγελίες διανομής, live και Παγκόσμιο Κέντρο Ζωής. Εκτυπώστε αμέσως κουπόνια, τιμολόγια και φορολογικά τιμολόγια.', 'הזמנות ופניות נסיעה יחד עם הזמנות הפצה, לייב ומרכז החיים הגלובלי. הדפסו מיד שוברים, חשבוניות וחשבוניות מס.'],
     'orders.total': ['총 오더', 'All orders', '全部订单', '全部訂單', '全オーダー', 'Все заказы', 'Todos los pedidos', 'Tất cả đơn', 'ออเดอร์ทั้งหมด', 'Semua pesanan', 'Toutes les commandes', 'كل الطلبات', 'कुल ऑर्डर', 'Όλες οι παραγγελίες', 'כל ההזמנות'],
     'orders.active': ['진행 중 (확정·진행·방송·배송)', 'Active (confirmed · ongoing · live · shipping)', '进行中（已确认·进行·直播·配送）', '進行中（已確認·進行·直播·配送）', '進行中（確定・進行・放送・配送）', 'В работе (подтв. · идёт · эфир · доставка)', 'Activos (confirmado · en curso · directo · envío)', 'Đang xử lý (xác nhận · đang chạy · live · giao)', 'กำลังดำเนินการ (ยืนยัน · กำลังทำ · ไลฟ์ · จัดส่ง)', 'Berjalan (terkonfirmasi · berlangsung · live · kirim)', 'En cours (confirmé · en cours · live · livraison)', 'قيد التنفيذ (مؤكد · جارٍ · بث · شحن)', 'सक्रिय (पुष्ट · चल रहा · लाइव · शिपिंग)', 'Σε εξέλιξη (επιβεβ. · ενεργό · live · αποστολή)', 'בפעילות (מאושר · בתהליך · לייב · משלוח)'],
     'orders.plan': ['정산 예정', 'Awaiting settlement', '待结算', '待結算', '精算予定', 'К расчёту', 'Pendiente de liquidación', 'Chờ quyết toán', 'รอชำระ', 'Menunggu pembayaran', 'À régler', 'بانتظار التسوية', 'भुगतान शेष', 'Προς διακανονισμό', 'ממתין לתשלום'],
@@ -4744,7 +4744,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     'settle.open': ['정산 전 오더', 'Orders before settlement', '未结算订单', '未結算訂單', '精算前オーダー', 'Заказы до расчёта', 'Pedidos sin liquidar', 'Đơn chưa quyết toán', 'ออเดอร์ก่อนชำระ', 'Pesanan belum dibayar', 'Commandes non réglées', 'طلبات قبل التسوية', 'भुगतान-पूर्व ऑर्डर', 'Παραγγελίες πριν τον διακανονισμό', 'הזמנות לפני תשלום'],
     'settle.partners': ['거래처 (통합)', 'Partners (all)', '合作方（全部）', '合作夥伴（全部）', '取引先（全体）', 'Партнёры (все)', 'Socios (todos)', 'Đối tác (tất cả)', 'พาร์ทเนอร์ (ทั้งหมด)', 'Mitra (semua)', 'Partenaires (tous)', 'الشركاء (الكل)', 'सभी पार्टनर', 'Συνεργάτες (όλοι)', 'שותפים (הכול)'],
     'partners.h1': ['거래처 · 판매사', 'Partners · Sellers', '合作方 · 销售商', '合作夥伴 · 銷售商', '取引先・販売店', 'Партнёры · продавцы', 'Socios · vendedores', 'Đối tác · Nhà bán', 'พาร์ทเนอร์ · ผู้ขาย', 'Mitra · Penjual', 'Partenaires · vendeurs', 'الشركاء · البائعون', 'पार्टनर · विक्रेता', 'Συνεργάτες · πωλητές', 'שותפים · מוכרים'],
-    'partners.lead': ['여행·유통·라이브·생활관 거래처와 판매사를 한 곳에서. 사업부·상태·검색으로 빠르게 찾고 AGT 코드를 발급합니다.', 'Travel, distribution, live and living partners and sellers in one place. Find by unit, status or search and issue AGT codes.', '旅行·流通·直播·生活馆的合作方与销售商集中管理。可按事业部、状态、搜索快速查找并发放 AGT 代码。', '旅行·流通·直播·生活館的合作夥伴與銷售商集中管理。可按事業部、狀態、搜尋快速查找並發放 AGT 代码。', '旅行・流通・ライブ・生活館の取引先と販売店を一か所に。事業部・状態・検索で探して AGT コードを発行。', 'Партнёры и продавцы направлений в одном месте. Поиск по подразделению, статусу и выдача кодов AGT.', 'Socios y vendedores de viaje, distribución, live y residencia. Busque por unidad, estado y emita códigos AGT.', 'Đối tác và nhà bán của du lịch, phân phối, livestream, nhà ở. Tìm theo đơn vị, trạng thái và cấp mã AGT.', 'พาร์ทเนอร์และผู้ขายท่องเที่ยว จัดจำหน่าย ไลฟ์ และที่พักต่างชาติ ค้นหาด้วยหน่วยธุรกิจ สถานะ และออกโค้ด AGT', 'Mitra dan penjual perjalanan, distribusi, live, hunian. Cari per unit, status dan terbitkan kode AGT.', 'Partenaires et vendeurs voyage, distribution, live, résidence. Recherchez par unité, statut et émettez des codes AGT.', 'الشركاء والبائعون للسفر والتوزيع والبث والإقامة في مكان واحد. ابحث بالوحدة والحالة وأصدر أكواد AGT.', 'यात्रा, वितरण, लाइव व लिविंग के पार्टनर-विक्रेता एक जगह। इकाई, स्थिति व खोज से ढूँढें और AGT कोड जारी करें।', 'Συνεργάτες και πωλητές ταξιδιών, διανομής, live και στέγασης. Αναζήτηση ανά μονάδα/κατάσταση και έκδοση κωδικού AGT.', 'שותפים ומוכרים לנסיעות, הפצה, לייב ומגורים במקום אחד. חיפוש לפי יחידה וסטטוס והפקת קודי AGT.'],
+    'partners.lead': ['여행·유통·라이브·글로벌 라이프 거래처와 판매사를 한 곳에서. 사업부·상태·검색으로 빠르게 찾고 AGT 코드를 발급합니다.', 'Travel, distribution, live and Global Life Hub partners and sellers in one place. Find by unit, status or search and issue AGT codes.', '旅行·流通·直播·全球生活馆的合作方与销售商集中管理。可按事业部、状态、搜索快速查找并发放 AGT 代码。', '旅行·流通·直播·全球生活館的合作夥伴與銷售商集中管理。可按事業部、狀態、搜尋快速查找並發放 AGT 代码。', '旅行・流通・ライブ・グローバルライフ館の取引先と販売店を一か所に。事業部・状態・検索で探して AGT コードを発行。', 'Партнёры и продавцы направлений в одном месте. Поиск по подразделению, статусу и выдача кодов AGT.', 'Socios y vendedores de viaje, distribución, live y Centro de Vida Global. Busque por unidad, estado y emita códigos AGT.', 'Đối tác và nhà bán của du lịch, phân phối, livestream, Trung tâm Cuộc sống Toàn cầu. Tìm theo đơn vị, trạng thái và cấp mã AGT.', 'พาร์ทเนอร์และผู้ขายท่องเที่ยว จัดจำหน่าย ไลฟ์ และศูนย์บริการชีวิตสากล ค้นหาด้วยหน่วยธุรกิจ สถานะ และออกโค้ด AGT', 'Mitra dan penjual perjalanan, distribusi, live, Pusat Hidup Global. Cari per unit, status dan terbitkan kode AGT.', 'Partenaires et vendeurs voyage, distribution, live, Centre de vie global. Recherchez par unité, statut et émettez des codes AGT.', 'الشركاء والبائعون للسفر والتوزيع والبث ومركز الحياة العالمي في مكان واحد. ابحث بالوحدة والحالة وأصدر أكواد AGT.', 'यात्रा, वितरण, लाइव व ग्लोबल लाइफ हब के पार्टनर-विक्रेता एक जगह। इकाई, स्थिति व खोज से ढूँढें और AGT कोड जारी करें।', 'Συνεργάτες και πωλητές ταξιδιών, διανομής, live και Παγκόσμιο Κέντρο Ζωής. Αναζήτηση ανά μονάδα/κατάσταση και έκδοση κωδικού AGT.', 'שותפים ומוכרים לנסיעות, הפצה, לייב ומרכז החיים הגלובלי במקום אחד. חיפוש לפי יחידה וסטטוס והפקת קודי AGT.'],
     'partners.all': ['총 거래처', 'All partners', '全部合作方', '全部合作夥伴', '取引先（全体）', 'Все партнёры', 'Todos los socios', 'Tất cả đối tác', 'พาร์ทเนอร์ทั้งหมด', 'Semua mitra', 'Tous les partenaires', 'كل الشركاء', 'सभी पार्टनर', 'Όλοι οι συνεργάτες', 'כל השותפים'],
     'partners.ok': ['정상', 'Active', '正常', '正常', '正常', 'Активен', 'Activo', 'Bình thường', 'ปกติ', 'Aktif', 'Actif', 'نشط', 'सक्रिय', 'Ενεργός', 'פעיל'],
     'partners.wait': ['승인 대기', 'Pending approval', '等待审批', '等待審批', '承認待ち', 'Ждёт одобрения', 'Pendiente de aprobación', 'Chờ duyệt', 'รออนุมัติ', 'Menunggu persetujuan', 'En attente', 'بانتظار الموافقة', 'स्वीकृति हेतु', 'Αναμονή έγκρισης', 'ממתין לאישור'],
@@ -4781,7 +4781,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 
   /* ================================================================ constants */
   var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'hflight', 'approvals', 'mtalk', 'notify', 'living', 'sangjo'];
-  var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '생활관' }];
+  var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '글로벌 라이프' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
 
@@ -8476,7 +8476,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     { key: 'out', label: '해외(아웃바운드)' },
     { key: 'dist', label: '유통·마트' },
     { key: 'live', label: '엠라이브 (M-Live)' },
-    { key: 'living', label: '생활관' }
+    { key: 'living', label: '글로벌 라이프' }
   ];
   function dashKRW(o) { return Math.round((Number(o.amount) || 0) * (Number(o.fx) || 1)); }
   function shortWon(n) {
@@ -8823,7 +8823,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       '<div class="docp-no">작성일자 <b>' + esc(new Date().toISOString().slice(0, 10)) + '</b> · 예약번호 <b>' + esc(o.no) + '</b></div>' +
       row('공급자', '멤버스투어 · 209-06-64087 · 이승우') +
       row('공급받는자', (o.party || '-') + (o.pcode ? ' (' + o.pcode + ')' : '')) +
-      row('품목', o.biz === 'travel' ? '여행 상품 대금' : o.biz === 'dist' ? '유통 상품 대금' : o.biz === 'live' ? '라이브커머스 방송 대행' : '생활관 제휴 서비스 대금') +
+      row('품목', o.biz === 'travel' ? '여행 상품 대금' : o.biz === 'dist' ? '유통 상품 대금' : o.biz === 'live' ? '라이브커머스 방송 대행' : '글로벌 라이프 제휴 서비스 대금') +
       row('과세 구분', taxLabel) +
       row('공급가액', krw(supply)) + row('세액 (10%)', krw(vat)) + row('합계', krw(krwAmt), 'total') +
       '<div class="docp-note">본 세금계산서는 멤버스투어 B2B 포털 발급 내역이며, 국세청 전자세금계산서 발행은 홈택스에서 확인합니다.</div>' + taxNote;
@@ -8893,7 +8893,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var open = DATA.orders.filter(function (o) { return o.amount > 0 && !o.settle; });
     if ($('sOpen')) $('sOpen').textContent = open.length + '건';
     if ($('sPartners')) $('sPartners').textContent = (DATA.partners.length || 0) + '곳';
-    if ($('sPartnersSub')) $('sPartnersSub').textContent = '여행·유통·라이브·생활관 통합';
+    if ($('sPartnersSub')) $('sPartnersSub').textContent = '여행·유통·라이브·글로벌 라이프 통합';
 
     var strip = $('curStrip');
     if (strip) {
@@ -10299,7 +10299,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 
   /* ================================================================ module 4 · partners */
   var partnerBiz = 'in', partnerAuto = false, partnerClass = 'all';
-  /* 🏷️ 올인원 코드 체계 분류 (표시·필터용, 2026-12-23) — AGT- 여행·판매사 · CORP- 기업체(B2E) · LIV- 생활관 입점사 · GLD- 멤버스 골드 파트너.
+  /* 🏷️ 올인원 코드 체계 분류 (표시·필터용, 2026-12-23) — AGT- 여행·판매사 · CORP- 기업체(B2E) · LIV- 글로벌 라이프관 입점사 · GLD- 멤버스 골드 파트너.
      코드가 없는 기존 데모·테스트 행은 합리적인 기본 분류(여행·판매사 / 채널 기업·단체→기업체)로 안전하게 표시합니다. */
   function partnerClassOf(p) {
     if (!p) return '';
@@ -10899,7 +10899,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
       p.hidden = !on;
     });
-    /* 🏠 외국인 생활관(#living) — 5메뉴 슬림 하위 화면(소통·승인 › 🏠 생활관) · 전용 탭 버튼 없이 panel-living 만 표시 */
+    /* 🏠 글로벌 라이프관(#living) — 5메뉴 슬림 하위 화면(설정 › 🏠 글로벌 라이프관) · 전용 탭 버튼 없이 panel-living 만 표시 */
     var lvPan = $('panel-living'); if (lvPan) lvPan.hidden = (tab !== 'living');
     /* 🕊️ 상조 · 라이프케어(#sangjo) — 5메뉴 슬림 하위 화면(소통·승인 › 🕊️ 상조) */
     var sjPan = $('panel-sangjo'); if (sjPan) sjPan.hidden = (tab !== 'sangjo');
@@ -11451,7 +11451,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     renderProducts(); renderOrders(); renderSettle(); renderPartners(); renderApprovals(); renderCharters(); renderThreads(); renderMsgs && (!curThread && DATA.threads.length ? (curThread = DATA.threads[0].id, renderMsgs()) : renderMsgs()); renderDash(); renderRouting();
     try { ncRenderNotify(); } catch (e) { /* 알림 센터 렌더 실패가 다른 탭을 막지 않게 */ }
     try { renderCorpB2E(); } catch (e) { /* 기업 전용관 렌더 실패가 다른 탭을 막지 않게 */ }
-    try { livingRender(); } catch (e) { /* 생활관 렌더 실패가 다른 탭을 막지 않게 */ }
+    try { livingRender(); } catch (e) { /* 글로벌 라이프 렌더 실패가 다른 탭을 막지 않게 */ }
     try { sangjoRender(); } catch (e) { /* 상조 채널 렌더 실패가 다른 탭을 막지 않게 */ }
     try { updateSyncBadge(); } catch (e) {}
   }
@@ -12893,12 +12893,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     { id: 'product', ic: '📦', label: '상품', tabs: ['product', 'gold', 'hflight'], sub: { admin: '상품 · 골드 파트너 · 호텔·항공', partner: '상품 등록 · 골드 · 호텔·항공' } },
     { id: 'orders',  ic: '📋', label: '예약', tabs: ['orders', 'corp'], sub: { admin: '예약·오더 · 기업 전용관', partner: '내 예약·오더 · 기업 전용관' } },
     { id: 'settle',  ic: '💱', label: '정산', tabs: ['settle'], sub: { admin: '손익 · 원장 · 엑셀', partner: '내 정산' } },
-    { id: 'reach',   ic: '⚙️', label: '설정', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living', 'sangjo'], partnerTabs: ['mtalk', 'notify', 'living', 'sangjo'], sub: { admin: '승인 · 거래처 · Mtalk · 알림 · 생활관 · 상조', partner: 'Mtalk · 알림 · 생활관 · 상조' } }
+    { id: 'reach',   ic: '⚙️', label: '설정', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living', 'sangjo'], partnerTabs: ['mtalk', 'notify', 'living', 'sangjo'], sub: { admin: '승인 · 거래처 · Mtalk · 알림 · 글로벌 라이프 · 상조', partner: 'Mtalk · 알림 · 글로벌 라이프 · 상조' } }
   ];
   var SLIM_CHIP = {
     dash: '🏠 오늘', product: '📦 상품 등록·목록', gold: '💍 골드 파트너', hflight: '✈️ 호텔·항공', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
     settle: '💱 정산', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '💬 Mtalk·전세기', notify: '🔔 알림',
-    living: '🏠 외국인 생활관',
+    living: '🏠 글로벌 라이프관',
     sangjo: '🕊️ 상조·라이프케어'
   };
   var SL_FILTERS = [['all', '전체'], ['land', '파트너(랜드)'], ['seller', '판매사(AGT)'], ['corp', '기업(CORP)'], ['pending', '승인대기'], ['overdue', '정산 연체']];
@@ -12935,7 +12935,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var q = slNorm(qRaw); if (!q) return true;
     var plain = slNorm([r.code, r.name, r.kindLabel, r.status, String(r.summary || '').replace(/<[^>]+>/g, ''), r.text || ''].join(' '));
     if (plain.indexOf(q) >= 0) return true;
-    var cho = slChoNorm(slChosung([r.code, r.name, r.kindLabel].join(' ')));
+    var cho = slChoNorm(slChosung([r.code, r.name, r.kindLabel, r.alias || ''].join(' ')));
     if (cho.indexOf(slChoNorm(q)) >= 0) return true;
     var mix = slNorm([r.name, slChosung(r.name)].join(' '));
     if (mix.indexOf(q) >= 0) return true;
@@ -13034,7 +13034,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
           jump: { type: 'product', code: p.code || '' }
         });
       });
-      rows.push({ code: 'LIVING', name: '외국인 생활관', kindLabel: '🏠 13대 서비스', status: '열기', tone: 'info', summary: '주거·숙소·이사 · 교통·택시·렌터카 · 상조·장례·본국 송환 등 13대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '외국인 생활관 13대 서비스 입점 문의 living inquiry 렌터카 이사 상조 장례', jump: { type: 'living' } });
+      rows.push({ code: 'LIVING', name: '글로벌 라이프관', kindLabel: '🏠 13대 서비스', status: '열기', tone: 'info', alias: '생활관', summary: '주거·숙소·이사 · 교통·택시·렌터카 · 상조·장례·본국 송환 등 13대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '글로벌 라이프관 생활관 ㄱㄹㅂ ㅅㅎㄱ 13대 서비스 입점 문의 living inquiry 렌터카 이사 상조 장례', jump: { type: 'living' } });
       rows.push({ code: 'SANGJO', name: '상조 · 라이프케어 제휴관', kindLabel: '🕊️ 상조·장례', status: '열기', tone: 'info', summary: '제휴·검증 상조회사 연결 · 상담 접수 (플랫폼 직접 선불 모집 없음)', text: '상조 라이프케어 ㅅㅈ 장례 후불제 크루즈 전환 웨딩 칠순 외국인 본국 송환 유해 운구 다국어 장례 통역 상조회사 입점 신청', jump: { type: 'sangjo' } });
       return rows;
     }
@@ -13121,7 +13121,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         jump: { type: 'approvals' }
       });
     });
-    rows.push({ code: 'LIVING', name: '외국인 생활관', kindLabel: '🏠 13대 서비스', status: '열기', tone: 'info', summary: '주거·숙소·이사 · 교통·택시·렌터카 · 상조·장례·본국 송환 등 13대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '외국인 생활관 13대 서비스 입점 문의 living inquiry 렌터카 이사 상조 장례', jump: { type: 'living' } });
+    rows.push({ code: 'LIVING', name: '글로벌 라이프관', kindLabel: '🏠 13대 서비스', status: '열기', tone: 'info', alias: '생활관', summary: '주거·숙소·이사 · 교통·택시·렌터카 · 상조·장례·본국 송환 등 13대 생활 서비스 · 고객 화면 mantomankorea.com/#living', text: '글로벌 라이프관 생활관 ㄱㄹㅂ ㅅㅎㄱ 13대 서비스 입점 문의 living inquiry 렌터카 이사 상조 장례', jump: { type: 'living' } });
       rows.push({ code: 'SANGJO', name: '상조 · 라이프케어 제휴관', kindLabel: '🕊️ 상조·장례', status: '열기', tone: 'info', summary: '제휴·검증 상조회사 연결 · 상담 접수 (플랫폼 직접 선불 모집 없음)', text: '상조 라이프케어 ㅅㅈ 장례 후불제 크루즈 전환 웨딩 칠순 외국인 본국 송환 유해 운구 다국어 장례 통역 상조회사 입점 신청', jump: { type: 'sangjo' } });
     return rows;
   }
@@ -13256,7 +13256,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       '<section class="sl-card sl-quick" aria-label="빠른 실행"><div class="sl-card-h"><h2>빠른 실행</h2><small>호텔·항공 실시간 조회는 최고관리자·파트너·판매사 모두 바로 이용할 수 있습니다</small></div>' +
         '<div class="sl-qbtns">' +
           '<button type="button" class="btn btn-teal btn-sm" data-ai-itin-open>✨ AI 일정표 → 오더·견적</button>' +
-          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="living">🏠 외국인 생활관</button>' +
+          '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="living">🏠 글로벌 라이프관</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="sangjo">🕊️ 상조·라이프케어</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-sl-go-tab="hflight">✈️ 호텔·항공 조회</button>' +
           '<button type="button" class="btn btn-out btn-sm" data-sl-go-tab="product">📦 상품 목록</button>' +
@@ -14405,8 +14405,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('sjAdmStatus')) $('sjAdmStatus').addEventListener('change', function () { sjState.status = this.value || 'all'; sangjoRenderAdmin(); });
   }
 
-  /* ================================================================ 🏠 외국인 생활관 (Korea Living Hub) — B2B 13대 서비스 · 입점·문의 관리 (2026-12-23 · 상조·장례·본국 송환 추가)
-     · memberstourkorea.com/#living — 5메뉴 슬림 포털 안의 하위 화면(panel-living, 소통·승인 › 🏠 생활관)
+  /* ================================================================ 🏠 글로벌 라이프관 (Global Life Hub) — B2B 13대 서비스 · 입점·문의 관리 (2026-12-23 · 상조·장례·본국 송환 추가)
+     · memberstourkorea.com/#living — 5메뉴 슬림 포털 안의 하위 화면(panel-living, 설정 › 🏠 글로벌 라이프관)
      · 13대 서비스 문구는 mm(mantomankorea.com/#living) LV_KO 와 100% 동일하게 동기화
      · 고객 화면 보기: https://mantomankorea.com/#living
      · 실DB inquiries(kind='living_inquiry') 접수 건수·목록은 최고관리자만 조회(파트너·판매사 비노출) */
@@ -14471,9 +14471,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('lvInqNew')) $('lvInqNew').textContent = L.filter(function (q) { return (q.status || 'new') === 'new'; }).length + '건';
     if ($('lvInqDone')) $('lvInqDone').textContent = L.filter(function (q) { return q.status === 'answered' || q.status === 'closed'; }).length + '건';
     if ($('lvInqCount')) $('lvInqCount').textContent = '문의 ' + F.length + '건' + (F.length !== L.length ? ' · 총 ' + L.length + '건' : '');
-    if (lvInq.err) { box.innerHTML = '<div class="lv-empty">생활관 문의를 불러오지 못했습니다 — ' + esc(lvInq.err) + '</div>'; return; }
-    if (!L.length) { box.innerHTML = '<div class="lv-empty">아직 접수된 생활관 문의가 없습니다.<br><span style="font-size:11px">맨투맨 #living 상담 폼이 inquiries(kind=living_inquiry)로 접수되면 여기에 자동으로 모입니다.</span></div>'; return; }
-    if (!F.length) { box.innerHTML = '<div class="lv-empty">조건에 맞는 생활관 문의가 없습니다.</div>'; return; }
+    if (lvInq.err) { box.innerHTML = '<div class="lv-empty">글로벌 라이프 문의를 불러오지 못했습니다 — ' + esc(lvInq.err) + '</div>'; return; }
+    if (!L.length) { box.innerHTML = '<div class="lv-empty">아직 접수된 글로벌 라이프 문의가 없습니다.<br><span style="font-size:11px">맨투맨 #living 상담 폼이 inquiries(kind=living_inquiry)로 접수되면 여기에 자동으로 모입니다.</span></div>'; return; }
+    if (!F.length) { box.innerHTML = '<div class="lv-empty">조건에 맞는 글로벌 라이프 문의가 없습니다.</div>'; return; }
     box.innerHTML = F.map(function (q) {
       var stx = q.status || 'new';
       var stBadge = stx === 'new' ? '<span class="badge b-muted">접수</span>' : (stx === 'answered' ? '<span class="badge b-ok">답변</span>' : (stx === 'closed' ? '<span class="badge b-ok">종료</span>' : '<span class="badge b-muted">' + esc(stx) + '</span>'));
@@ -14495,7 +14495,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     sbSend('PATCH', 'inquiries?id=eq.' + encodeURIComponent(id), { status: st }, { prefer: 'return=minimal' })
       .then(function () {
         lvInq.list.forEach(function (q) { if (String(q.id) === String(id)) q.status = st; });
-        livingRenderInq(); toast('💾 생활관 문의 상태를 저장했습니다.');
+        livingRenderInq(); toast('💾 글로벌 라이프 문의 상태를 저장했습니다.');
       })
       .catch(function (e) { toast('⚠️ 상태 저장 실패 — ' + (e && e.message ? e.message : e)); });
   }

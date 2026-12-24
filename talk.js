@@ -128,7 +128,7 @@
     'type.notice': ['사내 공지', 'Notice', '内部公告', '社内連絡', 'Объявления', 'Avisos', 'Thông báo', 'ประกาศ', 'Pengumuman', '內部公告', 'Annonces', 'إعلانات', 'सूचना'],
     'type.group': ['투어 단체방', 'Tour group', '旅游团房', 'ツアー団体', 'Группа тура', 'Grupo del tour', 'Nhóm tour', 'กลุ่มทัวร์', 'Grup tur', '旅遊團房', 'Groupe du tour', 'مجموعة الرحلة', 'टूर ग्रुप'],
     'type.oneone': ['1:1 상담', '1:1 chat', '一对一咨询', '1対1相談', 'Личный чат', 'Chat 1:1', 'Tư vấn 1:1', 'แชท 1:1', 'Chat 1:1', '一對一諮詢', 'Chat 1:1', 'محادثة فردية', '1:1 चैट'],
-    'type.living': ['외국인 생활관', 'Living hub', '外国人生活馆', '外国人生活館', 'Центр жизни', 'Centro de vida', 'Trung tâm sống', 'ศูนย์การใช้ชีวิต', 'Pusat hidup', '外國人生活館', 'Espace vie', 'مركز المعيشة', 'लिविंग हब'],
+    'type.living': ['글로벌 라이프관', 'Global Life Hub', '全球生活馆', '全球生活館', 'Глобальный центр жизни', 'Centro de Vida Global', 'Trung tâm Cuộc sống Toàn cầu', 'ศูนย์บริการชีวิตสากล', 'Pusat Hidup Global', '全球生活館', 'Centre de vie global', 'مركز الحياة العالمي', 'ग्लोबल लाइफ हब'],
     'maskOn': ['연락처 가리기', 'Hide contacts', '隐藏联系方式', '連絡先を伏せる', 'Скрывать контакты', 'Ocultar contactos', 'Ẩn liên hệ', 'ซ่อนข้อมูลติดต่อ', 'Sembunyikan kontak', '隱藏聯絡方式', 'Masquer les coordonnées', 'إخفاء جهات الاتصال', 'संपर्क छिपाएँ'],
     'maskOff': ['연락처 그대로', 'Contacts visible', '显示联系方式', '連絡先を表示', 'Показывать контакты', 'Contactos visibles', 'Hiện liên hệ', 'แสดงข้อมูลติดต่อ', 'Kontak terlihat', '顯示聯絡方式', 'Coordonnées visibles', 'إظهار جهات الاتصال', 'संपर्क दिखाएँ'],
     'you': ['나', 'Me', '我', '自分', 'Я', 'Yo', 'Tôi', 'ฉัน', 'Saya', '我', 'Moi', 'أنا', 'मैं'],
@@ -327,7 +327,7 @@
       return [
         { id: 'seed-mm-1', site: 'mm', room_code: 'MM-261211-T4P8', title: '부산 3박4일 · 12/20 출발', room_type: 'group', mask_contact: false, created_by: '이승우', created_at: iso(720), seed: true, unread: 2, last: '가이드 김도현: 08:30 서면역 2번 출구에서 만나요', lastAt: iso(6) },
         { id: 'seed-mm-2', site: 'mm', room_code: 'MM-261211-S2K6', title: '1:1 상담 · 민지님', room_type: 'oneone', mask_contact: false, created_by: '상담팀', created_at: iso(1500), seed: true, unread: 1, last: '12월 22일 출발 가능합니다', lastAt: iso(38) },
-        { id: 'seed-mm-3', site: 'mm', room_code: 'MM-261211-L9H3', title: '외국인 생활관 · 통신 상담', room_type: 'living', mask_contact: false, created_by: 'Living Desk', created_at: iso(2600), seed: true, unread: 0, last: 'Emma: Which SIM works for 3 months?', lastAt: iso(96) },
+        { id: 'seed-mm-3', site: 'mm', room_code: 'MM-261211-L9H3', title: '글로벌 라이프관 · 통신 상담', room_type: 'living', mask_contact: false, created_by: 'Living Desk', created_at: iso(2600), seed: true, unread: 0, last: 'Emma: Which SIM works for 3 months?', lastAt: iso(96) },
         { id: 'seed-mm-4', site: 'mm', room_code: 'MM-261211-F5D1', title: '서울 시티투어 · 오늘 집결', room_type: 'group', mask_contact: false, created_by: '인솔자 박', created_at: iso(3000), seed: true, unread: 0, last: '📍 집결 안내 · 09:20 광화문 6번 출구', lastAt: iso(180) }
       ];
     }

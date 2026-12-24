@@ -5,7 +5,7 @@
   https://memberstourkorea.com/rights.html · https://mantomankorea.com/rights.html
 
   「내 예약」 통합 장바구니 — 두 사이트 공용 (2026-12-16)
-  · 투어 · 항공 · 호텔 · K-FOOD · 외국인 생활관 · 지상(픽업/수배)을 한 바구니에
+  · 투어 · 항공 · 호텔 · K-FOOD · 글로벌 라이프관 · 지상(픽업/수배)을 한 바구니에
   · localStorage 공용 키(mta_mybook_v1) → 「내 예약」 한 화면에서 카테고리 배지와 함께
   · 「한꺼번에 예약·상담 확정하기」 → Supabase inquiries 접수 + Mtalk 방·메시지 자동 전달
   · 완료 시트에서 「💬 엠톡 대화방 바로 열기」 · 「💛 카카오톡으로 이 예약서 보내기」
@@ -47,7 +47,7 @@
     myBook: ['내 예약', 'My bookings', '我的预订', '予約一覧', 'Мои брони', 'Mis reservas', 'Đặt chỗ của tôi', 'การจองของฉัน', 'Pesanan saya', '我的預訂', 'Mes réservations', 'حجوزاتي', 'मेरी बुकिंग'],
     cart: ['장바구니', 'Basket', '购物车', 'バスケット', 'Корзина', 'Cesta', 'Giỏ', 'ตะกร้า', 'Keranjang', '購物車', 'Panier', 'السلة', 'बास्केट'],
     cartEmpty: ['담은 상품이 없습니다', 'Nothing in your basket yet', '购物车是空的', 'バスケットは空です', 'Корзина пуста', 'Tu cesta está vacía', 'Giỏ đang trống', 'ยังไม่มีสินค้าในตะกร้า', 'Keranjang masih kosong', '購物車是空的', 'Votre panier est vide', 'سلتك فارغة', 'आपकी बास्केट खाली है'],
-    cartEmptySub: ['투어·항공·호텔·K-FOOD·생활관을 담아 한 번에 예약하세요.', 'Add tours, flights, hotels, K-FOOD or living services and book them together.', '把旅游、机票、酒店、K-FOOD、生活馆一起加入，一次预订。', 'ツアー・航空券・ホテル・K-FOOD・生活館をまとめて予約できます。', 'Добавьте туры, авиабилеты, отели, K-FOOD и услуги и оформите всё сразу.', 'Añade tours, vuelos, hoteles, K-FOOD y servicios y reserva todo junto.', 'Thêm tour, vé máy bay, khách sạn, K-FOOD và dịch vụ để đặt cùng lúc.', 'เพิ่มทัวร์ ตั๋วเครื่องบิน โรงแรม K-FOOD และบริการ แล้วจองพร้อมกัน', 'Tambahkan tur, penerbangan, hotel, K-FOOD dan layanan lalu pesan sekaligus.', '把旅遊、機票、飯店、K-FOOD、生活館一起加入，一次預訂。', 'Ajoutez tours, vols, hôtels, K-FOOD et services, puis réservez en une fois.', 'أضف الجولات والطيران والفنادق وK-FOOD والخدمات واحجزها معاً.', 'टूर, फ़्लाइट, होटल, K-FOOD और सेवाएँ जोड़कर एक साथ बुक करें।'],
+    cartEmptySub: ['투어·항공·호텔·K-FOOD·글로벌 라이프를 담아 한 번에 예약하세요.', 'Add tours, flights, hotels, K-FOOD or Global Life services and book them together.', '把旅游、机票、酒店、K-FOOD、全球生活馆一起加入，一次预订。', 'ツアー・航空券・ホテル・K-FOOD・グローバルライフ館をまとめて予約できます。', 'Добавьте туры, авиабилеты, отели, K-FOOD и услуги Глобального центра жизни и оформите всё сразу.', 'Añade tours, vuelos, hoteles, K-FOOD y el Centro de Vida Global y reserva todo junto.', 'Thêm tour, vé máy bay, khách sạn, K-FOOD và Trung tâm Cuộc sống Toàn cầu để đặt cùng lúc.', 'เพิ่มทัวร์ ตั๋วเครื่องบิน โรงแรม K-FOOD และศูนย์บริการชีวิตสากล แล้วจองพร้อมกัน', 'Tambahkan tur, penerbangan, hotel, K-FOOD dan Pusat Hidup Global lalu pesan sekaligus.', '把旅遊、機票、飯店、K-FOOD、全球生活館一起加入，一次預訂。', 'Ajoutez tours, vols, hôtels, K-FOOD et le Centre de vie global, puis réservez en une fois.', 'أضف الجولات والطيران والفنادق وK-FOOD ومركز الحياة العالمي واحجزها معاً.', 'टूर, फ़्लाइट, होटल, K-FOOD और सेवाएँ जोड़कर एक साथ बुक करें।'],
     clearAll: ['전체 비우기', 'Clear all', '全部清空', 'すべて削除', 'Очистить', 'Vaciar todo', 'Xóa tất cả', 'ล้างทั้งหมด', 'Kosongkan', '全部清空', 'Tout vider', 'إفراغ الكل', 'सब हटाएँ'],
     remove: ['삭제', 'Remove', '删除', '削除', 'Удалить', 'Quitar', 'Xóa', 'ลบ', 'Hapus', '刪除', 'Retirer', 'إزالة', 'हटाएँ'],
     pax: ['인원', 'Travelers', '人数', '人数', 'чел.', 'Personas', 'Khách', 'จำนวน', 'Orang', '人數', 'Voyageurs', 'مسافرون', 'यात्री'],
@@ -79,7 +79,7 @@
     catFlight: ['항공', 'Flight', '机票', '航空券', 'Авиа', 'Vuelo', 'Vé máy bay', 'ตั๋วเครื่องบิน', 'Penerbangan', '航班', 'Vol', 'طيران', 'फ़्लाइट'],
     catHotel: ['호텔', 'Hotel', '酒店', 'ホテル', 'Отель', 'Hotel', 'Khách sạn', 'โรงแรม', 'Hotel', '飯店', 'Hôtel', 'فندق', 'होटल'],
     catFood: ['K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD', 'K-FOOD'],
-    catLiving: ['생활관', 'Living', '生活馆', '生活館', 'Центр жизни', 'Vida', 'Đời sống', 'ไลฟ์วิ่ง', 'Hunian', '生活館', 'Vie', 'المعيشة', 'लिविंग'],
+    catLiving: ['글로벌 라이프', 'Global Life', '全球生活馆', '全球生活館', 'Глобальный центр жизни', 'Vida Global', 'Cuộc sống Toàn cầu', 'ศูนย์บริการชีวิตสากล', 'Pusat Hidup Global', '全球生活館', 'Vie globale', 'الحياة العالمية', 'ग्लोबल लाइफ'],
     catGround: ['지상·픽업', 'Ground', '地面·接送', '現地・送迎', 'Наземка', 'Tierra', 'Mặt đất', 'ภาคพื้น', 'Darat', '地面·接送', 'Terrestre', 'بري', 'ग्राउंड'],
     needWho: ['이름과 연락처를 적어 주세요.', 'Please enter your name and phone.', '请填写姓名和联系电话。', 'お名前とご連絡先を入力してください。', 'Укажите имя и телефон.', 'Escribe tu nombre y teléfono.', 'Vui lòng nhập tên và số điện thoại.', 'กรุณากรอกชื่อและเบอร์โทร', 'Isi nama dan nomor telepon.', '請填寫姓名與聯絡電話。', 'Indiquez votre nom et téléphone.', 'أدخل اسمك وهاتفك.', 'कृपया नाम और फ़ोन लिखें।'],
     talkLine: ['담당자에게도 바로 전달해 두었습니다. 급하시면 070-7547-5947 · 카카오톡 채널 「멤버스투어」(pf.kakao.com/_Uxjjen)로 연락 주세요.',
