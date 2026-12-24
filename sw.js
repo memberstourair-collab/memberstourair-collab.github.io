@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v101';  /* 2026-12-24 v101 — 🕊️ 성지순례 테마관 (기독교·가톨릭·불교 12종 · 상담 후 확정가) · 성지순례 필터·배지 · pilgrimage-products.js?v=20261224a */
+var CACHE = 'mta-pwa-v102';  /* 2026-12-24 v102 — 🏛️ MICE RFP 배지 연계 (관리자·파트너 문의함 · 오더·견적 · Mtalk · 기업 전용관 승인 큐) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',

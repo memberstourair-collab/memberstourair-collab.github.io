@@ -3118,7 +3118,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
               <option value="auto_approved">✓ 자동 승인</option>
               <option value="approved">✅ 승인 완료</option>
               <option value="rejected">⛔ 반려</option>
-              <option value="quote">⛳ 기업 골프 견적</option>
+              <option value="quote">⛳ 기업 골프 · 🏛️ MICE RFP</option>
             </select>
           </label>
         </div>
@@ -6145,7 +6145,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       g: g, s: s, note: b.note || '', site: b.site || '', created: b.created_at || ''
     };
   }
-  var KIND_LABEL = { general: '일반 문의', quote: '견적·여행사 문의', ai_itinerary: '✨ AI 일정표 초안', partner: '파트너 문의', partner_application: '파트너 입점 신청', partner_apply: '파트너 입점 신청', seller_register: '판매사 등록', cart_booking: '예약 접수 (장바구니)', kfood_order: 'K-FOOD 주문', talk_report: 'Mtalk 신고', charter_fare: '전세기·블록 요금 등록', hotel_inquiry: '호텔 문의', app_alert: '앱 출시 알림 신청', test: '테스트', golf_quote: '⛳ 골프 견적', golf: '⛳ 골프 견적', corp_golf_quote: '🏢 기업 골프 견적', corp_golf: '🏢 기업 골프 견적' };
+  var KIND_LABEL = { general: '일반 문의', quote: '견적·여행사 문의', ai_itinerary: '✨ AI 일정표 초안', partner: '파트너 문의', partner_application: '파트너 입점 신청', partner_apply: '파트너 입점 신청', seller_register: '판매사 등록', cart_booking: '예약 접수 (장바구니)', kfood_order: 'K-FOOD 주문', talk_report: 'Mtalk 신고', charter_fare: '전세기·블록 요금 등록', hotel_inquiry: '호텔 문의', app_alert: '앱 출시 알림 신청', test: '테스트', golf_quote: '⛳ 골프 견적', golf: '⛳ 골프 견적', corp_golf_quote: '🏢 기업 골프 견적', corp_golf: '🏢 기업 골프 견적', mice_rfp: '🏛️ MICE RFP' };
   var KIND_BIZ = { kfood_order: 'dist', kfood: 'dist', mart_order: 'dist', delivery: 'dist', live_order: 'live', living: 'living' };
 
   /* ⛳ 골프 1분 간편 견적 문의 (2026-12-22 · 맨투맨 #golf · /corp/ → Supabase inquiries)
@@ -6193,6 +6193,62 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
   function golfLine(gq) { return [gq.company, gq.type, gq.region, (gq.pax ? gq.pax + '명' : '')].filter(Boolean).join(' · '); }
 
+  /* 🏛️ 2026-12-24 — 맨투맨 /corp/ 「MICE 맞춤 견적(RFP)」(inquiries kind='mice_rfp' · corp_meta.inquiry_type='mice_rfp')
+     · 첫 줄 「[MICE RFP] MR-YYMMDD-XXXX」 · agent_code='CORP-…' · [CORP_META] {"inquiry_type":"mice_rfp", …}
+     · 목적(M/I/C/E) · 예상 인원 · 희망 시기 · 지역 · 예산대 · 회사/담당자/연락처/요청 메모를 읽어
+       관리자·파트너 문의함(오더·견적 · Mtalk · 기업 전용관 승인 큐)에서 「🏛️ MICE RFP」 배지로 구분합니다. */
+  var MICE_RFP_HEAD_RE = /^\s*\[\s*MICE\s*RFP[^\]\n]{0,40}\]/i;
+  function miceRfpOf(q, rawMsg) {
+    if (!q) return null;
+    var kind = String(q.kind || '').toLowerCase();
+    var msg = String(rawMsg != null ? rawMsg : (q.message || ''));
+    var first = String(msg.split('\n')[0] || '').trim();
+    var meta = null;
+    var mm = msg.match(/\[CORP_META\]\s*(\{[^\n]*\})/);
+    if (mm) { try { meta = JSON.parse(mm[1]); } catch (e) { meta = null; } }
+    var isMice = false;
+    if (kind === 'mice_rfp') isMice = true;
+    if (meta && (String(meta.inquiry_type || '').toLowerCase() === 'mice_rfp' || String(meta.kind || '').toLowerCase() === 'mice_rfp')) isMice = true;
+    if (MICE_RFP_HEAD_RE.test(first)) isMice = true;
+    if (!isMice) return null;
+    var fld = function (k) { var m = msg.match(new RegExp('(?:^|\\n)\\s*' + k + '\\s*[:：]\\s*([^\\n]{1,140})')); return m ? m[1].trim() : ''; };
+    var refM = msg.match(/\bMR-\d{6}-[A-Z0-9]{2,6}\b/);
+    var purposeLine = fld('목적');
+    var purposeM = purposeLine.match(/^\s*([MICE])\b/);
+    var paxLine = fld('예상 인원');
+    var paxM = paxLine.match(/(\d+\s*~\s*\d+\s*명?|\d+\s*\+|\d+\s*명\+?)/);
+    var regionLine = fld('지역');
+    var budgetLine = fld('예산대');
+    var requesterLine = fld('담당자');
+    var reqName = requesterLine ? requesterLine.split('·')[0].trim() : '';
+    var emailM = msg.match(/이메일\s*[:：]\s*([^\s·\n]+@[^\s·\n]+)/);
+    var phoneM = msg.match(/연락처\s*[:：]\s*([0-9+\-\s()]{8,20})/);
+    var corpCode = String((q && q.agent_code) || '').toUpperCase();
+    if (!/^CORP-/.test(corpCode) && meta && meta.corp_code) corpCode = String(meta.corp_code).toUpperCase();
+    if (!/^CORP-/.test(corpCode)) { var cm = msg.match(/\[\s*기업\s*[:：]?\s*(CORP-[A-Z0-9][A-Z0-9-]{2,16})/); if (cm) corpCode = cm[1].toUpperCase(); }
+    var compM = msg.match(/(?:^|\n)\s*회사\s*[:：]\s*([^\n]+)/);
+    var company = compM ? compM[1].replace(/\((?:CORP|AGT)-[A-Z0-9-]+\)/i, '').trim() : (meta && meta.company_name ? String(meta.company_name) : '');
+    var pk = String(purposeM ? purposeM[1] : ((meta && meta.purpose) || '')).toUpperCase();
+    var EN = { M: 'Meeting', I: 'Incentive', C: 'Conference', E: 'Event' };
+    var purposeLabel = (meta && meta.purpose_label) ? String(meta.purpose_label) : (pk ? pk + ' · ' + (EN[pk] || '') : '');
+    var budget = budgetLine || (meta && meta.budget_band ? String(meta.budget_band) : '');
+    var timing = fld('희망 시기');
+    var memo = fld('요청 메모');
+    if (!memo && meta && meta.memo) memo = String(meta.memo);
+    return {
+      ref: refM ? refM[0] : '', corp_code: corpCode, company: company,
+      purpose: pk, purpose_label: purposeLabel,
+      pax_band: paxLine ? (paxM ? paxM[1].trim() : paxLine) : ((meta && meta.pax_label) || ''),
+      timing: timing || ((meta && meta.timing_label) || ''),
+      region: regionLine || ((meta && meta.region_label) || ''),
+      budget: budget,
+      requester: reqName || ((q && q.name) || ''),
+      email: emailM ? emailM[1] : ((q && q.email) || ''),
+      phone: phoneM ? phoneM[1].trim() : ((q && q.phone) || ''),
+      memo: memo
+    };
+  }
+
   function mapInquiry(q) {
     var kind = q.kind || 'general';
     var raw = String(q.message || '');
@@ -6201,7 +6257,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var biz = KIND_BIZ[kind] || (kind === 'living' ? 'living' : (kind === 'dist' ? 'dist' : (kind === 'live' ? 'live' : 'travel')));
     var st = q.status === 'new' ? '접수' : '완료';
     var gq = golfQuoteOf(q, raw);
+    var mr = miceRfpOf(q, raw);
     var no = 'INQ-' + String(q.id || '').replace(/-/g, '').slice(0, 6).toUpperCase();
+    if (mr && mr.ref) no = mr.ref;
     /* ✨ AI 일정표 → 오더·견적 (2026-12-23) — kind='ai_itinerary' 문의를 AI 일정표 오더로 읽습니다 */
     var aiPlan = (kind === 'ai_itinerary');
     var aiMeta = aiPlan ? aiItinMetaFromRaw(raw) : null;
@@ -6215,11 +6273,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     var label = KIND_LABEL[kind] || '문의';
     if (gq) label = gq.corp ? KIND_LABEL.corp_golf_quote : KIND_LABEL.golf_quote;
+    if (mr) label = KIND_LABEL.mice_rfp;
     var excerpt = flat.replace(/^\[[^\]]+\]\s*/, '').slice(0, 46);
-    var gs = gq ? { g: 'golf', s: '' } : (biz === 'travel' ? guessInquiryTax(raw, label, q.product_code || '') : { g: '', s: '' });
+    var gs = gq ? { g: 'golf', s: '' } : (mr ? { g: (mr.region.indexOf('국내') >= 0 ? 'korea' : ''), s: '' } : (biz === 'travel' ? guessInquiryTax(raw, label, q.product_code || '') : { g: '', s: '' }));
     /* 2026-12-18 — 맨투맨 단체·맞춤 문의 첫 줄 「[지역] 단체·맞춤 문의」 태그를 오더 제목·요약에 그대로 노출 */
     var gTagM = null;
-    if (kind === 'general' && !gq) {
+    if (kind === 'general' && !gq && !mr) {
       var gFirst = String(raw.split('\n')[0] || '');
       if (/단체\s*[·ㆍ]?\s*맞춤\s*문의/.test(gFirst) || /\n\s*지역\s*[:：]/.test(raw)) gTagM = raw.match(/^\s*\[([^\]\n]{1,40})\]/);
     }
@@ -6227,7 +6286,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var stgI = sellerTagOf(raw);
     var gLine = function (k) { var m = raw.match(new RegExp('(?:^|\\n)\\s*' + k + '\\s*[:：]\\s*([^\\n]{1,60})')); return m ? m[1].trim() : ''; };
     var gBits = gTag ? [gLine('행사 유형'), gLine('인원'), gLine('기간')].filter(Boolean) : [];
-    var gPax = gq ? (gq.pax ? gq.pax + '명' : '-') : (gTag ? String(gLine('인원')).replace(/^총\s*/, '').replace(/\s+/g, ' ').slice(0, 20) : '');
+    var gPax = mr ? (mr.pax_band || '-') : (gq ? (gq.pax ? gq.pax + '명' : '-') : (gTag ? String(gLine('인원')).replace(/^총\s*/, '').replace(/\s+/g, ' ').slice(0, 20) : ''));
     var gTitle;
     if (aiPlan) {
       if (aiMeta && aiMeta.no) no = aiMeta.no;
@@ -6236,6 +6295,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var gExtra = golfLine(gq);
       gTitle = (gq.corp ? '🏢 기업 골프 견적' : '⛳ 골프 견적') + (gExtra ? ' · ' + gExtra : '');
       if (gq.ref) no = gq.ref;
+    } else if (mr) {
+      gTitle = '🏛️ MICE RFP · ' + [mr.purpose_label, mr.pax_band, mr.region, mr.timing].filter(Boolean).join(' · ');
     } else {
       gTitle = gTag
         ? gTag + ' ' + label + (gBits.length ? ' · ' + gBits.join(' · ') : (excerpt ? ' · ' + excerpt.replace(/^단체\s*[·ㆍ]?\s*맞춤\s*문의\s*/, '').slice(0, 46) : ''))
@@ -6243,12 +6304,13 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     return {
       src: 'inquiry', kind: 'inquiry', id: q.id, inqKind: kind,
-      no: no, biz: biz, scope: aiPlan ? (aiMeta && aiMeta.type === '인바운드' ? '인바운드' : '해외') : (gq ? '' : (biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : '')), title: gTitle,
-      date: aiPlan ? ((aiMeta && aiMeta.start) || dateStr(q.created_at)) : ((gq && gq.month) ? gq.month : dateStr(q.created_at)), pax: aiPlan && aiMeta && aiMeta.pax ? (aiMeta.pax + '명') : (gPax || '-'), party: q.name || '-', pcode: (q.agent_code || (stgI && stgI.code) || (gq && gq.corp_code) || (aiMeta && aiMeta.pcode) || '').toUpperCase(),
+      no: no, biz: biz, scope: aiPlan ? (aiMeta && aiMeta.type === '인바운드' ? '인바운드' : '해외') : (gq ? '' : (mr ? (mr.region || '') : (biz === 'travel' ? (gs.g === 'korea' ? '인바운드' : (gs.g ? '해외' : '')) : ''))), title: gTitle,
+      date: aiPlan ? ((aiMeta && aiMeta.start) || dateStr(q.created_at)) : (mr ? (mr.timing || dateStr(q.created_at)) : ((gq && gq.month) ? gq.month : dateStr(q.created_at))), pax: aiPlan && aiMeta && aiMeta.pax ? (aiMeta.pax + '명') : (gPax || '-'), party: q.name || '-', pcode: (q.agent_code || (stgI && stgI.code) || (gq && gq.corp_code) || (mr && mr.corp_code) || (aiMeta && aiMeta.pcode) || '').toUpperCase(),
       status: st, rawStatus: q.status || 'new', cur: 'KRW', amount: amount, fx: 1, cost: 0, comm: 0, settle: '',
       g: gs.g, s: gs.s, note: q.message || '', site: q.site || '', created: q.created_at || '',
       phone: q.phone || '', email: q.email || '', product_code: q.product_code || '',
       golf: gq ? (gq.corp ? 'corp' : 'golf') : '', golfRef: gq ? gq.ref : '',
+      miceRfp: mr, mice: mr ? 'rfp' : '', miceRef: mr ? mr.ref : '',
       aiPlan: aiPlan, aiItin: null
     };
   }
@@ -6538,6 +6600,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (gMq) {
         var gBadge = gMq.corp ? '🏢 기업 골프' : '⛳ 골프 견적';
         th.push({ id: 'inq:' + q.id, kind: 'inquiry', inqId: q.id, name: gBadge + ' · ' + (gMq.ref || q.name || '문의'), tag: gBadge + (gMq.ref ? ' · ' + gMq.ref : '') + (gMq.company ? ' · ' + gMq.company : '') + ' · ' + dateStr(q.created_at), msgs: [{ me: false, t: msg, at: q.created_at || '' }], unread: 0, golf: gMq.corp ? 'corp' : 'golf' });
+        return;
+      }
+      /* 🏛️ 2026-12-24 — MICE 맞춤 견적(RFP)도 Mtalk·문의 목록에 「🏛️ MICE RFP」 배지로 구분 */
+      var mMq = miceRfpOf(q, msg);
+      if (mMq) {
+        th.push({ id: 'inq:' + q.id, kind: 'inquiry', inqId: q.id, name: '🏛️ MICE RFP · ' + (mMq.ref || q.name || '문의'), tag: '🏛️ MICE RFP' + (mMq.ref ? ' · ' + mMq.ref : '') + (mMq.company ? ' · ' + mMq.company : '') + ' · ' + dateStr(q.created_at), msgs: [{ me: false, t: msg, at: q.created_at || '' }], unread: 0, mice: 'rfp' });
         return;
       }
       /* 2026-12-18 — 단체·맞춤 문의 첫 줄 [지역] 태그를 알림(Mtalk) 목록 이름·태그에도 표시 */
@@ -8832,10 +8900,13 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var cur = sel.value || 'all';
     var nGolf = O.filter(function (o) { return o.golf === 'golf'; }).length;
     var nCorp = O.filter(function (o) { return o.golf === 'corp'; }).length;
-    sel.innerHTML = '<option value="all">골프 견적 — 전체</option>' +
+    /* 🏛️ 2026-12-24 — MICE 맞춤 견적(RFP)도 견적 필터에 추가 */
+    var nMice = O.filter(function (o) { return !!o.miceRfp; }).length;
+    sel.innerHTML = '<option value="all">견적 — 전체</option>' +
       '<option value="golf">⛳ 골프 견적 (' + nGolf + ')</option>' +
-      '<option value="corp">🏢 기업 골프 (' + nCorp + ')</option>';
-    sel.value = (cur === 'golf' || cur === 'corp') ? cur : 'all';
+      '<option value="corp">🏢 기업 골프 (' + nCorp + ')</option>' +
+      '<option value="mice_rfp">🏛️ MICE RFP (' + nMice + ')</option>';
+    sel.value = (cur === 'golf' || cur === 'corp' || cur === 'mice_rfp') ? cur : 'all';
   }
   function renderOrders() {
     var listEl = $('orderList'); if (!listEl) return;
@@ -8858,7 +8929,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (!matchScope(orderBiz, o.biz, o.g)) return false;
       if (rk !== 'all') { var ri = routeInfoOf(o); if (!ri || ri.key !== rk) return false; }
       if (ak !== 'all' && String(o.pcode || '').toUpperCase() !== ak) return false;
-      if (gk !== 'all' && o.golf !== gk) return false;
+      if (gk !== 'all') { if (gk === 'mice_rfp') { if (!o.miceRfp) return false; } else if (o.golf !== gk) return false; }
       if (st !== 'all' && o.status !== st) return false;
       if (q) { var hay = (o.no + ' ' + o.title + ' ' + o.party + ' ' + o.pcode).toLowerCase(); if (hay.indexOf(q) < 0) return false; }
       return true;
@@ -8868,8 +8939,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var active = O.filter(function (o) { return ['확정', '진행중', '행사중', '배송중', '방송예정'].indexOf(o.status) >= 0; }).length;
     var plan = O.filter(function (o) { return o.settle === '정산예정'; }).length;
     var nGolfAll = O.filter(function (o) { return !!o.golf; }).length;
+    var nMiceAll = O.filter(function (o) { return !!o.miceRfp; }).length;
     $('oN').textContent = O.length + '건';
-    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사·기업 ' + O.filter(function (o) { return SC_RE.test(String(o.pcode || '')); }).length + (nGolfAll ? ' · ⛳ 골프 견적 ' + nGolfAll : '');
+    $('oNsub').textContent = '국내 ' + O.filter(function (o) { return matchScope('in', o.biz, o.g); }).length + ' · 해외 ' + O.filter(function (o) { return matchScope('out', o.biz, o.g); }).length + ' · 비여행 ' + O.filter(function (o) { return o.biz !== 'travel'; }).length + ' · 🏷️ 판매사·기업 ' + O.filter(function (o) { return SC_RE.test(String(o.pcode || '')); }).length + (nGolfAll ? ' · ⛳ 골프 견적 ' + nGolfAll : '') + (nMiceAll ? ' · 🏛️ MICE RFP ' + nMiceAll : '');
     $('oActive').textContent = active + '건';
     $('oActiveSub').textContent = '확정·진행·방송·배송';
     $('oPlan').textContent = plan + '건';
@@ -8900,13 +8972,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var manage = admin ? '<button type="button" class="docbtn" data-eo-open="' + esc(o.no) + '" title="원가 입력 · 고객 입금 · 상태·메모 편집">💰 원가·입금</button>' : '';
     /* ⛳ 골프 1분 간편 견적 문의 배지 (2026-12-22 · 일반 #golf / 기업 /corp/) */
     var golfChip = o.golf ? ' <span class="biztag" style="background:' + (o.golf === 'corp' ? '#EFEAFB;color:#5B3EA8' : '#E7F6F4;color:#0B6B67') + ';font-weight:800" title="맨투맨 골프 1분 간편 견적 접수">' + (o.golf === 'corp' ? '🏢 기업 골프' : '⛳ 골프 견적') + '</span>' : '';
+    /* 🏛️ 2026-12-24 — MICE 맞춤 견적(RFP) 접수 배지 */
+    var miceChip = o.miceRfp ? ' <span class="biztag" style="background:#E8F1FF;color:#1B4F9C;font-weight:800" title="MICE 맞춤 견적 요청(RFP) 접수">🏛️ MICE RFP</span>' : '';
     var aiChip = (o.aiPlan || o.inqKind === 'ai_itinerary') ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="AI 일정표 → 오더·견적 초안">✨ AI 초안</span>' : '';
     var aiBtn = (o.aiPlan || o.inqKind === 'ai_itinerary') ? '<button type="button" class="docbtn" data-ai-itin-view="' + esc(o.no) + '" title="AI 일정표 본문 · 모바일 HTML 일정표">📋 일정표</button>' : '';
     var docs = aiBtn + manage + '<button type="button" class="docbtn" data-nc-order="' + esc(o.no) + '">🔔 알림</button>' + (o.amount > 0 ? (
       '<button type="button" class="docbtn" data-doc="voucher" data-no="' + esc(o.no) + '">🧾 바우처</button>' +
       '<button type="button" class="docbtn" data-doc="invoice" data-no="' + esc(o.no) + '">📄 인보이스</button>' +
       '<button type="button" class="docbtn" data-doc="tax" data-no="' + esc(o.no) + '">🧮 세금계산서</button>'
-    ) : '<span class="chip chip-dom">' + (o.golf ? (o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적') : (o.src === 'inquiry' ? '문의' : '금액 미정')) + '</span>');
+    ) : '<span class="chip chip-dom">' + (o.miceRfp ? '🏛️ MICE RFP' : (o.golf ? (o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적') : (o.src === 'inquiry' ? '문의' : '금액 미정'))) + '</span>');
     /* 📊 ERP 1단계 — 오더 카드에 원가 · 순이익 · 마진 · 입금 · 미수 요약 (관리자) */
     var pnlLine = '';
     if (admin && o.amount > 0) {
@@ -8922,8 +8996,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     var taxChip = (eoMeta.taxType && eoMeta.taxType !== '과세') ? ' <span class="biztag" style="background:#FDF3DC;color:#8A5A00;font-weight:800" title="과세 구분 (세무사 확인 전 라벨)">' + esc(eoMeta.taxType) + '</span>' : '';
     var memoChip = (admin && eoMeta.memo) ? ' <span class="biztag" style="background:#EEF2F6;color:#334155;font-weight:700" title="' + esc(eoMeta.memo) + '">📝 메모</span>' : '';
-    return '<article class="ocard"' + (seller !== null && SC_RE.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + (o.golf ? ' data-golf="' + esc(o.golf) + '"' : '') + '>' +
-      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) + golfChip + aiChip + taxChip + memoChip +
+    return '<article class="ocard"' + (seller !== null && SC_RE.test(String(o.pcode || '')) ? ' data-agent="' + esc(o.pcode) + '"' : '') + (o.golf ? ' data-golf="' + esc(o.golf) + '"' : '') + (o.miceRfp ? ' data-mice="rfp"' : '') + '>' +
+      '<div class="oc-top"><code class="oc-no">' + esc(o.no) + '</code><span class="biztag ' + bizTag(o.biz) + '">' + esc(bizLabel(o.biz)) + (o.scope ? ' · ' + esc(o.scope) : '') + '</span>' + badge(o.status) + golfChip + miceChip + aiChip + taxChip + memoChip +
       (SC_RE.test(String(o.pcode || '')) ? ' <span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800" title="' + (isCorpCode(o.pcode) ? '기업 코드' : '판매사 코드') + '">' + (isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode + (seller ? ' · ' + seller : '')) + '</span>' : '') + '</div>' +
       '<h3 class="oc-title">' + esc(o.title) + '</h3>' +
       '<div class="oc-meta"><span>출발 ' + esc(o.date || '-') + '</span><span>' + esc(o.pax || '-') + '</span><span>' + esc(o.party || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + '</span></div>' +
@@ -11802,7 +11876,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       dry_run: !!dry,
       data: {
         code: o ? o.no : '',
-        kind: (o && o.golf) ? (o.golf === 'corp' ? 'corp_golf_quote' : 'golf_quote') : (o && o.inqKind ? o.inqKind : ''),
+        kind: (o && o.miceRfp) ? 'mice_rfp' : ((o && o.golf) ? (o.golf === 'corp' ? 'corp_golf_quote' : 'golf_quote') : (o && o.inqKind ? o.inqKind : '')),
         product_title: f.title || '', name: f.name || '', customer_name: f.name || '',
         phone: f.phone || '', email: f.email || '', tour_date: f.date || '',
         pax: Number(f.pax) || '', amount: Number(f.amount) || 0,
@@ -12020,6 +12094,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     bits.push(o.amount ? krw(o.amount) : '금액 미정');
     bits.push(o.src === 'inquiry' ? '문의' : '예약');
     if (o.golf) bits.push(o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적');
+    if (o.miceRfp) bits.push('🏛️ MICE RFP');
     if (o.pcode) bits.push((isCorpCode(o.pcode) ? '🏢 ' : '🏷️ ') + esc(o.pcode));
     if (o.g) bits.push('🌏 ' + esc(ncRegionKo(o.g)));
     if (o.site) bits.push(esc(o.site));
@@ -12537,6 +12612,23 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         phone: q.phone || '', email: q.email || '', memo: gq.memo || ''
       });
     });
+    /* 🏛️ 2026-12-24 — 맨투맨 /corp/ 「MICE 맞춤 견적(RFP)」(inquiries kind='mice_rfp')을 기업 전용관 승인 큐에 견적 문의 행으로 모읍니다.
+       · 승인·청구 대상이 아닌 견적 문의(approval='quote' · amount=0)라 팀장 승인 대기·월말 정산에는 잡히지 않습니다. */
+    (DATA.inquiries || []).forEach(function (q) {
+      var mr = miceRfpOf(q); if (!mr) return;
+      var code = String(mr.corp_code || q.agent_code || '').toUpperCase();
+      if (!/^CORP-/.test(code)) return;
+      var at = q.created_at || '';
+      var titleM = [mr.purpose_label, mr.pax_band, mr.region].filter(Boolean).join(' · ') || 'MICE RFP';
+      out.push({
+        id: 'inq:' + q.id, no: mr.ref || ('INQ-' + String(q.id || '').slice(0, 6).toUpperCase()), iq: q, quote: true, miceRfp: true, miceRef: mr.ref, mr: mr,
+        meta: { approval: 'quote', kind: 'mice_rfp', corp_code: code, company_name: mr.company || corpNameOf(code) || code, dept: '—', emp_name: mr.requester || q.name || '', pax_band: mr.pax_band, payment: 'corp', flags: [] },
+        month: String(at).slice(0, 7), corp_code: code, corp_name: corpNameOf(code) || mr.company || code,
+        title: titleM, product_code: '', date: mr.timing || corpDate(at), created: at, pax: mr.pax_band || '-', amount: 0,
+        status: q.status === 'new' ? 'pending' : 'done', dept: '—', emp: mr.requester || q.name || '-', empno: '', payment: 'corp',
+        phone: mr.phone || q.phone || '', email: mr.email || q.email || '', memo: mr.memo || mr.budget || ''
+      });
+    });
     out.sort(function (a, b) { return String(b.created || b.date).localeCompare(String(a.created || a.date)); });
     return out;
   }
@@ -12622,6 +12714,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var os = corpOrders();
     var bk = os.filter(function (o) { return !o.quote; });
     var qn = os.length - bk.length;
+    var qnG = os.filter(function (o) { return o.quote && !o.miceRfp; }).length;
+    var qnM = os.filter(function (o) { return o.quote && o.miceRfp; }).length;
     var pend = os.filter(corpIsPending), bill = os.filter(corpIsBillable);
     var thisMonth = new Date().toISOString().slice(0, 7);
     var curMonth = corpBillMonth || thisMonth;
@@ -12630,7 +12724,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     box.innerHTML =
       '<div class="kpi"><span>기업 고객</span><b>' + (DATA.corpClients || []).length + '곳</b><small>' + (DATA.corpSource === 'db' ? 'Supabase corp_clients' : '서버 연결 전') + '</small></div>' +
       '<div class="kpi' + (pend.length ? ' gold' : '') + '"><span>팀장 승인 대기</span><b>' + pend.length + '건</b><small>' + (pend.length ? krw(pend.reduce(function (a, o) { return a + (Number(o.amount) || 0); }, 0)) + ' · 규정 초과 대기' : '대기 중인 기업 예약 없음') + '</small></div>' +
-      '<div class="kpi"><span>기업 예약 (전체)</span><b>' + bk.length + '건</b><small>자동승인 ' + bk.filter(function (o) { return o.meta.approval === 'auto_approved'; }).length + ' · 승인 ' + bk.filter(function (o) { return o.meta.approval === 'approved'; }).length + ' · 반려 ' + bk.filter(corpIsRejected).length + (qn ? ' · ⛳ 기업 골프 견적 ' + qn + '건' : '') + '</small></div>' +
+      '<div class="kpi"><span>기업 예약 (전체)</span><b>' + bk.length + '건</b><small>자동승인 ' + bk.filter(function (o) { return o.meta.approval === 'auto_approved'; }).length + ' · 승인 ' + bk.filter(function (o) { return o.meta.approval === 'approved'; }).length + ' · 반려 ' + bk.filter(corpIsRejected).length + (qnG ? ' · ⛳ 기업 골프 견적 ' + qnG + '건' : '') + (qnM ? ' · 🏛️ MICE RFP ' + qnM + '건' : '') + '</small></div>' +
       '<div class="kpi"><span>' + esc(curMonth) + ' 법인 후불 청구 대상</span><b>' + krw(mSum) + '</b><small>공급가액 ' + krw(corpSplit(mSum).supply) + ' · 부가세 ' + krw(corpSplit(mSum).vat) + '</small></div>';
   }
   function corpRenderBadges() {
@@ -12657,7 +12751,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
           (c.demo ? '<span class="cc-badge">샘플</span>' : '') +
           (c.source === 'local' && DATA.corpSource === 'db' ? '<span class="cc-badge warn">로컬 전용</span>' : '') +
           (pend ? '<span class="cc-badge warn">⚠️ 승인 대기 ' + pend + '건</span>' : '') +
-          '<span class="cc-badge">예약 ' + bkMine.length + '건' + (qMine ? ' · ⛳ 견적 ' + qMine + '건' : '') + (bill ? ' · 청구 ' + krw(bill) : '') + '</span>' +
+          '<span class="cc-badge">예약 ' + bkMine.length + '건' + (qMine ? ' · ⛳🏛️ 견적 ' + qMine + '건' : '') + (bill ? ' · 청구 ' + krw(bill) : '') + '</span>' +
         '</div>' +
         '<div class="cc-meta">' +
           '<span>인증코드 <code>' + esc(c.auth_code || '—') + '</code></span>' +
@@ -12710,6 +12804,32 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ⛳ 2026-12-22 — 기업 골프 1분 간편 견적 문의 행 (승인·청구 대상 아님 · 접수번호 CGQ-YYMMDD-XXXX) */
   function corpQuoteRow(o) {
     var m = o.meta || {};
+    /* 🏛️ 2026-12-24 — MICE 맞춤 견적(RFP) 행은 「🏛️ MICE RFP」 배지 + 목적·인원·시기·지역·예산대를 보여 줍니다 */
+    if (o.miceRfp) {
+      var mr = o.mr || {};
+      return '<div class="cq-row quote" data-corp-order="' + esc(o.no) + '" data-corp-code="' + esc(o.corp_code) + '" data-dept="' + esc(o.dept) + '" data-ap="quote" data-mice="rfp">' +
+        '<div class="cq-top"><code class="oc-no">' + esc(o.no) + '</code>' +
+          '<span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800">🏢 ' + esc(o.corp_name) + ' · ' + esc(o.corp_code) + '</span>' +
+          '<span class="ap-badge quote" style="background:#E8F1FF;color:#1B4F9C">🏛️ MICE RFP</span>' + badge(o.status === 'pending' ? '접수' : '완료') +
+        '</div>' +
+        '<div class="cq-title">🏛️ MICE RFP · ' + esc(o.title) + '</div>' +
+        '<div class="cq-meta">' +
+          '<span>목적 <b>' + esc(mr.purpose_label || '-') + '</b></span>' +
+          '<span>예상 인원 <b>' + esc(mr.pax_band || '-') + '</b></span>' +
+          '<span>희망 시기 <b>' + esc(mr.timing || '-') + '</b></span>' +
+          '<span>지역 <b>' + esc(mr.region || '-') + '</b></span>' +
+          '<span>예산대 <b>' + esc(mr.budget || '-') + '</b></span>' +
+          '<span>담당자 <b>' + esc(o.emp || '-') + '</b></span>' +
+          (o.phone ? '<span>연락처 <b>' + esc(o.phone) + '</b></span>' : '') +
+          (o.email ? '<span>이메일 <b>' + esc(o.email) + '</b></span>' : '') +
+          '<span>접수 <b>' + esc(String(o.created || '').slice(0, 16).replace('T', ' ')) + '</b></span>' +
+        '</div>' +
+        (o.memo ? '<div class="cq-flags"><span style="background:#F1FBFA;color:#0B6B67;border-color:#CFE9E6">📝 ' + esc(o.memo) + '</span></div>' : '') +
+        '<div class="cq-foot"><span class="cq-amt">MICE RFP · 견적 문의 · 금액 미정</span>' +
+          '<div class="cq-acts"><button type="button" class="mini-btn" data-nc-order="' + esc(o.no) + '">🔔 알림</button></div>' +
+        '</div>' +
+      '</div>';
+    }
     return '<div class="cq-row quote" data-corp-order="' + esc(o.no) + '" data-corp-code="' + esc(o.corp_code) + '" data-dept="' + esc(o.dept) + '" data-ap="quote" data-golf="corp">' +
       '<div class="cq-top"><code class="oc-no">' + esc(o.no) + '</code>' +
         '<span class="biztag" style="background:#E7F6F4;color:#0B6B67;font-weight:800">🏢 ' + esc(o.corp_name) + ' · ' + esc(o.corp_code) + '</span>' +
@@ -12747,7 +12867,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       return true;
     });
     var qn = os.filter(function (o) { return !!o.quote; }).length;
-    if ($('corpQueueCnt')) $('corpQueueCnt').textContent = '오더 ' + list.length + '건' + (list.length !== os.length ? ' · 전체 ' + os.length + '건' : '') + (qn ? ' · ⛳ 기업 골프 견적 ' + qn + '건' : '') + (os.filter(corpIsPending).length ? ' · ⚠️ 대기 ' + os.filter(corpIsPending).length + '건' : '');
+    if ($('corpQueueCnt')) $('corpQueueCnt').textContent = '오더 ' + list.length + '건' + (list.length !== os.length ? ' · 전체 ' + os.length + '건' : '') + (os.filter(function (o) { return o.quote && !o.miceRfp; }).length ? ' · ⛳ 기업 골프 견적 ' + os.filter(function (o) { return o.quote && !o.miceRfp; }).length + '건' : '') + (os.filter(function (o) { return o.miceRfp; }).length ? ' · 🏛️ MICE RFP ' + os.filter(function (o) { return o.miceRfp; }).length + '건' : '') + (os.filter(corpIsPending).length ? ' · ⚠️ 대기 ' + os.filter(corpIsPending).length + '건' : '');
     if (!os.length) { box.innerHTML = '<div class="empty">아직 기업 전용관으로 들어온 예약이 없습니다.<br><span style="font-size:11px">위 전용 링크(mantomankorea.com/corp/?c=CORP-…)로 들어온 예약은 자동으로 여기에 모입니다.</span></div>'; return; }
     if (!list.length) { box.innerHTML = '<div class="empty">조건에 맞는 기업 오더가 없습니다.</div>'; return; }
     box.innerHTML = list.map(function (o) {
@@ -13137,7 +13257,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var O = DATA.orders || [];
     return {
       golf: O.filter(function (o) { return o.golf === 'golf' && o.status === '접수'; }),
-      corp: O.filter(function (o) { return o.golf === 'corp' && o.status === '접수'; })
+      corp: O.filter(function (o) { return o.golf === 'corp' && o.status === '접수'; }),
+      mice: O.filter(function (o) { return !!o.miceRfp && o.status === '접수'; })
     };
   }
   function slAlertsData() {
@@ -13153,7 +13274,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       { key: 'pending', ic: '👑', k: '승인 대기', n: apps + pendPr, unit: '건', s: '파트너 ' + apps + ' · 상품 ' + pendPr, go: '→ 소통·승인', hot: false },
       { key: 'nocost', ic: '💰', k: '원가 미입력 오더', n: nc.length, unit: '건', s: '금액 있는 오더 ' + (pt.n || 0) + '건 · 원가 ' + costed + '건 입력', go: '→ 오더·견적', hot: false },
       { key: 'overdue', ic: '⏰', k: '연체 미수·미지급', n: od.n, unit: '건', s: od.n ? ('미수 ' + shortWon(od.inSum) + ' · 지급 ' + shortWon(od.outSum) + ' · 연체 D+' + od.maxDays) : '정산일 경과 없음', go: '→ 정산·ERP', hot: od.n > 0 },
-      { key: 'golf', ic: '⛳', k: '골프·기업 신규 견적', n: gq.golf.length + gq.corp.length, unit: '건', s: '⛳ 골프 ' + gq.golf.length + ' · 🏢 기업 ' + gq.corp.length + ' · 미처리', go: '→ 오더·견적', hot: false }
+      { key: 'golf', ic: '⛳', k: '골프·기업·MICE 신규 견적', n: gq.golf.length + gq.corp.length + gq.mice.length, unit: '건', s: '⛳ 골프 ' + gq.golf.length + ' · 🏢 기업 ' + gq.corp.length + ' · 🏛️ MICE RFP ' + gq.mice.length + ' · 미처리', go: '→ 오더·견적', hot: false }
     ];
   }
   function slNavBadges() {
@@ -13177,10 +13298,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       m.mine.forEach(function (o) {
         var amt = dashKRW(o);
         rows.push({
-          code: o.no || '-', name: o.title || '오더', kindLabel: o.golf ? (o.golf === 'corp' ? '🏢 기업 골프' : '⛳ 골프 견적') : (o.src === 'inquiry' ? '내 문의' : '내 오더'),
+          code: o.no || '-', name: o.title || '오더', kindLabel: o.miceRfp ? '🏛️ MICE RFP' : (o.golf ? (o.golf === 'corp' ? '🏢 기업 골프' : '⛳ 골프 견적') : (o.src === 'inquiry' ? '내 문의' : '내 오더')),
           status: o.status || '접수', tone: slToneOfStatus(o.status),
           summary: esc(o.party || '-') + ' · ' + esc(o.date || '-') + (amt > 0 ? ' · <b>' + krw(amt) + '</b>' : ''),
-          text: [o.no, o.title, o.party, o.pcode, o.date, o.golfRef].join(' '),
+          text: [o.no, o.title, o.party, o.pcode, o.date, o.golfRef, o.miceRef].join(' '),
           jump: { type: 'order', no: o.no, scope: scopeOf(o.biz, o.g) }
         });
       });
@@ -13241,12 +13362,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     (DATA.orders || []).forEach(function (o) {
       var amt = dashKRW(o);
-      var kl = o.golf ? (o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적') : (o.src === 'inquiry' ? (o.inqKind === 'cart_booking' ? '예약 접수' : '문의') : '오더');
+      var kl = o.miceRfp ? '🏛️ MICE RFP' : (o.golf ? (o.golf === 'corp' ? '🏢 기업 골프 견적' : '⛳ 골프 견적') : (o.src === 'inquiry' ? (o.inqKind === 'cart_booking' ? '예약 접수' : '문의') : '오더'));
       var st = o.status || '접수';
       rows.push({
         code: o.no || '-', name: o.title || '오더', kind: 'order', kindLabel: kl, status: st, tone: slToneOfStatus(st), pending: false, overdue: false,
         summary: esc(o.party || '-') + ' · ' + esc(o.date || '-') + (o.pcode ? ' · ' + esc(o.pcode) : '') + (amt > 0 ? ' · <b>' + krw(amt) + '</b>' : ' · 금액 미정'),
-        text: [o.no, o.title, o.party, o.pcode, o.date, o.golfRef, o.golf === 'corp' ? '기업 골프' : (o.golf === 'golf' ? '골프 견적' : '')].join(' '),
+        text: [o.no, o.title, o.party, o.pcode, o.date, o.golfRef, o.miceRef, o.golf === 'corp' ? '기업 골프' : (o.golf === 'golf' ? '골프 견적' : ''), o.miceRfp ? 'MICE RFP' : ''].join(' '),
         jump: { type: 'order', no: o.no, scope: scopeOf(o.biz, o.g) }
       });
     });
@@ -13341,12 +13462,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* 2026-12-24 · 1차 UI 단순화 — 「오늘 할 일」 3칸 (접수 확인 · 견적 회신 · 정산 예정). 없으면 0건/없음으로 표시 */
   function slPartnerTasks(m) {
     var mine = m.mine || [];
-    var pending = mine.filter(function (o) { return o.status === '접수' && !o.golf; });
-    var golf = mine.filter(function (o) { return !!o.golf && o.status === '접수'; });
+    var pending = mine.filter(function (o) { return o.status === '접수' && !o.golf && !o.miceRfp; });
+    var golf = mine.filter(function (o) { return (!!o.golf || !!o.miceRfp) && o.status === '접수'; });
     var plan = m.plan || [], done = m.done || [];
     return [
       { ic: '📥', t: '예약 접수 확인', n: pending.length, s: pending.length ? ((pending[0].no || '') + ' · ' + (pending[0].title || '')) : '새 접수 없음', tab: 'orders' },
-      { ic: '⛳', t: '골프·기업 견적 회신', n: golf.length, s: golf.length ? ((golf[0].no || '골프 견적') + ' · ' + (golf[0].title || '').replace(/^[⛳🏢]\s*/, '')) : '회신 대기 없음', tab: 'orders' },
+      { ic: '⛳', t: '골프·기업·MICE 견적 회신', n: golf.length, s: golf.length ? ((golf[0].no || '골프 견적') + ' · ' + (golf[0].title || '').replace(/^[⛳🏢🏛️]\s*/, '')) : '회신 대기 없음', tab: 'orders' },
       { ic: '💱', t: '정산 예정 확인', n: plan.length, s: plan.length ? (krw(m.planSum) + ' · 지급 완료 ' + done.length + '건') : '정산 예정 없음', tab: 'settle' }
     ];
   }
@@ -13389,7 +13510,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       recentItems.push({ ic: '🔐', t: '입점 심사 대기 — ' + (a.name || ''), s: '승인센터 · ' + (a.at || '') + ' · ' + (a.kind || ''), amt: '심사 대기', tone: 'info', st: '승인대기' });
     });
     O.slice(0, 5).forEach(function (o) {
-      var ic = o.biz === 'live' ? '📺' : o.biz === 'dist' ? '🛒' : o.biz === 'living' ? '🏠' : (o.golf ? '⛳' : (o.g === 'korea' ? '🇰🇷' : '✈️'));
+      var ic = o.biz === 'live' ? '📺' : o.biz === 'dist' ? '🛒' : o.biz === 'living' ? '🏠' : (o.miceRfp ? '🏛️' : (o.golf ? '⛳' : (o.g === 'korea' ? '🇰🇷' : '✈️')));
       var amt = dashKRW(o);
       recentItems.push({ ic: ic, t: o.title || '오더', s: (o.no || '') + ' · ' + (o.party || '-') + ' · ' + (o.date || '-'), amt: amt > 0 ? krw(amt) : '금액 미정', tone: slToneOfStatus(o.status), st: o.status || '접수' });
     });
@@ -13453,7 +13574,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '<span class="tile-n">' + (t.n ? (t.n + '건') : '없음') + '</span></button>';
     }).join('');
     var recent = m.mine.slice(0, 4).map(function (o) {
-      var ic = o.golf ? '⛳' : (o.src === 'inquiry' ? '🏨' : '✈️');
+      var ic = o.miceRfp ? '🏛️' : (o.golf ? '⛳' : (o.src === 'inquiry' ? '🏨' : '✈️'));
       var amt = dashKRW(o);
       return '<button type="button" class="sl-row" data-sl-pjump="' + esc(o.no || '') + '">' +
         '<span class="ric" aria-hidden="true">' + ic + '</span>' +
@@ -13587,7 +13708,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (key === 'pending') { var tabs = slimAllowedTabs(slimGroup('reach')); if (tabs.indexOf('approvals') >= 0) setTab('approvals'); else setTab(tabs[0] || 'dash'); return; }
     if (key === 'nocost') { slJumpNoCost(); return; }
     if (key === 'overdue') { setTab('settle'); setTimeout(function () { try { var t = $('elTitle') || $('elList'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 150); return; }
-    if (key === 'golf') { var gq = slGolfQuotes(); slJumpOrders({ biz: 'out', golf: (gq.corp.length ? 'all' : 'golf'), status: 'all', q: '' }); return; }
+    if (key === 'golf') { var gq = slGolfQuotes(); slJumpOrders({ biz: 'out', golf: (gq.corp.length || gq.mice.length ? 'all' : 'golf'), status: 'all', q: '' }); return; }
   }
   function slJump(j) {
     if (!j) return;
