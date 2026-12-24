@@ -1650,7 +1650,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <label class="mtg-label" for="mtgCode">입장 코드 <span>Access code</span></label>
       <div class="mtg-field">
         <input id="mtgCode" class="mtg-input" type="password" name="mtg-code" inputmode="text"
-               autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
                maxlength="64" placeholder="입장 코드 입력 · Enter code"
                aria-describedby="mtgErr mtgNote">
         <button type="button" class="mtg-eye" id="mtgEye" aria-label="입장 코드 보기 · Show code">보기</button>
@@ -4541,7 +4541,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     <p class="adm-note">코드는 대문자·숫자로 정규화한 뒤 SHA-256 해시로만 대조합니다(원문 저장 없음). 인증은 이 탭의 세션 동안 유지되며 「🔒 관리자 종료」로 되돌릴 수 있습니다.</p>
     <form id="adminForm" autocomplete="off" novalidate>
       <label class="fld"><span class="fl">최고 관리자 코드</span>
-        <input id="adminCode" class="inp" type="password" autocomplete="off" placeholder="관리자 코드 입력" aria-label="최고 관리자 코드">
+        <input id="adminCode" class="inp" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="관리자 코드 입력" aria-label="최고 관리자 코드">
       </label>
       <p class="adm-err" id="adminErr" role="alert"></p>
       <div class="sheet-ft">

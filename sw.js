@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v97';  /* 2026-12-24 v97 — 🛫 부산 출발 10종 (상담 후 확정가) 지방출발 셋팅 — PUS 9종 + PUSP 선박 1종 · pus-products.js */
+var CACHE = 'mta-pwa-v98';  /* 2026-12-24 v98 — 🔒 입장 코드 입력창 마스킹(type=password) · 관리자 코드 입력창도 마스킹 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
