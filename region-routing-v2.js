@@ -518,12 +518,14 @@
       var b = t.closest('[data-code]');
       if (!b) return;
       var code = b.getAttribute('data-code');
-      if (multi && b.classList.contains('rrv2-chip')) {
+      if (multi) {
+        /* 복수 선택: 검색 결과·칩 모두 같은 규칙 — L3(지역·도시)는 선택 토글, L1/L2 는 하위 칩 펼치기 */
         var n = BY[code];
-        if (n && n.level === 3 && !(children(code) || []).length) { multiToggle(code); return; }
-        if (n && n.level < 3) { path = ancestors(code).map(function (x) { return x.code; }); paint(); return; }
-        if (n && (children(code) || []).length) { path = ancestors(code).map(function (x) { return x.code; }); paint(); return; }
-        multiToggle(code); return;
+        if (n && n.level === 3) multiToggle(code);
+        path = ancestors(code).map(function (x) { return x.code; });
+        q = ''; qEl.value = ''; res = []; resEl.hidden = true;
+        paint();
+        return;
       }
       setCode(code);
     }
