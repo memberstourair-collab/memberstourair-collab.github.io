@@ -1535,6 +1535,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .badge.ab-b.ab-hard{background:#FFF1E0;color:#8A4B00;border-color:#F3D2A6}
 .badge.ab-b.ab-soft{background:#E4F6EF;color:#0B6E55;border-color:#B6E3D2}
 .badge.b-dep-port{background:#F1EEFF;color:#4B3AA8;border:1px solid #D8D0F5}
+.badge.b-partner{background:#FFF4E0;color:#7A4A00;border:1px solid #F1D29E;font-weight:900}
 .qbtn-ab{flex:0 1 270px;background:#EFFAF9;border:2px solid #0A8F8B;color:#0A6B69;box-shadow:0 6px 16px rgba(10,143,139,.14)}
 .ab-mode{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:4px;background:#F1F8F6;border:1px solid #DCEDE9;border-radius:13px}
 .ab-mode button{flex:1 1 220px;height:40px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:12.5px;font-weight:900;color:#3C5B58;cursor:pointer}
@@ -4575,6 +4576,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 <script src="haikou-products.js?v=20261223a"></script>
 <script src="ferry-products.js?v=20261223a"></script>
 <script src="robot-products.js?v=20261224a"></script>
+<!-- ✈️ CK항공 항공사별 시리즈 항공 좌석 블록 36종 — 정적 대체 상품 (2026-12-24) · window.MTA_CK36 -->
+<script src="airblock-series.js?v=20261224a"></script>
 <script src="mta-taxonomy.js?v=20261224a"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
 <script src="hotels-live.js?v=20261222b" defer></script>
@@ -5803,6 +5806,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
   function abBadgesHtml(p) {
     var h = '';
+    if (p.partner) h += '<span class="badge b-partner">🤝 ' + esc(p.partner) + '</span>';
     if (p.isAirBlock && p.ab) h += '<span class="badge ab-b ab-' + esc(p.ab.type) + '">' + AB_TYPE_IC[p.ab.type] + ' ' + esc(AB_TYPE_KO[p.ab.type]) + '</span>';
     var ports = (p.depPorts || []);
     ports.slice(0, 3).forEach(function (c) { h += '<span class="badge b-dep-port">🛫 ' + esc(abPortLabel(c)) + ' 출발</span>'; });
@@ -5823,7 +5827,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     /* 4단 보강 요약 — 패턴 · 운항기간 · 인원 · 달별/기간/날짜/요일 규칙 수 */
     var ex = [];
     if (a.pattern) ex.push('🎯 패턴 ' + esc(a.pattern));
-    if (a.opStart || a.opEnd) ex.push('📆 운항 ' + esc(a.opStart || '?') + ' ~ ' + esc(a.opEnd || '?'));
+    if (a.opStart || a.opEnd) ex.push('📆 운항 ' + esc(a.opStart || '?') + (a.opEnd ? ' ~ ' + esc(a.opEnd) : ''));
     if (a.minPax != null || a.maxPax != null) ex.push('👥 인원 ' + (a.minPax != null ? esc(a.minPax) : '?') + ' ~ ' + (a.maxPax != null ? esc(a.maxPax) : '?') + '명');
     var dd = depNorm(p.departures);
     ex.push('📅 규칙 <i>달별 ' + dd.month.length + '</i> · 기간 ' + dd.range.length + ' · 특정일 ' + dd.date.length + ' · 요일 ' + dd.weekday.length);
@@ -5848,6 +5852,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       status: '', pstatus: '', sync: false,
       img: r.photo || 'images/outbound-osaka.webp',
       langs: true, by: (meta.by || '멤버스투어'), owner: String(meta.owner || '').toUpperCase(),
+      partner: (meta.partner || (/^MTA-AB-ICN-CK\d{2}$/.test(r.code || '') ? 'CK항공' : '')),
       src: ((meta.src === 'partner' || meta.owner) ? 'partner' : 'sample'),
       meta: meta, mstate: mstate,
       departures: depNorm(meta.dep), hasDep: depAny(meta.dep),
@@ -5911,6 +5916,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       try {
         var haveRB = {}; DATA.products.forEach(function (p) { if (p && p.code) haveRB[p.code] = 1; });
         (window.MTA_ROBOT3 || []).forEach(function (r) { if (r && r.code && !haveRB[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
+      } catch (e) { }
+      /* ✈️ 2026-12-24 CK항공 항공사별 시리즈 항공 좌석 블록 36종 — Supabase products 행이 아직 없어도 「등록된 상품」 목록에 표시 (같은 코드가 DB에 있으면 DB 값 우선 · 금액 상담 후 확정가 · 마감 1건) */
+      try {
+        var haveCK = {}; DATA.products.forEach(function (p) { if (p && p.code) haveCK[p.code] = 1; });
+        (window.MTA_CK36 || []).forEach(function (r) { if (r && r.code && !haveCK[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
       } catch (e) { }
       DATA.sources.products = 'ok';
       return rows.length;
@@ -7117,6 +7127,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var fyPrice = fy ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
     var rb = ROBOT_BADGE[p.code] || null;
     var rbPrice = rb ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
+    var abp = p.isAirBlock ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
     var sBadge = prodStatusBadge(p);
     return '<div class="prow' + (p.sync ? '' : ' is-off') + '" data-id="' + esc(p.code) + '">' +
       '<div class="pmain">' +
@@ -7127,8 +7138,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
-        '<div class="pst"><span>B2B 입금가</span><b>' + (fyPrice || rbPrice || hkPrice || won(p.b2b)) + '</b></div>' +
-        '<div class="pst"><span>B2C 판매가</span><b>' + (fyPrice || rbPrice || hkPrice || won(p.b2c)) + '</b></div>' +
+        '<div class="pst"><span>B2B 입금가</span><b>' + (abp || fyPrice || rbPrice || hkPrice || won(p.b2b)) + '</b></div>' +
+        '<div class="pst"><span>B2C 판매가</span><b>' + (abp || fyPrice || rbPrice || hkPrice || won(p.b2c)) + '</b></div>' +
         '<div class="pst"><span>커미션</span><b>' + esc(commLabel(p)) + '</b></div>' +
         '<div class="pst"><span>B2C 노출</span><label class="mini-sw"><input type="checkbox" data-act="sync" aria-label="맨투맨 B2C 노출"' + (p.sync ? ' checked' : '') + '><span></span></label></div>' +
       '</div>' +
