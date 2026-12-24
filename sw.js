@@ -8,9 +8,9 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v92';  /* 2026-12-24 v92 — 생활관 명칭을 글로벌 라이프관(Global Life Hub)으로 통일 */
+var CACHE = 'mta-pwa-v93';  /* 2026-12-24 v93 — 2027 베이징 로봇 격투·휴머노이드 투어 3트랙(MTA-OB-BJRB-A·B·C) 폴백 상품 · 상담 후 확정가 · B2E 태그 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './haikou-products.js', './ferry-products.js', './mta-taxonomy.js', './copy-guard.css',
+  './haikou-products.js', './ferry-products.js', './robot-products.js', './mta-taxonomy.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
   './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261222a',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];
