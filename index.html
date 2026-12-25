@@ -75,6 +75,9 @@ html.mt-gate-held #mtGate{display:flex}
 .mtg-eyebrow{margin:0 0 7px;font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#2A8C82}
 .mtg-title{margin:0;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.035em;color:#164E63}
 .mtg-title-en{margin:3px 0 0;font-size:12px;font-weight:600;color:#7A8CA0;letter-spacing:.01em}
+.mtg-open{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 0;padding:5px 12px;border-radius:999px;
+  background:#FBF3DD;border:1px solid #E6D3A0;color:#7E6119;font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.mtg-open .os-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#C39B3C}
 .mtg-chip{
   display:inline-flex;align-items:center;gap:6px;margin:14px 0 22px;
   padding:6px 13px;border-radius:999px;border:1px solid #CFE8E3;
@@ -694,6 +697,14 @@ a.mini-btn.itin{background:#FFF6E0;border:1px solid #E0C27A;color:#5a4310}
 .ft a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .ft-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:5px 0}
 .ft-biz{font-size:10.5px;opacity:.92;margin-top:2px}
+/* 2026-12-25 — 🗓️ 「2027년 1월 말 오픈 예정」 상단 안내 띠 · 풋터 안내 필 */
+.open-strip{background:linear-gradient(90deg,#F4FBFA 0%,#FBF6E4 50%,#F4FBFA 100%);border-bottom:1px solid #D3E0E6}
+.open-strip-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 14px;
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;color:#164E63;text-align:center}
+.open-strip-in .os-dot,.ft-open .os-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#C39B3C}
+.open-strip-in span[data-i18n]{color:#0A6A5F}
+.ft-open{display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;padding:4px 11px;border-radius:999px;
+  background:#FBF3DD;border:1px solid #E6D3A0;color:#7E6119;font-size:11px;font-weight:800;letter-spacing:-.01em}
 </style>
 <style id="portal-extra">/* ==========================================================================
    MEMBERS ALL-IN-ONE — production portal additions (2026-12-17)
@@ -1666,6 +1677,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
     <p class="mtg-eyebrow">MEMBERS TOUR · MTA</p>
     <div class="mtg-title" id="mtgTitle">정식 오픈 준비 중</div>
     <p class="mtg-title-en">Official launch in preparation</p>
+    <p class="mtg-open"><span class="os-dot" aria-hidden="true"></span><span data-i18n="open.notice">2027년 1월 말 오픈 예정</span></p>
     <p class="mtg-chip"><span aria-hidden="true">🔒</span>관계자 전용 입장 · Authorized access only</p>
     <form class="mtg-form" id="mtgForm" autocomplete="off" novalidate>
       <label class="mtg-label" for="mtgCode">입장 코드 <span>Access code</span></label>
@@ -1947,6 +1959,9 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
   </div>
   <div class="lang-sheet" id="langSheet" role="menu" aria-label="Language"></div>
 </header>
+
+<!-- 2026-12-25 — 🗓️ 「2027년 1월 말 오픈 예정」 상단 안내 띠 (5메뉴 레이아웃은 그대로) -->
+<div class="open-strip" id="openStrip" role="note"><div class="open-strip-in"><span class="os-dot" aria-hidden="true"></span><span data-i18n="open.notice">2027년 1월 말 오픈 예정</span></div></div>
 
 <!-- ===== 데스크톱 좌측 사이드바 내비게이션 (≥1080px) · <1080px은 상단 탭 내비게이션 ===== -->
 <div class="app-shell">
@@ -4355,6 +4370,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 </main>
 
 <footer class="ft">
+  <div class="ft-open"><span class="os-dot" aria-hidden="true"></span><span data-i18n="open.notice">2027년 1월 말 오픈 예정</span></div>
   <div><b>MEMBERS ALL-IN-ONE · 멤버스 올인원</b> — 멤버스투어 B2B 시스템 포털</div>
   <div class="ft-links">
     <a href="/rights.html">권리 표시</a>
@@ -5044,6 +5060,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   ];
   /* order = LANGS */
   var I18N = {
+    'open.notice': ['2027년 1월 말 오픈 예정', 'Launching Late January 2027', '预计2027年1月底正式上线', '預計2027年1月底正式上線', '2027年1月末オープン予定', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027', 'Launching Late January 2027'],
     'top.mm': ['맨투맨(B2C) 상품창 보기', 'Mantoman (B2C) store', '查看 Mantoman (B2C) 商店', '查看 Mantoman (B2C) 商店', 'Mantoman(B2C) 商品ページを見る', 'Витрина Mantoman (B2C)', 'Ver tienda Mantoman (B2C)', 'Xem cửa hàng Mantoman (B2C)', 'ดูร้านค้า Mantoman (B2C)', 'Lihat toko Mantoman (B2C)', 'Voir la boutique Mantoman (B2C)', 'عرض متجر Mantoman (B2C)', 'Mantoman (B2C) स्टोर देखें', 'Προβολή καταστήματος Mantoman (B2C)', 'הצג את חנות Mantoman (B2C)'],
     'link.news': ['📰 SL 글로벌 매거진', '📰 SL Global Magazine', '📰 SL 环球杂志', '📰 SL 環球雜誌', '📰 SL グローバルマガジン', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine', '📰 SL Global Magazine'],
     'view.label': ['보는 화면', 'View', '视图', '檢視', '表示', 'Вид', 'Vista', 'Chế độ xem', 'มุมมอง', 'Tampilan', 'Vue', 'العرض', 'दृश्य', 'Προβολή', 'תצוגה'],

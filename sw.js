@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v108';  /* 2026-12-25 v108 — 🏢 기업 7대 구분 · 👥 임직원 명단(CSV) · 💳 법인카드(PG 준비) · 🌍 글로벌 라이프관 8대 파트 */
+var CACHE = 'mta-pwa-v109';  /* 2026-12-25 v109 — 🗓️ 「2027년 1월 말 오픈 예정」 안내 (입장 게이트 화면 · 상단 안내 띠 · 풋터) 15개 국어 (open.notice) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
