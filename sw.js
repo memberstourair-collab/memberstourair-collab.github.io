@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v110';  /* 2026-12-25 v110 — 📄 Phase ③ 확정서·호텔 바우처 센터(예약 › 📄 확정서·바우처) · 시니어 A4 큰 글씨 · 5대 전달 도구 · 🤝 파트너 입점 필수 서약 · 🛬 공항 미팅·샌딩 파트너 파트 */
+var CACHE = 'mta-pwa-v111';  /* 2026-12-26 v111 — 🎤 Mtalk Phase ④ 음성 1단계: 마이크 말→글자 입력(SpeechRecognition) · 말풍선 🔊 읽어주기 TTS(speechSynthesis, 번역문 우선) — talk.html(13개 국어) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',

@@ -8,11 +8,11 @@
   · 방 코드 초대 / 로그인 없는 입장 / 13개 국어 UI + 지니 워커 번역
   · Supabase(talk_rooms·talk_messages) 실시간, SQL 전에는 로컬 체험 모드
     (localStorage + BroadcastChannel 로 같은 브라우저 탭끼리 즉시 동기화)
-  v20261211a
+  v20261226a — Phase ④ 🎤 음성 입력(마이크) · 🔊 읽어주기(TTS, 번역문 우선)
 */
 (function () {
   'use strict';
-  var V = '20261211a';
+  var V = '20261226a';
   if (window.TALK && window.TALK.v === V) return;
 
   /* ---------------------------------------------------------------- site */
@@ -171,6 +171,22 @@
     'aiAsk': ['🤖 지니 AI에게 묻기', '🤖 Ask Genie AI', '🤖 问지니 AI', '🤖 ジニAIに聞く', '🤖 Спросить Джини AI', '🤖 Preguntar a Genie AI', '🤖 Hỏi Genie AI', '🤖 ถาม Genie AI', '🤖 Tanya Genie AI', '🤖 問지니 AI', '🤖 Demander à Genie AI', '🤖 اسأل جيني AI', '🤖 जिनी AI से पूछें'],
     'aiTyping': ['지니 AI가 답변을 준비하고 있어요…', 'Genie AI is preparing a reply…', '지니 AI 正在准备回复…', 'ジニAIが返信を準備中…', 'Джини AI готовит ответ…', 'Genie AI está preparando la respuesta…', 'Genie AI đang soạn trả lời…', 'Genie AI กำลังเตรียมคำตอบ…', 'Genie AI menyiapkan balasan…', '지니 AI 正在準備回覆…', 'Genie AI prépare une réponse…', 'جيني AI يحضّر الرد…', 'जिनी AI उत्तर तैयार कर रहा है…'],
     'aiContact': ['담당자에게도 바로 전달해 두었습니다. 급하시면 070-7547-5947 · 카카오톡 채널 「멤버스투어」(pf.kakao.com/_Uxjjen)로 연락 주세요.', 'Your message has also reached our team. If it is urgent, call 070-7547-5947 or message our KakaoTalk channel “MEMBERS Tour” (pf.kakao.com/_Uxjjen).', '已同步转达给负责人。若紧急，请拨打 070-7547-5947 或通过 KakaoTalk 频道「MEMBERS Tour」（pf.kakao.com/_Uxjjen）联系。', '担当者にもすぐ共有しました。お急ぎなら 070-7547-5947 · KakaoTalkチャンネル「MEMBERS Tour」（pf.kakao.com/_Uxjjen）へ。', 'Сообщение передано менеджеру. Срочно: 070-7547-5947 · канал KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).', 'También se ha enviado a nuestro equipo. Si es urgente, llama al 070-7547-5947 · canal de KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).', 'Đã chuyển cho phụ trách. Nếu gấp, gọi 070-7547-5947 · kênh KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).', 'ส่งต่อให้เจ้าหน้าที่แล้ว หากเร่งด่วนโทร 070-7547-5947 · ช่อง KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen)', 'Sudah diteruskan ke tim. Jika mendesak, hubungi 070-7547-5947 · channel KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).', '已同步轉達給負責人。若緊急，請撥 070-7547-5947 · KakaoTalk 頻道「MEMBERS Tour」（pf.kakao.com/_Uxjjen）。', 'Transmis à notre équipe. Si urgent : 070-7547-5947 · chaîne KakaoTalk « MEMBERS Tour » (pf.kakao.com/_Uxjjen).', 'أُرسلت رسالتك إلى فريقنا. للعاجل: 070-7547-5947 · قناة KakaoTalk «MEMBERS Tour» (pf.kakao.com/_Uxjjen).', 'आपका संदेश टीम तक भी पहुँच गया। ज़रूरी हो तो 070-7547-5947 · KakaoTalk चैनल «MEMBERS Tour» (pf.kakao.com/_Uxjjen) पर संपर्क करें।']
+  });
+  /* 2026-12-26 — Phase ④ 🎤 음성 입력 · 🔊 읽어주기 (TTS) */
+  Object.assign(D, {
+    'mic': ['🎤 음성 입력', '🎤 Voice input', '🎤 语音输入', '🎤 音声入力', '🎤 Голосовой ввод', '🎤 Entrada de voz', '🎤 Nhập bằng giọng nói', '🎤 ป้อนด้วยเสียง', '🎤 Input suara', '🎤 語音輸入', '🎤 Saisie vocale', '🎤 إدخال صوتي', '🎤 वॉइस इनपुट'],
+    'micListening': ['⏹ 듣는 중 · 다시 눌러 멈춤', '⏹ Listening · tap to stop', '⏹ 正在听 · 再点一下停止', '⏹ 聞き取り中 · もう一度タップで停止', '⏹ Слушаю · нажмите ещё раз, чтобы остановить', '⏹ Escuchando · toca de nuevo para detener', '⏹ Đang nghe · nhấn lại để dừng', '⏹ กำลังฟัง · แตะอีกครั้งเพื่อหยุด', '⏹ Mendengarkan · ketuk lagi untuk berhenti', '⏹ 正在聆聽 · 再點一下停止', '⏹ Écoute en cours · touchez encore pour arrêter', '⏹ جارٍ الاستماع · اضغط مرة أخرى للإيقاف', '⏹ सुन रहे हैं · रोकने के लिए फिर टैप करें'],
+    'micUnsupported': ['이 브라우저는 음성 입력을 지원하지 않아요. 키보드 마이크 또는 텍스트를 이용해 주세요.', 'This browser doesn’t support voice input. Please use your keyboard mic or type your message.', '此浏览器不支持语音输入。请使用键盘麦克风或直接输入文字。', 'このブラウザは音声入力に対応していません。キーボードのマイクか文字入力を使ってください。', 'Этот браузер не поддерживает голосовой ввод. Используйте микрофон клавиатуры или введите текст.', 'Este navegador no admite entrada de voz. Usa el micrófono del teclado o escribe tu mensaje.', 'Trình duyệt này không hỗ trợ nhập bằng giọng nói. Hãy dùng micrô bàn phím hoặc nhập văn bản.', 'เบราว์เซอร์นี้ไม่รองรับการป้อนด้วยเสียง โปรดใช้ไมโครโฟนของคีย์บอร์ดหรือพิมพ์ข้อความ', 'Browser ini tidak mendukung input suara. Gunakan mikrofon keyboard atau ketik pesan.', '此瀏覽器不支援語音輸入。請使用鍵盤麥克風或直接輸入文字。', 'Ce navigateur ne prend pas en charge la saisie vocale. Utilisez le micro du clavier ou tapez votre message.', 'هذا المتصفح لا يدعم الإدخال الصوتي. استخدم ميكروفون لوحة المفاتيح أو اكتب رسالتك.', 'यह ब्राउज़र वॉइस इनपुट का समर्थन नहीं करता। कीबोर्ड माइक का उपयोग करें या संदेश टाइप करें।'],
+    'micErrPerm': ['마이크 권한이 필요합니다 — 브라우저의 사이트 설정에서 마이크를 「허용」으로 바꿔 주세요', 'Microphone permission needed — allow the microphone in your browser’s site settings', '需要麦克风权限 — 请在浏览器的网站设置中允许使用麦克风', 'マイクの許可が必要です — ブラウザのサイト設定でマイクを「許可」にしてください', 'Нужен доступ к микрофону — разрешите микрофон в настройках сайта в браузере', 'Se necesita permiso de micrófono — permite el micrófono en los ajustes del sitio de tu navegador', 'Cần quyền truy cập micrô — hãy cho phép micrô trong cài đặt trang web của trình duyệt', 'ต้องอนุญาตไมโครโฟน — โปรดอนุญาตไมโครโฟนในการตั้งค่าเว็บไซต์ของเบราว์เซอร์', 'Perlu izin mikrofon — izinkan mikrofon di pengaturan situs browser Anda', '需要麥克風權限 — 請在瀏覽器的網站設定中允許使用麥克風', 'Autorisation du micro requise — autorisez le micro dans les paramètres du site de votre navigateur', 'يلزم إذن الميكروفون — اسمح بالميكروفون من إعدادات الموقع في المتصفح', 'माइक्रोफ़ोन की अनुमति चाहिए — ब्राउज़र की साइट सेटिंग्स में माइक्रोफ़ोन को अनुमति दें'],
+    'micErrNoSpeech': ['음성이 들리지 않았어요 — 다시 눌러 말해 주세요', 'No speech detected — tap again and speak', '没有听到语音 — 请再点一下并说话', '音声が聞こえませんでした — もう一度タップして話してください', 'Речь не распознана — нажмите ещё раз и говорите', 'No se detectó voz — toca de nuevo y habla', 'Không nghe thấy giọng nói — hãy nhấn lại và nói', 'ไม่ได้ยินเสียง — โปรดแตะอีกครั้งแล้วพูด', 'Suara tidak terdengar — ketuk lagi lalu bicara', '沒有聽到語音 — 請再點一下並說話', 'Aucune voix détectée — touchez de nouveau et parlez', 'لم يُلتقط صوت — اضغط مرة أخرى وتحدّث', 'आवाज़ नहीं सुनाई दी — दोबारा टैप करके बोलें'],
+    'micErrAudio': ['마이크를 찾을 수 없습니다 — 마이크가 연결되어 있는지 확인해 주세요', 'No microphone found — check that a microphone is connected', '未找到麦克风 — 请检查麦克风是否已连接', 'マイクが見つかりません — マイクが接続されているか確認してください', 'Микрофон не найден — проверьте, подключён ли микрофон', 'No se encontró micrófono — comprueba que haya uno conectado', 'Không tìm thấy micrô — kiểm tra xem micrô đã được kết nối chưa', 'ไม่พบไมโครโฟน — โปรดตรวจสอบว่าเชื่อมต่อไมโครโฟนแล้วหรือไม่', 'Mikrofon tidak ditemukan — periksa apakah mikrofon terhubung', '找不到麥克風 — 請檢查麥克風是否已連接', 'Aucun microphone trouvé — vérifiez qu’un micro est connecté', 'لم يتم العثور على ميكروفون — تحقق من توصيل الميكروفون', 'माइक्रोफ़ोन नहीं मिला — जाँचें कि माइक्रोफ़ोन कनेक्ट है या नहीं'],
+    'micErrNet': ['네트워크 상태가 불안정해 음성 인식을 할 수 없어요 — 연결을 확인한 뒤 다시 시도해 주세요', 'Network problem — check your connection and try voice input again', '网络不稳定，无法进行语音识别 — 请检查网络后重试', 'ネットワークが不安定で音声認識ができません — 接続を確認して再度お試しください', 'Нестабильная сеть — распознавание речи невозможно. Проверьте подключение и повторите', 'Problema de red: no se puede usar el reconocimiento de voz. Comprueba la conexión y vuelve a intentarlo', 'Mạng không ổn định nên không thể nhận diện giọng nói — kiểm tra kết nối rồi thử lại', 'เครือข่ายไม่เสถียร จึงไม่สามารถรู้จำเสียงได้ — ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง', 'Jaringan bermasalah sehingga pengenalan suara tidak bisa — periksa koneksi lalu coba lagi', '網路不穩定，無法進行語音辨識 — 請檢查網路後重試', 'Problème de réseau — la reconnaissance vocale est indisponible. Vérifiez votre connexion et réessayez', 'مشكلة في الشبكة — تعذّر التعرف على الصوت. تحقق من الاتصال وأعد المحاولة', 'नेटवर्क समस्या — वॉइस पहचान उपलब्ध नहीं। कनेक्शन जाँचें और फिर कोशिश करें'],
+    'micErrUnknown': ['음성 인식 중 오류가 났습니다 — 다시 시도하거나 직접 입력해 주세요', 'Voice recognition error — please try again or type your message', '语音识别出错 — 请重试或直接输入', '音声認識でエラーが発生しました — もう一度試すか、直接入力してください', 'Ошибка распознавания речи — повторите попытку или введите текст', 'Error de reconocimiento de voz — vuelve a intentarlo o escribe el mensaje', 'Lỗi nhận diện giọng nói — hãy thử lại hoặc nhập trực tiếp', 'เกิดข้อผิดพลาดในการรู้จำเสียง — โปรดลองอีกครั้งหรือพิมพ์ข้อความ', 'Terjadi kesalahan pengenalan suara — coba lagi atau ketik pesan', '語音辨識發生錯誤 — 請重試或直接輸入', 'Erreur de reconnaissance vocale — réessayez ou saisissez le texte', 'حدث خطأ في التعرف على الصوت — أعد المحاولة أو اكتب رسالتك', 'वॉइस पहचान में त्रुटि — फिर कोशिश करें या संदेश टाइप करें'],
+    'ttsListen': ['🔊 읽어주기', '🔊 Read aloud', '🔊 朗读', '🔊 読み上げ', '🔊 Прочитать вслух', '🔊 Leer en voz alta', '🔊 Đọc to', '🔊 อ่านออกเสียง', '🔊 Bacakan', '🔊 朗讀', '🔊 Lire à voix haute', '🔊 قراءة بصوت عالٍ', '🔊 पढ़कर सुनाएँ'],
+    'ttsStop': ['⏹ 멈추기', '⏹ Stop', '⏹ 停止', '⏹ 停止', '⏹ Остановить', '⏹ Detener', '⏹ Dừng', '⏹ หยุด', '⏹ Berhenti', '⏹ 停止', '⏹ Arrêter', '⏹ إيقاف', '⏹ रोकें'],
+    'ttsUnsupported': ['이 브라우저는 읽어주기를 지원하지 않아요.', 'This browser doesn’t support read-aloud.', '此浏览器不支持朗读。', 'このブラウザは読み上げに対応していません。', 'Этот браузер не поддерживает чтение вслух.', 'Este navegador no admite la lectura en voz alta.', 'Trình duyệt này không hỗ trợ đọc to.', 'เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง', 'Browser ini tidak mendukung bacakan.', '此瀏覽器不支援朗讀。', 'Ce navigateur ne prend pas en charge la lecture à voix haute.', 'هذا المتصفح لا يدعم القراءة بصوت عالٍ.', 'यह ब्राउज़र पढ़कर सुनाने का समर्थन नहीं करता।'],
+    'ttsNo': ['이 기기에서는 소리가 나오지 않아요 — 화면으로 봐 주세요.', 'No sound on this device — please read it on screen.', '此设备无法播放声音 — 请看屏幕。', 'この端末では音が出ません — 画面でご確認ください。', 'На этом устройстве нет звука — прочитайте на экране.', 'Este dispositivo no tiene sonido: léelo en pantalla.', 'Thiết bị này không phát được âm thanh — hãy xem trên màn hình.', 'อุปกรณ์นี้ไม่มีความเสียง — โปรดดูบนหน้าจอ', 'Perangkat ini tidak mengeluarkan suara — lihat di layar.', '此裝置無法播放聲音 — 請看螢幕。', 'Pas de son sur cet appareil — lisez à l’écran.', 'لا يوجد صوت على هذا الجهاز — اقرأه على الشاشة.', 'इस डिवाइस पर ध्वनि नहीं है — स्क्रीन पर देखें।'],
+    'login': ['로그인', 'Sign in', '登录', 'ログイン', 'Вход', 'Entrar', 'Đăng nhập', 'เข้าสู่ระบบ', 'Masuk', '登入', 'Connexion', 'تسجيل الدخول', 'साइन इन']
   });
   function t(k) {
     var a = D[k];
@@ -600,6 +616,7 @@
         (at ? attHTML(at) : '') +
         '<div class="trslot" data-lang="' + esc(m.sender_lang || '') + '"></div>' +
         '<div class="meta"><span>' + esc(fmtTime(m.created_at)) + '</span>' +
+        '<button type="button" class="ttsbtn" data-id="' + esc(m.id) + '" aria-pressed="false" aria-label="' + esc(t('ttsListen')) + '" title="' + esc(t('ttsListen')) + '">🔊</button>' +
         (foreign ? '<button type="button" class="trbtn" data-id="' + esc(m.id) + '">🌐 ' + esc(t('translate')) + '</button>' : '') +
         (mine ? '' : '<button type="button" class="safebtn" data-name="' + esc(m.sender_name || '') + '" data-role="' + esc(m.sender_role || '') + '" aria-label="' + esc(t('report')) + '" title="' + esc(t('report')) + '">⚠️</button>') +
         '</div></div></div>';
@@ -611,6 +628,7 @@
     }
     box.innerHTML = html;
     box.scrollTop = box.scrollHeight;
+    paintSpeakState();
     $$('.trbtn', box).forEach(function (b) {
       b.addEventListener('click', function () {
         var m = findMsg(b.getAttribute('data-id'));
@@ -900,7 +918,190 @@
   }
   function paintTr(slot, txt) {
     if (!slot) return;
-    slot.innerHTML = '<div class="tk-tr"><em>🌐 ' + esc(t('translated')) + ' · ' + esc(LNAME[S.lang] || '') + '</em>' + esc(txt) + '</div>';
+    var row = slot.parentNode && slot.parentNode.parentNode;
+    var mid = (row && row.getAttribute) ? row.getAttribute('data-id') : '';
+    if (mid) TR_READ[mid] = { text: txt, lang: S.lang };
+    slot.innerHTML = '<div class="tk-tr"><em>🌐 ' + esc(t('translated')) + ' · ' + esc(LNAME[S.lang] || '') + '</em>' + esc(txt) +
+      (mid ? '<button type="button" class="ttsbtn tr" data-id="' + esc(mid) + '" aria-pressed="false" aria-label="' + esc(t('ttsListen')) + '" title="' + esc(t('ttsListen')) + '">🔊</button>' : '') +
+      '</div>';
+    paintSpeakState();
+  }
+
+  /* ============================================================ 🎤 음성 입력 · 🔊 읽어주기 (2026-12-26)
+     · 마이크: SpeechRecognition/webkitSpeechRecognition — 한 번 누르면 듣고, 다시 누르면 멈춤.
+       듣는 동안 입력창에 말한 내용이 바로 찍히고, 멈추면 그대로 남아 고쳐서 보낼 수 있습니다.
+     · 읽어주기: speechSynthesis — 말풍선마다 🔊. 번역문이 있으면 번역문(내 언어)을 먼저 읽습니다.
+       같은 말풍선을 다시 누르면 멈추고, 방을 닫거나 페이지를 떠나면 자동으로 멈춥니다. */
+  var TR_READ = {};            /* msg id → { text, lang } 번역문이 그려졌을 때 읽을 내용 */
+  var voiceCache = null;
+  var VOICE_RATE = { ko: 0.96, ja: 0.96, zh: 0.96, 'zh-TW': 0.96 };
+  try {
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', function () {
+        try { voiceCache = window.speechSynthesis.getVoices() || []; } catch (e) { /* ignore */ }
+      });
+    }
+  } catch (e) { /* ignore */ }
+  function speechLocale(l) { return LOCALE[l] || 'en-US'; }
+
+  /* ---- 🎤 마이크 입력 ---- */
+  var MIC = { rec: null, sess: null, on: false, timer: null };
+  function getSR() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+  function micErrKey(code) {
+    code = String(code || '').toLowerCase();
+    if (code === 'not-allowed' || code === 'permission-denied') return 'micErrPerm';
+    if (code === 'no-speech') return 'micErrNoSpeech';
+    if (code === 'audio-capture') return 'micErrAudio';
+    if (code === 'network') return 'micErrNet';
+    return 'micErrUnknown';
+  }
+  function growBody() {
+    var ta = $('#body');
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(120, ta.scrollHeight) + 'px';
+  }
+  function paintMic() {
+    var b = $('#micBtn');
+    if (!b) return;
+    b.classList.toggle('on', !!MIC.on);
+    b.setAttribute('aria-pressed', MIC.on ? 'true' : 'false');
+    b.setAttribute('aria-label', t(MIC.on ? 'micListening' : 'mic'));
+    b.setAttribute('title', t(MIC.on ? 'micListening' : 'mic'));
+    b.textContent = MIC.on ? '⏹' : '🎤';
+  }
+  function stopMic() {
+    var r = MIC.rec;
+    if (MIC.timer) { clearTimeout(MIC.timer); MIC.timer = null; }
+    if (!r) { MIC.on = false; paintMic(); return; }
+    try { r.stop(); } catch (e) { /* ignore */ }
+    /* onend 가 오지 않는 환경 대비 — 900ms 뒤에도 정리되지 않으면 강제 종료 */
+    MIC.timer = setTimeout(function () {
+      MIC.timer = null;
+      if (MIC.rec === r) {
+        try { r.abort && r.abort(); } catch (e) { /* ignore */ }
+        MIC.rec = null; MIC.sess = null; MIC.on = false; paintMic();
+      }
+    }, 900);
+  }
+  function startMic() {
+    var SR = getSR();
+    if (!SR) { toast(t('micUnsupported')); return; }
+    if (MIC.rec) return;
+    var ta = $('#body');
+    var base = ta ? String(ta.value || '') : '';
+    try {
+      var r = new SR();
+      r.lang = speechLocale(S.lang);
+      r.interimResults = true;
+      r.continuous = false;
+      r.maxAlternatives = 1;
+      var sess = { handled: 0, text: '', heard: false, base: base, err: '' };
+      MIC.rec = r; MIC.sess = sess; MIC.on = true;
+      r.onstart = function () { if (MIC.rec !== r) return; MIC.on = true; paintMic(); };
+      r.onresult = function (ev) {
+        if (MIC.rec !== r) return;
+        var res = (ev && ev.results) || [], fin = '', interim = '', i;
+        for (i = sess.handled; i < res.length; i++) {
+          var row = res[i];
+          var tr = (row && row[0] && row[0].transcript || '').trim();
+          if (!tr) continue;
+          if (row.isFinal) { fin += (fin ? ' ' : '') + tr; sess.handled = i + 1; }
+          else interim += (interim ? ' ' : '') + tr;
+        }
+        if (fin) sess.text = (sess.text ? sess.text + ' ' : '') + fin;
+        var show = (sess.text + (interim ? (sess.text ? ' ' : '') + interim : '')).trim();
+        if (show) {
+          sess.heard = true;
+          if (ta) { ta.value = ((sess.base ? sess.base + ' ' : '') + show).slice(0, 2000); growBody(); }
+        }
+      };
+      r.onerror = function (ev) {
+        if (MIC.rec !== r) return;
+        var code = String(ev && ev.error || '');
+        sess.err = code;
+        if (code === 'aborted') return;
+        toast(t(micErrKey(code)));
+      };
+      r.onend = function () {
+        if (MIC.rec === r) MIC.rec = null;
+        if (MIC.timer) { clearTimeout(MIC.timer); MIC.timer = null; }
+        MIC.sess = null; MIC.on = false; paintMic();
+        if (ta) growBody();
+      };
+      r.start();
+      paintMic();
+    } catch (e) {
+      MIC.rec = null; MIC.sess = null; MIC.on = false; paintMic();
+      toast(t('micErrUnknown'));
+    }
+  }
+  function toggleMic() {
+    if (MIC.rec) stopMic(); else startMic();
+  }
+
+  /* ---- 🔊 읽어주기 (TTS) ---- */
+  var TTS_S = { mid: null, utter: null };
+  function pickVoice(langCode) {
+    if (!voiceCache || !voiceCache.length) {
+      try { voiceCache = (window.speechSynthesis && window.speechSynthesis.getVoices) ? (window.speechSynthesis.getVoices() || []) : []; } catch (e) { voiceCache = []; }
+    }
+    var list = voiceCache || [], want = String(langCode || '').toLowerCase().replace('_', '-'), base = want.split('-')[0], hit = null, i;
+    for (i = 0; i < list.length; i++) {
+      var vl = String(list[i].lang || '').replace('_', '-').toLowerCase();
+      if (vl === want) return list[i];
+      if (!hit && vl.split('-')[0] === base) hit = list[i];
+    }
+    return hit;
+  }
+  function paintSpeakState() {
+    $$('.ttsbtn').forEach(function (b) {
+      var on = !!TTS_S.mid && b.getAttribute('data-id') === TTS_S.mid;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', t(on ? 'ttsStop' : 'ttsListen'));
+      b.setAttribute('title', t(on ? 'ttsStop' : 'ttsListen'));
+      b.textContent = on ? '⏹' : '🔊';
+    });
+  }
+  function stopSpeak() {
+    var was = TTS_S.mid;
+    TTS_S.mid = null; TTS_S.utter = null;
+    try { var ss = window.speechSynthesis; if (ss && ss.cancel) ss.cancel(); } catch (e) { /* ignore */ }
+    if (was != null) paintSpeakState();
+  }
+  function speakText(text, lang, mid) {
+    text = String(text || '').trim();
+    if (!text) return;
+    var ss = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+    if (!ss || typeof ss.speak !== 'function' || typeof SpeechSynthesisUtterance !== 'function') { toast(t('ttsUnsupported')); return; }
+    if (TTS_S.mid === mid && TTS_S.utter) { stopSpeak(); return; }
+    try {
+      if (ss.cancel) ss.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = speechLocale(lang);
+      u.rate = VOICE_RATE[lang] || 0.94;
+      var hit = pickVoice(u.lang);
+      if (hit) { try { u.voice = hit; } catch (e) { /* ignore */ } }
+      u.onend = function () { if (TTS_S.utter === u) { TTS_S.mid = null; TTS_S.utter = null; paintSpeakState(); } };
+      u.onerror = function () { if (TTS_S.utter === u) { TTS_S.mid = null; TTS_S.utter = null; paintSpeakState(); } };
+      TTS_S.mid = mid; TTS_S.utter = u;
+      ss.speak(u);
+      paintSpeakState();
+    } catch (e) {
+      TTS_S.mid = null; TTS_S.utter = null; paintSpeakState();
+      toast(t('ttsNo'));
+    }
+  }
+  /* 말풍선 읽기 — 번역문이 있으면 번역문(내 언어)을 먼저 읽고, 없으면 원문을 보낸 사람 언어로 읽습니다 */
+  function speakMsg(mid) {
+    var m = findMsg(mid);
+    if (!m) return;
+    var tr = TR_READ[mid];
+    if (tr && tr.text) { speakText(tr.text, tr.lang, mid); return; }
+    var body = String(m.body == null ? '' : m.body);
+    if (S.room && S.room.mask_contact) body = maskContact(body);
+    speakText(body, m.sender_lang || m.lang || S.lang, mid);
   }
 
   function renderChatHead() {
@@ -920,6 +1121,7 @@
   }
 
   function openRoom(r) {
+    stopSpeak(); stopMic(); TR_READ = {};
     S.room = r;
     lsSet(K.last, r.room_code);
     markRead(r);
@@ -934,6 +1136,7 @@
   }
 
   function closeRoom() {
+    stopSpeak(); stopMic(); TR_READ = {};
     S.room = null;
     $('#app').classList.remove('in-chat');
     $('#conv').style.display = 'none';
@@ -1560,11 +1763,22 @@
     var form = $('#composer');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (MIC.rec) stopMic();
       var ta = $('#body');
       sendText(ta.value, null);
       ta.value = ''; ta.style.height = 'auto';
       ta.focus();
     });
+    var micBtn = $('#micBtn');
+    if (micBtn) micBtn.addEventListener('click', toggleMic);
+    var msgsBox = $('#msgs');
+    if (msgsBox) msgsBox.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.ttsbtn') : null;
+      if (!b) return;
+      speakMsg(b.getAttribute('data-id'));
+    });
+    window.addEventListener('pagehide', function () { stopSpeak(); stopMic(); });
+    window.addEventListener('beforeunload', function () { stopSpeak(); });
     var ta = $('#body');
     ta.addEventListener('input', function () {
       ta.style.height = 'auto';
@@ -1591,6 +1805,7 @@
 
   function setLang(l, silent) {
     if (LANGS.indexOf(l) < 0) l = 'ko';
+    stopSpeak(); TR_READ = {};
     S.lang = l; lsSet(K.lang, l);
     document.documentElement.lang = l;
     document.body.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
@@ -1621,11 +1836,21 @@
     st('#autoLbl', t('autoTr'));
     st('#chatBanTx', t('masked'));
     st('#localNote', t('localNote'));
-    if ($('#homeLink')) $('#homeLink').href = CFG.home;
+    if ($('#homeLink')) { $('#homeLink').href = CFG.home; $('#homeLink').setAttribute('aria-label', (IS_MM ? 'MAN TO MAN Korea' : 'MEMBERS Tour') + ' · ' + t('siteHome')); }
     st('#inviteLbl', t('invite'));
     st('#safeLbl', t('safe'));
+    /* 2026-12-26 — 정적으로 박혀 있던 한국어 라벨·aria-label 도 언어에 맞춰 (EN 한글 누수 0) */
+    st('#aiAskBtn', t('aiAsk'));
+    var aiLb = $('#aiBtn .lbl'); if (aiLb) aiLb.textContent = t('role.ai');
+    var bkL = $('#backList'); if (bkL) bkL.setAttribute('aria-label', t('backList'));
+    var sfB = $('#safeBtn'); if (sfB) sfB.setAttribute('aria-label', t('safety'));
+    var plB = $('#plusBtn'); if (plB) plB.setAttribute('aria-label', t('attach'));
+    var sdB = $('#sendBtn'); if (sdB) sdB.setAttribute('aria-label', t('send'));
+    var lgB = $('#mtaTalkLoginBtn'); if (lgB) { lgB.setAttribute('aria-label', t('login')); lgB.setAttribute('title', t('login')); }
+    aiPaint();
     var ab = $('#autoBtn'); if (ab) ab.classList.toggle('on', !!S.autoTr);
     setMode(S.mode);
+    paintMic();
   }
 
   /* ------------------------------------------------------------------ boot */

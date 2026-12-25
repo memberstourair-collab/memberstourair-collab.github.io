@@ -19,7 +19,7 @@
 <meta property="og:description" content="멤버스투어 본사·파트너 여행사·해외 랜드사 전용 메신저. 방 코드로 초대하고 13개 국어로 번역해 대화합니다. 안심 중계 모드에서는 연락처가 자동으로 가려집니다.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://bbrdnbmhdpkxvzoqtbjs.supabase.co" crossorigin>
-<link rel="stylesheet" href="talk.css?v=20261216a">
+<link rel="stylesheet" href="talk.css?v=20261226a">
 </head>
 <body>
 <div class="tk-app" id="app">
@@ -113,6 +113,7 @@
         <form class="tk-composer" id="composer" autocomplete="off">
           <button type="button" class="plus" id="plusBtn" aria-label="빠른 첨부">＋</button>
           <textarea id="body" rows="1" maxlength="2000" placeholder="메시지를 입력하세요"></textarea>
+          <button type="button" class="mic" id="micBtn" aria-label="음성 입력" title="음성 입력" aria-pressed="false">🎤</button>
           <button type="submit" class="send" id="sendBtn" aria-label="보내기">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
           </button>
@@ -126,6 +127,6 @@
 <div class="tk-toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="mta-auth.js?v=20261225a" defer></script>
-<script src="talk.js?v=20261224a" defer></script>
+<script src="talk.js?v=20261226a" defer></script>
 </body>
 </html>
