@@ -8,11 +8,12 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v109';  /* 2026-12-25 v109 — 🗓️ 「2027년 1월 말 오픈 예정」 안내 (입장 게이트 화면 · 상단 안내 띠 · 풋터) 15개 국어 (open.notice) */
+var CACHE = 'mta-pwa-v110';  /* 2026-12-25 v110 — 📄 Phase ③ 확정서·호텔 바우처 센터(예약 › 📄 확정서·바우처) · 시니어 A4 큰 글씨 · 5대 전달 도구 · 🤝 파트너 입점 필수 서약 · 🛬 공항 미팅·샌딩 파트너 파트 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
   './bsp-console.css?v=20261225a', './bsp-flight-provider.js?v=20261225a', './bsp-console.js?v=20261225a',
+  './mta-vouchers.css?v=20261225a', './mta-vouchers.js?v=20261225a',
   './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261222a',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];
 

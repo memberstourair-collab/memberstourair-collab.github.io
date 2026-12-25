@@ -41,6 +41,7 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="mta-regionmap.css">
 <link rel="stylesheet" href="bsp-console.css?v=20261225a">
+<link rel="stylesheet" href="mta-vouchers.css?v=20261225a">
 <style id="mt-gate-css">
 html.mt-gate-held,html.mt-gate-held body{overflow:hidden!important;height:100%!important;overscroll-behavior:none}
 html.mt-gate-held body>*:not(#mtGate){visibility:hidden!important}
@@ -1069,6 +1070,19 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .kyb-tab:focus-visible{outline:2px solid #7BD6C9;outline-offset:1px}
 .kyb-pane[hidden]{display:none!important}
 .kyb-pane{animation:enIn .22s ease both}
+/* 🤝 파트너 입점 필수 서약 (Phase ③ · 2026-12-25) — KYB 4개 체크박스 */
+.kyb-pledge{margin:10px 0 2px;padding:10px 11px;border:1px solid rgba(123,214,201,.42);border-radius:12px;background:rgba(16,160,148,.14)}
+.kyb-pledge>legend{padding:0 6px;font-size:11.5px;font-weight:800;color:#fff}
+.kyb-pledge>legend em{font-style:normal;color:#F5B7A4}
+.kyb-pledge-sub{margin:0 0 8px;font-size:10.5px;font-weight:600;line-height:1.5;color:rgba(255,255,255,.68)}
+.kyb-pledge label{display:flex;align-items:flex-start;gap:7px;padding:6px 0;font-size:11.5px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.86);cursor:pointer}
+.kyb-pledge label input{flex:none;width:16px;height:16px;margin-top:2px;accent-color:#38A39D}
+.kyb-pledge label b{color:#fff;font-weight:800}
+.kyb-pledge.is-bad{border-color:#FFB3A3;box-shadow:0 0 0 3px rgba(245,183,164,.22)}
+#panel-partners .ns-pledge{display:flex;flex-direction:column;gap:4px;border-color:#EBD79E;background:#FFFBF0;padding:8px 10px}
+#panel-partners .ns-pledge legend{color:#7E6119}
+#panel-partners .ns-pledge label{align-items:flex-start;font-weight:600;line-height:1.45;font-size:11.5px;color:#3A2A05}
+#panel-partners .ns-pledge label input{margin-top:2px;flex:none}
 .kyb-docs{margin:4px 0 2px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.2)}
 .kyb-docs-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11.5px;font-weight:800;color:#fff}
 .kyb-docs-h small{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.58)}
@@ -1905,6 +1919,16 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             </label>
           </div>
         </div>
+
+        <!-- 🤝 파트너 입점 필수 서약 (Phase ③ · 2026-12-25) — 4개 모두 동의해야 입점 신청 접수 -->
+        <fieldset class="kyb-pledge" id="kybPledgeBox">
+          <legend>🤝 파트너 입점 필수 서약 <em>*</em></legend>
+          <p class="kyb-pledge-sub">네 가지를 모두 확인·동의해야 입점 신청이 접수됩니다. 동의 시각·버전은 partner_pledges 에 기록됩니다.</p>
+          <label><input type="checkbox" data-pledge="pii"> <span><b>개인정보 보호</b> — 고객 개인정보·여권·연락처를 무단 저장·직통 연락·외부 유출하지 않습니다.</span></label>
+          <label><input type="checkbox" data-pledge="talk"> <span><b>공식 소통은 엠톡(Mtalk) 방으로만</b> 진행합니다.</span></label>
+          <label><input type="checkbox" data-pledge="d3"> <span><b>출발 D-3 전까지</b> 확정서 · 공항/인바운드 미팅 장소 · 주의사항 · 입출국 QR 공식 링크를 반드시 입력합니다.</span></label>
+          <label><input type="checkbox" data-pledge="senior"> <span><b>시니어·단체 큰 글씨 A4 안내</b> 및 미확인자 재안내에 협조합니다.</span></label>
+        </fieldset>
 
         <p class="en-err" id="kybErr" role="alert"></p>
         <div class="en-acts">
@@ -2885,8 +2909,8 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <button type="button" data-pcode="sj" aria-pressed="false">상조(SJ) <span class="cchip" id="pcc-sj">0</span></button>
     </div>
     <p class="pc-legend">코드 접두어 분류(표시·필터용 · 실DB 값은 바꾸지 않음): <code>AGT-</code> 여행·판매사 · <code>CORP-</code> 기업체(B2E) · <code>LIV-</code> 글로벌 라이프관 입점사 · <code>GLD-</code> 멤버스 골드 파트너 · <code>SJ-</code> 상조·라이프케어 제휴사</p>
-    <!-- 🌍 글로벌 라이프관 담당 파트 필터 (2026-12-25) — 8대 파트별로 파트너를 걸러 봅니다 -->
-    <div class="bizchips" id="partnerPartChips" role="group" aria-label="글로벌 라이프관 담당 파트 필터 — 8대 파트">
+    <!-- 🌍 글로벌 라이프관 담당 파트 필터 (2026-12-25) — 9대 파트별로 파트너를 걸러 봅니다 (🛬 공항 미팅·샌딩 추가) -->
+    <div class="bizchips" id="partnerPartChips" role="group" aria-label="글로벌 라이프관 담당 파트 필터 — 9대 파트">
       <button type="button" class="on" data-ppart="all" aria-pressed="true">🌍 라이프 파트 전체 <span class="cchip" id="ppc-all">0</span></button>
       <button type="button" data-ppart="housing" aria-pressed="false">🏠 주거·임대 <span class="cchip" id="ppc-housing">0</span></button>
       <button type="button" data-ppart="study" aria-pressed="false">🎓 유학·어학당 <span class="cchip" id="ppc-study">0</span></button>
@@ -2896,6 +2920,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <button type="button" data-ppart="shopping" aria-pressed="false">🛍️ 쇼핑·K-컬처 <span class="cchip" id="ppc-shopping">0</span></button>
       <button type="button" data-ppart="mobility" aria-pressed="false">🚕 차량·이동 <span class="cchip" id="ppc-mobility">0</span></button>
       <button type="button" data-ppart="legal" aria-pressed="false">⚖️ 법무·행정·번역 <span class="cchip" id="ppc-legal">0</span></button>
+      <button type="button" data-ppart="airport" aria-pressed="false">🛬 공항 미팅·샌딩 <span class="cchip" id="ppc-airport">0</span></button>
     </div>
     <div class="ftools">
       <input id="partnerSearch" class="inp inp-sm inp-search" type="search" placeholder="이름·코드·지역·담당자 검색" aria-label="거래처 검색">
@@ -3034,10 +3059,10 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
 
     <div class="lv-grid" id="livingCats"></div>
 
-    <!-- 🌍 8대 파트별 파트너 매칭 현황 (2026-12-25 · 실DB partner_living_parts) -->
+    <!-- 🌍 9대 파트별 파트너 매칭 현황 (2026-12-25 · 실DB partner_living_parts · 🛬 공항 미팅·샌딩 포함) -->
     <div class="card" id="lvPartCard" style="margin-top:12px">
-      <div class="ledger-top"><h2 class="h2s">🌍 글로벌 라이프관 8대 파트별 파트너 매칭</h2><span class="cnt" id="lvPartCnt"></span></div>
-      <div class="bizchips" id="lvPartStats" role="group" aria-label="8대 파트별 파트너 수 — 누르면 거래처·판매사 탭에서 그 파트로 필터됩니다"></div>
+      <div class="ledger-top"><h2 class="h2s">🌍 글로벌 라이프관 9대 파트별 파트너 매칭</h2><span class="cnt" id="lvPartCnt"></span></div>
+      <div class="bizchips" id="lvPartStats" role="group" aria-label="9대 파트별 파트너 수 — 누르면 거래처·판매사 탭에서 그 파트로 필터됩니다"></div>
       <p class="hint">· 파트너 화면([거래처·판매사] › 「🌍 글로벌 라이프관 담당 파트」)에서 지정한 파트별로 집계합니다. · <b>검증(verified)</b> 파트너만 맨투맨 <code>#living</code> 카드에 「검증 파트너 N곳 연결」로 표시됩니다.</p>
     </div>
 
@@ -4367,6 +4392,13 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   <section class="panel" id="panel-bsp-reports" role="tabpanel" aria-label="수수료 · 정산 리포트 (BSP-05)" data-panel="bsp-reports" data-bsp-panel="bsp-reports" hidden>
     <div id="bspReportsRoot"></div>
   </section>
+  <!-- =====================================================================
+       📄 확정서 · 호텔 바우처 센터 (Phase ③ · 2026-12-25) — 5메뉴 유지 · 예약 › 📄 확정서·바우처 (#vouchers)
+       전부 mta-vouchers.js 가 그리는 패널 (실시간 미리보기 · 5대 전달 도구 · 고객 확인 현황)
+       ===================================================================== -->
+  <section class="panel" id="panel-vouchers" role="tabpanel" aria-label="확정서 · 호텔 바우처 센터" data-panel="vouchers" hidden>
+    <div id="voucherRoot"></div>
+  </section>
 </main>
 
 <footer class="ft">
@@ -4506,6 +4538,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         <label><input type="checkbox" name="nsPart" value="shopping"> 🛍️ 쇼핑·K-컬처</label>
         <label><input type="checkbox" name="nsPart" value="mobility"> 🚕 차량·이동</label>
         <label><input type="checkbox" name="nsPart" value="legal"> ⚖️ 법무·행정·번역</label>
+        <label><input type="checkbox" name="nsPart" value="airport"> 🛬 공항 미팅·샌딩</label>
+      </fieldset>
+      <!-- 🤝 파트너 입점 필수 서약 (Phase ③ · 2026-12-25) -->
+      <fieldset class="ns-parts ns-pledge" id="nsPledgeBox">
+        <legend>🤝 파트너 입점 필수 서약 (4개 모두 동의)</legend>
+        <label><input type="checkbox" data-pledge="pii"> 고객 개인정보·여권·연락처를 무단 저장·직통 연락·외부 유출하지 않습니다.</label>
+        <label><input type="checkbox" data-pledge="talk"> 공식 소통은 엠톡(Mtalk) 방으로만 진행합니다.</label>
+        <label><input type="checkbox" data-pledge="d3"> 출발 D-3 전까지 확정서 · 공항/인바운드 미팅 장소 · 주의사항 · 입출국 QR 공식 링크를 입력합니다.</label>
+        <label><input type="checkbox" data-pledge="senior"> 시니어·단체 큰 글씨 A4 안내 및 미확인자 재안내에 협조합니다.</label>
       </fieldset>
       <div class="code-preview"><span>발급될 코드</span><code id="nsCode">AGT-KR-004</code></div>
       <div class="sheet-ft">
@@ -4523,7 +4564,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     <div class="sheet-hd">
       <div>
         <h2 id="lvpTitle">🌍 글로벌 라이프관 담당 파트</h2>
-        <p id="lvpSub">파트너사가 담당하는 8대 파트를 복수 선택하세요.</p>
+        <p id="lvpSub">파트너사가 담당하는 9대 파트를 복수 선택하세요.</p>
       </div>
       <button type="button" class="x" data-close="livingPartsModal" aria-label="닫기">×</button>
     </div>
@@ -5183,7 +5224,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ================================================================ constants */
   var TABS = ['dash', 'product', 'orders', 'settle', 'partners', 'corp', 'gold', 'hflight', 'approvals', 'mtalk', 'notify', 'living', 'sangjo',
     /* ✈️ BSP 콘솔 Phase 1 (2026-12-25) — 5메뉴 하위 화면 (전용 탭 버튼 없이 panel-* 만 표시) */
-    'bsp-tickets', 'bsp-desk', 'bsp-wallet', 'bsp-adm', 'bsp-reports'];
+    'bsp-tickets', 'bsp-desk', 'bsp-wallet', 'bsp-adm', 'bsp-reports',
+    /* 📄 Phase ③ (2026-12-25) — 확정서 · 호텔 바우처 센터 (예약 › 📄 확정서·바우처) */
+    'vouchers'];
   var BIZ = [{ key: 'travel', label: '여행' }, { key: 'dist', label: '유통·마트' }, { key: 'live', label: '엠라이브 (M-Live)' }, { key: 'living', label: '글로벌 라이프' }];
   function bizLabel(k) { for (var i = 0; i < BIZ.length; i++) if (BIZ[i].key === k) return BIZ[i].label; return '여행'; }
   function bizTag(k) { return 't-' + (k || 'travel'); }
@@ -5467,9 +5510,29 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ================================================================ 🗺️ region_routing v2 (2026-12-25) */
   var KYB_RRV = { picker: null, types: [], themes: [], codes: [] };
   var KYB_RRV_TYPES = [['package', '패키지'], ['fit', '자유여행'], ['incentive', '인센티브·단체']];
-  var KYB_RRV_THEMES = [['golf', '골프'], ['pilgrimage', '성지순례'], ['school', '학단·교육'], ['mice', 'MICE']];
+  var KYB_RRV_THEMES = [['golf', '골프'], ['pilgrimage', '성지순례'], ['school', '학단·교육'], ['mice', 'MICE'], ['airport', '공항 미팅·샌딩']];
   function kybRRTypeKo(k) { for (var i = 0; i < KYB_RRV_TYPES.length; i++) if (KYB_RRV_TYPES[i][0] === k) return KYB_RRV_TYPES[i][1]; return k; }
   function kybRRThemeKo(k) { for (var i = 0; i < KYB_RRV_THEMES.length; i++) if (KYB_RRV_THEMES[i][0] === k) return KYB_RRV_THEMES[i][1]; return k; }
+
+  /* ---------- 🤝 파트너 입점 필수 서약 (Phase ③ · 2026-12-25) ----------
+     KYB 입점 신청 폼 + 거래처·판매사 등록 모달 공통 — 4개 항목 모두 체크해야 접수.
+     동의 시각·버전은 inquiries 본문 · partner_pledges 테이블(SQL 실행 후) · localStorage 에 남습니다. */
+  var PLEDGE_KEY = 'mta_partner_pledges_v1';
+  var PLEDGE_VERSION = 'v1-2026-12-25';
+  var PLEDGE_TEXT = '개인정보·여권·연락처 무단 저장·직통 연락·외부 유출 금지 / 공식 소통은 엠톡 방으로만 / D-3 전 확정서·공항·인바운드 미팅·주의사항·입출국 QR 공식 링크 입력 / 시니어·단체 큰 글씨 A4 안내·미확인자 재안내 협조';
+  function pledgeValues(scopeSel) {
+    var out = {};
+    Array.prototype.forEach.call(document.querySelectorAll(scopeSel + ' input[data-pledge]'), function (c) { out[c.getAttribute('data-pledge')] = !!c.checked; });
+    return out;
+  }
+  function pledgeAll(v) { return !!(v && v.pii && v.talk && v.d3 && v.senior); }
+  function pledgeCount(v) { var n = 0; ['pii', 'talk', 'd3', 'senior'].forEach(function (k) { if (v && v[k]) n++; }); return n; }
+  function pledgeStoreLocal(row) {
+    try { var a = JSON.parse(localStorage.getItem(PLEDGE_KEY) || '[]'); if (!Array.isArray(a)) a = []; a.unshift(row); localStorage.setItem(PLEDGE_KEY, JSON.stringify(a.slice(0, 50))); } catch (e) { }
+  }
+  function pledgeRow(code, company, manager, email, phone, source, v) {
+    return { partner_code: code || null, company: company || null, manager: manager || null, email: email || null, phone: phone || null, source: source, pledge_version: PLEDGE_VERSION, pledges: v, accepted: true };
+  }
   function kybRRSyncHidden() {
     var labels = KYB_RRV.codes.map(function (c) { return window.RRV2 ? window.RRV2.pathLabel(c, 'ko') : c; }).join(' / ');
     var txt = (labels + (KYB_RRV.types.length ? ' · ' + KYB_RRV.types.map(kybRRTypeKo).join(',') : '') + (KYB_RRV.themes.length ? ' · 테마 ' + KYB_RRV.themes.map(kybRRThemeKo).join(',') : '')).slice(0, 240);
@@ -5739,6 +5802,16 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (!bizno) { fail('사업자등록번호를 입력해 주세요.', 'kybBizNo'); return; }
     }
     if (!kybRRValidate()) { try { $('kybRRV').scrollIntoView({ block: 'center' }); } catch (eS) { } return; }
+    /* 🤝 파트너 입점 필수 서약 (Phase ③ · 2026-12-25) — 4개 모두 동의해야 접수 */
+    var pledges = pledgeValues('#kybPledgeBox');
+    var pbox = $('kybPledgeBox');
+    if (!pledgeAll(pledges)) {
+      if (pbox) pbox.classList.add('is-bad');
+      if (errEl) errEl.textContent = '파트너 입점 필수 서약 4가지를 모두 확인·동의해 주세요 (' + pledgeCount(pledges) + '/4).';
+      try { if (pbox) pbox.scrollIntoView({ block: 'center' }); } catch (eP) { }
+      return;
+    }
+    if (pbox) pbox.classList.remove('is-bad');
     if (errEl) errEl.textContent = '';
     var ref = kybCode();
     var trackLabel = kybTrackLabel(track);
@@ -5776,6 +5849,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       lines.push('특수 테마 : ' + (KYB_RRV.themes.map(kybRRThemeKo).join(', ') || '-'));
     }
     docs.forEach(function (d) { lines.push('증빙 · ' + d.label + ' : ' + (d.attached ? d.file : '미첨부')); });
+    lines.push('[파트너 입점 필수 서약 ' + PLEDGE_VERSION + ' · ' + pledgeCount(pledges) + '/4 동의] ' + PLEDGE_TEXT + ' · 동의시각 ' + new Date().toISOString());
     var att = docs.filter(function (d) { return d.attached; });
     lines.push('증빙 ' + att.length + '/' + docs.length + '종 첨부 → 본사 심사 → 승인 후 판매 개시');
     var msg = lines.join('\n');
@@ -5796,7 +5870,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var vendorOk = false;
     var pVendor = sbSend('POST', 'seller_agents', vend, { prefer: 'return=minimal' }).then(function () { vendorOk = true; }).catch(function () { return null; });
     var pInq = sbSend('POST', 'inquiries', inq, { prefer: 'return=minimal' });
-    Promise.all([pInq, pVendor]).then(function () {
+    /* 🤝 파트너 입점 필수 서약 — partner_pledges 테이블(Phase ③ SQL) 에 기록 · 미연결 시 localStorage */
+    var pledgeRec = pledgeRow(agentCode, company, ceo, email, phone, 'kyb', pledges);
+    pledgeRec.accepted_at = new Date().toISOString();
+    pledgeStoreLocal(pledgeRec);
+    var pPledge = sbSend('POST', 'partner_pledges', pledgeRow(agentCode, company, ceo, email, phone, 'kyb', pledges), { prefer: 'return=minimal' }).catch(function () { return null; });
+    Promise.all([pInq, pVendor, pPledge]).then(function () {
       try { kybRRSaveProfile(agentCode, company, email, phone); } catch (eK) { }
       try {
         DATA.inquiries.unshift({ id: 'local-' + ref, kind: 'partner_application', name: company, phone: phone, email: email, message: msg, lang: 'ko', status: 'new', site: 'memberstour', created_at: new Date().toISOString() });
@@ -11238,6 +11317,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var nameEl = $('nsName'); var name = nameEl.value.trim();
     if (!name) { nameEl.classList.add('err'); nameEl.focus(); toast('거래처 · 판매사명을 입력해 주세요'); return; }
     nameEl.classList.remove('err');
+    /* 🤝 파트너 입점 필수 서약 (Phase ③ · 2026-12-25) — 4개 모두 동의해야 코드 발급 */
+    var nsPledges = pledgeValues('#nsPledgeBox');
+    if (!pledgeAll(nsPledges)) { toast('🤝 파트너 입점 필수 서약 4가지를 모두 확인해 주세요 (' + pledgeCount(nsPledges) + '/4)'); try { $('nsPledgeBox').scrollIntoView({ block: 'center' }); } catch (eP0) { } return; }
     var biz = $('nsBiz').value, kind = $('nsKind').value, reg = $('nsRegion').value;
     var regionTxt = REGION_TXT[reg] || reg;
     var code = nextPartnerCode();
@@ -11248,9 +11330,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var btn = $('nsSubmit'); if (btn) btn.disabled = true;
     sbSend('POST', 'seller_agents', row, { prefer: 'return=minimal' })
       .then(function () {
-        return sbSend('POST', 'inquiries', { kind: 'seller_register', name: mgr || name, phone: '', email: '', message: '[판매사 무료 등록] ' + code + '\n회사명 : ' + name + '\n담당자 : ' + (mgr || '-') + '\n주력 지역 : ' + regionTxt + '\n구분 : ' + kind + ' · 커미션 ' + comm + '\n원칙 : 가입비 0원 · 행사 종료 후 정산', lang: 'ko', status: 'new', site: 'memberstour' }, { prefer: 'return:minimal' }).catch(function () { /* 접수함 실패해도 코드는 발급됨 */ });
+        return sbSend('POST', 'inquiries', { kind: 'seller_register', name: mgr || name, phone: '', email: '', message: '[판매사 무료 등록] ' + code + '\n회사명 : ' + name + '\n담당자 : ' + (mgr || '-') + '\n주력 지역 : ' + regionTxt + '\n구분 : ' + kind + ' · 커미션 ' + comm + '\n[파트너 입점 필수 서약 ' + PLEDGE_VERSION + ' · 4/4 동의] ' + PLEDGE_TEXT + ' · 동의시각 ' + new Date().toISOString() + '\n원칙 : 가입비 0원 · 행사 종료 후 정산', lang: 'ko', status: 'new', site: 'memberstour' }, { prefer: 'return:minimal' }).catch(function () { /* 접수함 실패해도 코드는 발급됨 */ });
       })
       .then(function () {
+        var nsPRow = pledgeRow(code, name, mgr, '', '', 'partner_modal', nsPledges); nsPRow.accepted_at = new Date().toISOString();
+        pledgeStoreLocal(nsPRow);
+        sbSend('POST', 'partner_pledges', pledgeRow(code, name, mgr, '', '', 'partner_modal', nsPledges), { prefer: 'return=minimal' }).catch(function () { /* 서약 테이블 미연결 시 localStorage 보관 */ });
         DATA.sellers = DATA.sellers || [];
         DATA.sellers.unshift({ code: code, company: name, region: regionTxt, status: 'active', created_at: new Date().toISOString() });
         if (picked.length) lvpSaveFor(code, picked, function (ok) { if (!ok) toast('⚠️ 라이프 파트는 이 브라우저에 보관했습니다'); });
@@ -11734,6 +11819,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var sjPan = $('panel-sangjo'); if (sjPan) sjPan.hidden = (tab !== 'sangjo');
     /* ✈️ BSP 콘솔 Phase 1 — 전용 탭 버튼 없는 패널 5개 (#bsp-tickets · #bsp-desk · #bsp-wallet · #bsp-adm · #bsp-reports) */
     Array.prototype.forEach.call(document.querySelectorAll('.panel[data-bsp-panel]'), function (p) { p.hidden = (tab !== p.getAttribute('data-bsp-panel')); });
+    /* 📄 Phase ③ — 확정서 · 호텔 바우처 센터 (예약 › 📄 확정서·바우처 · 전용 탭 버튼 없음) */
+    var vcPan = $('panel-vouchers'); if (vcPan) vcPan.hidden = (tab !== 'vouchers');
+    if (tab === 'vouchers') { try { window.MTA_VOUCHER && window.MTA_VOUCHER.onShow(); } catch (e) {} }
     Array.prototype.forEach.call(document.querySelectorAll('.snav-i'), function (x) {
       var on = (x.getAttribute('data-stab') === tab);
       x.classList.toggle('on', on);
@@ -13032,7 +13120,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   var CORP_POL_DEF = { cabins: ['economy'], hotelCap: 200000, approvalThreshold: 500000, welfarePct: 50, settleDay: 25, businessExecOnly: true };
   var CORP_DEPTS_DEF = ['임원실', '경영지원팀', '영업팀', '기술팀'];
   var corpSelGen = '', corpEditCode = '', corpBillMonth = '';
-  /* 🗂️ 기업 7대 구분 · 👥 임직원 명단 · 💳 법인카드(PG 준비) · 🌍 글로벌 라이프관 8대 파트 (2026-12-25) */
+  /* 🗂️ 기업 7대 구분 · 👥 임직원 명단 · 💳 법인카드(PG 준비) · 🌍 글로벌 라이프관 9대 파트 (2026-12-25 · 공항 미팅·샌딩 추가) */
   var CORP_TYPES = [
     { id: 'general', label: '일반기업 (중소·중견)', ic: '🏢' },
     { id: 'enterprise', label: '대기업·상장사', ic: '🏛️' },
@@ -13051,7 +13139,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     { id: 'finance', label: '금융·통신·생활', ic: '📱' },
     { id: 'shopping', label: '쇼핑·K-컬처', ic: '🛍️' },
     { id: 'mobility', label: '차량·이동', ic: '🚕' },
-    { id: 'legal', label: '법무·행정·번역', ic: '⚖️' }
+    { id: 'legal', label: '법무·행정·번역', ic: '⚖️' },
+    /* 🛬 Phase ③ (2026-12-25) — 공항 미팅·샌딩 파트너 전문 태그 */
+    { id: 'airport', label: '공항 미팅·샌딩', ic: '🛬' }
   ];
   var LIVING_PART_MAP = {}; LIVING_PARTS.forEach(function (x) { LIVING_PART_MAP[x.id] = x; });
   var EMP_KEY = 'mta_corp_employees_v1', CARD_KEY = 'mta_corp_cards_v1', LVP_KEY = 'mta_living_parts_v1';
@@ -13857,7 +13947,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     try { initCorpExtrasUI(); } catch (e0) { }
   }
 
-  /* ================================================================ 👥 임직원 명단 · 💳 법인카드(PG 준비) · 🌍 글로벌 라이프관 8대 파트 (2026-12-25)
+  /* ================================================================ 👥 임직원 명단 · 💳 법인카드(PG 준비) · 🌍 글로벌 라이프관 9대 파트 (2026-12-25)
      · 실DB: corp_employees · corp_billing_cards · partner_living_parts (SQL 실행 전에는 localStorage 임시 저장)
      · 💳 법인카드: 카드번호·유효기간·CVC·비밀번호는 입력받지도 저장하지도 않습니다 (별칭·카드사·끝 4자리만) */
   function corpLocId() { return 'loc-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e4).toString(36); }
@@ -14238,7 +14328,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     } else toast(next === 'suspended' ? '⏸ ' + c.card_label + ' 정지 (임시 저장)' : '▶ ' + c.card_label + ' 재활성화 (임시 저장)');
   }
 
-  /* ---------- 🌍 글로벌 라이프관 8대 파트 — 파트너 매칭 ---------- */
+  /* ---------- 🌍 글로벌 라이프관 9대 파트 — 파트너 매칭 ---------- */
   function lvpSaveFor(code, parts, done) {
     code = String(code || '').toUpperCase();
     parts = (parts || []).filter(function (p) { return LIVING_PART_MAP[p]; });
@@ -14256,7 +14346,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
   function lvpRenderModalBody(code) {
     var cur = lvpOf(code);
-    if ($('lvpSub')) { var c = null; (DATA.partners || []).forEach(function (p) { if (String(p.code || '').toUpperCase() === String(code).toUpperCase()) c = p; }); $('lvpSub').textContent = (c ? c.name + ' · ' + c.code : code) + ' — 담당하는 8대 파트를 복수 선택하세요.'; }
+    if ($('lvpSub')) { var c = null; (DATA.partners || []).forEach(function (p) { if (String(p.code || '').toUpperCase() === String(code).toUpperCase()) c = p; }); $('lvpSub').textContent = (c ? c.name + ' · ' + c.code : code) + ' — 담당하는 9대 파트를 복수 선택하세요.'; }
     var box = $('lvpBody'); if (!box) return;
     box.innerHTML = '<div class="lvp-grid">' + LIVING_PARTS.map(function (p) {
       var on = cur.indexOf(p.id) >= 0;
@@ -14346,13 +14436,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     { id: 'home',    ic: '🏠', label: '오늘', tabs: ['dash'], sub: { admin: '확인 필요한 것 · 검색 · 핵심 숫자', partner: '오늘 할 일 · 내 지표' } },
     { id: 'product', ic: '📦', label: '상품', tabs: ['product', 'gold', 'hflight'], sub: { admin: '상품 · 골드 파트너 · 호텔·항공', partner: '상품 등록 · 골드 · 호텔·항공' } },
     /* ✈️ BSP 콘솔 Phase 1 (2026-12-25) — 예약 › 항공 발권(BSP) · (관리자·직원) 발권 데스크 */
-    { id: 'orders',  ic: '📋', label: '예약', tabs: ['orders', 'corp', 'bsp-tickets', 'bsp-desk'], sub: { admin: '예약·오더 · 기업 전용관 · ✈️ 항공 발권', partner: '내 예약·오더 · 기업 전용관 · ✈️ 항공 발권' } },
+    { id: 'orders',  ic: '📋', label: '예약', tabs: ['orders', 'corp', 'vouchers', 'bsp-tickets', 'bsp-desk'], sub: { admin: '예약·오더 · 기업 전용관 · 📄 확정서·바우처 · ✈️ 항공 발권', partner: '내 예약·오더 · 기업 전용관 · 📄 확정서·바우처 · ✈️ 항공 발권' } },
     /* ✈️ BSP 콘솔 Phase 1 — 정산 › 예치금·ADM · 수수료 리포트 */
     { id: 'settle',  ic: '💱', label: '정산', tabs: ['settle', 'bsp-wallet', 'bsp-adm', 'bsp-reports'], sub: { admin: '손익 · 원장 · 엑셀 · 💳 예치금·ADM · 리포트', partner: '내 정산 · 💳 예치금·ADM · 리포트' } },
     { id: 'reach',   ic: '⚙️', label: '설정', tabs: ['approvals', 'partners', 'mtalk', 'notify', 'living', 'sangjo'], partnerTabs: ['mtalk', 'notify', 'living', 'sangjo'], sub: { admin: '승인 · 거래처 · Mtalk · 알림 · 글로벌 라이프 · 상조', partner: 'Mtalk · 알림 · 글로벌 라이프 · 상조' } }
   ];
   var SLIM_CHIP = {
     dash: '🏠 오늘', product: '📦 상품 등록·목록', gold: '💍 골드 파트너', hflight: '✈️ 호텔·항공', orders: '📋 예약·오더', corp: '🏢 기업 전용관',
+    vouchers: '📄 확정서·바우처',
     settle: '💱 정산', approvals: '👑 승인센터', partners: '🤝 거래처·판매사', mtalk: '💬 Mtalk·전세기', notify: '🔔 알림',
     living: '🏠 글로벌 라이프관',
     sangjo: '🕊️ 상조·라이프케어',
@@ -16038,6 +16129,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 <!-- ✈️ BSP 콘솔 Phase 1 (2026-12-25) — FlightProvider 어댑터 + BSP 화면 (전부 [샘플 프리뷰], 실DB 0건) -->
 <script src="bsp-flight-provider.js?v=20261225a"></script>
 <script src="bsp-console.js?v=20261225a"></script>
+<!-- 📄 Phase ③ (2026-12-25) — 확정서 · 호텔 바우처 센터 (예약 › 📄 확정서·바우처) -->
+<script src="mta-vouchers.js?v=20261225a"></script>
 <script id="gold-js">
 (function () {
   /* =====================================================================
