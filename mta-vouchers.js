@@ -273,7 +273,7 @@
     setv('vcHotelName', '오사카 난바 그랜드 호텔');
     setv('vcHotelAddr', '〒556-0011 大阪府大阪市浪速区難波中2-11-1');
     setv('vcCheckin', '2027-01-15'); setv('vcCheckout', '2027-01-18');
-    setv('vcRoom', '트윈 2실 · 조식 포함 (07:00~09:30)'); setv('vcHotelVno', 'HTL-OSA-270115-001');
+    setv('vcRoom', '트윈 1실 · 조식 포함 (07:00~09:30)'); setv('vcHotelVno', 'HTL-OSA-270115-001');
     setv('vcDepAirport', '인천국제공항 T1'); setv('vcArrAirport', '간사이국제공항 KIX');
     setv('vcTerminal', 'T1 3층 F 카운터 (KE 721)');
     setv('vcVendor', '오사카 익스프레스 샌딩');
@@ -646,7 +646,7 @@
       '            <label class="vc-fld"><span>체크인</span><input id="vcCheckin" class="vc-inp" type="date"></label>' +
       '            <label class="vc-fld"><span>체크아웃</span><input id="vcCheckout" class="vc-inp" type="date"></label>' +
       '          </div>' +
-      '          <label class="vc-fld"><span>객실 / 조식</span><input id="vcRoom" class="vc-inp" type="text" maxlength="80" placeholder="예: 트윈 2실 · 조식 포함 (07:00~09:30)"></label>' +
+      '          <label class="vc-fld"><span>객실 / 조식</span><input id="vcRoom" class="vc-inp" type="text" maxlength="80" placeholder="예: 트윈 1실 · 조식 포함 (07:00~09:30)"></label>' +
       '        </fieldset>' +
       '        <fieldset class="vc-fs"><legend>4 · 공항 미팅·샌딩 &amp; 국내 인바운드 미팅</legend>' +
       '          <div class="vc-2">' +

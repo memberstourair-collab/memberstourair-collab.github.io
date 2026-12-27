@@ -8,12 +8,12 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v115';  /* 2026-12-27 v115 — 🔒 talk.html 비로그인 목록 잠금·실명/예약번호 마스킹(talk.js·talk.css·mta-auth.js?v=20261227a) · v114 외부 이탈 링크 0% 전환 유지 */
+var CACHE = 'mta-pwa-v116';  /* 2026-12-27 v116 — 🧹 전수 점검 🟠·🟡 8건 일괄 정리: 사이드바 「SL 휴먼타임즈」 · 쿠칭 팸투어 4박6일·골프 3회 54홀 통일(에어아시아 코타키나발루 경유·운항편 확정 후 안내) · 사업자 관광사업 등록일 2023.7.26 표기 통일 · 이메일 공식 수신 memberstour@kakao.com 통일(booking@ 발신 전용) · loadTalk() 게이트 통과 전 talk_rooms 호출 스킵 · mta-vouchers.js?v=20261227a(샘플 트윈 1실) · share-pack.js?v=20261227b */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './honeymoon-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
-  './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js', './share-pack.js?v=20261227a',
+  './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js', './share-pack.js?v=20261227b',
   './bsp-console.css?v=20261225a', './bsp-flight-provider.js?v=20261225a', './bsp-console.js?v=20261225a',
-  './mta-vouchers.css?v=20261225a', './mta-vouchers.js?v=20261225a',
+  './mta-vouchers.css?v=20261225a', './mta-vouchers.js?v=20261227a',
   './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261227a',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];
 
