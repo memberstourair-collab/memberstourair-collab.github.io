@@ -34,7 +34,7 @@
     toast._t = setTimeout(function () { el.classList.remove('on'); }, 3200);
   }
 
-var FL = { rows: null, busy: false, err: '', ggl: '', nonstop: false,
+var FL = { rows: null, busy: false, err: '', nonstop: false,
   trip: 'round', from: 'ICN', to: 'NRT', date: '', ret: '',
   adults: 2, children: 0, infants: 0, cabin: 'economy', sum: null,
   legs: [], legsOut: null, legsBusy: false, legsErr: '', legsStep: 0, legsN: 0 };
@@ -309,11 +309,15 @@ function flFind(q) {
     return q.join('&');
   }
   function flConsultUrl(legs) {
-    var lines = (legs || []).map(function (l, i) { return '구간' + (i + 1) + ': ' + l.from + ' → ' + l.to + ' / ' + l.date; });
+    var one = (legs || []).length === 1;
+    var lines = (legs || []).map(function (l, i) {
+      return (one ? '' : '구간' + (i + 1) + ': ') + l.from + ' → ' + l.to + ' / ' + l.date + (l.ret ? ' (왕복 ' + l.ret + ')' : '');
+    });
     var pax = '성인 ' + (FL.adults || 1) + (FL.children ? ' · 아동 ' + FL.children : '') + (FL.infants ? ' · 유아 ' + FL.infants : '');
-    var body = '다구간 항공 조회 요청\n' + lines.join('\n') + '\n인원: ' + pax + '\n좌석 등급: ' + flCabName(FL.cabin) +
+    var title = one ? (legs[0].ret ? '왕복 항공 조회 상담 요청' : '항공 조회 상담 요청') : '다구간 항공 조회 요청';
+    var body = title + '\n' + lines.join('\n') + '\n인원: ' + pax + '\n좌석 등급: ' + flCabName(FL.cabin) +
       '\n\n(멤버스 올인원 실시간 항공 조회 화면에서 보낸 요청입니다.)';
-    return 'mailto:memberstour@kakao.com?subject=' + encodeURIComponent('다구간 항공 조회 요청') +
+    return 'mailto:memberstour@kakao.com?subject=' + encodeURIComponent(title) +
       '&body=' + encodeURIComponent(body);
   }
 
@@ -467,7 +471,7 @@ function flFind(q) {
     var list = rows.map(function (f) { return flRowHtml(f, unit); }).join('');
     out.innerHTML = '<span class="fl-live"><i>●</i> 실시간 · 구글 플라이트</span>' + head + filter +
       (rows.length ? list : '<p class="hf-note">직항편이 없습니다. 전체로 보시면 경유편까지 나옵니다.</p>') +
-      (FL.ggl ? '<div class="hf-ggl"><a class="btn btn-out btn-sm" href="' + esc(FL.ggl) + '" target="_blank" rel="noopener">구글 플라이트에서 전체 보기 ↗</a></div>' : '');
+      '<div class="hf-ggl"><a class="btn btn-out btn-sm" href="' + esc(flConsultUrl([{ from: s.from || FL.from, to: s.to || FL.to, date: s.date || FL.date, ret: s.ret || '' }])) + '">✉️ 이 일정으로 상담 메일 보내기</a></div>';
   }
 
   function runSearch() {
@@ -486,12 +490,11 @@ function flFind(q) {
     }
     var q = flQuery({ from: from, to: to, date: FL.date, ret: FL.trip === 'round' ? FL.ret : '',
       adults: FL.adults, children: FL.children, infants: FL.infants, cabin: FL.cabin, nonstop: FL.nonstop });
-    FL.busy = true; FL.err = ''; FL.rows = null; FL.ggl = ''; FL.legsOut = null;
+    FL.busy = true; FL.err = ''; FL.rows = null; FL.legsOut = null;
     out.innerHTML = '<p class="hf-note"><span class="fl-spin"></span> 구글 플라이트에서 최저가를 찾고 있습니다…</p>';
     apiGet('/api/flights?' + q, 30000).then(function (d) {
       FL.busy = false;
       FL.rows = (d.best || []).concat(d.other || []).slice(0, 10);
-      FL.ggl = d.google_flights_url || '';
       FL.sum = { from: from, to: to, date: FL.date, ret: FL.trip === 'round' ? FL.ret : '', trip: FL.trip,
         adults: FL.adults, children: FL.children, infants: FL.infants, cabin: FL.cabin, nonstop: !!FL.nonstop };
       paint();
@@ -531,9 +534,9 @@ function flFind(q) {
             return Number(f.per_adult || f.price || 0) > 0;
           });
           rows.sort(function (a, b) { return Number(a.per_adult || a.price) - Number(b.per_adult || b.price); });
-          res.push({ leg: l, rows: rows.slice(0, 3), best: rows[0] || null, ggl: d.google_flights_url || '', err: '' });
+          res.push({ leg: l, rows: rows.slice(0, 3), best: rows[0] || null, err: '' });
         }).catch(function (e) {
-          res.push({ leg: l, rows: [], best: null, ggl: '', err: (e && e.noResult) ? 'none' : 'fail' });
+          res.push({ leg: l, rows: [], best: null, err: (e && e.noResult) ? 'none' : 'fail' });
         });
       });
     });
@@ -578,7 +581,7 @@ function flFind(q) {
     if (t !== 'round' && t !== 'oneway' && t !== 'multi') t = 'round';
     if (FL.trip !== 'multi' && t === 'multi') flGrab();
     FL.trip = t;
-    FL.rows = null; FL.sum = null; FL.err = ''; FL.ggl = '';
+    FL.rows = null; FL.sum = null; FL.err = '';
     if (t !== 'multi') { FL.legsOut = null; FL.legsBusy = false; }
     Array.prototype.forEach.call(document.querySelectorAll('#mtFlightApp [data-fltrip]'), function (b) {
       var on = b.getAttribute('data-fltrip') === t;

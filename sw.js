@@ -8,13 +8,13 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v113';  /* 2026-12-27 v113 — 💍 통합 허니문 채널 9종 (해외·국내·방한 · 상담 후 확정가) · 💍 허니문 필터·배지 · honeymoon-products.js?v=20261227a (v112 공유팩 유지) */
+var CACHE = 'mta-pwa-v114';  /* 2026-12-27 v114 — 🔒 양쪽 사이트 외부 이탈 링크 0% 전환 — 실시간 항공 결과의 Google Flights 링크 제거 → 1구간도 상담 메일(flConsultUrl)로 통일 · mt-flight-live.js?v=20261227a · index-2.html → / 리다이렉트 (v113 허니문 유지) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './honeymoon-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js', './share-pack.js?v=20261227a',
   './bsp-console.css?v=20261225a', './bsp-flight-provider.js?v=20261225a', './bsp-console.js?v=20261225a',
   './mta-vouchers.css?v=20261225a', './mta-vouchers.js?v=20261225a',
-  './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261222a',
+  './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261227a',
   './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];
 
 self.addEventListener('install', function (e) {
