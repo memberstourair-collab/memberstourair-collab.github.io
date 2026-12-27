@@ -9,10 +9,12 @@
   · Supabase(talk_rooms·talk_messages) 실시간, SQL 전에는 로컬 체험 모드
     (localStorage + BroadcastChannel 로 같은 브라우저 탭끼리 즉시 동기화)
   v20261226a — Phase ④ 🎤 음성 입력(마이크) · 🔊 읽어주기(TTS, 번역문 우선)
+  v20261227a — 🔒 비로그인(anon) 방문자에게 대화방 목록·실명·예약번호 노출 차단
+               (로그인 또는 방 코드·초대 링크 입장 시에만 목록 확인 · 공개 카드 예약번호/실명 마스킹)
 */
 (function () {
   'use strict';
-  var V = '20261226a';
+  var V = '20261227a';
   if (window.TALK && window.TALK.v === V) return;
 
   /* ---------------------------------------------------------------- site */
@@ -188,6 +190,12 @@
     'ttsNo': ['이 기기에서는 소리가 나오지 않아요 — 화면으로 봐 주세요.', 'No sound on this device — please read it on screen.', '此设备无法播放声音 — 请看屏幕。', 'この端末では音が出ません — 画面でご確認ください。', 'На этом устройстве нет звука — прочитайте на экране.', 'Este dispositivo no tiene sonido: léelo en pantalla.', 'Thiết bị này không phát được âm thanh — hãy xem trên màn hình.', 'อุปกรณ์นี้ไม่มีความเสียง — โปรดดูบนหน้าจอ', 'Perangkat ini tidak mengeluarkan suara — lihat di layar.', '此裝置無法播放聲音 — 請看螢幕。', 'Pas de son sur cet appareil — lisez à l’écran.', 'لا يوجد صوت على هذا الجهاز — اقرأه على الشاشة.', 'इस डिवाइस पर ध्वनि नहीं है — स्क्रीन पर देखें।'],
     'login': ['로그인', 'Sign in', '登录', 'ログイン', 'Вход', 'Entrar', 'Đăng nhập', 'เข้าสู่ระบบ', 'Masuk', '登入', 'Connexion', 'تسجيل الدخول', 'साइन इन']
   });
+  /* 2026-12-27 — 🔒 비로그인 방문자 대화방 목록 잠금 안내 */
+  Object.assign(D, {
+    'lockTitle': ['참여 중인 대화방 목록은 로그인 또는 방 코드·초대 링크로 입장할 때만 확인할 수 있습니다.', 'The list of conversations is visible only after signing in, or when you enter with a room code or invite link.', '参与中的对话列表只有登录后，或通过房间代码·邀请链接进入后才能查看。', '参加中のトーク一覧はログイン後、またはルームコード・招待リンクで入室したときだけ確認できます。', 'Список бесед виден только после входа или при заходе по коду комнаты либо по ссылке-приглашению.', 'La lista de conversaciones solo se ve al iniciar sesión o al entrar con un código de sala o enlace de invitación.', 'Danh sách phòng trò chuyện chỉ xem được sau khi đăng nhập hoặc khi vào bằng mã phòng hay liên kết mời.', 'รายการห้องสนทนาแสดงได้เมื่อเข้าสู่ระบบ หรือเมื่อเข้าห้องด้วยรหัสห้องหรือลิงก์เชิญเท่านั้น', 'Daftar ruang obrolan hanya terlihat setelah masuk, atau saat masuk dengan kode ruang atau tautan undangan.', '參與中的對話列表只有登入後，或透過房間代碼·邀請連結進入後才能查看。', 'La liste des conversations n’est visible qu’après connexion ou en entrant avec un code de salle ou un lien d’invitation.', 'قائمة المحادثات تظهر فقط بعد تسجيل الدخول أو عند الدخول عبر رمز الغرفة أو رابط الدعوة.', 'बातचीत की सूची साइन इन करने या रूम कोड·आमंत्रण लिंक से जुड़ने पर ही दिखती है।'],
+    'lockSub': ['방 코드나 초대 링크(QR)로는 로그인 없이 바로 입장할 수 있습니다.', 'You can enter right away with a room code or invite link (QR) — no sign-in needed.', '用房间代码或邀请链接（QR）可无需登录直接进入。', 'ルームコードや招待リンク（QR）ならログインなしでそのまま入室できます。', 'По коду комнаты или ссылке-приглашению (QR) можно войти сразу, без входа.', 'Con un código de sala o enlace de invitación (QR) entras al instante, sin iniciar sesión.', 'Vào ngay bằng mã phòng hoặc liên kết mời (QR), không cần đăng nhập.', 'เข้าห้องได้ทันทีด้วยรหัสห้องหรือลิงก์เชิญ (QR) โดยไม่ต้องเข้าสู่ระบบ', 'Langsung masuk dengan kode ruang atau tautan undangan (QR), tanpa perlu masuk.', '用房間代碼或邀請連結（QR）可免登入直接進入。', 'Avec un code de salle ou un lien d’invitation (QR), vous entrez sans connexion.', 'يمكنك الدخول فوراً برمز الغرفة أو رابط الدعوة (QR) دون تسجيل دخول.', 'रूम कोड या आमंत्रण लिंक (QR) से बिना साइन इन तुरंत जुड़ सकते हैं।'],
+    'lockLogin': ['로그인하고 방 목록 보기', 'Sign in to see rooms', '登录后查看房间列表', 'ログインしてルーム一覧を見る', 'Войти и увидеть список комнат', 'Iniciar sesión y ver las salas', 'Đăng nhập để xem danh sách phòng', 'เข้าสู่ระบบเพื่อดูรายการห้อง', 'Masuk untuk melihat daftar ruang', '登入後查看房間列表', 'Se connecter pour voir les salles', 'تسجيل الدخول لعرض الغرف', 'साइन इन करके रूम सूची देखें']
+  });
   function t(k) {
     var a = D[k];
     if (!a) return k;
@@ -259,7 +267,9 @@
   var S = {
     lang: 'ko', me: null, rooms: [], room: null, msgs: [], type: 'all', q: '',
     db: false, mode: 'local', rt: null, autoTr: true, trCache: {}, unread: {},
-    lastAt: {}, busy: false, echo: [], typing: {}, poll: null, blocks: {}
+    lastAt: {}, busy: false, echo: [], typing: {}, poll: null, blocks: {},
+    /* 2026-12-27 — 로그인(인증) 상태: 로그인 전에는 기존 대화방 목록을 절대 불러오지·그리지 않습니다 */
+    authed: false, joined: {}
   };
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -495,13 +505,34 @@
   }
 
   function roomAvatar(r) {
-    return '<span class="av" style="background:' + pal(r.title) + '">' + esc(initial(r.title)) + (r.seed ? '' : '<span class="dot on"></span>') + '</span>';
+    var mt = maskTitle(r.title);
+    return '<span class="av" style="background:' + pal(r.room_code || r.title) + '">' + esc(initial(mt)) + (r.seed ? '' : '<span class="dot on"></span>') + '</span>';
+  }
+
+  /* 2026-12-27 — 비로그인 방문자: 대화방 목록 대신 잠금 안내 + 로그인 · 코드로 입장 */
+  function lockNoteHTML() {
+    return '<div class="tk-empty-list tk-lock" id="tkLockNote">' +
+      '<span class="tkl-ico" aria-hidden="true">🔒</span>' +
+      '<b>' + esc(t('lockTitle')) + '</b>' +
+      '<span class="tkl-sub">' + esc(t('lockSub')) + '</span>' +
+      '<span class="tkl-btns">' +
+      '<button type="button" class="btn primary tk-go" id="lockLogin">' + esc(t('lockLogin')) + '</button>' +
+      '<button type="button" class="btn ghost tk-go" id="lockJoin">🔑 ' + esc(t('joinByCode')) + '</button>' +
+      '</span></div>';
+  }
+  function bindLock(box) {
+    var lg = $('#lockLogin', box);
+    if (lg) lg.addEventListener('click', openLogin);
+    var jn = $('#lockJoin', box);
+    if (jn) jn.addEventListener('click', function () { openJoin(''); });
   }
 
   function renderRooms() {
     var box = $('#roomList');
     if (!box) return;
+    var locked = !S.authed;                 /* 로그인 전에는 목록을 절대 그리지 않습니다 */
     var list = S.rooms.filter(function (r) {
+      if (locked && !S.joined[r.room_code]) return false;   /* 이번에 코드·링크로 직접 입장한 방만 */
       if (S.type !== 'all' && r.room_type !== S.type) return false;
       if (S.q) {
         var q = S.q.toLowerCase();
@@ -514,28 +545,31 @@
       var tb = new Date(b.lastAt || b.created_at || 0).getTime() || 0;
       return tb - ta;
     });
+    var head = locked ? lockNoteHTML() : '';
     if (!list.length) {
+      if (locked) { box.innerHTML = head; bindLock(box); return; }
       box.innerHTML = '<div class="tk-empty-list"><b>' + esc(t('emptyRooms')) + '</b>' + esc(t('emptyRoomSub')) +
         (S.db ? '<br><button type="button" class="btn tk-go ghost" id="emptyNew" style="max-width:220px;margin:12px auto 0">＋ ' + esc(t('newRoom')) + '</button>' : '') + '</div>';
       var eb = $('#emptyNew');
       if (eb) eb.addEventListener('click', function () { openNewRoom(); });
       return;
     }
-    box.innerHTML = list.map(function (r) {
+    box.innerHTML = head + list.map(function (r, i) {
       var un = unreadOf(r);
       var pv = lastMsgOf(r);
       var c = String(pv).indexOf(': ');
       if (c > 0 && isBlocked(String(pv).slice(0, c))) pv = '🚫 ' + t('blockedMsg');
-      return '<button type="button" class="tk-room' + (S.room && S.room.room_code === r.room_code ? ' on' : '') + '" data-code="' + esc(r.room_code) + '">' +
+      return '<button type="button" class="tk-room' + (S.room && S.room.room_code === r.room_code ? ' on' : '') + '" data-i="' + i + '">' +
         roomAvatar(r) +
-        '<span class="bd"><span class="r1"><b>' + esc(r.title) + '</b><time>' + esc(roomTime(r)) + '</time></span>' +
+        '<span class="bd"><span class="r1"><b>' + esc(maskTitle(r.title)) + '</b><time>' + esc(roomTime(r)) + '</time></span>' +
         '<span class="r2"><span class="tagx">' + esc(t('type.' + r.room_type)) + '</span>' +
         (r.mask_contact ? '<span class="maskx">🔒</span>' : '') +
-        '<p>' + esc(pv) + '</p>' + (un ? '<span class="unread">' + un + '</span>' : '') + '</span></span></button>';
+        '<p>' + esc(maskPreview(pv)) + '</p>' + (un ? '<span class="unread">' + un + '</span>' : '') + '</span></span></button>';
     }).join('');
+    if (locked) bindLock(box);
     $$('.tk-room', box).forEach(function (b) {
       b.addEventListener('click', function () {
-        var r = roomByCode(b.getAttribute('data-code'));
+        var r = list[parseInt(b.getAttribute('data-i'), 10)];
         if (r) openRoom(r);
       });
     });
@@ -566,6 +600,70 @@
       .replace(/[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/g, '****@****')
       .replace(/(?:https?:\/\/)?(?:open\.kakao\.com|t\.me)\/[^\s]+/gi, '[링크 비공개]')
       .replace(/(카카오톡|카톡|kakaotalk|kakao|kakaoid)\s*[:：]?\s*[A-Za-z0-9._-]{3,}/gi, '카톡 ****');
+  }
+
+  /* ------------------------------------------------- 보안 마스킹 (2026-12-27)
+     공개 카드·목록에 타인의 예약번호·실명이 그대로 보이지 않도록 기본 적용합니다.
+     · MTA-261220-GWNK → MTA-***   · 이승우 → 이*우   · Test User → T*** U***  */
+  var MASK_CODE_RE = /\b([A-Za-z]{2,4})-[A-Za-z0-9]{2,}(?:-[A-Za-z0-9]{2,})?\b/g;
+  function maskCodes(s) {
+    return String(s == null ? '' : s).replace(MASK_CODE_RE, function (m, p) { return p.toUpperCase() + '-***'; });
+  }
+  function maskCode(s) {
+    var c = String(s == null ? '' : s).trim();
+    if (!c) return '';
+    return c.replace(/^([A-Za-z]{2,4})-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/, function (m, p) { return p.toUpperCase() + '-***'; });
+  }
+  function maskWord(w) {
+    if (/^[가-힣]{2,8}$/.test(w)) {
+      if (w.length <= 2) return w.charAt(0) + '*';
+      return w.charAt(0) + w.slice(1, -1).replace(/./g, '*') + w.charAt(w.length - 1);
+    }
+    if (/^[A-Za-z][A-Za-z'.-]+$/.test(w)) return w.charAt(0) + w.slice(1).replace(/./g, '*');
+    return w;
+  }
+  function maskName(s) {
+    var x = String(s == null ? '' : s).trim();
+    if (!x) return '';
+    if (/^(?:지니\s*AI|Genie\s*AI|Mtalk|본사|운영팀|상담팀|Living\s*Desk)$/i.test(x)) return x;
+    return x.split(/\s+/).map(maskWord).join(' ');
+  }
+  /* 「· 이름」 꼴의 꼬리 — 사람/업체 이름처럼 생긴 말만 가림 (「12/20 출발」 같은 말은 그대로) */
+  function maskTrailingName(nm) {
+    var s = String(nm == null ? '' : nm).trim();
+    if (!s) return nm;
+    var toks = s.split(/\s+/);
+    if (toks.length > 3) return nm;
+    for (var i = 0; i < toks.length; i++) {
+      if (!/^[가-힣]{2,6}$/.test(toks[i]) && !/^[A-Za-z][A-Za-z'.-]*$/.test(toks[i]) && !/^[○●◯OoXx*]{2,}$/.test(toks[i])) return nm;
+    }
+    return toks.map(maskWord).join(' ');
+  }
+  function maskTitle(s) {
+    var x = String(s == null ? '' : s);
+    var hadCode = /\b[A-Za-z]{2,4}-[A-Za-z0-9]{2,}(?:-[A-Za-z0-9]{2,})?\b/.test(x);
+    x = maskCodes(x);
+    if (hadCode || /^(?:내\s*예약|My\s*bookings?|판매사\s*등록)/i.test(x)) {
+      x = x.replace(/(·\s*)([^·]{1,24}?)\s*$/, function (m, sep, nm) { return sep + maskTrailingName(nm); });
+    }
+    return maskContact(x);
+  }
+  function maskPreview(pv) {
+    var s = String(pv == null ? '' : pv);
+    var i = s.indexOf(': ');
+    if (i > 0 && i <= 24) s = maskName(s.slice(0, i)) + ': ' + s.slice(i + 2);
+    return maskCodes(s);
+  }
+  function isSignedIn() {
+    try { return !!(window.MTA_ACCOUNT && typeof window.MTA_ACCOUNT.signedIn === 'function' && window.MTA_ACCOUNT.signedIn()); } catch (e) { return false; }
+  }
+  function openLogin() {
+    try { if (window.MTA_ACCOUNT && typeof window.MTA_ACCOUNT.open === 'function') { window.MTA_ACCOUNT.open(); return; } } catch (e) { /* ignore */ }
+    try { location.href = CFG.home; } catch (e2) { /* ignore */ }
+  }
+  function paintLock() {
+    var app = $('#app');
+    if (app) app.classList.toggle('locked', !S.authed);
   }
 
   function renderMsgs() {
@@ -1107,14 +1205,15 @@
   function renderChatHead() {
     var r = S.room;
     if (!r) return;
-    $('#chatAv').style.background = pal(r.title);
-    $('#chatAv').textContent = initial(r.title);
-    $('#chatTitle').textContent = r.title;
+    var mt = maskTitle(r.title);
+    $('#chatAv').style.background = pal(r.room_code || r.title);
+    $('#chatAv').textContent = initial(mt);
+    $('#chatTitle').textContent = mt;
     var members = {};
     S.msgs.forEach(function (m) { if (m.sender_name) members[m.sender_name] = 1; });
     var n = Object.keys(members).length || 1;
     $('#chatMeta').innerHTML = esc(t('type.' + r.room_type)) + ' · ' + esc(t('participants')) + ' ' + n +
-      ' · <span class="code">' + esc(r.room_code) + '</span>';
+      ' · <span class="code">' + esc(maskCode(r.room_code)) + '</span>';
     $('#chatBanner').style.display = r.mask_contact ? '' : 'none';
     var ab = $('#autoBtn');
     if (ab) ab.classList.toggle('on', !!S.autoTr);
@@ -1123,6 +1222,7 @@
   function openRoom(r) {
     stopSpeak(); stopMic(); TR_READ = {};
     S.room = r;
+    if (!S.authed) S.joined[r.room_code] = 1;    /* 코드·링크로 직접 입장한 방 — 목록에 이 방 하나만 보입니다 */
     lsSet(K.last, r.room_code);
     markRead(r);
     $('#app').classList.add('in-chat');
@@ -1186,15 +1286,28 @@
       showInvite(rr);
     };
     if (S.db) {
-      sbReq('POST', 'talk_rooms', {
-        site: SITE, room_code: code, title: data.title, room_type: data.type,
-        mask_contact: !!data.mask, created_by: data.name || ''
-      }).then(function (rows) {
+      var payload = { site: SITE, room_code: code, title: data.title, room_type: data.type, mask_contact: !!data.mask, created_by: data.name || '' };
+      sbReq('POST', 'talk_rooms', payload).then(function (rows) {
         var saved = Array.isArray(rows) && rows[0] ? rows[0] : room;
         saved.seed = false;
         saveRoster(saved);
         done(saved);
-      }).catch(function () {
+      }).catch(function (e) {
+        var st = e && e.status;
+        if (st === 401 || st === 403) {
+          /* 2026-12-27 — RLS 로 anon 목록 조회를 막은 환경: 저장만 하고 RPC 로 방을 확인합니다 */
+          sbReq('POST', 'talk_rooms', payload, 'return=minimal').then(function () {
+            return findRoomByCode(code);
+          }).then(function (r) {
+            if (r) { r.seed = false; saveRoster(r); done(r); }
+            else { saveLocalRooms([room].concat(localRooms() || [])); toast(t('local')); done(room); }
+          }).catch(function () {
+            saveLocalRooms([room].concat(localRooms() || []));
+            toast(t('local'));
+            done(room);
+          });
+          return;
+        }
         saveLocalRooms([room].concat(localRooms() || []));
         toast(t('local'));
         done(room);
@@ -1208,20 +1321,35 @@
     lr.unshift(r); saveLocalRooms(lr);
   }
 
+  /* 방 코드 단건 조회 — 표 조회가 RLS 로 막혀 있으면 RPC(get_talk_room_by_code) 로 이어서 찾습니다 */
+  function findRoomByCode(code) {
+    function viaRpc() {
+      return sbReq('POST', 'rpc/get_talk_room_by_code', { p_code: code })
+        .then(function (r) { return Array.isArray(r) && r[0] ? r[0] : null; })
+        .catch(function () { return null; });
+    }
+    return sbReq('GET', 'talk_rooms?select=*&room_code=eq.' + encodeURIComponent(code) + '&limit=1')
+      .then(function (rows) {
+        if (Array.isArray(rows) && rows[0]) return rows[0];
+        return viaRpc();
+      }, function (e) {
+        if (e && (e.status === 401 || e.status === 403)) return viaRpc();
+        return null;
+      }).catch(function () { return null; });
+  }
+
   function joinRoom(code, me, cb) {
     code = String(code || '').trim().toUpperCase();
     var found = roomByCode(code);
     if (found) { if (me) { S.me = me; saveMe(); } openRoom(found); if (cb) cb(true); return; }
     if (S.db) {
-      sbReq('GET', 'talk_rooms?select=*&room_code=eq.' + encodeURIComponent(code) + '&limit=1')
-        .then(function (rows) {
-          if (Array.isArray(rows) && rows[0]) {
-            var r = rows[0]; saveRoster(r); S.rooms.push(r);
-            if (me) { S.me = me; saveMe(); }
-            renderRooms(); openRoom(r); if (cb) cb(true);
-          } else { cb && cb(false); }
-        })
-        .catch(function () { cb && cb(false); });
+      findRoomByCode(code).then(function (r) {
+        if (r) {
+          saveRoster(r); S.rooms.push(r);
+          if (me) { S.me = me; saveMe(); }
+          renderRooms(); openRoom(r); if (cb) cb(true);
+        } else { cb && cb(false); }
+      }).catch(function () { cb && cb(false); });
       return;
     }
     cb && cb(false);
@@ -1442,7 +1570,7 @@
         }));
       } catch (e) { /* ignore */ }
     }
-    ws.onopen = function () { join('talk_messages'); join('talk_rooms'); };
+    ws.onopen = function () { join('talk_messages'); if (S.authed) join('talk_rooms'); };
     setTimeout(function () { if (!rt.ok && S.db && S.rt === rt) setMode('rest'); }, 9000);
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
@@ -1452,7 +1580,7 @@
           if (!hb) hb = setInterval(function () {
             try { ws.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: String(++n) })); } catch (e) { /* ignore */ }
           }, 25000);
-          if (joined >= 2) { rt.ok = true; setMode('live'); }
+          if (joined >= (S.authed ? 2 : 1)) { rt.ok = true; setMode('live'); }
         } else if (m.payload.status === 'error') {
           rt.ok = false; setMode('rest'); startPoll();
         }
@@ -1480,6 +1608,7 @@
     if (mineEcho) { S.echo = S.echo.filter(function (e) { return e.body !== rec.body; }); }
     var room = null;
     for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].id === rec.room_id) { room = S.rooms[i]; break; }
+    if (!room && !S.authed) return;      /* 로그인 전에는 내가 들어간 방 밖의 메시지는 무시 */
     if (room) { room.lastAt = rec.created_at; room.last = preview(rec); }
     if (S.room && rec.room_id === S.room.id) {
       if (!findMsg(rec.id)) {
@@ -1496,6 +1625,7 @@
     renderRooms();
   }
   function onRealtimeRoom(rec) {
+    if (!S.authed) return;                /* 로그인 전에는 새 방을 목록에 더하지 않습니다 */
     if (!rec || rec.site !== SITE) return;
     var found = false;
     for (var i = 0; i < S.rooms.length; i++) if (S.rooms[i].id === rec.id || S.rooms[i].room_code === rec.room_code) found = true;
@@ -1522,7 +1652,7 @@
   function stopPoll() { if (S.poll) { clearInterval(S.poll); S.poll = null; } }
 
   function refreshRooms() {
-    if (!S.db) return Promise.resolve();
+    if (!S.db || !S.authed) return Promise.resolve();   /* 로그인 전에는 전체 목록을 조회하지 않습니다 */
     return sbReq('GET', 'talk_rooms?select=*&site=eq.' + SITE + '&order=created_at.desc&limit=120')
       .then(function (rows) {
         if (!Array.isArray(rows)) return;
@@ -1537,19 +1667,28 @@
       }).catch(function () {});
   }
 
+  function probeOk() {
+    S.db = true;
+    var p = (S.authed && !SB.mock) ? refreshRooms() : Promise.resolve();
+    return p.then(function () {
+      if (!S.authed) { S.rooms = []; renderRooms(); }
+      rtConnect(); startPoll();
+      return true;
+    });
+  }
+  function probeLocal() {
+    S.db = false; setMode('local');
+    S.rooms = S.authed ? (localRooms() || seedRooms()) : [];
+    renderRooms();
+    return false;
+  }
   function probe() {
-    return sbReq('GET', 'talk_rooms?select=id&limit=1').then(function () {
-      S.db = true;
-      return refreshRooms().then(function () {
-        rtConnect(); startPoll();
-        return true;
-      });
-    }).catch(function (e) {
-      S.db = false; setMode('local');
-      var lr = localRooms();
-      S.rooms = lr || seedRooms();
-      renderRooms();
-      return false;
+    return sbReq('GET', 'talk_rooms?select=id&limit=1').then(probeOk, function (e) {
+      if (e && (e.status === 401 || e.status === 403)) {
+        /* 2026-12-27 — RLS 로 anon 목록 SELECT 가 막힌 환경: 단건 RPC 로 연결을 확인합니다 */
+        return sbReq('POST', 'rpc/get_talk_room_by_code', { p_code: '__probe__' }).then(probeOk, probeLocal);
+      }
+      return probeLocal();
     });
   }
 
@@ -1799,7 +1938,9 @@
         var a = localMsgs(S.room.room_code);
         if (a.length !== S.msgs.length) { S.msgs = a; renderMsgs(); }
       }
+      if (e.key === 'mta_auth_session_v1') syncAuth();
     });
+    window.addEventListener('mta:account', syncAuth);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
   }
 
@@ -1851,12 +1992,33 @@
     var ab = $('#autoBtn'); if (ab) ab.classList.toggle('on', !!S.autoTr);
     setMode(S.mode);
     paintMic();
+    paintLock();
+  }
+
+  /* 2026-12-27 — 로그인/로그아웃 상태가 바뀌면 목록을 다시 잠그거나 엽니다 */
+  function syncAuth() {
+    var now = isSignedIn();
+    if (now === S.authed) return;
+    S.authed = now;
+    S.rooms = []; S.joined = {}; S.room = null;
+    paintLock();
+    var app = $('#app'); if (app) app.classList.remove('in-chat');
+    var conv = $('#conv'), hero = $('#hero');
+    if (conv) conv.style.display = 'none';
+    if (hero) hero.style.display = '';
+    if (now && S.db) {
+      refreshRooms();
+      if (S.rt && S.rt.ws) { try { S.rt.ws.close(); } catch (e) { /* ignore */ } }
+    } else {
+      renderRooms();
+    }
   }
 
   /* ------------------------------------------------------------------ boot */
   function boot() {
     S.trCache = lsGet(K.tr, {}) || {};
     blocksLoad();
+    S.authed = isSignedIn();
     var saved = lsGet(K.lang, null);
     var nav = (navigator.language || 'ko').toLowerCase();
     var guess = 'ko';
@@ -1899,18 +2061,18 @@
       }, 260);
     });
 
-    /* 폴백: 4초 안에 DB 응답이 없으면 로컬로 시작 */
+    /* 폴백: 4초 안에 DB 응답이 없으면 로컬로 시작 (setMode('connecting')은 실시간 연결 중에도 쓰이므로 !S.db 일 때만) */
     setTimeout(function () {
-      if (S.mode === 'connecting' && !S.rooms.length) {
+      if (!S.db && S.mode === 'connecting') {
         S.db = false;
-        S.rooms = localRooms() || seedRooms();
+        S.rooms = S.authed ? (localRooms() || seedRooms()) : [];
         setMode('local'); renderRooms();
       }
     }, 4000);
   }
 
   window.TALK = { v: V, t: t, state: S, openRoom: openRoom, openJoin: openJoin, openSafety: openSafety,
-    aiReply: aiReply, aiOn: function () { return AI.on; } };
+    aiReply: aiReply, aiOn: function () { return AI.on; }, authed: function () { return S.authed; }, refreshRooms: refreshRooms };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

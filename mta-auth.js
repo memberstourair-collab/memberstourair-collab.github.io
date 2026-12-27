@@ -404,6 +404,7 @@
     lsDel(K.prof);
     paintButton();
     render();
+    try { window.dispatchEvent(new CustomEvent('mta:account', { detail: { profile: {}, user: null } })); } catch (e) { /* older browsers */ }
     if (t) api('logout', { method: 'POST', token: t }).catch(function () { /* 이미 만료 */ });
     toast(T('out'));
   }

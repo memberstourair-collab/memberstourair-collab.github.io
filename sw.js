@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v114';  /* 2026-12-27 v114 — 🔒 양쪽 사이트 외부 이탈 링크 0% 전환 — 실시간 항공 결과의 Google Flights 링크 제거 → 1구간도 상담 메일(flConsultUrl)로 통일 · mt-flight-live.js?v=20261227a · index-2.html → / 리다이렉트 (v113 허니문 유지) */
+var CACHE = 'mta-pwa-v115';  /* 2026-12-27 v115 — 🔒 talk.html 비로그인 목록 잠금·실명/예약번호 마스킹(talk.js·talk.css·mta-auth.js?v=20261227a) · v114 외부 이탈 링크 0% 전환 유지 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './honeymoon-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js', './share-pack.js?v=20261227a',

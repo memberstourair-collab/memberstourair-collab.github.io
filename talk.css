@@ -422,3 +422,16 @@ body[dir="rtl"] .tk-search input{padding:0 34px 0 12px}
 @media(prefers-reduced-motion:reduce){.tk-composer .mic.on:after{animation:none}}
 body[dir="rtl"] .tk-tr{padding-right:10px;padding-left:36px}
 body[dir="rtl"] .tk-tr .ttsbtn.tr{right:auto;left:6px}
+
+/* 2026-12-27 — 🔒 비로그인 방문자 대화방 목록 잠금 안내 */
+.tk-app.locked .tk-search,.tk-app.locked .tk-tabs{display:none}
+.tk-lock{padding:30px 18px}
+.tk-lock .tkl-ico{display:block;font-size:28px;line-height:1;margin-bottom:10px}
+.tk-lock b{font-size:14px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.tk-lock .tkl-sub{display:block;margin-top:6px;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.tk-lock .tkl-btns{display:flex;flex-direction:column;gap:8px;max-width:250px;margin:16px auto 0}
+.tk-lock .tkl-btns .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;height:42px;margin:0;
+  border-radius:12px;font-size:13px;font-weight:800;letter-spacing:-.01em;cursor:pointer;font-family:inherit}
+.tk-lock .tkl-btns .primary{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;border:0;box-shadow:0 8px 18px -10px rgba(15,76,92,.9)}
+html[data-site="mm"] .tk-lock .tkl-btns .primary{background:linear-gradient(135deg,#12B7B0,#06807D);box-shadow:0 8px 18px -10px rgba(6,128,125,.9)}
+.tk-lock .tkl-btns .ghost{background:var(--chip);color:var(--ink2);border:1px solid var(--line)}
