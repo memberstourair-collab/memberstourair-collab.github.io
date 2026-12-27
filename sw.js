@@ -8,10 +8,10 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v111';  /* 2026-12-26 v111 — 🎤 Mtalk Phase ④ 음성 1단계: 마이크 말→글자 입력(SpeechRecognition) · 말풍선 🔊 읽어주기 TTS(speechSynthesis, 번역문 우선) — talk.html(13개 국어) */
+var CACHE = 'mta-pwa-v112';  /* 2026-12-27 v112 — 📲 상품 상세 · 공유 (5대 메신저: 카톡·위챗·라인·왓츠앱·텔레그램 + 링크 복사) + 1장 일정표 저장·인쇄 · share-pack.js?v=20261227a · 15개 국어 */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
-  './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js',
+  './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js', './share-pack.js?v=20261227a',
   './bsp-console.css?v=20261225a', './bsp-flight-provider.js?v=20261225a', './bsp-console.js?v=20261225a',
   './mta-vouchers.css?v=20261225a', './mta-vouchers.js?v=20261225a',
   './hotels-live.js?v=20261222b', './mt-flight-live.js?v=20261222a',
