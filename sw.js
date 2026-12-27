@@ -8,9 +8,9 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v112';  /* 2026-12-27 v112 — 📲 상품 상세 · 공유 (5대 메신저: 카톡·위챗·라인·왓츠앱·텔레그램 + 링크 복사) + 1장 일정표 저장·인쇄 · share-pack.js?v=20261227a · 15개 국어 */
+var CACHE = 'mta-pwa-v113';  /* 2026-12-27 v113 — 💍 통합 허니문 채널 9종 (해외·국내·방한 · 상담 후 확정가) · 💍 허니문 필터·배지 · honeymoon-products.js?v=20261227a (v112 공유팩 유지) */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
-  './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
+  './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './honeymoon-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js', './share-pack.js?v=20261227a',
   './bsp-console.css?v=20261225a', './bsp-flight-provider.js?v=20261225a', './bsp-console.js?v=20261225a',
   './mta-vouchers.css?v=20261225a', './mta-vouchers.js?v=20261225a',

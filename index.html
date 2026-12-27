@@ -2541,6 +2541,15 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
         <button type="button" data-ed="exchange" aria-pressed="false">🤝 국제교류 <span class="cchip" id="edc-exchange">0</span></button>
         <button type="button" data-ed="stem" aria-pressed="false">🔬 이공계·진로 <span class="cchip" id="edc-stem">0</span></button>
       </div>
+      <!-- 💍 2026-12-27 통합 허니문 채널 9종 (해외·국내·방한 · 상담 후 확정가) -->
+      <div class="bizchips" id="hmChips" role="group" aria-label="허니문 테마 필터 — 해외·국내·방한 9종">
+        <button type="button" data-hm="all" aria-pressed="false"><span data-i18n="hm.chip">💍 허니문</span> <span class="cchip" id="hmc-all">0</span></button>
+      </div>
+      <div class="bizchips" id="hmSubChips" role="group" aria-label="허니문 3갈래 필터 — 해외·국내·방한">
+        <button type="button" data-hm="overseas" aria-pressed="false"><span data-i18n="hm.overseas">🌏 해외 허니문</span> <span class="cchip" id="hmc-overseas">0</span></button>
+        <button type="button" data-hm="domestic" aria-pressed="false"><span data-i18n="hm.domestic">🇰🇷 국내 허니문</span> <span class="cchip" id="hmc-domestic">0</span></button>
+        <button type="button" data-hm="inbound" aria-pressed="false"><span data-i18n="hm.inbound">✈️ 방한 인바운드 허니문</span> <span class="cchip" id="hmc-inbound">0</span></button>
+      </div>
       <div class="ftools">
         <div class="srcfilter" id="prodSrcFilter" role="group" aria-label="샘플·파트너 구분 필터">
           <button type="button" class="on" data-psrc="all" aria-pressed="true">전체 <i id="psrc-all">0</i></button>
@@ -4989,6 +4998,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 <script src="pilgrimage-products.js?v=20261224a"></script>
 <!-- 🎓 학단·교육여행 테마관 12종 (상담 후 확정가) — 정적 대체 상품 (2026-12-24) · window.MTA_ED12 -->
 <script src="school-products.js?v=20261224a"></script>
+<!-- 💍 통합 허니문 채널 9코스 (상담 후 확정가) — 정적 대체 상품 (2026-12-27) · window.MTA_HM9 -->
+<script src="honeymoon-products.js?v=20261227a"></script>
 <script src="mta-taxonomy.js?v=20261224a"></script>
 <script src="region-routing-v2.js?v=20261225b"></script>
 <script src="mta-regionmap.js?v=20261221a"></script>
@@ -5244,6 +5255,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   Object.assign(I18N, {"talk.mic": ["🎤 음성 입력", "🎤 Voice input", "🎤 语音输入", "🎤 語音輸入", "🎤 音声入力", "🎤 Голосовой ввод", "🎤 Entrada de voz", "🎤 Nhập bằng giọng nói", "🎤 ป้อนด้วยเสียง", "🎤 Input suara", "🎤 Saisie vocale", "🎤 إدخال صوتي", "🎤 वॉइस इनपुट", "🎤 Φωνητική εισαγωγή", "🎤 קלט קולי"], "talk.micListening": ["⏹ 듣는 중 · 다시 눌러 멈춤", "⏹ Listening · tap to stop", "⏹ 正在听 · 再点一下停止", "⏹ 正在聆聽 · 再點一下停止", "⏹ 聞き取り中 · もう一度タップで停止", "⏹ Слушаю · нажмите ещё раз, чтобы остановить", "⏹ Escuchando · toca de nuevo para detener", "⏹ Đang nghe · nhấn lại để dừng", "⏹ กำลังฟัง · แตะอีกครั้งเพื่อหยุด", "⏹ Mendengarkan · ketuk lagi untuk berhenti", "⏹ Écoute en cours · touchez encore pour arrêter", "⏹ جارٍ الاستماع · اضغط مرة أخرى للإيقاف", "⏹ सुन रहे हैं · रोकने के लिए फिर टैप करें", "⏹ Ακούει · πατήστε ξανά για διακοπή", "⏹ מקשיב · הקישו שוב לעצור"], "talk.micUnsupported": ["이 브라우저는 음성 입력을 지원하지 않아요. 키보드 마이크 또는 텍스트를 이용해 주세요.", "This browser doesn’t support voice input. Please use your keyboard mic or type your message.", "此浏览器不支持语音输入。请使用键盘麦克风或直接输入文字。", "此瀏覽器不支援語音輸入。請使用鍵盤麥克風或直接輸入文字。", "このブラウザは音声入力に対応していません。キーボードのマイクか文字入力を使ってください。", "Этот браузер не поддерживает голосовой ввод. Используйте микрофон клавиатуры или введите текст.", "Este navegador no admite entrada de voz. Usa el micrófono del teclado o escribe tu mensaje.", "Trình duyệt này không hỗ trợ nhập bằng giọng nói. Hãy dùng micrô bàn phím hoặc nhập văn bản.", "เบราว์เซอร์นี้ไม่รองรับการป้อนด้วยเสียง โปรดใช้ไมโครโฟนของคีย์บอร์ดหรือพิมพ์ข้อความ", "Browser ini tidak mendukung input suara. Gunakan mikrofon keyboard atau ketik pesan.", "Ce navigateur ne prend pas en charge la saisie vocale. Utilisez le micro du clavier ou tapez votre message.", "هذا المتصفح لا يدعم الإدخال الصوتي. استخدم ميكروفون لوحة المفاتيح أو اكتب رسالتك.", "यह ब्राउज़र वॉइस इनपुट का समर्थन नहीं करता। कीबोर्ड माइक का उपयोग करें या संदेश टाइप करें।", "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει φωνητική εισαγωγή. Χρησιμοποιήστε το μικρόφωνο του πληκτρολογίου ή πληκτρολογήστε το μήνυμα.", "הדפדפן הזה אינו תומך בקלט קולי. השתמשו במיקרופון המקלדת או הקלידו את ההודעה."], "talk.micErrPerm": ["마이크 권한이 필요합니다 — 브라우저의 사이트 설정에서 마이크를 「허용」으로 바꿔 주세요", "Microphone permission needed — allow the microphone in your browser’s site settings", "需要麦克风权限 — 请在浏览器的网站设置中允许使用麦克风", "需要麥克風權限 — 請在瀏覽器的網站設定中允許使用麥克風", "マイクの許可が必要です — ブラウザのサイト設定でマイクを「許可」にしてください", "Нужен доступ к микрофону — разрешите микрофон в настройках сайта в браузере", "Se necesita permiso de micrófono — permite el micrófono en los ajustes del sitio de tu navegador", "Cần quyền truy cập micrô — hãy cho phép micrô trong cài đặt trang web của trình duyệt", "ต้องอนุญาตไมโครโฟน — โปรดอนุญาตไมโครโฟนในการตั้งค่าเว็บไซต์ของเบราว์เซอร์", "Perlu izin mikrofon — izinkan mikrofon di pengaturan situs browser Anda", "Autorisation du micro requise — autorisez le micro dans les paramètres du site de votre navigateur", "يلزم إذن الميكروفون — اسمح بالميكروفون من إعدادات الموقع في المتصفح", "माइक्रोफ़ोन की अनुमति चाहिए — ब्राउज़र की साइट सेटिंग्स में माइक्रोफ़ोन को अनुमति दें", "Απαιτείται άδεια μικροφώνου — επιτρέψτε το μικρόφωνο στις ρυθμίσεις ιστότοπου του προγράμματος περιήγησης", "נדרש אישור למיקרופון — אפשרו את המיקרופון בהגדרות האתר בדפדפן"], "talk.micErrNoSpeech": ["음성이 들리지 않았어요 — 다시 눌러 말해 주세요", "No speech detected — tap again and speak", "没有听到语音 — 请再点一下并说话", "沒有聽到語音 — 請再點一下並說話", "音声が聞こえませんでした — もう一度タップして話してください", "Речь не распознана — нажмите ещё раз и говорите", "No se detectó voz — toca de nuevo y habla", "Không nghe thấy giọng nói — hãy nhấn lại và nói", "ไม่ได้ยินเสียง — โปรดแตะอีกครั้งแล้วพูด", "Suara tidak terdengar — ketuk lagi lalu bicara", "Aucune voix détectée — touchez de nouveau et parlez", "لم يُلتقط صوت — اضغط مرة أخرى وتحدّث", "आवाज़ नहीं सुनाई दी — दोबारा टैप करके बोलें", "Δεν ακούστηκε ομιλία — πατήστε ξανά και μιλήστε", "לא נקלט דיבור — הקישו שוב ודברו"], "talk.micErrAudio": ["마이크를 찾을 수 없습니다 — 마이크가 연결되어 있는지 확인해 주세요", "No microphone found — check that a microphone is connected", "未找到麦克风 — 请检查麦克风是否已连接", "找不到麥克風 — 請檢查麥克風是否已連接", "マイクが見つかりません — マイクが接続されているか確認してください", "Микрофон не найден — проверьте, подключён ли микрофон", "No se encontró micrófono — comprueba que haya uno conectado", "Không tìm thấy micrô — kiểm tra xem micrô đã được kết nối chưa", "ไม่พบไมโครโฟน — โปรดตรวจสอบว่าเชื่อมต่อไมโครโฟนแล้วหรือไม่", "Mikrofon tidak ditemukan — periksa apakah mikrofon terhubung", "Aucun microphone trouvé — vérifiez qu’un micro est connecté", "لم يتم العثور على ميكروفون — تحقق من توصيل الميكروفون", "माइक्रोफ़ोन नहीं मिला — जाँचें कि माइक्रोफ़ोन कनेक्ट है या नहीं", "Δεν βρέθηκε μικρόφωνο — ελέγξτε αν είναι συνδεδεμένο μικρόφωνο", "לא נמצא מיקרופון — בדקו שהמיקרופון מחובר"], "talk.micErrNet": ["네트워크 상태가 불안정해 음성 인식을 할 수 없어요 — 연결을 확인한 뒤 다시 시도해 주세요", "Network problem — check your connection and try voice input again", "网络不稳定，无法进行语音识别 — 请检查网络后重试", "網路不穩定，無法進行語音辨識 — 請檢查網路後重試", "ネットワークが不安定で音声認識ができません — 接続を確認して再度お試しください", "Нестабильная сеть — распознавание речи невозможно. Проверьте подключение и повторите", "Problema de red: no se puede usar el reconocimiento de voz. Comprueba la conexión y vuelve a intentarlo", "Mạng không ổn định nên không thể nhận diện giọng nói — kiểm tra kết nối rồi thử lại", "เครือข่ายไม่เสถียร จึงไม่สามารถรู้จำเสียงได้ — ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง", "Jaringan bermasalah sehingga pengenalan suara tidak bisa — periksa koneksi lalu coba lagi", "Problème de réseau — la reconnaissance vocale est indisponible. Vérifiez votre connexion et réessayez", "مشكلة في الشبكة — تعذّر التعرف على الصوت. تحقق من الاتصال وأعد المحاولة", "नेटवर्क समस्या — वॉइस पहचान उपलब्ध नहीं। कनेक्शन जाँचें और फिर कोशिश करें", "Πρόβλημα δικτύου — δεν είναι δυνατή η αναγνώριση ομιλίας. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά", "בעיית רשת — זיהוי דיבור אינו זמין. בדקו את החיבור ונסו שוב"], "talk.micErrUnknown": ["음성 인식 중 오류가 났습니다 — 다시 시도하거나 직접 입력해 주세요", "Voice recognition error — please try again or type your message", "语音识别出错 — 请重试或直接输入", "語音辨識發生錯誤 — 請重試或直接輸入", "音声認識でエラーが発生しました — もう一度試すか、直接入力してください", "Ошибка распознавания речи — повторите попытку или введите текст", "Error de reconocimiento de voz — vuelve a intentarlo o escribe el mensaje", "Lỗi nhận diện giọng nói — hãy thử lại hoặc nhập trực tiếp", "เกิดข้อผิดพลาดในการรู้จำเสียง — โปรดลองอีกครั้งหรือพิมพ์ข้อความ", "Terjadi kesalahan pengenalan suara — coba lagi atau ketik pesan", "Erreur de reconnaissance vocale — réessayez ou saisissez le texte", "حدث خطأ في التعرف على الصوت — أعد المحاولة أو اكتب رسالتك", "वॉइस पहचान में त्रुटि — फिर कोशिश करें या संदेश टाइप करें", "Σφάλμα αναγνώρισης ομιλίας — δοκιμάστε ξανά ή πληκτρολογήστε το μήνυμα", "שגיאת זיהוי דיבור — נסו שוב או הקלידו הודעה"], "talk.tts": ["🔊 읽어주기", "🔊 Read aloud", "🔊 朗读", "🔊 朗讀", "🔊 読み上げ", "🔊 Прочитать вслух", "🔊 Leer en voz alta", "🔊 Đọc to", "🔊 อ่านออกเสียง", "🔊 Bacakan", "🔊 Lire à voix haute", "🔊 قراءة بصوت عالٍ", "🔊 पढ़कर सुनाएँ", "🔊 Ανάγνωση", "🔊 הקראה"], "talk.ttsStop": ["⏹ 멈추기", "⏹ Stop", "⏹ 停止", "⏹ 停止", "⏹ 停止", "⏹ Остановить", "⏹ Detener", "⏹ Dừng", "⏹ หยุด", "⏹ Berhenti", "⏹ Arrêter", "⏹ إيقاف", "⏹ रोकें", "⏹ Διακοπή", "⏹ עצור"], "talk.ttsUnsupported": ["이 브라우저는 읽어주기를 지원하지 않아요.", "This browser doesn’t support read-aloud.", "此浏览器不支持朗读。", "此瀏覽器不支援朗讀。", "このブラウザは読み上げに対応していません。", "Этот браузер не поддерживает чтение вслух.", "Este navegador no admite la lectura en voz alta.", "Trình duyệt này không hỗ trợ đọc to.", "เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง", "Browser ini tidak mendukung bacakan.", "Ce navigateur ne prend pas en charge la lecture à voix haute.", "هذا المتصفح لا يدعم القراءة بصوت عالٍ.", "यह ब्राउज़र पढ़कर सुनाने का समर्थन नहीं करता।", "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει ανάγνωση κειμένου.", "הדפדפן הזה אינו תומך בהקראה."], "talk.ttsNo": ["이 기기에서는 소리가 나오지 않아요 — 화면으로 봐 주세요.", "No sound on this device — please read it on screen.", "此设备无法播放声音 — 请看屏幕。", "此裝置無法播放聲音 — 請看螢幕。", "この端末では音が出ません — 画面でご確認ください。", "На этом устройстве нет звука — прочитайте на экране.", "Este dispositivo no tiene sonido: léelo en pantalla.", "Thiết bị này không phát được âm thanh — hãy xem trên màn hình.", "อุปกรณ์นี้ไม่มีความเสียง — โปรดดูบนหน้าจอ", "Perangkat ini tidak mengeluarkan suara — lihat di layar.", "Pas de son sur cet appareil — lisez à l’écran.", "لا يوجد صوت على هذا الجهاز — اقرأه على الشاشة.", "इस डिवाइस पर ध्वनि नहीं है — स्क्रीन पर देखें।", "Δεν υπάρχει ήχος σε αυτή τη συσκευή — διαβάστε στην οθόνη.", "אין קול במכשיר הזה — קראו על המסך."]});
   /* 📲 2026-12-27 — 상품 상세 · 공유 (5대 메신저 + 1장 일정표) */
   Object.assign(I18N, {"sp.title": ["📲 상품 상세 · 공유", "📲 Product details · Share", "📲 商品详情 · 分享", "📲 商品詳情 · 分享", "📲 商品詳細・共有", "📲 Описание товара · Поделиться", "📲 Detalle del producto · Compartir", "📲 Chi tiết sản phẩm · Chia sẻ", "📲 รายละเอียดสินค้า · แชร์", "📲 Detail produk · Bagikan", "📲 Détail du produit · Partager", "📲 تفاصيل المنتج · مشاركة", "📲 उत्पाद विवरण · साझा करें", "📲 Λεπτομέρειες προϊόντος · Κοινοποίηση", "📲 פרטי המוצר · שיתוף"], "sp.sub": ["카톡·위챗·라인·왓츠앱·텔레그램으로 보내고, 1장 일정표로 저장·인쇄하세요.", "Send via KakaoTalk, WeChat, LINE, WhatsApp or Telegram — or save and print a 1-page itinerary.", "可通过 KakaoTalk、微信、LINE、WhatsApp、Telegram 发送，或保存·打印一页行程。", "可透過 KakaoTalk、微信、LINE、WhatsApp、Telegram 傳送，或儲存·列印一頁行程。", "カカオトーク・WeChat・LINE・WhatsApp・Telegram で送信、または1ページ日程表を保存・印刷できます。", "Отправьте в KakaoTalk, WeChat, LINE, WhatsApp или Telegram — или сохраните и распечатайте программу на 1 странице.", "Envía por KakaoTalk, WeChat, LINE, WhatsApp o Telegram — o guarda e imprime un itinerario de 1 página.", "Gửi qua KakaoTalk, WeChat, LINE, WhatsApp hoặc Telegram — hoặc lưu và in lịch trình 1 trang.", "ส่งผ่าน KakaoTalk, WeChat, LINE, WhatsApp หรือ Telegram — หรือบันทึก·พิมพ์กำหนดการ 1 หน้า", "Kirim lewat KakaoTalk, WeChat, LINE, WhatsApp, atau Telegram — atau simpan dan cetak itinerary 1 halaman.", "Envoyez via KakaoTalk, WeChat, LINE, WhatsApp ou Telegram — ou enregistrez et imprimez un itinéraire d’une page.", "أرسل عبر KakaoTalk أو WeChat أو LINE أو WhatsApp أو Telegram — أو احفظ واطبع البرنامج في صفحة واحدة.", "KakaoTalk, WeChat, LINE, WhatsApp या Telegram से भेजें — या 1-पेज यात्रा क्रम सहेजें और प्रिंट करें।", "Στείλτε μέσω KakaoTalk, WeChat, LINE, WhatsApp ή Telegram — ή αποθηκεύστε και εκτυπώστε πρόγραμμα 1 σελίδας.", "שלחו ב-KakaoTalk, WeChat, LINE, WhatsApp או Telegram — או שמרו והדפיסו תוכנית עמוד אחד."], "sp.close": ["닫기", "Close", "关闭", "關閉", "閉じる", "Закрыть", "Cerrar", "Đóng", "ปิด", "Tutup", "Fermer", "إغلاق", "बंद करें", "Κλείσιμο", "סגור"]});
+  /* 💍 2026-12-27 — 통합 허니문 채널 (해외·국내·방한 9종 · 상담 후 확정가) — 15개 국어 키 */
+  Object.assign(I18N, {"hm.chip": ["💍 허니문", "💍 Honeymoon", "💍 蜜月", "💍 蜜月", "💍 ハネムーン", "💍 Медовый месяц", "💍 Luna de miel", "💍 Tuần trăng mật", "💍 ฮันนีมูน", "💍 Bulan madu", "💍 Lune de miel", "💍 شهر العسل", "💍 हनीमून", "💍 Μήνας του μέλιτος", "💍 ירח דבש"], "hm.overseas": ["🌏 해외 허니문", "🌏 Overseas honeymoon", "🌏 海外蜜月", "🌏 海外蜜月", "🌏 海外ハネムーン", "🌏 Зарубежный медовый месяц", "🌏 Luna de miel al exterior", "🌏 Tuần trăng mật nước ngoài", "🌏 ฮันนีมูนต่างประเทศ", "🌏 Bulan madu luar negeri", "🌏 Lune de miel à l’étranger", "🌏 شهر العسل الخارجي", "🌏 विदेश हनीमून", "🌏 Εξωτερικός μήνας του μέλιτος", "🌏 ירח דבש לחו״ל"], "hm.domestic": ["🇰🇷 국내 허니문", "🇰🇷 Domestic honeymoon", "🇰🇷 国内蜜月", "🇰🇷 國內蜜月", "🇰🇷 国内ハネムーン", "🇰🇷 Медовый месяц по Корее", "🇰🇷 Luna de miel por Corea", "🇰🇷 Tuần trăng mật nội địa", "🇰🇷 ฮันนีมูนในประเทศ", "🇰🇷 Bulan madu domestik", "🇰🇷 Lune de miel en Corée", "🇰🇷 شهر العسل الداخلي", "🇰🇷 घरेलू हनीमून", "🇰🇷 Εσωτερικός μήνας του μέλιτος", "🇰🇷 ירח דבש בארץ"], "hm.inbound": ["✈️ 방한 인바운드 허니문", "✈️ Korea inbound honeymoon", "✈️ 访韩入境蜜月", "✈️ 訪韓入境蜜月", "✈️ 訪韓インバウンドハネムーン", "✈️ Въездной медовый месяц в Корее", "✈️ Luna de miel entrante a Corea", "✈️ Tuần trăng mật inbound Hàn Quốc", "✈️ ฮันนีมูนอินบาวด์เกาหลี", "✈️ Bulan madu inbound Korea", "✈️ Lune de miel entrante en Corée", "✈️ شهر العسل للقادمين إلى كوريا", "✈️ कोरिया इनबाउंड हनीमून", "✈️ Εισερχόμενος μήνας του μέλιτος στην Κορέα", "✈️ ירח דבש נכנס לקוריאה"], "hm.badge.overseas": ["💍 허니문 · 해외", "💍 Honeymoon · Overseas", "💍 蜜月 · 海外", "💍 蜜月 · 海外", "💍 ハネムーン · 海外", "💍 Медовый месяц · зарубежье", "💍 Luna de miel · Exterior", "💍 Tuần trăng mật · Nước ngoài", "💍 ฮันนีมูน · ต่างประเทศ", "💍 Bulan madu · Luar negeri", "💍 Lune de miel · Étranger", "💍 شهر العسل · الخارج", "💍 हनीमून · विदेश", "💍 Μήνας του μέλιτος · Εξωτερικό", "💍 ירח דבש · חוץ"], "hm.badge.domestic": ["💍 허니문 · 국내", "💍 Honeymoon · Domestic", "💍 蜜月 · 国内", "💍 蜜月 · 國內", "💍 ハネムーン · 国内", "💍 Медовый месяц · Корея", "💍 Luna de miel · Nacional", "💍 Tuần trăng mật · Nội địa", "💍 ฮันนีมูน · ในประเทศ", "💍 Bulan madu · Domestik", "💍 Lune de miel · Corée", "💍 شهر العسل · الداخل", "💍 हनीमून · घरेलू", "💍 Μήνας του μέλιτος · Εσωτερικό", "💍 ירח דבש · פנים"], "hm.badge.inbound": ["💍 허니문 · 방한", "💍 Honeymoon · Korea inbound", "💍 蜜月 · 访韩", "💍 蜜月 · 訪韓", "💍 ハネムーン · 訪韓", "💍 Медовый месяц · въездной", "💍 Luna de miel · Entrante", "💍 Tuần trăng mật · Inbound", "💍 ฮันนีมูน · อินบาวด์", "💍 Bulan madu · Inbound", "💍 Lune de miel · Entrant", "💍 شهر العسل · القادمون", "💍 हनीमून · इनबाउंड", "💍 Μήνας του μέλιτος · Εισερχόμενος", "💍 ירח דבש · נכנס"], "hm.price": ["상담 후 확정가", "Final price after consultation", "咨询后确定价格", "諮詢後確認價格", "ご相談後に確定", "Цена после консультации", "Precio tras consulta", "Giá chốt sau tư vấn", "ราคายืนยันหลังปรึกษา", "Harga final setelah konsultasi", "Prix confirmé après consultation", "السعر النهائي بعد الاستشارة", "परामर्श के बाद अंतिम मूल्य", "Τιμή μετά από συμβουλή", "מחיר לאחר ייעוץ"]});
   var langIdx = {};
   LANGS.forEach(function (l, i) { langIdx[l.code] = i; });
   function t(key) {
@@ -6678,6 +6691,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         var haveED = {}; DATA.products.forEach(function (p) { if (p && p.code) haveED[p.code] = 1; });
         (window.MTA_ED12 || []).forEach(function (r) { if (r && r.code && !haveED[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
       } catch (e) { }
+      /* 💍 2026-12-27 통합 허니문 채널 9종 (상담 후 확정가) — Supabase products 행이 아직 없어도 「등록된 상품」 목록·💍 허니문 필터(3갈래)에 표시 (같은 코드가 DB에 있으면 DB 값 우선 · 금액 상담 후 확정가 · DB 스키마 변경 없음) */
+      try {
+        var haveHM = {}; DATA.products.forEach(function (p) { if (p && p.code) haveHM[p.code] = 1; });
+        (window.MTA_HM9 || []).forEach(function (r) { if (r && r.code && !haveHM[r.code]) { DATA.productRaw[r.code] = r; DATA.products.push(mapProduct(r, null, null)); } });
+      } catch (e) { }
       /* ✈️ 2026-12-24 에어서울(RS) 장가계 19개 출발일 — 정적 폴백(v2)의 날짜별 B2B 요금·유류세 메모를 DB 행에 합칩니다.
          · DB itinerary 에 dep.date 가 아직 없으면(아래 SQL 실행 전) 정적 출발일과 블록 정보(편명·시간·패턴)를 그대로 씁니다.
          · DB 에 dep.date 가 들어오면(아래 SQL 실행 후) 날짜별 B2B 입금가와 유류세 메모만 비공개 정적 데이터에서 채웁니다. */
@@ -7631,6 +7649,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   var ED_BADGE = {"MTA-ED-KR-CJU4": "학단 · 국내 수학여행", "MTA-ED-KR-GYJ3": "학단 · 국내 수학여행", "MTA-ED-KR-JNU3": "학단 · 국내 수학여행", "MTA-ED-OV-OSA4": "학단 · 해외 문화탐방", "MTA-ED-OV-TPE4": "학단 · 해외 문화탐방", "MTA-ED-OV-SIN5": "학단 · 해외 문화탐방", "MTA-ED-EX-TYO4": "학단 · 국제교류", "MTA-ED-EX-GBR8": "학단 · 국제교류", "MTA-ED-EX-USA9": "학단 · 국제교류", "MTA-ED-ST-TYO5": "학단 · 이공계·진로", "MTA-ED-ST-SIN5": "학단 · 이공계·진로", "MTA-ED-ST-DEU8": "학단 · 이공계·진로"};
   var ED_CAT = {"MTA-ED-KR-CJU4": "domestic", "MTA-ED-KR-GYJ3": "domestic", "MTA-ED-KR-JNU3": "domestic", "MTA-ED-OV-OSA4": "overseas", "MTA-ED-OV-TPE4": "overseas", "MTA-ED-OV-SIN5": "overseas", "MTA-ED-EX-TYO4": "exchange", "MTA-ED-EX-GBR8": "exchange", "MTA-ED-EX-USA9": "exchange", "MTA-ED-ST-TYO5": "stem", "MTA-ED-ST-SIN5": "stem", "MTA-ED-ST-DEU8": "stem"};
   var edFilter = '';
+  /* 💍 2026-12-27 통합 허니문 채널 9종 (해외·국내·방한 · 상담 후 확정가) — 배지 · 3갈래 필터 */
+  var HM_BADGE = {"MTA-HM-OS-BALI": "hm.badge.overseas", "MTA-HM-OS-MLE": "hm.badge.overseas", "MTA-HM-OS-EUR": "hm.badge.overseas", "MTA-HM-KR-JEJU": "hm.badge.domestic", "MTA-HM-KR-OCEAN": "hm.badge.domestic", "MTA-HM-KR-NAMHAE": "hm.badge.domestic", "MTA-HM-IN-HANOK": "hm.badge.inbound", "MTA-HM-IN-JEJU": "hm.badge.inbound", "MTA-HM-IN-BUSAN": "hm.badge.inbound"};
+  var HM_CAT = {"MTA-HM-OS-BALI": "overseas", "MTA-HM-OS-MLE": "overseas", "MTA-HM-OS-EUR": "overseas", "MTA-HM-KR-JEJU": "domestic", "MTA-HM-KR-OCEAN": "domestic", "MTA-HM-KR-NAMHAE": "domestic", "MTA-HM-IN-HANOK": "inbound", "MTA-HM-IN-JEJU": "inbound", "MTA-HM-IN-BUSAN": "inbound"};
+  var hmFilter = '';
   /* ---- 🧪 샘플 / 🤝 파트너 실상품 · 3단 상태(판매중/마감/내림) · 카테고리·지역별 일괄 숨김 (2026-12-23) ---- */
   var prodSrcFilter = 'all';
   function prodOf(code) { for (var i = 0; i < (DATA.products || []).length; i++) if (DATA.products[i].code === code) return DATA.products[i]; return null; }
@@ -7996,6 +8018,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var pgPrice = pg ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
     var edb = ED_BADGE[p.code] || null;
     var edPrice = edb ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
+    var hmb = HM_BADGE[p.code] || null;
+    var hmPrice = hmb ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">' + esc(t('hm.price')) + '</b>' : null;
     var abp = p.isAirBlock ? '<b style="font-size:10.5px;color:#0c7c7b;font-weight:900;line-height:1.3">상담 후 확정가</b>' : null;
     var abr = p.isAirBlock ? abDateB2bRange(p) : null;
     var abpB2b = (p.isAirBlock && abr) ? ('<b style="font-size:11px;color:#0A6A5F;font-weight:900;line-height:1.3">' + won(abr.min) + (abr.max > abr.min ? ' ~ ' + won(abr.max) : '') + '</b><br><small style="font-size:9.5px;color:var(--muted);font-weight:700">출발일별 ' + abr.n + '개</small>') : abp;
@@ -8005,12 +8029,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '<img class="pthumb" src="' + esc(p.img) + '" alt="" loading="lazy">' +
         '<div class="ptx">' +
           '<b class="pname">' + esc(p.name) + '</b>' + abDetailHtml(p) +
-          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + prodSrcBadge(p) + abBadgesHtml(p) + (fy ? '<span class="badge b-info">' + esc(fy) + '</span>' : '') + (rb ? '<span class="badge b-info">🤖 ' + esc(rb) + '</span>' : '') + (ps ? '<span class="badge b-info">🛫 ' + esc(ps) + '</span>' : '') + (pg ? '<span class="badge b-info">🕊️ ' + esc(pg) + '</span>' : '') + (edb ? '<span class="badge b-info">🎓 ' + esc(edb) + '</span>' : '') + (rb && /B2E/.test(rb) ? '<span class="badge b-ok">B2E</span>' : '') + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + (p.hasDep ? '<span class="badge b-dep">📅 날짜별 ' + depCount(p.departures) + '개</span>' : '') + sBadge + '</div>' +
+          '<div class="pmeta"><span class="biztag ' + bizTag(p.biz) + '">' + esc(bizLabel(p.biz)) + '</span><span class="pcat">' + esc(cat) + '</span><code>' + esc(p.code) + '</code>' + prodSrcBadge(p) + abBadgesHtml(p) + (fy ? '<span class="badge b-info">' + esc(fy) + '</span>' : '') + (rb ? '<span class="badge b-info">🤖 ' + esc(rb) + '</span>' : '') + (ps ? '<span class="badge b-info">🛫 ' + esc(ps) + '</span>' : '') + (pg ? '<span class="badge b-info">🕊️ ' + esc(pg) + '</span>' : '') + (edb ? '<span class="badge b-info">🎓 ' + esc(edb) + '</span>' : '') + (hmb ? '<span class="badge b-info">' + esc(t(hmb)) + '</span>' : '') + (rb && /B2E/.test(rb) ? '<span class="badge b-ok">B2E</span>' : '') + (hk ? '<span class="badge nnn">' + esc(hk.n) + '</span>' : '') + (p.videoUrl ? '<span class="badge b-info">🎬 영상 연결</span>' : '') + (p.hasDep ? '<span class="badge b-dep">📅 날짜별 ' + depCount(p.departures) + '개</span>' : '') + sBadge + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="pstats">' +
-        '<div class="pst"><span>B2B 입금가</span><b>' + (abpB2b || fyPrice || rbPrice || psPrice || pgPrice || edPrice || hkPrice || won(p.b2b)) + '</b></div>' +
-        '<div class="pst"><span>B2C 판매가</span><b>' + (abp || fyPrice || rbPrice || psPrice || pgPrice || edPrice || hkPrice || won(p.b2c)) + '</b></div>' +
+        '<div class="pst"><span>B2B 입금가</span><b>' + (abpB2b || fyPrice || rbPrice || psPrice || pgPrice || edPrice || hmPrice || hkPrice || won(p.b2b)) + '</b></div>' +
+        '<div class="pst"><span>B2C 판매가</span><b>' + (abp || fyPrice || rbPrice || psPrice || pgPrice || edPrice || hmPrice || hkPrice || won(p.b2c)) + '</b></div>' +
         '<div class="pst"><span>커미션</span><b>' + esc(commLabel(p)) + '</b></div>' +
         '<div class="pst"><span>B2C 노출</span><label class="mini-sw"><input type="checkbox" data-act="sync" aria-label="맨투맨 B2C 노출"' + (p.sync ? ' checked' : '') + '><span></span></label></div>' +
       '</div>' +
@@ -8043,12 +8067,18 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       DATA.products.forEach(function (p) { var ct = ED_CAT[p.code]; if (ct) { edn.all++; edn[ct]++; } });
       ['all', 'domestic', 'overseas', 'exchange', 'stem'].forEach(function (k) { var el = $('edc-' + k); if (el) el.textContent = String(edn[k]); });
     } catch (e) { }
+    /* 💍 2026-12-27 통합 허니문 채널 9종 — 3갈래 개수 표시 */
+    try {
+      var hmn = { all: 0, overseas: 0, domestic: 0, inbound: 0 };
+      DATA.products.forEach(function (p) { var ct = HM_CAT[p.code]; if (ct) { hmn.all++; hmn[ct]++; } });
+      ['all', 'overseas', 'domestic', 'inbound'].forEach(function (k) { var el = $('hmc-' + k); if (el) el.textContent = String(hmn[k]); });
+    } catch (e) { }
     var st = $('prodStatus').value || 'all';
     var depF = $('prodDep') ? ($('prodDep').value || 'all') : 'all';
     var blkF = $('prodBlock') ? ($('prodBlock').value || 'all') : 'all';
     var q = $('prodSearch').value.trim().toLowerCase();
     var list = DATA.products.filter(function (p) {
-      if (!matchScope(prodBiz, p.biz, p.g)) return false;
+      if (!hmFilter && !matchScope(prodBiz, p.biz, p.g)) return false;   /* 💍 허니문 필터가 켜지면 3갈래(해외·국내·방한) 전체를 본다 */
       if (prodSrcFilter !== 'all' && p.src !== prodSrcFilter) return false;
       if (pgFilter) {
         var pgr = PG_RELIGION[p.code] || '';
@@ -8059,6 +8089,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         var edc = ED_CAT[p.code] || '';
         if (!edc) return false;
         if (edFilter !== 'all' && edc !== edFilter) return false;
+      }
+      if (hmFilter) {
+        var hmc = HM_CAT[p.code] || '';
+        if (!hmc) return false;
+        if (hmFilter !== 'all' && hmc !== hmFilter) return false;
       }
       if (st !== 'all' && p.status !== st) return false;
       if (depF !== 'all' && abGroupsOfPorts(abProductPorts(p)).indexOf(depF) < 0) return false;
@@ -12291,7 +12326,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('pbReset').addEventListener('click', function () { resetForm(); toast('입력 칸을 초기화했어요'); });
     $('pbGoApprovals').addEventListener('click', function () { if (!isAdmin()) { requestAdmin(); return; } setTab('approvals'); setApTab('prods'); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-pbiz]'), function (b) {
-      b.addEventListener('click', function () { setProdBiz(b.getAttribute('data-pbiz')); renderProducts(); });
+      b.addEventListener('click', function () {
+        setProdBiz(b.getAttribute('data-pbiz'));
+        if (hmFilter) { hmFilter = ''; Array.prototype.forEach.call(document.querySelectorAll('#hmChips [data-hm], #hmSubChips [data-hm]'), function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); }
+        renderProducts();
+      });
     });
     $('prodSearch').addEventListener('input', renderProducts);
     $('prodStatus').addEventListener('change', renderProducts);
@@ -12333,6 +12372,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         var k = b.getAttribute('data-ed') || 'all';
         edFilter = (edFilter === k) ? '' : k;
         Array.prototype.forEach.call(document.querySelectorAll('#edChips [data-ed], #edSubChips [data-ed]'), function (x) { var on = (x.getAttribute('data-ed') === edFilter); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        renderProducts();
+      });
+    });
+    /* 💍 2026-12-27 통합 허니문 채널 — 💍 허니문(전체) · 🌏 해외 · 🇰🇷 국내 · ✈️ 방한 3갈래 필터 */
+    Array.prototype.forEach.call(document.querySelectorAll('#hmChips [data-hm], #hmSubChips [data-hm]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-hm') || 'all';
+        hmFilter = (hmFilter === k) ? '' : k;
+        Array.prototype.forEach.call(document.querySelectorAll('#hmChips [data-hm], #hmSubChips [data-hm]'), function (x) { var on = (x.getAttribute('data-hm') === hmFilter); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         renderProducts();
       });
     });
