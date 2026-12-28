@@ -13270,7 +13270,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var b = e.target.closest('button[data-port]'); if (!b) return;
       var c = b.getAttribute('data-port'), i = AB.depPorts.indexOf(c);
       if (i >= 0) AB.depPorts.splice(i, 1); else AB.depPorts.push(c);
-      renderDepChips(); if (AB.mode) syncAbCode();
+      renderDepChips(); if (AB.mode) syncAbCode(); syncPreview();
     });
     if ($('fArr')) $('fArr').addEventListener('input', function () { if (AB.mode) syncAbCode(); });
     if ($('qAirBlock')) $('qAirBlock').addEventListener('click', function () {
