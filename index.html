@@ -361,7 +361,7 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 .itabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#EDF3F5;border-radius:10px;padding:3px;margin-bottom:10px}
 .itab{height:32px;border-radius:8px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
 .itab.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(11,34,57,.13)}
-.day{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}
+.day{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px}
 .dayl{font-size:10.5px;font-weight:800;color:var(--teal);letter-spacing:.02em}
 
 .swrow{position:relative;display:flex;align-items:center;gap:10px;cursor:pointer;padding:0 0 12px}
@@ -440,6 +440,103 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 .hotel-day input{width:100%;border:1px solid #D7E3E8;border-radius:7px;padding:5px 7px;font-size:11px;background:#fff;color:var(--ink);outline:none}
 .hotel-day input:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(42,140,130,.12)}
 
+/* ================================================================ 2026-12-28 v123 — #product 3단계 슬림 마법사 · 빨간불 필수 체크 · 스마트 날짜 선택기 */
+.wz-head{position:sticky;top:calc(var(--hd-h) + var(--role-h) + 2px);z-index:26;background:linear-gradient(180deg,#F7FAFB 78%,rgba(247,250,251,0));padding:4px 0 6px;margin:-4px 0 4px}
+@media(max-width:899px){.wz-head{top:0;background:#F1F6F8;padding:5px 0 4px}}
+.wz-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:#E9F1F3;border:1px solid #D5E3E7;border-radius:13px;padding:4px}
+.wz-tab{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border-radius:10px;background:transparent;color:var(--muted);font:inherit;text-align:left;cursor:pointer;border:1px solid transparent}
+.wz-tab.on{background:#fff;color:var(--navy);border-color:#CFE2E7;box-shadow:0 1px 4px rgba(11,34,57,.10)}
+.wz-no{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#D5E3E7;color:#0B5E57;font-size:11px;font-weight:800;display:grid;place-items:center}
+.wz-tab.on .wz-no{background:var(--teal);color:#fff}
+.wz-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.wz-tx b{font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wz-tx small{font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wz-sm{display:none}
+.wz-badge{flex:0 0 auto;font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 6px;line-height:1.3;white-space:nowrap}
+.wz-badge.ok{background:#E5F4EF;color:#0B6F6B;border:1px solid #BFE0DB}
+.wz-badge.bad{background:#FCE7E4;color:#B4231F;border:1px solid #EDB9B2}
+.wz-reqbar{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:5px;padding:5px 9px;border-radius:11px;border:1px solid #BFE0DB;background:#EFF9F6;color:#0B5E57;font-size:11px;font-weight:800;line-height:1.35}
+.wz-reqbar b{white-space:nowrap}
+.wz-reqbar.bad{border-color:#EDB9B2;background:#FDF0EE;color:#B4231F}
+.wz-req-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:0 0 auto}
+.wz-req-sub{font-size:10px;font-weight:700;color:#B4695F}
+.wz-req-chips{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+.wz-rchip{border:1px solid #E5A69E;background:#fff;color:#B4231F;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.5;white-space:nowrap}
+.wz-rchip:hover{background:#FCE7E4}
+.wz-shake{animation:wzShake .42s ease}
+@keyframes wzShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.wz-step[hidden]{display:none}
+.wz-nav{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:10px 0 2px}
+.wz-nav .btn{height:40px;border-radius:11px;font-size:12.5px;padding:0 14px}
+@media(max-width:899px){
+  .wz-tab{display:grid;grid-template-columns:18px minmax(0,1fr);grid-template-rows:auto auto;column-gap:4px;row-gap:3px;align-items:center;padding:5px 5px}
+  .wz-no{width:18px;height:18px;font-size:10px;grid-column:1;grid-row:1}
+  .wz-tx{grid-column:2;grid-row:1}
+  .wz-tx b{font-size:10.5px}
+  .wz-tx small{display:none}
+  .wz-lg{display:none}
+  .wz-sm{display:inline}
+  .wz-badge{grid-column:1/-1;grid-row:2;justify-self:start;font-size:9.5px;padding:1px 6px}
+  .wz-reqbar{flex-wrap:nowrap;overflow:hidden;padding:5px 8px;font-size:11px;gap:6px}
+  .wz-req-hd{flex-wrap:nowrap}
+  .wz-req-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .wz-req-chips::-webkit-scrollbar{display:none}
+  .wz-req-sub{display:none}
+  .wz-nav .btn{flex:1 1 140px}
+}
+/* 빨간불 필수 입력 */
+.req-err{border-color:var(--danger)!important;background:#FFF4F2!important;box-shadow:0 0 0 3px rgba(180,65,58,.13)!important}
+.req-err-box{outline:2px solid rgba(180,65,58,.5);outline-offset:2px;border-radius:10px}
+.req-note{display:block;margin-top:3px;font-size:10.5px;font-weight:800;color:#B4231F;line-height:1.35}
+.req-note[hidden]{display:none}
+.day .req-note{grid-column:1/-1;margin-top:-2px}
+.wz-pulse{outline:2px solid rgba(42,140,130,.65);outline-offset:3px;border-radius:12px;animation:reqPulse .9s ease 2}
+@keyframes reqPulse{0%,100%{box-shadow:0 0 0 0 rgba(42,140,130,0)}50%{box-shadow:0 0 0 6px rgba(42,140,130,.16)}}
+/* 스마트 날짜 · 기간 · 운항요일 선택기 */
+.wz-date{margin-top:10px;border:1px solid #CFE2E7;border-radius:13px;background:#F7FBFC;padding:10px 11px}
+.wz-date-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.wz-date-hd b{font-size:12px;color:var(--navy-d);letter-spacing:-.01em}
+.wz-dmode{display:inline-flex;background:#E9F1F3;border-radius:9px;padding:2px;gap:2px}
+.wz-dmode button{height:26px;padding:0 9px;border-radius:7px;font-size:10.5px;font-weight:800;color:var(--muted);background:transparent;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.wz-dmode button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(11,34,57,.14)}
+.wz-chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.wz-chips button{height:28px;padding:0 9px;border-radius:999px;border:1px solid #D5E3E7;background:#fff;color:var(--muted);font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.wz-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.wz-drow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.wz-drow[hidden],.wz-srow[hidden]{display:none}
+.wz-srow .wz-drow{margin-top:8px}
+.wz-dows{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:2px}
+.wz-dows label{position:relative;cursor:pointer}
+.wz-dows input{position:absolute;opacity:0;width:1px;height:1px}
+.wz-dows label span{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid #D5E3E7;background:#fff;font-size:11px;font-weight:800;color:var(--muted)}
+.wz-dows label.on span,.wz-dows input:checked + span{background:var(--teal);border-color:var(--teal);color:#fff}
+.wz-dows label input:focus-visible + span{box-shadow:0 0 0 3px rgba(42,140,130,.25)}
+.wz-dall{height:30px;padding:0 9px;border-radius:8px;border:1px dashed #B9D6DB;background:#fff;color:#0B6F6B;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.wz-dall.on{background:#EAF5F3}
+.wz-sum{margin-top:8px;padding:6px 9px;border-radius:9px;background:#EAF5F3;border:1px solid #CDE6E1;color:#0B5E57;font-size:11px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.wz-sum.warn{background:#FDF0EE;border-color:#EDB9B2;color:#B4231F}
+.wz-date .req-note{margin-top:6px}
+/* 폴백 · AI 자리 · 임시저장 · 체크박스 */
+.wz-fallback{margin-top:10px;border:1px solid #F0DFB4;background:#FFF9EC;border-radius:12px;padding:10px 11px}
+.wz-fallback[hidden]{display:none}
+.wz-fb-hd{font-size:11.5px;font-weight:800;color:#7A5600;line-height:1.5}
+.wz-fb-hd b{color:#5E4100}
+.wz-fb-details{margin-top:7px}
+.wz-fb-details summary{cursor:pointer;font-size:11px;font-weight:800;color:#7A5600;outline:none}
+.wz-fb-details textarea{width:100%;margin-top:6px;border:1px solid #EAD9A8;border-radius:9px;padding:8px 9px;font-size:11px;line-height:1.5;color:#3B3B33;background:#fff;resize:vertical;font-family:inherit;min-height:120px}
+.wz-ai-soon{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px dashed #C7D6DB;border-radius:11px;background:#FAFCFD;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.45}
+.wz-ai-soon .btn{opacity:.72;cursor:not-allowed}
+.wz-draft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px solid #CDE6E1;border-radius:11px;background:#EFF9F6;font-size:11px;font-weight:800;color:#0B5E57}
+.wz-draft[hidden]{display:none}
+.wz-draft-act{display:flex;gap:5px}
+.wz-abnote{margin-top:8px;padding:10px 11px;border-radius:11px;background:#EFF6FA;border:1px solid #CFE2E7;font-size:11.5px;font-weight:700;color:#164E63;line-height:1.5}
+.wz-abnote[hidden]{display:none}
+.wz-ck{display:flex;align-items:flex-start;gap:7px;margin:8px 0 2px;padding:7px 9px;border:1px solid #D5E3E7;border-radius:10px;background:#FBFDFE;font-size:11.5px;font-weight:800;color:var(--navy-d);line-height:1.45;cursor:pointer}
+.wz-ck input{flex:0 0 auto;width:16px;height:16px;margin-top:1px;accent-color:var(--teal)}
+.wz-ck span em{display:block;font-style:normal;font-weight:600;font-size:10px;color:var(--muted);margin-top:1px}
+.wz-ck.wz-ck-sm{font-size:11px}
+.wz-ck.req-err-box{outline:2px solid rgba(180,65,58,.5);outline-offset:2px}
+.day .dayl em.dayd{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:#0B6F6B;margin-top:1px;letter-spacing:0}
 /* preview card */
 .pv-card{padding:14px;background:linear-gradient(180deg,#fff 0%,#F7FBFC 100%)}
 @media(min-width:901px){.pv-card{position:sticky;top:122px;max-height:calc(100vh - 136px);overflow:auto}}
@@ -876,7 +973,7 @@ a.mini-btn.itin{background:#FFF6E0;border:1px solid #E0C27A;color:#5a4310}
 /* 필터 칩 개수 뱃지 — 국내/해외/유통·마트/엠라이브/글로벌 라이프 (2026-12-17 · 2026-12-18 엠라이브) */
 .bizchips button .cchip{display:inline-block;margin-left:2px;font-size:10px;font-weight:800;opacity:.68;letter-spacing:0}
 .bizchips button.on .cchip{opacity:.92}
-@media(min-width:900px){.pb-card,#prodListCard{scroll-margin-top:164px}}
+@media(min-width:900px){.pb-card,#prodListCard{scroll-margin-top:164px}#pbForm.pb-card{scroll-margin-top:252px}}
 
 /* 🗑 삭제 버튼 — 붉은 테두리·틴트로 즉시 구분 (2026-12-17) */
 .mini-btn[data-act="del"]{background:#FFF1EF;border:1.5px solid #DB8B84;color:#A9332C}
@@ -2210,6 +2307,27 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <button type="button" data-ab-mode="airblock" aria-pressed="false">✈️ 항공 좌석 블록 (전세기·하드·소프트)</button>
         </div>
 
+        <!-- 🧭 2026-12-28 v123 — #product 3단계 슬림 마법사: 단계 탭 + 빨간불 필수 요약 바 -->
+        <div class="wz-head" id="wzHead">
+          <div class="wz-tabs" id="wzTabs" role="tablist" aria-label="상품 등록 3단계">
+            <button type="button" class="wz-tab on" role="tab" id="wzTab1" data-wz-tab="1" aria-selected="true" aria-controls="wzStep1">
+              <span class="wz-no">1</span><span class="wz-tx"><b><span class="wz-lg">파일 올리기 · 자동 정리</span><span class="wz-sm">파일 올리기</span></b><small>양식·문서 → 자동 입력</small></span><span class="wz-badge ok" id="wzBadge1">✓</span>
+            </button>
+            <button type="button" class="wz-tab" role="tab" id="wzTab2" data-wz-tab="2" aria-selected="false" aria-controls="wzStep2">
+              <span class="wz-no">2</span><span class="wz-tx"><b><span class="wz-lg">상품 정보 · 일정 확인</span><span class="wz-sm">상품 정보</span></b><small>상품명·공항·일정·호텔·포함</small></span><span class="wz-badge bad" id="wzBadge2">미입력 0</span>
+            </button>
+            <button type="button" class="wz-tab" role="tab" id="wzTab3" data-wz-tab="3" aria-selected="false" aria-controls="wzStep3">
+              <span class="wz-no">3</span><span class="wz-tx"><b><span class="wz-lg">요금 · 공개 · 등록</span><span class="wz-sm">요금 · 등록</span></b><small>판매가·규정·최종 등록</small></span><span class="wz-badge bad" id="wzBadge3">미입력 0</span>
+            </button>
+          </div>
+          <div class="wz-reqbar ok" id="wzReqBar" role="status" aria-live="polite">
+            <div class="wz-req-hd" id="wzReqHd"><b>✅ 필수 항목 모두 완료 — 등록 준비 완료</b></div>
+            <div class="wz-req-chips" id="wzReqChips"></div>
+          </div>
+        </div>
+
+        <!-- ① 2026-12-28 v123 — 파일 올리기 · 자동 정리 -->
+        <div class="wz-step" id="wzStep1" data-wz-step="1">
         <!-- 🤖 AI 자동 세팅 -->
         <div class="ai-box" id="aiBox">
           <div class="ai-box-h"><span class="ai-chip">AI</span><b>🤖 AI 상품·일정표·15개 국어 자동 세팅</b></div>
@@ -2229,9 +2347,30 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <div class="ai-multi" id="aiMulti" hidden></div>
           <div class="ai-res" id="aiRes"></div>
         </div>
+          <div class="wz-abnote" id="wzAbNote" hidden>✈️ 항공 좌석 블록 모드에서는 파일 자동 정리가 필요 없어요 — 「② 상품 정보 · 일정 확인」에서 항공 블록 정보를 채워 주세요.</div>
+          <div class="wz-draft" id="wzDraftBox" hidden>
+            <span id="wzDraftTx">💾 임시저장된 초안이 있어요</span>
+            <span class="wz-draft-act"><button type="button" class="btn btn-out btn-sm" id="wzDraftLoad">불러오기</button><button type="button" class="btn btn-ghost btn-sm" id="wzDraftDel">삭제</button></span>
+          </div>
+          <div class="wz-fallback" id="aiFallbackBox" hidden>
+            <div class="wz-fb-hd">🛟 <b>자동 규칙에 없는 새 양식이에요</b> — 확인된 원문은 아래 <b>참고 메모</b>에 보관했고, 꼭 채워야 할 칸은 <b style="color:#B4231F">빨간색</b>으로 표시했어요!</div>
+            <div class="ai-file" id="aiFallbackName" style="margin-top:4px"></div>
+            <details class="wz-fb-details">
+              <summary>📄 원문 참고 메모 보기 · 복사 (자동 입력 아님)</summary>
+              <textarea id="aiFallbackText" rows="8" readonly aria-label="업로드한 파일 원문 참고 메모"></textarea>
+            </details>
+          </div>
+          <div class="wz-ai-soon">
+            <button type="button" class="btn btn-out btn-sm" id="wzAiSoon" disabled aria-disabled="true">✨ AI 만능 읽기 (오픈 예정)</button>
+            <span>사진·비정형 문서까지 통째로 읽어 주는 AI 문서 해석은 준비 중이에요 — 지금은 표준 양식·견적서·일정표를 자동 정리합니다.</span>
+          </div>
+          <div class="wz-nav"><button type="button" class="btn btn-primary" data-wz-go="2">② 상품 정보 · 일정 확인 →</button></div>
+        </div>
 
+        <!-- ② 2026-12-28 v123 — 상품 정보 · 일정 확인 -->
+        <div class="wz-step" id="wzStep2" data-wz-step="2" hidden>
         <div class="fsec">
-          <div class="fsec-h"><span class="step">1</span><h2>사업부 · 분류</h2></div>
+          <div class="fsec-h"><span class="step">2</span><h2>사업부 · 분류</h2></div>
           <label class="fld"><span class="fl">사업부</span>
             <select id="fBiz" class="inp" aria-label="사업부">
               <option value="travel">여행 (인바운드 · 국내 · 해외)</option>
@@ -2272,7 +2411,6 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             </label>
           </div>
         </div>
-
         <div class="fsec">
           <div class="fsec-h"><span class="step">2</span><h2>상품 정보</h2></div>
           <label class="fld"><span class="fl">상품명</span>
@@ -2307,24 +2445,48 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
               </select>
             </label>
           </div>
-          <div class="cost-badge" id="b2bCost" hidden></div>
-          <div class="cost-badge fee-badge" id="docFeeBadge" hidden></div>
-          <div class="three">
-            <label class="fld"><span class="fl">B2B 입금가 <em>원</em></span>
-              <input id="fB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="" aria-label="B2B 입금가">
-            </label>
-            <label class="fld"><span class="fl">B2C 판매가 <em>원</em></span>
-              <input id="fB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="" placeholder="미입력 시 상담 후 확정가" aria-label="B2C 판매가">
-            </label>
-            <label class="fld"><span class="fl">파트너 커미션 <em>%</em></span>
-              <input id="fComm" class="inp" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="5" aria-label="파트너 커미션">
-            </label>
+          <!-- 📅 2026-12-28 v123 — 스마트 날짜 · 기간 · 운항요일 선택기 -->
+          <div class="wz-date" id="wzDateBox">
+            <div class="wz-date-hd">
+              <b>📅 출발일 · 기간 · 운항요일</b>
+              <div class="wz-dmode" id="wzDmode" role="group" aria-label="날짜 입력 방식">
+                <button type="button" class="on" data-wz-dmode="single" aria-pressed="true">🗓 출발일 지정</button>
+                <button type="button" data-wz-dmode="series" aria-pressed="false">🔁 기간 · 운항요일</button>
+              </div>
+            </div>
+            <div class="wz-chips" id="wzDurChips" role="group" aria-label="여행 기간 빠른 선택">
+              <button type="button" data-wz-dur="당일">당일</button>
+              <button type="button" data-wz-dur="1박 2일">1박 2일</button>
+              <button type="button" data-wz-dur="2박 3일">2박 3일</button>
+              <button type="button" data-wz-dur="3박 4일">3박 4일</button>
+              <button type="button" data-wz-dur="4박 5일">4박 5일</button>
+              <button type="button" data-wz-dur="4박 6일">4박 6일</button>
+              <button type="button" data-wz-dur="5박 6일">5박 6일</button>
+              <button type="button" data-wz-dur="custom">✏️ 직접 입력</button>
+            </div>
+            <div class="wz-drow" id="wzSingleRow">
+              <label class="fld"><span class="fl">출발일 <em id="wzDepDow"></em></span><input id="wzDepDate" class="inp" type="date" aria-label="출발일"></label>
+              <label class="fld"><span class="fl">종료일 <em id="wzEndDow"></em></span><input id="wzEndDate" class="inp" type="date" aria-label="종료일"></label>
+            </div>
+            <div class="wz-srow" id="wzSeriesRow" hidden>
+              <div class="wz-dows" id="wzDows" role="group" aria-label="출발 요일 선택">
+                <label><input type="checkbox" value="1"><span>월</span></label>
+                <label><input type="checkbox" value="2"><span>화</span></label>
+                <label><input type="checkbox" value="3"><span>수</span></label>
+                <label><input type="checkbox" value="4"><span>목</span></label>
+                <label><input type="checkbox" value="5"><span>금</span></label>
+                <label><input type="checkbox" value="6"><span>토</span></label>
+                <label><input type="checkbox" value="0"><span>일</span></label>
+                <button type="button" class="wz-dall" id="wzDowAll">매일</button>
+              </div>
+              <div class="wz-drow">
+                <label class="fld"><span class="fl">운항/판매 시작일</span><input id="wzOpStart" class="inp" type="date" aria-label="운항 판매 시작일"></label>
+                <label class="fld"><span class="fl">운항/판매 종료일</span><input id="wzOpEnd" class="inp" type="date" aria-label="운항 판매 종료일"></label>
+              </div>
+            </div>
+            <div class="wz-sum" id="wzDateSum" role="status" aria-live="polite">출발일을 선택하면 종료일 · 요일 · 기간을 자동으로 계산해요</div>
+            <span class="req-note" id="wzDateReqNote" hidden>필수 입력 필요</span>
           </div>
-          <div class="hint">B2B 입금가·커미션은 승인된 파트너(여행사)에게만 보이고, 맨투맨(B2C)에는 판매가만 노출됩니다.</div>
-          <details class="b2b-memo" id="b2bMemoBox" hidden>
-            <summary>🔒 B2B 내부 참고 메모 <em>고객 화면 비노출 · 접힘</em></summary>
-            <textarea id="fB2bMemo" rows="4" aria-label="B2B 내부 참고 메모" placeholder="랜드사 · 담당자 · 현지연락처 · 원가 조건 등 내부 참고용 메모 (고객 화면에 표시되지 않습니다)"></textarea>
-          </details>
           <!-- 🛫 출발지(복수 선택) · 도착지 — 일반 상품·항공 블록 공용 (2026-12-23) — "__mta" 메타에 dep_ports / arr_port 저장 -->
           <div id="routeBox">
             <div class="fsec-h" style="margin-top:8px"><h2 style="font-size:13px">🛫 출발지 · 도착지</h2><em>국내 · 해외 공통 · 지방공항·항구</em></div>
@@ -2339,7 +2501,6 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <div class="hint" id="routeHint">고른 출발지는 목록의 「출발지」 필터와 카드 배지(예: 부산·김해 출발)에 그대로 쓰이고, 도착지는 항공 블록 표시(부산·김해 → 다낭)에 쓰입니다.</div>
           </div>
         </div>
-
         <!-- ============================================================
              ✈️ 항공 좌석 블록 (전세기 · 하드블록 · 소프트블럭) (2026-12-23)
              저장: itinerary 끝 { "__mta": { kind:"air_block", block_type:"charter|hard|soft", … } }
@@ -2383,9 +2544,8 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <div class="ab-note charter" id="abNote">✈️ 전세기 블록 — 항공기를 통째로 임차한 좌석입니다. 잔여석이 소진되면 목록에서 마감으로 표시됩니다.</div>
           <div class="dep-hint" style="margin-top:6px">좌석·요금은 아래 <b>6 · 📅 날짜별 · 요일별 출발/요금 관리</b>(특정 일자 ＞ 기간 구간 ＞ 달별 ＞ 요일별 ＞ 기본 요금)와 <b>판매중 / 마감 / 내림</b> 3단 권한을 그대로 씁니다. B2C 판매가를 비우면 「상담 후 확정가」로 표시됩니다.</div>
         </div>
-
         <div class="fsec">
-          <div class="fsec-h"><span class="step">3</span><h2>다국어 지원</h2></div>
+          <div class="fsec-h"><span class="step">2</span><h2>다국어 지원</h2></div>
           <label class="swrow swrow-tight" for="fLangs">
             <input type="checkbox" id="fLangs" checked>
             <span class="sw" aria-hidden="true"></span>
@@ -2395,9 +2555,8 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <span>한국어</span><span>English</span><span>中文</span><span>繁體</span><span>日本語</span><span>Русский</span><span>Español</span><span>Tiếng Việt</span><span>ไทย</span><span>Bahasa</span><span>Français</span><span>العربية</span><span>हिन्दी</span><span>Ελληνικά</span><span>עברית</span>
           </div>
         </div>
-
         <div class="fsec">
-          <div class="fsec-h"><span class="step">4</span><h2>사진</h2><em id="photoN">0장</em></div>
+          <div class="fsec-h"><span class="step">2</span><h2>사진</h2><em id="photoN">0장</em></div>
           <div class="shots" id="shots"></div>
           <label class="drop" for="fPhotos">
             <span class="drop-ico" aria-hidden="true">＋</span>
@@ -2405,9 +2564,8 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           </label>
           <input id="fPhotos" type="file" accept="image/*" multiple hidden>
         </div>
-
         <div class="fsec" id="itinSec">
-          <div class="fsec-h"><span class="step">5</span><h2>일정 4탭</h2><em>맨투맨 상세일정과 같은 구성</em></div>
+          <div class="fsec-h"><span class="step">2</span><h2>일정 4탭</h2><em>맨투맨 상세일정과 같은 구성</em></div>
           <div class="itabs" role="tablist" aria-label="일정 4탭">
             <button type="button" role="tab" class="itab on" data-it="itin" aria-selected="true">상세일정</button>
             <button type="button" role="tab" class="itab" data-it="hotel" aria-selected="false">호텔</button>
@@ -2436,6 +2594,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
                 <option>2인 1실 · 트윈</option><option>2인 1실 · 더블</option><option>3인 1실 · 트리플</option><option>싱글 (추가 요금)</option>
               </select>
             </label>
+            <label class="wz-ck wz-ck-sm" for="fHotelNa"><input type="checkbox" id="fHotelNa"><span>숙소 미정 / 당일 투어 (호텔 없음)</span></label>
           </div>
 
           <div class="itp" data-itp="meal" hidden>
@@ -2451,7 +2610,41 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <label class="fld"><span class="fl">불포함</span><textarea id="fExc" class="inp" rows="2" aria-label="불포함 사항" placeholder="개인 경비, 싱글차지, 선택 관광"></textarea></label>
           </div>
         </div>
+          <div class="wz-nav"><button type="button" class="btn btn-ghost" data-wz-go="1">← ① 파일 올리기</button><button type="button" class="btn btn-primary" data-wz-go="3">③ 요금 · 공개 · 등록 →</button></div>
+        </div>
 
+        <!-- ③ 2026-12-28 v123 — 요금 · 공개 · 등록 -->
+        <div class="wz-step" id="wzStep3" data-wz-step="3" hidden>
+        <div class="fsec" id="wzPriceSec">
+          <div class="fsec-h"><span class="step">3</span><h2>요금 · 공개</h2><em>랜드사 지상비 B2B 참고 · 입금가 · 판매가 · 커미션</em></div>
+          <div class="cost-badge" id="b2bCost" hidden></div>
+          <div class="cost-badge fee-badge" id="docFeeBadge" hidden></div>
+          <div class="three">
+            <label class="fld"><span class="fl">B2B 입금가 <em>원</em></span>
+              <input id="fB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="" aria-label="B2B 입금가">
+            </label>
+            <label class="fld"><span class="fl">B2C 판매가 <em>원</em></span>
+              <input id="fB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="" placeholder="미입력 시 상담 후 확정가" aria-label="B2C 판매가">
+            </label>
+            <label class="fld"><span class="fl">파트너 커미션 <em>%</em></span>
+              <input id="fComm" class="inp" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="5" aria-label="파트너 커미션">
+            </label>
+          </div>
+          <label class="wz-ck" for="fB2cConsult"><input type="checkbox" id="fB2cConsult"><span>상담 후 확정가로 등록 <em>B2C 판매가를 비우면 맨투맨(B2C)에 「상담 후 확정가」로 표시됩니다</em></span></label>
+          <div class="hint">B2B 입금가·커미션은 승인된 파트너(여행사)에게만 보이고, 맨투맨(B2C)에는 판매가만 노출됩니다.</div>
+        </div>
+        <div class="fsec" id="wzCancelSec">
+          <div class="fsec-h"><span class="step">3</span><h2>취소 · 환불 규정</h2><em>고객 안내용 · 상품별</em></div>
+          <label class="wz-ck" for="fCancelDefault"><input type="checkbox" id="fCancelDefault"><span>기본 취소·환불 규정 적용 <em>사이트 이용약관 · 취소/환불 기준표 (출발 30일 전 전액 · 20~29일 90% · 10~19일 85% · 8~9일 80% · 1~7일 70% · 당일·노쇼 50% 이하)</em></span></label>
+          <label class="fld"><span class="fl">상품별 취소·환불 규정 <em>선택 · 직접 입력</em></span>
+            <textarea id="fCancelPolicy" class="inp" rows="2" placeholder="예: 출발 14일 전까지 전액 환불 · 이후 환불 불가 (현지 랜드사 규정)" aria-label="상품별 취소·환불 규정"></textarea>
+          </label>
+          <div class="hint">기본 규정은 <a href="terms.html" target="_blank" rel="noopener">이용약관 · 취소/환불 기준표</a>를 따릅니다. 특약이 있으면 위에 직접 적어 주세요.</div>
+        </div>
+          <details class="b2b-memo" id="b2bMemoBox" hidden>
+            <summary>🔒 B2B 내부 참고 메모 <em>고객 화면 비노출 · 접힘</em></summary>
+            <textarea id="fB2bMemo" rows="4" aria-label="B2B 내부 참고 메모" placeholder="랜드사 · 담당자 · 현지연락처 · 원가 조건 등 내부 참고용 메모 (고객 화면에 표시되지 않습니다)"></textarea>
+          </details>
         <!-- ============================================================
              📅 날짜별 · 요일별 출발/요금 관리 (2026-12-23)
              구정·추석·국경절·성수기처럼 나라마다 다른 날짜·요일별 요금을
@@ -2460,7 +2653,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
              저장: itinerary(jsonb) 끝 { "__mta": { dep: {…} } } 객체
              ============================================================ -->
         <div class="fsec" id="depSec">
-          <div class="fsec-h"><span class="step">6</span><h2>📅 날짜별 · 요일별 출발/요금 관리</h2><em>달별 · 기간 · 특정일 · 요일별 4단 구분</em></div>
+          <div class="fsec-h"><span class="step">3</span><h2>📅 날짜별 · 요일별 출발/요금 관리</h2><em>달별 · 기간 · 특정일 · 요일별 4단 구분</em></div>
           <div class="dep-prio">적용 우선순위 <span class="dep-b src-date">특정 일자</span> &gt; <span class="dep-b src-range">기간 구간</span> &gt; <span class="dep-b src-month">달별</span> &gt; <span class="dep-b src-weekday">요일별</span> &gt; <span class="dep-b src-base">기본 요금</span><small>(요금 없는 날짜는 상담 후 확정가)</small></div>
 
           <!-- ① 달별(월별) 요금 — 2027-02 처럼 한 달 전체에 적용 (2026-12-23 4단 보강) -->
@@ -2541,7 +2734,6 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <div class="dep-list dep-days" id="depDays"></div>
           </div>
         </div>
-
         <div class="fsec">
           <label class="swrow" for="fSync">
             <input type="checkbox" id="fSync" checked>
@@ -2550,8 +2742,12 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           </label>
           <div class="factions">
             <button type="submit" class="btn btn-primary" id="pbSubmit">📦 상품 등록 → 승인 요청</button>
+            <button type="button" class="btn btn-ghost" id="pbDraftSave">💾 임시저장 (브라우저 보관)</button>
             <button type="button" class="btn btn-ghost" id="pbReset">초기화</button>
           </div>
+          <div class="hint wz-draft-note">💾 임시저장은 이 브라우저에만 보관하는 초안이에요 — 정식 등록(승인 요청)이 아닙니다.</div>
+        </div>
+          <div class="wz-nav"><button type="button" class="btn btn-ghost" data-wz-go="2">← ② 상품 정보 · 일정 확인</button></div>
         </div>
       </form>
 
@@ -2572,7 +2768,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           </div>
           <div class="pv-body">
             <h3 id="pvTitle">상품명을 입력하세요</h3>
-            <div class="pv-meta"><span id="pvNights">3박 4일</span><span id="pvRoute" hidden>출발지 → 도착지</span><span>최소 2인</span><span id="pvLangs">🌐 15개 국어</span><span id="pvVideo" hidden>🎬 영상 연결</span></div>
+            <div class="pv-meta"><span id="pvNights">3박 4일</span><span id="pvSched" hidden></span><span id="pvRoute" hidden>출발지 → 도착지</span><span>최소 2인</span><span id="pvLangs">🌐 15개 국어</span><span id="pvVideo" hidden>🎬 영상 연결</span></div>
             <p class="pv-sum" id="pvSummary" hidden></p>
             <div class="pv-price"><b id="pvPrice">상담 후 확정가</b><span>1인 기준</span></div>
             <div class="pv-hotel" id="pvHotelWrap" hidden><b>🏨 숙박 호텔</b><ul id="pvHotelList"></ul></div>
@@ -6553,6 +6749,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var on = AB.depPorts.indexOf(p.c) >= 0;
       return '<button type="button" class="ab-port' + (on ? ' on' : '') + '" data-port="' + p.c + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (p.kind === 'port' ? '⚓ ' : '') + esc(p.ko) + '<em>' + p.c + '</em></button>';
     }).join('');
+    try { if (typeof wzQueueValidate === 'function') wzQueueValidate(); } catch (e) {}
   }
   function syncAbCode() {
     if (editingId || !$('fCode') || !AB.mode) return;
@@ -6587,6 +6784,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     renderAbPatternChips();
     var sub = $('pbSubmit');
     if (sub && !sub.disabled) sub.textContent = editingId ? '✏️ 수정 저장' : (AB.mode ? '✈️ 항공 블록 등록 → 승인 요청' : '📦 상품 등록 → 승인 요청');
+    if ($('wzAbNote')) $('wzAbNote').hidden = !AB.mode;
+    try { if (typeof wzQueueValidate === 'function') wzQueueValidate(); } catch (e) {}
   }
   function setAbMode(next) {
     AB.mode = (next === 'airblock');
@@ -6595,6 +6794,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       else if (/^MTA-AB-/.test($('fCode').value)) $('fCode').value = codeFor($('fGroup').value || 'japan', $('fSub').value || 'kansai');
     }
     applyAbMode();
+    try { if (AB.mode && WZ && WZ.step === 1) wzSetStep(2); } catch (e) {}
   }
   function fillAbFields(p) {
     var a = (p && p.ab) || {};
@@ -7811,6 +8011,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var tt = $('fTitle').value.trim();
     $('pvTitle').textContent = tt || '상품명을 입력하세요';
     $('pvNights').textContent = $('fNights').value;
+    if ($('pvSched')) {
+      var wzSc = (typeof wzTripPreviewText === 'function') ? wzTripPreviewText() : '';
+      $('pvSched').textContent = wzSc; $('pvSched').hidden = !wzSc;
+    }
     var b2cVal = Number($('fB2c').value) || 0;
     $('pvPrice').textContent = b2cVal > 0 ? won(b2cVal) : '상담 후 확정가';
     $('pvB2b').textContent = won($('fB2b').value);
@@ -7991,7 +8195,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     meta = abMetaInto(meta);
     var bm0 = ($('fB2bMemo') && $('fB2bMemo').value.trim()) || (base && base.b2b_memo) || '';
     if (bm0) meta.b2b_memo = bm0; else delete meta.b2b_memo;
-    if (!depAny(meta.dep) && !meta.owner && !meta.state && !meta.kind && !(meta.dep_ports && meta.dep_ports.length) && !meta.arr_port && src === 'sample') return null;
+    /* 📅 2026-12-28 v123 — 스마트 출발일·운항요일·취소·환불 규정 메타 (DB 스키마 변경 없음 · itinerary __mta) */
+    try {
+      var trm = (typeof wzTripMeta === 'function') ? wzTripMeta() : null;
+      if (trm) meta.trip = trm; else delete meta.trip;
+      var cpv = ($('fCancelPolicy') && $('fCancelPolicy').value.trim()) || '';
+      if (cpv) meta.cancel_policy = cpv.slice(0, 500); else delete meta.cancel_policy;
+      if ($('fCancelDefault') && $('fCancelDefault').checked) meta.cancel_default = true; else delete meta.cancel_default;
+    } catch (e) {}
+    if (!depAny(meta.dep) && !meta.owner && !meta.state && !meta.kind && !(meta.dep_ports && meta.dep_ports.length) && !meta.arr_port && !meta.trip && !meta.cancel_policy && !meta.cancel_default && src === 'sample') return null;
     return meta;
   }
   function metaForDep() {
@@ -8434,8 +8646,19 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('drLabel')) $('drLabel').value = ''; if ($('drFrom')) $('drFrom').value = ''; if ($('drTo')) $('drTo').value = '';
     AB.mode = false; AB.type = 'charter'; AB.depPorts = [];
     ['abAirline', 'abFltOut', 'abFltOutTime', 'abFltIn', 'abFltInTime', 'abTotal', 'abRemain', 'abTl', 'abTlNote', 'fArr', 'abPattern', 'abOpStart', 'abOpEnd', 'abMinPax', 'abMaxPax'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+    /* 🧭 v123 — 마법사 상태(출발일·운항요일·상담 후 확정가·취소규정·숙소 미정) 초기화 */
+    try {
+      if ($('fB2cConsult')) $('fB2cConsult').checked = false;
+      if ($('fCancelPolicy')) $('fCancelPolicy').value = '';
+      if ($('fCancelDefault')) $('fCancelDefault').checked = false;
+      if ($('fHotelNa')) $('fHotelNa').checked = false;
+      TRIP = wzTripEmpty();
+      wzTripToDom();
+      wzUpdateDayLabels();
+    } catch (e) {}
     renderDepChips(); renderAbPatternChips(); applyAbMode();
     renderDepEditor();
+    try { validateProductRequired(); } catch (e) {}
   }
   function onLangsChange() {
     var on = $('fLangs').checked;
@@ -8514,7 +8737,16 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var bm = (editingMeta && editingMeta.b2b_memo) ? String(editingMeta.b2b_memo) : '';
     if ($('fB2bMemo')) $('fB2bMemo').value = bm;
     if ($('b2bMemoBox')) { $('b2bMemoBox').hidden = !bm; $('b2bMemoBox').open = false; }
+    /* 🧭 v123 — 저장된 출발일·운항요일·취소규정 복원 */
+    try {
+      if ($('fB2cConsult')) $('fB2cConsult').checked = !(Number(p.b2c) > 0);
+      if ($('fCancelPolicy')) $('fCancelPolicy').value = (editingMeta && editingMeta.cancel_policy) || '';
+      if ($('fCancelDefault')) $('fCancelDefault').checked = !!(editingMeta && editingMeta.cancel_default);
+      if ($('fHotelNa')) $('fHotelNa').checked = false;
+      wzApplyMetaTrip(editingMeta);
+    } catch (e) {}
     renderDepEditor();
+    try { wzUpdateDayLabels(); validateProductRequired(); } catch (e) {}
   }
   function editProduct(code) {
     var p = null;
@@ -8522,6 +8754,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (!p) return;
     if (!canManageProduct(p)) { toast('본인 상품 또는 최고관리자만 수정할 수 있어요'); return; }
     fillFormFromProduct(p);
+    try { wzSetStep(2, true); } catch (e) {}
     $('pbForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     toast('‘' + p.name + '’ 불러왔어요 — 수정 후 저장해 주세요');
     setTab('product');
@@ -10866,6 +11099,16 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('fExc').value = P.excludes.join(', ');
     $('fHotel').value = P.hotel || '';
     $('fLangs').checked = true; onLangsChange(); syncPreview();
+    /* 📅 2026-12-28 v123 — 원문 속 출발일·운항기간·운항요일 감지 → 날짜 선택기 자동 세팅 + 빨간불 검증 */
+    try {
+      if ($('fB2cConsult')) $('fB2cConsult').checked = false;
+      if ($('fCancelPolicy')) $('fCancelPolicy').value = '';
+      if ($('fCancelDefault')) $('fCancelDefault').checked = false;
+      if ($('fHotelNa')) $('fHotelNa').checked = false;
+      wzAutoTripFromProduct({ title: P.title, summary: P.summary, dayTexts: P.days.map(function (d) { return d.text; }) }, tx);
+      wzUpdateDayLabels();
+      validateProductRequired();
+    } catch (e) {}
 
     /* 결과 요약 · 비어 있는 항목 안내 */
     var g = groupByKey($('fGroup').value);
@@ -10890,9 +11133,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     toast('AI 자동 세팅 완료 — 분류·일정 ' + dayList.length + '일·가격이 채워졌어요');
   }
   /* ================================================================ 2026-12-28 — Word 자동 감지 → 슬림 카드 · 클릭 없이 자동 적용 */
-  var AI_DOCX = { products: [], active: -1 };
+  var AI_DOCX = { products: [], active: -1, rawText: '' };
   function aiDocxResetUI() {
-    AI_DOCX.products = []; AI_DOCX.active = -1;
+    AI_DOCX.products = []; AI_DOCX.active = -1; AI_DOCX.rawText = '';
+    if ($('aiFallbackBox')) $('aiFallbackBox').hidden = true;
+    if ($('aiFallbackText')) $('aiFallbackText').value = '';
+    if ($('aiFallbackName')) $('aiFallbackName').textContent = '';
     if ($('aiMulti')) { $('aiMulti').hidden = true; $('aiMulti').innerHTML = ''; }
     if ($('b2bCost')) { $('b2bCost').hidden = true; $('b2bCost').textContent = ''; }
     if ($('docFeeBadge')) { $('docFeeBadge').hidden = true; $('docFeeBadge').innerHTML = ''; }
@@ -11048,6 +11294,16 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     $('fLangs').checked = true; onLangsChange();
     var res = $('aiRes'); if (res) { res.classList.remove('on'); res.innerHTML = ''; }
+    /* 📅 2026-12-28 v123 — 파싱된 일정의 날짜·박수로 출발일·운항요일 자동 세팅 + 빨간불 검증 */
+    try {
+      if ($('fB2cConsult')) $('fB2cConsult').checked = false;
+      if ($('fCancelPolicy')) $('fCancelPolicy').value = '';
+      if ($('fCancelDefault')) $('fCancelDefault').checked = false;
+      if ($('fHotelNa')) $('fHotelNa').checked = false;
+      wzAutoTripFromProduct(P);
+      wzUpdateDayLabels();
+      validateProductRequired();
+    } catch (e) {}
     syncPreview();
   }
   function aiHandleFile(f) {
@@ -11077,6 +11333,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var parsedList = (r.docx && r.docx.products && r.docx.products.length) ? r.docx.products : ((r.stdProducts && r.stdProducts.length) ? r.stdProducts : null);
       if (parsedList) {
         $('aiRaw').value = '';
+        AI_DOCX.rawText = text;   /* 📅 v123 — 출발일 · 운항기간 추정용 원문 (화면 비노출) */
         aiDocxSetProducts(parsedList);
         var n = parsedList.length;
         var isStd = !!(parsedList[0] && parsedList[0].std);
@@ -11085,14 +11342,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         toast(isStd ? '📋 표준 상품 등록 양식 인식 — 자동으로 채웠어요' : ('📦 상품 ' + n + '개 자동 감지 — 첫 상품을 적용했어요'));
         return;
       }
+      /* 🛟 2026-12-28 v123 — 규칙 파서(유형 S/A/B)에 없는 새 양식(.txt/.csv·비정형 문서):
+         엉뚱한 칸에 쓰레기 텍스트를 넣지 않고 안전 안내 배너 + 접힘 <details> 참고 메모에 원문 보관 → 빨간불 필수 체크로 연결 */
       var cut = text.length > 20000;
       var put = cut ? text.slice(0, 20000) : text;
-      $('aiRaw').value = put;
-      var more = r.kind === 'PDF' ? (' · ' + r.pages + '쪽') : (r.sheets ? (' · 시트 ' + r.sheets.length + '개') : '');
-      if (nameEl) nameEl.textContent = '📄 ' + fname + ' — ' + fsize + 'KB' + more + ' · 본문 ' + compact.length.toLocaleString('ko-KR') + '자 추출 완료' + (cut ? ' (앞 20,000자만 사용)' : '');
-      if (stEl) stEl.textContent = '✅ ' + r.kind + ' 본문 추출 완료 — 이어서 AI 자동 세팅을 시작합니다…';
-      toast(r.kind + '에서 글자 ' + compact.length.toLocaleString('ko-KR') + '자 추출 — AI 자동 세팅 시작');
-      setTimeout(function () { runAISetup(); }, 60);
+      wzShowFallback(fname, r.kind, put, cut, compact.length);
+      validateProductRequired();
     }).catch(function (err) {
       fail((err && err.message) || String(err), !!(err && err.guide));
     });
@@ -11210,6 +11465,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function submitProduct() {
     var titleEl = $('fTitle');
     var name = titleEl.value.trim();
+    /* 🛑 2026-12-28 v123 — 하드 게이트: 필수 항목이 하나라도 비면 정식 등록 차단 + 첫 빨간 칸으로 이동 */
+    if (!editingId) {
+      var wzMiss = validateProductRequired();
+      if (wzMiss && wzMiss.length) { wzBlockSubmit(wzMiss); return; }
+    }
     if (!name) { titleEl.classList.add('err'); titleEl.focus(); toast('상품명을 입력해 주세요'); return; }
     if (AB.mode) {
       if (!AB.depPorts.length) { toast('항공 블록 출발지를 하나 이상 골라 주세요 (예: 부산·김해)'); return; }
@@ -14170,6 +14430,624 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
 
   /* ================================================================ init builders & events */
+  /* ================================================================ 2026-12-28 v123 — #product 3단계 슬림 마법사
+     · ① 파일 올리기 · 자동 정리 → ② 상품 정보 · 일정 확인 → ③ 요금 · 공개 · 등록
+     · validateProductRequired(): 빨간불 필수 입력 체크 + 상단 요약 바 + 클릭 점프
+     · submitProduct() 하드 게이트: 미입력 시 정식 등록 차단
+     · 스마트 날짜 · 기간 · 운항요일 선택기(출발일 → 종료일·요일·기간 자동 계산)
+     · 임시저장(localStorage) · 미지원 양식 안전 폴백 · AI 만능 읽기 비활성 훅 */
+
+  /* ✨ AI 만능 읽기 훅 자리 — 준비되면 window.MT_AI_DOC_PARSER_ENDPOINT 에 genie-api 워커 주소만 넣으면 연결됩니다 (지금은 null · 외부 호출 없음) */
+  window.MT_AI_DOC_PARSER_ENDPOINT = null;
+  function mtAiDocParserReady() { return typeof window.MT_AI_DOC_PARSER_ENDPOINT === 'string' && /^https?:\/\//.test(window.MT_AI_DOC_PARSER_ENDPOINT); }
+  function mtAiDocParserParse(file) {
+    var ep = window.MT_AI_DOC_PARSER_ENDPOINT;
+    if (!mtAiDocParserReady()) return Promise.reject(aiGuide('✨ AI 만능 읽기(오픈 예정) — 지금은 표준 양식·견적서·일정표를 규칙으로 자동 정리합니다.'));
+    var fd = new FormData(); fd.append('file', file);
+    return fetch(ep, { method: 'POST', body: fd }).then(function (r) {
+      if (!r.ok) throw new Error('AI 문서 읽기 실패 (' + r.status + ')');
+      return r.json();
+    });
+  }
+
+  var WZ = { step: 1, missing: [], ready: false };
+  var WZ_DRAFT_KEY = 'mta_product_draft_v1';
+  var WZ_VALID_T = null;
+  var TRIP = { mode: 'single', dep: '', end: '', dows: [], opStart: '', opEnd: '' };
+
+  function wzTripEmpty() { return { mode: 'single', dep: '', end: '', dows: [], opStart: '', opEnd: '' }; }
+  function ymdKoWz(s) { return ymdValid(s) ? (s + '(' + DOW_KO[ymdDow(s)] + ')') : ''; }
+  function mdKoWz(s) { if (!ymdValid(s)) return ''; var p = String(s).split('-'); return Number(p[1]) + '/' + Number(p[2]) + '(' + DOW_KO[ymdDow(s)] + ')'; }
+  function wzDowList(dows) {
+    var ord = [1, 2, 3, 4, 5, 6, 0], out = [];
+    ord.forEach(function (d) { if ((dows || []).indexOf(d) >= 0) out.push(DOW_KO[d]); });
+    return out;
+  }
+
+  /* ----- 날짜 선택기: 출발일 → 종료일 자동 계산 (종료일 = 출발일 + max(박, 일-1)) ----- */
+  function wzTripRecalc(kind) {
+    if (!$('wzDateBox')) return;
+    var nd = nightsDays();
+    if (TRIP.mode === 'single') {
+      if (kind === 'dep' && ymdValid(TRIP.dep)) {
+        TRIP.end = ymdAdd(TRIP.dep, Math.max(nd.nights, nd.days - 1));
+        if ($('wzEndDate')) $('wzEndDate').value = TRIP.end;
+      } else if (kind === 'end' && ymdValid(TRIP.end) && ymdValid(TRIP.dep)) {
+        if (TRIP.end >= TRIP.dep) {
+          var diff = Math.round((Date.parse(TRIP.end + 'T00:00:00Z') - Date.parse(TRIP.dep + 'T00:00:00Z')) / 86400000);
+          if (diff >= 0 && diff <= 30) setNights(diff === 0 ? '당일' : diff + '박 ' + (diff + 1) + '일');
+        }
+      } else if (kind === 'dur' && ymdValid(TRIP.dep)) {
+        TRIP.end = ymdAdd(TRIP.dep, Math.max(nd.nights, nd.days - 1));
+        if ($('wzEndDate')) $('wzEndDate').value = TRIP.end;
+      }
+    }
+    wzTripRender();
+  }
+  function wzTripRender() {
+    if (!$('wzDateBox')) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#wzDmode [data-wz-dmode]'), function (b) {
+      var on = (b.getAttribute('data-wz-dmode') === TRIP.mode);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if ($('wzSingleRow')) $('wzSingleRow').hidden = (TRIP.mode !== 'single');
+    if ($('wzSeriesRow')) $('wzSeriesRow').hidden = (TRIP.mode !== 'series');
+    Array.prototype.forEach.call(document.querySelectorAll('#wzDows input[type=checkbox]'), function (c) {
+      c.checked = TRIP.dows.indexOf(Number(c.value)) >= 0;
+      var lab = c.parentNode; if (lab && lab.classList) lab.classList.toggle('on', c.checked);
+    });
+    var allOn = (TRIP.dows.length === 7);
+    if ($('wzDowAll')) { $('wzDowAll').textContent = allOn ? '매일 ✓' : '매일'; $('wzDowAll').classList.toggle('on', allOn); }
+    var cur = $('fNights') ? $('fNights').value : '';
+    var presetVals = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#wzDurChips [data-wz-dur]'), function (b) { var v = b.getAttribute('data-wz-dur'); if (v !== 'custom') presetVals.push(v); });
+    Array.prototype.forEach.call(document.querySelectorAll('#wzDurChips [data-wz-dur]'), function (b) {
+      var v = b.getAttribute('data-wz-dur');
+      b.classList.toggle('on', v === 'custom' ? (presetVals.indexOf(cur) < 0) : v === cur);
+    });
+    if ($('wzDepDow')) $('wzDepDow').textContent = ymdValid(TRIP.dep) ? ('· ' + ymdKoWz(TRIP.dep)) : '';
+    if ($('wzEndDow')) $('wzEndDow').textContent = ymdValid(TRIP.end) ? ('· ' + ymdKoWz(TRIP.end)) : '';
+    var endBad = (TRIP.mode === 'single' && ymdValid(TRIP.dep) && ymdValid(TRIP.end) && TRIP.end < TRIP.dep);
+    if ($('wzEndDate')) $('wzEndDate').classList.toggle('err', endBad);
+    var opBad = (TRIP.mode === 'series' && ymdValid(TRIP.opStart) && ymdValid(TRIP.opEnd) && TRIP.opEnd < TRIP.opStart);
+    if ($('wzOpEnd')) $('wzOpEnd').classList.toggle('err', opBad);
+    var sum = $('wzDateSum'), txt = '', cls = 'wz-sum';
+    if (TRIP.mode === 'single') {
+      if (ymdValid(TRIP.dep) && ymdValid(TRIP.end) && !endBad) txt = '📅 ' + ymdKoWz(TRIP.dep) + ' ~ ' + ymdKoWz(TRIP.end) + ' · ' + cur;
+      else if (endBad) { txt = '⚠️ 종료일(' + ymdKoWz(TRIP.end) + ')이 출발일(' + ymdKoWz(TRIP.dep) + ')보다 앞서요 — 다시 선택해 주세요'; cls += ' warn'; }
+      else if (ymdValid(TRIP.dep)) txt = '📅 ' + ymdKoWz(TRIP.dep) + ' 출발 · ' + cur + ' — 종료일을 확인해 주세요';
+      else txt = '출발일을 선택하면 종료일 · 요일 · 기간을 자동으로 계산해요';
+    } else {
+      var dl = wzDowList(TRIP.dows);
+      var dTxt = dl.length ? ('매주 ' + dl.join('·') + (dl.length === 7 ? ' (매일)' : '')) : '';
+      var opTxt = (ymdValid(TRIP.opStart) && ymdValid(TRIP.opEnd) && !opBad) ? (ymdKoWz(TRIP.opStart) + ' ~ ' + ymdKoWz(TRIP.opEnd)) : '';
+      if (dTxt && opTxt) txt = '🔁 ' + dTxt + ' · ' + opTxt;
+      else if (dTxt) txt = '🔁 ' + dTxt + ' · 운항/판매 기간을 선택하면 함께 표시돼요';
+      else if (opBad) { txt = '⚠️ 운항 종료일이 시작일보다 앞서요 — 다시 선택해 주세요'; cls += ' warn'; }
+      else if (opTxt) txt = '🔁 운항기간 ' + opTxt + ' · 출발 요일을 골라 주세요';
+      else txt = '운항 요일(월~일)을 고르거나 운항/판매 기간을 선택하세요';
+    }
+    if (sum) { sum.textContent = txt; sum.className = cls; }
+    try { wzUpdateDayLabels(); } catch (e) {}
+    try { syncPreview(); } catch (e) {}
+  }
+  function wzTripToDom() {
+    if (!$('wzDateBox')) return;
+    if ($('wzDepDate')) $('wzDepDate').value = TRIP.dep || '';
+    if ($('wzEndDate')) $('wzEndDate').value = TRIP.end || '';
+    if ($('wzOpStart')) $('wzOpStart').value = TRIP.opStart || '';
+    if ($('wzOpEnd')) $('wzOpEnd').value = TRIP.opEnd || '';
+    wzTripRender();
+  }
+  function wzTripFromDom() {
+    TRIP.dep = ($('wzDepDate') && $('wzDepDate').value) || '';
+    TRIP.end = ($('wzEndDate') && $('wzEndDate').value) || '';
+    TRIP.opStart = ($('wzOpStart') && $('wzOpStart').value) || '';
+    TRIP.opEnd = ($('wzOpEnd') && $('wzOpEnd').value) || '';
+    var ds = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#wzDows input[type=checkbox]'), function (c) { if (c.checked) ds.push(Number(c.value)); });
+    TRIP.dows = ds;
+  }
+  function wzTripMeta() {
+    var t = { mode: TRIP.mode, dep: TRIP.dep || '', end: TRIP.end || '', op_start: TRIP.opStart || '', op_end: TRIP.opEnd || '' };
+    if (TRIP.mode === 'single') {
+      if (!ymdValid(t.dep) && !ymdValid(t.end)) return null;
+    } else {
+      t.dep = ''; t.end = '';
+      t.dows = (TRIP.dows || []).slice().sort(function (a, b) { return ((a + 6) % 7) - ((b + 6) % 7); });
+      if (!t.dows.length && !ymdValid(t.op_start) && !ymdValid(t.op_end)) return null;
+    }
+    return t;
+  }
+  function wzApplyMetaTrip(meta) {
+    var t = (meta && meta.trip) || null;
+    TRIP = wzTripEmpty();
+    if (t) {
+      TRIP.mode = (t.mode === 'series') ? 'series' : 'single';
+      TRIP.dep = t.dep || ''; TRIP.end = t.end || '';
+      TRIP.dows = Array.isArray(t.dows) ? t.dows.map(Number) : [];
+      TRIP.opStart = t.op_start || ''; TRIP.opEnd = t.op_end || '';
+    } else {
+      TRIP.mode = 'single';
+    }
+    wzTripToDom();
+  }
+  function wzTripPreviewText() {
+    if (TRIP.mode === 'single') {
+      if (ymdValid(TRIP.dep) && ymdValid(TRIP.end) && TRIP.end >= TRIP.dep) return '📅 ' + mdKoWz(TRIP.dep) + '~' + mdKoWz(TRIP.end) + ' · ' + ($('fNights') ? $('fNights').value : '');
+      if (ymdValid(TRIP.dep)) return '📅 ' + ymdKoWz(TRIP.dep) + ' 출발';
+      return '';
+    }
+    var dl = wzDowList(TRIP.dows);
+    if (dl.length) return '🔁 매주 ' + dl.join('·') + (dl.length === 7 ? ' (매일)' : '') + ' 출발';
+    if (ymdValid(TRIP.opStart) && ymdValid(TRIP.opEnd) && TRIP.opEnd >= TRIP.opStart) return '🔁 ' + ymdKoWz(TRIP.opStart) + ' ~ ' + ymdKoWz(TRIP.opEnd);
+    return '';
+  }
+  /* 일차별 일정 옆 날짜·요일 배지 (출발일 지정 시 Day 1 → 2/13(토) ) */
+  function wzUpdateDayLabels() {
+    var rows = document.querySelectorAll('#days .day');
+    Array.prototype.forEach.call(rows, function (row, i) {
+      var lab = row.querySelector('.dayl'); if (!lab) return;
+      var b = (TRIP.mode === 'single' && ymdValid(TRIP.dep)) ? mdKoWz(ymdAdd(TRIP.dep, i)) : '';
+      lab.innerHTML = 'Day ' + (i + 1) + (b ? '<em class="dayd">' + esc(b) + '</em>' : '');
+    });
+  }
+
+  /* ----- 원문에서 출발일 · 운항기간 · 운항요일 추정 ----- */
+  function wzGuessTrip(text) {
+    var t = String(text || '');
+    var today = todayYmd();
+    var res = { mode: 'series', dep: '', end: '', dows: [], opStart: '', opEnd: '' };
+    function mk(y, m, d) { y = +y; m = +m; d = +d; if (y < 2025 || y > 2032 || m < 1 || m > 12 || d < 1 || d > 31) return ''; return y + '-' + pad(m, 2) + '-' + pad(d, 2); }
+    /* 1) 운항/판매 기간 — 예: 「출발일 2027>1.1-12.30」 · 2027.01.01~2027.12.30 · 2027년 1월 1일 ~ 12월 30일 */
+    var used = '', rm;
+    rm = t.match(/(20\d{2})\s*[>＞]\s*(\d{1,2})\.(\d{1,2})\s*[-~–]\s*(\d{1,2})\.(\d{1,2})/);
+    if (rm) { res.opStart = mk(rm[1], rm[2], rm[3]); res.opEnd = mk(rm[1], rm[4], rm[5]); used = rm[0]; }
+    if (!res.opStart) {
+      rm = t.match(/(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*[~–\-]\s*(20\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+      if (rm) { res.opStart = mk(rm[1], rm[2], rm[3]); res.opEnd = mk(rm[4], rm[5], rm[6]); used = rm[0]; }
+    }
+    if (!res.opStart) {
+      rm = t.match(/(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일?\s*[~–\-]\s*(?:20\d{2}\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일?/);
+      if (rm) { res.opStart = mk(rm[1], rm[2], rm[3]); res.opEnd = mk(rm[1], rm[4], rm[5]); used = rm[0]; }
+    }
+    /* 2) 출발일 단일 날짜 — 오늘 이후만 (문서 작성·발신일 제외) */
+    var rest = used ? t.replace(used, ' ') : t;
+    var re = /(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/g, m, dep = '';
+    while ((m = re.exec(rest))) {
+      var ds = mk(m[1], m[2], m[3]);
+      if (!ds || ds < today) continue;
+      dep = ds; break;
+    }
+    if (dep) { res.mode = 'single'; res.dep = dep; return res; }
+    /* 3) 운항 요일 — 예: 「매주 수·토 출발」 · 「월·수·금 출발」 */
+    var dm = rest.match(/(?:매주\s*)?([월화수목금토일](?:\s*[·,、\/]\s*[월화수목금토일])+)\s*요일?\s*(?:출발|운항)/);
+    if (dm) {
+      var map = { '월': 1, '화': 2, '수': 3, '목': 4, '금': 5, '토': 6, '일': 0 };
+      dm[1].split(/\s*[·,、\/]\s*/).forEach(function (c) { var v = map[c]; if (v != null && res.dows.indexOf(v) < 0) res.dows.push(v); });
+    }
+    return (res.opStart || res.dows.length) ? res : null;
+  }
+  function wzAutoTripFromProduct(P, rawText) {
+    var text = [(rawText || AI_DOCX.rawText || ''), (P && P.title) || '', (P && P.summary) || '', (P && P.note) || '', (P && P.dayTexts) ? P.dayTexts.join(' ') : ''].join('\n');
+    var g = null;
+    try { g = wzGuessTrip(text); } catch (e) { g = null; }
+    if (g) { TRIP = { mode: g.mode, dep: g.dep || '', end: g.end || '', dows: (g.dows || []).slice(), opStart: g.opStart || '', opEnd: g.opEnd || '' }; }
+    else TRIP = { mode: 'series', dep: '', end: '', dows: [], opStart: '', opEnd: '' };
+    if (TRIP.mode === 'single' && ymdValid(TRIP.dep) && !ymdValid(TRIP.end)) {
+      var nd = nightsDays();
+      TRIP.end = ymdAdd(TRIP.dep, Math.max(nd.nights, nd.days - 1));
+    }
+    wzTripToDom();
+    wzUpdateDayLabels();
+  }
+
+  /* ----- 필수 입력 규칙 (폼 필드와 정합) ----- */
+  function wzReqDefs() {
+    var defs = [];
+    var ab = !!AB.mode;
+    var biz = $('fBiz') ? $('fBiz').value : 'travel';
+    var travel = (biz === 'travel');
+
+    defs.push({
+      key: 'title', step: 2, label: '상품명',
+      bad: function () { var v = ($('fTitle') && $('fTitle').value || '').trim(); return !v || /★★★|견적서/.test(v); },
+      msg: function () { return /★★★|견적서/.test($('fTitle').value) ? '필수 입력 필요 · ★★★·견적서 문구를 정리해 주세요' : '필수 입력 필요'; },
+      els: function () { return [$('fTitle')]; },
+      focus: function () { return $('fTitle'); },
+      note: function () { return $('fTitle'); }
+    });
+
+    if (travel) {
+      defs.push({
+        key: 'region', step: 2, label: ab ? '출발지·도착지' : '지역·공항',
+        bad: function () {
+          var dep = (AB.depPorts || []).length > 0;
+          var arr = !!($('fArr') && $('fArr').value.trim());
+          var tags = !!($('fRegionTags') && $('fRegionTags').value.trim());
+          if (ab) return !(dep && arr);
+          return !(dep || arr || tags);
+        },
+        msg: function () { return ab ? '필수 입력 필요 · 출발지와 도착지를 모두 골라 주세요' : '필수 입력 필요 · 출발지·도착지 또는 여행지역을 선택해 주세요'; },
+        els: function () { return [$('fArr')]; },
+        box: function () { return $('depChips'); },
+        focus: function () { return $('fArr'); },
+        note: function () { return $('fArr'); }
+      });
+    } else {
+      defs.push({
+        key: 'region', step: 2, label: '카테고리',
+        bad: function () { return !($('fCat') && $('fCat').value.trim()); },
+        msg: function () { return '필수 입력 필요'; },
+        els: function () { return [$('fCat')]; },
+        focus: function () { return $('fCat'); },
+        note: function () { return $('fCat'); }
+      });
+    }
+
+    if (!ab) {
+      defs.push({
+        key: 'schedule', step: 2, label: '출발일',
+        bad: function () {
+          if (TRIP.mode === 'single') return !(ymdValid(TRIP.dep) && ymdValid(TRIP.end) && TRIP.end >= TRIP.dep);
+          return !(TRIP.dows.length > 0 || (ymdValid(TRIP.opStart) && ymdValid(TRIP.opEnd) && TRIP.opEnd >= TRIP.opStart));
+        },
+        msg: function () {
+          if (TRIP.mode === 'single') {
+            if (ymdValid(TRIP.dep) && ymdValid(TRIP.end) && TRIP.end < TRIP.dep) return '필수 입력 필요 · 종료일이 출발일보다 앞서요';
+            return '필수 입력 필요 · 출발일을 선택해 주세요';
+          }
+          return '필수 입력 필요 · 운항 요일 또는 운항기간을 선택해 주세요';
+        },
+        els: function () { return TRIP.mode === 'single' ? [$('wzDepDate')] : [$('wzDows')]; },
+        box: function () { return $('wzDateBox'); },
+        focus: function () { return TRIP.mode === 'single' ? $('wzDepDate') : (document.querySelector('#wzDows input[type=checkbox]') || $('wzDowAll')); },
+        note: null
+      });
+      defs.push({
+        key: 'days', step: 2, label: '일정', itab: 'itin',
+        bad: function () {
+          var ok = false;
+          Array.prototype.forEach.call(document.querySelectorAll('#days .day-input'), function (inp) { if (inp.value.trim()) ok = true; });
+          return !ok;
+        },
+        msg: function () { return '필수 입력 필요 · 1일차 일정을 입력해 주세요'; },
+        els: function () { var i0 = document.querySelector('#days .day-input'); return i0 ? [i0] : []; },
+        focus: function () { return document.querySelector('#days .day-input'); },
+        note: function () { return document.querySelector('#days .day-input'); }
+      });
+      defs.push({
+        key: 'hotel', step: 2, label: '호텔', itab: 'hotel',
+        bad: function () {
+          if (nightsDays().nights === 0) return false;
+          if ($('fHotel') && $('fHotel').value.trim()) return false;
+          if ($('fHotelNa') && $('fHotelNa').checked) return false;
+          var any = false;
+          Array.prototype.forEach.call(document.querySelectorAll('#hotelDayList .hotel-day input'), function (inp) { if (inp.value.trim()) any = true; });
+          return !any;
+        },
+        msg: function () { return '필수 입력 필요 · 호텔명을 입력하거나 「숙소 미정 / 당일」을 체크해 주세요'; },
+        els: function () { return [$('fHotel')]; },
+        focus: function () { return $('fHotel'); },
+        note: function () { return $('fHotel'); }
+      });
+      defs.push({
+        key: 'inc', step: 2, label: '포함', itab: 'io',
+        bad: function () { return !($('fInc') && $('fInc').value.trim()); },
+        msg: function () { return '필수 입력 필요'; },
+        els: function () { return [$('fInc')]; },
+        focus: function () { return $('fInc'); },
+        note: function () { return $('fInc'); }
+      });
+      defs.push({
+        key: 'exc', step: 2, label: '불포함', itab: 'io',
+        bad: function () { return !($('fExc') && $('fExc').value.trim()); },
+        msg: function () { return '필수 입력 필요'; },
+        els: function () { return [$('fExc')]; },
+        focus: function () { return $('fExc'); },
+        note: function () { return $('fExc'); }
+      });
+    }
+
+    defs.push({
+      key: 'price', step: 3, label: 'B2C 판매가',
+      bad: function () { return !((Number($('fB2c') && $('fB2c').value) > 0) || ($('fB2cConsult') && $('fB2cConsult').checked)); },
+      msg: function () { return '필수 입력 필요 · 판매가를 입력하거나 「상담 후 확정가」를 체크해 주세요'; },
+      els: function () { return [$('fB2c')]; },
+      focus: function () { return $('fB2c'); },
+      note: function () { return document.querySelector('#wzPriceSec .three'); }
+    });
+    defs.push({
+      key: 'cancel', step: 3, label: '취소·환불',
+      bad: function () { return !(($('fCancelPolicy') && $('fCancelPolicy').value.trim()) || ($('fCancelDefault') && $('fCancelDefault').checked)); },
+      msg: function () { return '필수 입력 필요 · 규정을 입력하거나 「기본 취소·환불 규정 적용」을 체크해 주세요'; },
+      els: function () { return [$('fCancelPolicy')]; },
+      focus: function () { return $('fCancelPolicy'); },
+      note: function () { return $('fCancelPolicy'); }
+    });
+    return defs;
+  }
+
+  function wzSetReqNote(def, bad) {
+    if (!def.note) return;
+    var host = def.note(); if (!host || !host.parentNode) return;
+    var id = 'wzNote_' + def.key;
+    var el = document.getElementById(id);
+    if (bad) {
+      if (!el) { el = document.createElement('span'); el.id = id; el.className = 'req-note'; host.parentNode.insertBefore(el, host.nextSibling); }
+      el.textContent = def.msg ? def.msg() : '필수 입력 필요';
+      el.hidden = false;
+    } else if (el) { el.hidden = true; el.textContent = ''; }
+  }
+
+  /* ----- 실시간 빨간불 필수 검증 + 요약 바 + 단계 배지 ----- */
+  function validateProductRequired() {
+    var defs = wzReqDefs();
+    var missing = [];
+    defs.forEach(function (d) {
+      var bad = false;
+      try { bad = !!d.bad(); } catch (e) { bad = false; }
+      d._bad = bad;
+      if (bad) missing.push(d);
+      try {
+        (d.els ? d.els() : []).forEach(function (el) { if (el && el.classList) el.classList.toggle('req-err', bad); });
+        if (d.box) { var bx = d.box(); if (bx && bx.classList) bx.classList.toggle('req-err-box', bad); }
+        wzSetReqNote(d, bad);
+      } catch (e) {}
+    });
+    try {
+      var sch = defs.filter(function (d) { return d.key === 'schedule'; })[0];
+      var dn = $('wzDateReqNote');
+      if (dn) {
+        if (sch && sch._bad) { dn.textContent = sch.msg(); dn.hidden = false; }
+        else { dn.hidden = true; dn.textContent = ''; }
+      }
+    } catch (e) {}
+    WZ.missing = missing;
+    [1, 2, 3].forEach(function (n) {
+      var cnt = missing.filter(function (d) { return d.step === n; }).length;
+      var b = $('wzBadge' + n); if (!b) return;
+      if (cnt > 0) { b.className = 'wz-badge bad'; b.textContent = '미입력 ' + cnt; }
+      else { b.className = 'wz-badge ok'; b.textContent = '✓'; }
+    });
+    var bar = $('wzReqBar'), hd = $('wzReqHd'), chips = $('wzReqChips');
+    if (bar && hd) {
+      if (missing.length) {
+        bar.classList.add('bad'); bar.classList.remove('ok');
+        hd.innerHTML = '<b>⚠️ 필수 미입력 ' + missing.length + '건</b>';
+        bar.title = '항목 칩을 누르면 해당 칸으로 이동합니다';
+        if (chips) chips.innerHTML = missing.map(function (d) { return '<button type="button" class="wz-rchip" data-wz-req="' + esc(d.key) + '">' + esc(d.label) + '</button>'; }).join('');
+      } else {
+        bar.classList.remove('bad'); bar.classList.add('ok');
+        hd.innerHTML = '<b>✅ 필수 항목 모두 완료 — 등록 준비 완료</b>';
+        bar.title = '';
+        if (chips) chips.innerHTML = '';
+      }
+    }
+    try { aiFabDodge(); } catch (e) {}
+    return missing;
+  }
+  function wzQueueValidate() {
+    if (WZ_VALID_T) clearTimeout(WZ_VALID_T);
+    WZ_VALID_T = setTimeout(function () { WZ_VALID_T = null; try { validateProductRequired(); } catch (e) {} }, 90);
+  }
+
+  function wzPulse(el) {
+    if (!el || !el.classList) return;
+    var host = el.closest ? (el.closest('.fld') || el.closest('.day') || el.closest('.wz-date') || el) : el;
+    host.classList.remove('wz-pulse'); void host.offsetWidth; host.classList.add('wz-pulse');
+    setTimeout(function () { host.classList.remove('wz-pulse'); }, 1400);
+  }
+  function wzItabActivate(k) {
+    Array.prototype.forEach.call(document.querySelectorAll('#itinSec .itab'), function (b) { var on = (b.getAttribute('data-it') === k); b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('#itinSec .itp'), function (p) { p.hidden = (p.getAttribute('data-itp') !== k); });
+  }
+  function wzSetStep(n, noScroll) {
+    n = Number(n) || 1; if (n < 1) n = 1; if (n > 3) n = 3;
+    WZ.step = n;
+    Array.prototype.forEach.call(document.querySelectorAll('#wzTabs [data-wz-tab]'), function (b) {
+      var on = Number(b.getAttribute('data-wz-tab')) === n;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    [1, 2, 3].forEach(function (k) { var p = $('wzStep' + k); if (p) p.hidden = (k !== n); });
+    try { wzSyncHeadTop(); } catch (e) {}
+    if (!noScroll) {
+      var pn = $('wzStep' + n);
+      if (pn) {
+        var hh = $('wzHead') ? $('wzHead').offsetHeight : 0;
+        var st = (window.innerWidth >= 900) ? wzHeadStickyTop() : 0;
+        var y = pn.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - st - hh - 6;
+        try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, Math.max(0, y)); } catch (x) {} }
+      }
+    }
+    try { validateProductRequired(); } catch (e) {}
+  }
+  /* 상단 고정 위치 — 데스크톱은 헤더(56+40) + 하위 칩(#subChips) 아래에 붙습니다 */
+  function wzHeadStickyTop() {
+    if (window.innerWidth < 900) return 0;
+    var sc = $('subChips');
+    if (sc && !sc.hidden && sc.offsetHeight) {
+      var cs = window.getComputedStyle(sc);
+      if (cs.position === 'sticky') return Math.round((parseFloat(cs.top) || 0) + sc.offsetHeight);
+    }
+    var root = window.getComputedStyle(document.documentElement);
+    return Math.round((parseFloat(root.getPropertyValue('--hd-h')) || 56) + (parseFloat(root.getPropertyValue('--role-h')) || 40));
+  }
+  function wzSyncHeadTop() {
+    var h = $('wzHead'); if (!h) return;
+    h.style.top = (window.innerWidth >= 900) ? (wzHeadStickyTop() + 2) + 'px' : '0px';
+  }
+  function wzJumpTo(key) {
+    var def = null;
+    wzReqDefs().forEach(function (d) { if (d.key === key) def = d; });
+    if (!def) return;
+    wzSetStep(def.step, true);
+    if (def.itab) wzItabActivate(def.itab);
+    var el = def.focus ? def.focus() : null;
+    if (!el) return;
+    setTimeout(function () {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (x) {} }
+      try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (x) {} }
+      wzPulse(el);
+    }, 60);
+  }
+  function wzBlockSubmit(miss) {
+    var chips = miss.map(function (d) { return d.label; }).join(' · ');
+    toast('⚠️ 필수 미입력 ' + miss.length + '건 — ' + chips + ' 을(를) 먼저 채워 주세요');
+    var hd = $('wzReqHd'); if (hd) { hd.classList.remove('wz-shake'); void hd.offsetWidth; hd.classList.add('wz-shake'); }
+    wzJumpTo(miss[0].key);
+  }
+
+  /* ----- 미지원 양식 안전 폴백 ----- */
+  function wzShowFallback(fname, kind, txt, cut, totalLen) {
+    var box = $('aiFallbackBox'), ta = $('aiFallbackText');
+    if (!box || !ta) return;
+    ta.value = txt;
+    var det = box.querySelector('details'); if (det) det.open = false;
+    box.hidden = false;
+    var nm = $('aiFallbackName');
+    if (nm) nm.textContent = '📄 ' + fname + ' · ' + (kind || '문서') + ' · ' + (totalLen || String(txt || '').length).toLocaleString('ko-KR') + '자' + (cut ? ' (앞 20,000자 보관)' : '');
+    var nameEl = $('aiFileN'), stEl = $('aiStat');
+    if (nameEl) nameEl.textContent = '🛟 ' + fname + ' — 자동 규칙에 없는 새 양식 · 원문은 참고 메모에 보관';
+    if (stEl) stEl.textContent = '🛟 자동 규칙에 없는 새 양식이에요 — 확인된 원문은 아래 참고 메모에 보관했어요. 꼭 채워야 할 칸은 빨간색으로 표시했어요!';
+    var resEl = $('aiRes'); if (resEl) { resEl.classList.remove('on'); resEl.innerHTML = ''; }
+    toast('🛟 자동 규칙에 없는 새 양식 — 원문은 참고 메모에 보관했어요');
+  }
+
+  /* ----- 임시저장 (브라우저 localStorage · 정식 등록 아님) ----- */
+  function wzDraftFields() {
+    return ['fBiz', 'fScope', 'fGroup', 'fSub', 'fRegionTags', 'fCat', 'fCode', 'fTitle', 'fSummary', 'fNights', 'fB2b', 'fB2c', 'fComm', 'fB2bMemo', 'fArr', 'fMealB', 'fMealL', 'fMealD', 'fHotel', 'fRoom', 'fInc', 'fExc', 'fVideoUrl', 'fCancelPolicy',
+      'abAirline', 'abFltOut', 'abFltOutTime', 'abFltIn', 'abFltInTime', 'abTotal', 'abRemain', 'abTl', 'abTlNote', 'abPattern', 'abOpStart', 'abOpEnd', 'abMinPax', 'abMaxPax'];
+  }
+  function wzDraftSnapshot() {
+    var snap = { v: 1, at: Date.now(), step: WZ.step, fields: {}, checks: {}, days: [], hotelDays: [], photos: [],
+      dep: DEP, trip: { mode: TRIP.mode, dep: TRIP.dep, end: TRIP.end, dows: TRIP.dows.slice(), opStart: TRIP.opStart, opEnd: TRIP.opEnd },
+      ab: { mode: !!AB.mode, type: AB.type, depPorts: (AB.depPorts || []).slice() } };
+    wzDraftFields().forEach(function (id) { var el = $(id); if (el) snap.fields[id] = el.value; });
+    ['fLangs', 'fSync', 'fB2cConsult', 'fCancelDefault', 'fHotelNa'].forEach(function (id) { var el = $(id); if (el) snap.checks[id] = !!el.checked; });
+    Array.prototype.forEach.call(document.querySelectorAll('#days .day-input'), function (inp) { snap.days.push(inp.value); });
+    Array.prototype.forEach.call(document.querySelectorAll('#hotelDayList .hotel-day'), function (r) { snap.hotelDays.push({ d: r.getAttribute('data-day') || '', v: (r.querySelector('input') || {}).value || '' }); });
+    snap.photos = (photos || []).slice(0, 2);
+    return snap;
+  }
+  function wzDraftSave() {
+    try {
+      localStorage.setItem(WZ_DRAFT_KEY, JSON.stringify(wzDraftSnapshot()));
+      wzRenderDraftBox();
+      toast('💾 임시저장 완료 — 이 브라우저에만 보관했어요 (정식 등록 아님)');
+    } catch (e) { toast('임시저장 실패: ' + ((e && e.message) || e)); }
+  }
+  function wzDraftLoad() {
+    try {
+      var d = JSON.parse(localStorage.getItem(WZ_DRAFT_KEY) || 'null');
+      if (!d || !d.fields) { toast('불러올 임시저장 초안이 없어요'); return; }
+      var F = d.fields || {};
+      Object.keys(F).forEach(function (id) { var el = $(id); if (el) el.value = F[id]; });
+      var C = d.checks || {};
+      Object.keys(C).forEach(function (id) { var el = $(id); if (el) el.checked = !!C[id]; });
+      if (F.fBiz) { $('fBiz').value = F.fBiz; onBizChange(); }
+      if (F.fGroup) {
+        ensureGroupOption(F.fGroup); $('fGroup').value = F.fGroup;
+        fillSubOptions($('fSub'), F.fGroup, F.fSub || null);
+        if (F.fSub && Array.prototype.some.call($('fSub').options, function (o) { return o.value === F.fSub; })) $('fSub').value = F.fSub;
+      }
+      if (F.fNights) setNights(F.fNights);
+      updateCode(); if (F.fCode) $('fCode').value = F.fCode;
+      if (Array.isArray(d.days) && d.days.length) {
+        $('days').innerHTML = d.days.map(function (tx, i) {
+          var lb = 'Day ' + (i + 1);
+          return '<div class="day"><span class="dayl">' + lb + '</span><input class="inp day-input" type="text" value="' + esc(tx || '') + '" placeholder="' + lb + ' 일정" aria-label="' + lb + ' 일정"></div>';
+        }).join('');
+      }
+      if (Array.isArray(d.hotelDays) && d.hotelDays.length) {
+        if ($('hotelAutoBox')) $('hotelAutoBox').hidden = false;
+        if ($('hotelDayList')) $('hotelDayList').innerHTML = d.hotelDays.map(function (x) {
+          var lab = 'Day ' + x.d;
+          return '<label class="hotel-day" data-day="' + esc(x.d) + '"><span>' + esc(lab) + '</span><input type="text" value="' + esc(x.v || '') + '" aria-label="' + esc(lab) + ' 호텔"></label>';
+        }).join('');
+        if ($('hotelAutoN')) $('hotelAutoN').textContent = d.hotelDays.length + '곳';
+      }
+      DEP = depNorm(d.dep || {});
+      TRIP = { mode: (d.trip && d.trip.mode === 'series') ? 'series' : 'single', dep: (d.trip && d.trip.dep) || '', end: (d.trip && d.trip.end) || '', dows: (d.trip && Array.isArray(d.trip.dows)) ? d.trip.dows.map(Number) : [], opStart: (d.trip && d.trip.opStart) || '', opEnd: (d.trip && d.trip.opEnd) || '' };
+      AB.mode = !!(d.ab && d.ab.mode); AB.type = (d.ab && d.ab.type) || 'charter'; AB.depPorts = (d.ab && Array.isArray(d.ab.depPorts)) ? d.ab.depPorts.slice() : [];
+      if (Array.isArray(d.photos) && d.photos.length) { photos = d.photos.slice(); renderShots(); }
+      renderDepChips(); applyAbMode(); wzTripToDom();
+      renderDepEditor(); syncPreview(); wzUpdateDayLabels(); validateProductRequired();
+      toast('💾 임시저장 초안을 불러왔어요 — 이어서 작성해 주세요');
+    } catch (e) { toast('임시저장 불러오기 실패: ' + ((e && e.message) || e)); }
+  }
+  function wzDraftDelete() {
+    try { localStorage.removeItem(WZ_DRAFT_KEY); } catch (e) {}
+    wzRenderDraftBox();
+    toast('임시저장 초안을 삭제했어요');
+  }
+  function wzRenderDraftBox() {
+    var box = $('wzDraftBox'); if (!box) return;
+    var d = null; try { d = JSON.parse(localStorage.getItem(WZ_DRAFT_KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || !d.fields) { box.hidden = true; return; }
+    var at = new Date(Number(d.at) || Date.now());
+    var tx = $('wzDraftTx');
+    if (tx) tx.textContent = '💾 임시저장된 초안이 있어요 — ' + (at.getMonth() + 1) + '/' + at.getDate() + ' ' + pad(at.getHours(), 2) + ':' + pad(at.getMinutes(), 2) + ' · ' + ((d.fields.fTitle || '').trim() || '(상품명 없음)');
+    box.hidden = false;
+  }
+
+  /* ----- 이벤트 배선 ----- */
+  function initWizardUI() {
+    if (WZ.ready) return; WZ.ready = true;
+    if ($('wzTabs')) $('wzTabs').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-wz-tab]') : null; if (!b) return;
+      wzSetStep(b.getAttribute('data-wz-tab'));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wz-go]'), function (b) {
+      b.addEventListener('click', function () { wzSetStep(b.getAttribute('data-wz-go')); });
+    });
+    if ($('wzReqChips')) $('wzReqChips').addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('[data-wz-req]') : null; if (!c) return;
+      wzJumpTo(c.getAttribute('data-wz-req'));
+    });
+    if ($('wzDmode')) $('wzDmode').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-wz-dmode]') : null; if (!b) return;
+      TRIP.mode = (b.getAttribute('data-wz-dmode') === 'series') ? 'series' : 'single';
+      wzTripFromDom(); wzTripRender(); validateProductRequired(); syncPreview();
+    });
+    if ($('wzDurChips')) $('wzDurChips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-wz-dur]') : null; if (!b) return;
+      var v = b.getAttribute('data-wz-dur');
+      if (v === 'custom') {
+        if ($('fNights')) { try { $('fNights').focus(); } catch (x) {} wzPulse($('fNights')); }
+        toast('여행 기간을 직접 선택해 주세요');
+        return;
+      }
+      setNights(v);
+      wzTripRecalc('dur');
+      syncPreview(); validateProductRequired();
+    });
+    if ($('wzDepDate')) $('wzDepDate').addEventListener('change', function () { TRIP.dep = this.value || ''; wzTripRecalc('dep'); syncPreview(); validateProductRequired(); });
+    if ($('wzEndDate')) $('wzEndDate').addEventListener('change', function () { TRIP.end = this.value || ''; wzTripRecalc('end'); syncPreview(); validateProductRequired(); });
+    if ($('fNights')) $('fNights').addEventListener('change', function () { try { wzTripRecalc('dur'); validateProductRequired(); } catch (e) {} });
+    if ($('wzDows')) $('wzDows').addEventListener('change', function () { wzTripFromDom(); wzTripRender(); validateProductRequired(); });
+    if ($('wzDowAll')) $('wzDowAll').addEventListener('click', function () {
+      var all = TRIP.dows.length === 7;
+      TRIP.dows = all ? [] : [1, 2, 3, 4, 5, 6, 0];
+      wzTripRender(); validateProductRequired();
+    });
+    if ($('wzOpStart')) $('wzOpStart').addEventListener('change', function () { TRIP.opStart = this.value || ''; wzTripRender(); validateProductRequired(); });
+    if ($('wzOpEnd')) $('wzOpEnd').addEventListener('change', function () { TRIP.opEnd = this.value || ''; wzTripRender(); validateProductRequired(); });
+    if ($('fB2cConsult')) $('fB2cConsult').addEventListener('change', function () {
+      if (this.checked && $('fB2c')) $('fB2c').value = '';
+      syncPreview(); validateProductRequired();
+    });
+    if ($('fB2c')) $('fB2c').addEventListener('input', function () { if (Number(this.value) > 0 && $('fB2cConsult') && $('fB2cConsult').checked) $('fB2cConsult').checked = false; });
+    if ($('pbForm')) {
+      $('pbForm').addEventListener('input', wzQueueValidate);
+      $('pbForm').addEventListener('change', wzQueueValidate);
+    }
+    if ($('pbDraftSave')) $('pbDraftSave').addEventListener('click', wzDraftSave);
+    if ($('wzDraftLoad')) $('wzDraftLoad').addEventListener('click', wzDraftLoad);
+    if ($('wzDraftDel')) $('wzDraftDel').addEventListener('click', wzDraftDelete);
+    if ($('wzAiSoon')) $('wzAiSoon').addEventListener('click', function (e) { e.preventDefault(); toast('✨ AI 만능 읽기는 오픈 예정이에요 — 지금은 표준 양식·견적서·일정표를 자동으로 정리합니다'); });
+  }
+
   function initBuilder() {
     fillGroupOptions($('fGroup'));
     $('fGroup').value = 'japan';
@@ -14273,6 +15151,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var row = document.createElement('div'); row.className = 'day';
       row.innerHTML = '<span class="dayl">Day ' + n + '</span><input class="inp day-input" type="text" placeholder="Day ' + n + ' 일정" aria-label="Day ' + n + ' 일정">';
       $('days').appendChild(row); row.querySelector('input').focus();
+      try { wzUpdateDayLabels(); validateProductRequired(); } catch (e) {}
     });
     $('days').addEventListener('input', syncPreview);
     $('pbForm').addEventListener('submit', function (e) { e.preventDefault(); submitProduct(); });
@@ -14387,8 +15266,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     /* ⚡ 상품 빠른 실행 — ＋ 상품 올리기 · 🗑 등록 상품 관리/삭제 · 모바일 상시 제출 바 (2026-12-17) */
     if ($('qUpload')) $('qUpload').addEventListener('click', function () {
       if (editingId) { resetForm(); toast('새 상품 등록 모드 — 입력 칸을 비웠어요'); }
-      try { $('pbForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-      setTimeout(function () { try { $('fTitle').focus({ preventScroll: true }); } catch (e) { try { $('fTitle').focus(); } catch (x) {} } }, 380);
+      /* 🧭 v123 — 상품 올리기 = ① 파일 올리기 단계부터 */
+      try { wzSetStep(1); } catch (e) { try { $('pbForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} }
     });
     if ($('qManage')) $('qManage').addEventListener('click', function () {
       var card = $('prodListCard'); if (!card) return;
@@ -14402,7 +15281,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       new MutationObserver(syncStickyBtn).observe($('pbSubmit'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] });
       syncStickyBtn();
     }
+    initWizardUI();
+    window.addEventListener('resize', function () { try { wzSyncHeadTop(); } catch (e) {} });
     renderShots(); syncPreview(); renderDepChips(); applyAbMode();
+    try { wzRenderDraftBox(); validateProductRequired(); } catch (e) {}
   }
   var AI_SAMPLE_TEXT = '무이산 전세기 3박 4일 / 중국 무이산 / 1월 15일 출발\n1일차 인천 출발 → 우이산 공항 → 호텔 체크인\n2일차 천유봉 · 구곡계 유람 → 다홍포\n3일차 일출 관람 → 무이산 차밭 · 자유 일정\n4일차 쇼핑 후 인천 귀국\n포함: 왕복 항공, 3박 숙박, 일정 차량, 가이드\n불포함: 개인 경비, 선택 관광\nB2B 입금가 889,000원 / B2C 판매가 1,090,000원 / 커미션 5%';
 
@@ -14575,7 +15457,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var onProd = (document.body.getAttribute('data-tab') === 'product');
     var hide = false;
     if (onProd && window.innerWidth <= 900) {
-      var els = document.querySelectorAll('#aiBox .ai-row label, #aiBox .ai-row button, #aiBox .ai-row a, #aiBox .aim-go');
+      var els = document.querySelectorAll('#aiBox .ai-row label, #aiBox .ai-row button, #aiBox .ai-row a, #aiBox .aim-go, #wzTabs .wz-tab, #wzDurChips button, #wzDmode button');
       if (els && els.length) {
         var cs = window.getComputedStyle ? window.getComputedStyle(fab) : null;
         var bB = cs ? parseFloat(cs.bottom) : 78; if (isNaN(bB)) bB = 78;
@@ -17178,6 +18060,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     renderSlimNav();
     renderSlimChips();
+    try { if (typeof wzSyncHeadTop === 'function') wzSyncHeadTop(); } catch (e) {}
   }
 
   /* ---------- 바로 이동 ---------- */
