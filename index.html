@@ -8917,7 +8917,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     return res;
   }
-  var AI_DOCX_BAD = /(?:상해\s*제일\s*관광|차이나\s*제일\s*관광|오영호|윤정화|현지\s*연락처|지상비|피캣명|랜드사\s*소장|0?21-\d[\d\-]+|158-\d[\d\-]+|070-7001-8006)/g;
+  var AI_DOCX_BAD = /(?:상해\s*제일\s*관광|차이나\s*제일\s*관광|오영호|윤정화|현지\s*연락처|지상비|피캣명|랜드사\s*소장|0?21-\d[\d\-]+|158-\d[\d\-]+|070-\d{3,4}-\d{4})/g;
   function aiScrubDocxPublic(s) {
     return String(s == null ? '' : s)
       .replace(/[★☆◆◇■□●○]+/g, ' ')
