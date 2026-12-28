@@ -386,6 +386,9 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 .ai-box textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(42,140,130,.15)}
 @media(max-width:760px){.ai-box textarea{font-size:13px}}
 .ai-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.tpl-dl{text-decoration:none;background:#fff;border:1px solid #BFE0DB;color:#0A6A5F;height:30px;padding:0 9px;font-size:11px;font-weight:800;border-radius:9px;box-shadow:none;white-space:nowrap}
+.tpl-dl:hover{border-color:var(--teal);background:#F2FBF9}
+@media(max-width:640px){.tpl-dl{height:30px;padding:0 8px;font-size:10.5px}}
 .ai-stat{font-size:11px;color:var(--navy);font-weight:700;margin-top:7px;min-height:16px;line-height:1.45}
 .ai-file{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:3px}
 .ai-res{margin-top:8px;background:#fff;border:1px solid #CDE6E1;border-radius:10px;padding:8px 10px;font-size:11px;color:var(--ink);display:none;line-height:1.5}
@@ -2208,6 +2211,8 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <button type="button" class="btn btn-ai" id="aiGo">✨ AI로 자동 세팅</button>
             <label class="btn btn-out btn-sm" for="aiFile">📎 PDF·Excel·Word 올리기</label>
             <input id="aiFile" type="file" accept=".pdf,.xls,.xlsx,.docx,.doc,.txt,.md,.csv,.tsv,.hwp,.hwpx,image/*" hidden>
+            <a class="btn btn-out btn-sm tpl-dl" id="dlTplXlsx" href="./templates/members-tour-product-template.xlsx" download="members-tour-product-template.xlsx" aria-label="표준 상품 등록 양식 엑셀 다운로드" title="표준 상품 등록 양식 — 엑셀(.xlsx) 다운로드">📥 엑셀 양식</a>
+            <a class="btn btn-out btn-sm tpl-dl" id="dlTplDocx" href="./templates/members-tour-product-template.docx" download="members-tour-product-template.docx" aria-label="표준 상품 등록 양식 워드 다운로드" title="표준 상품 등록 양식 — 워드(.docx) 다운로드">📥 워드 양식</a>
             <button type="button" class="btn btn-ghost btn-sm" id="aiExample">예시 넣기</button>
             <span class="ai-drop">또는 이 상자에 끌어다 놓기</span>
           </div>
@@ -8698,7 +8703,24 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var X = window.XLSX;
       if (!X || !X.read) throw new Error('Excel 라이브러리를 불러오지 못했습니다');
       var wb = X.read(new Uint8Array(buf), { type: 'array' });
-      return { kind: 'Excel', text: aiSheetToText(wb), sheets: wb.SheetNames || [] };
+      var res = { kind: 'Excel', text: aiSheetToText(wb), sheets: wb.SheetNames || [] };
+      /* 유형 S — 표준 상품 등록 양식(.xlsx)을 그대로 다시 올렸을 때 100% 자동 인식 */
+      try {
+        var stdSheets = [], allTx = '';
+        (wb.SheetNames || []).forEach(function (sn) {
+          var ws = wb.Sheets[sn]; if (!ws) return;
+          var rows = [];
+          try { rows = X.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '', blankrows: false }); } catch (e) { rows = []; }
+          var arr = rows.map(function (r) {
+            return (r || []).map(function (c) { return String(c == null ? '' : c).replace(/\r?\n/g, ' ').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); });
+          });
+          stdSheets.push(arr);
+          allTx += '\n' + arr.map(function (r) { return r.join(' '); }).join('\n');
+        });
+        var stdP = aiStdParseTables(stdSheets, allTx);
+        if (stdP) res.stdProducts = [stdP];
+      } catch (eStd) {}
+      return res;
     });
   }
 
@@ -9713,6 +9735,322 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     };
   }
 
+  /* ================================================================ 2026-12-28 v121 — 표준 상품 등록 양식(유형 S: 엑셀 .xlsx · 워드 .docx) 전용 파서
+     members-tour-product-template.xlsx / .docx 를 그대로 다시 올리면 100% 자동 인식합니다.
+     · 🔒 내부 전용(B2B) 6칸 → b2bCost 배지 + 접힘 <details> 내부 메모로만 격리 (B2C 공개 필드 0건)
+     · 🌐 고객 공개 13칸 → 상품명·기간·출발(복수)·도착·일정·식사·호텔·포함/불포함·요약·특전
+     · 📅 일차별 표(엑셀 8열 / 워드 4열) → dayTexts · 식사 · 호텔
+     · 권장 판매가 → 참고 금액 배지 + 「적용 → B2C 판매가」 버튼 (자동 확정 안 함 · 비우면 상담 후 확정가) */
+  var AI_STD_KEYS = {
+    /* 🔒 내부 전용 */
+    '랜드사명': 'land', '랜드사': 'land',
+    '담당자': 'manager', '현지담당자': 'manager',
+    '연락처': 'contact', '현지연락처': 'contact',
+    '지상비원가': 'ground', '지상비': 'ground',
+    '쇼핑/노쇼핑추가금': 'shopExtra', '쇼핑추가금': 'shopExtra', '쇼핑/노쇼핑': 'shopExtra',
+    '정산조건': 'settle', '정산': 'settle',
+    /* 🌐 고객 공개 */
+    '상품명': 'title', '상품이름': 'title', '상품명/제목': 'title',
+    '여행구분': 'scope', '구분': 'scope',
+    '국가/세부지역': 'region', '국가/지역': 'region', '국가지역': 'region', '국가/도시': 'region', '세부지역': 'region', '지역': 'region',
+    '박수': 'dur', '여행기간': 'dur', '기간': 'dur', '일정기간': 'dur',
+    '출발공항': 'dep', '출발지': 'dep',
+    '도착공항': 'arr', '도착지': 'arr',
+    '항공사/편명': 'airline', '항공편': 'airline', '항공편명': 'airline',
+    '최소출발인원': 'minPax', '최소인원': 'minPax', '최소출발': 'minPax',
+    '권장판매가': 'price', '권장가': 'price',
+    '상품한줄요약': 'summary', '한줄요약': 'summary', '상품요약': 'summary', '한줄소개': 'summary',
+    '포함내역': 'includes', '포함사항': 'includes', '포함내용': 'includes',
+    '불포함내역': 'excludes', '불포함사항': 'excludes', '불포함내용': 'excludes',
+    '특전/유의사항': 'special', '유의사항': 'special', '특전': 'special'
+  };
+  function aiStdNormKey(s) {
+    return String(s == null ? '' : s).replace(/\u00a0/g, ' ')
+      .replace(/^[^가-힣A-Za-z0-9]+/, '')
+      .replace(/\s+/g, '')
+      .replace(/[（(][^)）]*[)）]/g, '')
+      .replace(/[·ㆍ]/g, '/')
+      .toLowerCase();
+  }
+  function aiStdVal(v) {
+    var s = String(v == null ? '' : v).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    s = s.replace(/^[\[【(（]\s*예시(?:용|값|샘플)?\s*[\]】)）]\s*/i, '');
+    s = s.replace(/\s*[\[【(（]\s*예시(?:용|값|샘플)?\s*[\]】)）]\s*$/i, '');
+    s = s.replace(/^\s*예시\s*[:：]\s*/, '');
+    if (/^(?:[-–—·]+|없음|해당\s*없음|n\/?a)$/i.test(s)) return '';
+    return s.trim();
+  }
+  function aiStdCollectKV(tables, kv) {
+    for (var ti = 0; ti < tables.length; ti++) {
+      var rows = tables[ti] || [];
+      for (var ri = 0; ri < rows.length; ri++) {
+        var cells = rows[ri] || [];
+        for (var ci = 0; ci < cells.length - 1; ci++) {
+          var nk = aiStdNormKey(cells[ci]);
+          if (!nk || !AI_STD_KEYS[nk]) continue;
+          var key = AI_STD_KEYS[nk];
+          var val = aiStdVal(cells[ci + 1]);
+          var vflat = val.replace(/\s+/g, '');
+          if (/^(?:항목|입력값|작성안내|내용|비고)$/.test(vflat)) break;
+          if (key === 'scope' && val && !/^(?:해외|국내|방한|인바운드)/.test(val)) break;
+          if (val && !kv[key]) kv[key] = val;
+          break;
+        }
+      }
+    }
+  }
+  function aiStdHdrNorm(s) {
+    return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, '')
+      .replace(/[·ㆍ]/g, '/').replace(/^[^가-힣A-Za-z0-9]+/, '').toLowerCase();
+  }
+  function aiStdScheduleMap(rows) {
+    for (var i = 0; i < rows.length; i++) {
+      var cs = (rows[i] || []).map(aiStdHdrNorm), map = {}, hits = 0;
+      for (var j = 0; j < cs.length; j++) {
+        var k = cs[j];
+        if (/^(?:일차|일자|날짜|day)$/.test(k)) { map.day = j; hits++; }
+        else if (/^(?:도시|도시\/경유지|경유지|지역|방문도시)$/.test(k)) { map.place = j; hits++; }
+        else if (/^(?:항공편|항공편\/시간|편명|편명\/시간|교통편)$/.test(k)) { map.flight = j; hits++; }
+        else if (/^(?:상세일정|일정|일정\/이동|일정및이동|내용|세부일정)$/.test(k)) { map.desc = j; hits++; }
+        else if (/^조식$/.test(k)) { map.b = j; hits++; }
+        else if (/^중식$/.test(k)) { map.l = j; hits++; }
+        else if (/^석식$/.test(k)) { map.d = j; hits++; }
+        else if (/^(?:식사|식사내역)$/.test(k)) { map.meal = j; hits++; }
+        else if (/^(?:숙박호텔|숙박|호텔|숙소|숙박시설)$/.test(k)) { map.hotel = j; hits++; }
+      }
+      if (hits >= 3 && map.day != null && (map.desc != null || map.place != null) && map.hotel != null) return { at: i, map: map };
+    }
+    return null;
+  }
+  function aiStdParseFlights(raw) {
+    var s = aiStdVal(raw);
+    if (!s) return [];
+    var out = [], m, re = /([A-Za-z]{2})\s?(\d{2,4})\s*(?:\(?\s*)?(\d{1,2}:\d{2})\s*(?:→|->|⇒|[-–—~])\s*(\d{1,2}:\d{2})\s*(\+\s*\d+)?/g;
+    while ((m = re.exec(s))) {
+      var code = (m[1] + m[2]).toUpperCase(), plus = (m[5] || '').replace(/\s+/g, '');
+      out.push({ code: code, dep: m[3], arr: m[4], plus: plus, text: code + ' ' + m[3] + '→' + m[4] + plus });
+    }
+    return out;
+  }
+  function aiStdMealCells(mealRaw) {
+    var res = { b: '', l: '', d: '' };
+    String(mealRaw || '').split(/\s*(?:·|\/|,|、|\|)\s*/).forEach(function (seg) {
+      if (!seg) return;
+      var m = seg.match(/^(?:조식|아침|breakfast)\s*[:：]?\s*(.*)$/i); if (m) { res.b = res.b || m[1].trim(); return; }
+      m = seg.match(/^(?:중식|점심|lunch)\s*[:：]?\s*(.*)$/i); if (m) { res.l = res.l || m[1].trim(); return; }
+      m = seg.match(/^(?:석식|저녁|만찬|dinner)\s*[:：]?\s*(.*)$/i); if (m) { res.d = res.d || m[1].trim(); return; }
+    });
+    return res;
+  }
+  function aiStdDayRows(rows, sched) {
+    var map = sched.map, out = [];
+    for (var i = sched.at + 1; i < rows.length; i++) {
+      var cs = rows[i] || [];
+      var dayTx = String(cs[map.day] == null ? '' : cs[map.day]).replace(/\u00a0/g, ' ');
+      var dm = dayTx.match(/(\d{1,2})\s*일\s*차|DAY\s*0?(\d{1,2})/i);
+      if (!dm) continue;
+      var n = parseInt(dm[1] || dm[2], 10);
+      if (!(n >= 1 && n <= 30)) continue;
+      var cell = function (k) { var ix = map[k]; return (ix != null && ix < cs.length) ? aiStdVal(cs[ix]) : ''; };
+      var raw = { place: cell('place'), flightRaw: cell('flight'), desc: cell('desc'), b: cell('b'), l: cell('l'), d: cell('d'), mealRaw: cell('meal'), hotelRaw: cell('hotel') };
+      if (!raw.place && !raw.flightRaw && !raw.desc && !raw.b && !raw.l && !raw.d && !raw.mealRaw && !raw.hotelRaw) continue;
+      var meals = (raw.b || raw.l || raw.d) ? { b: raw.b, l: raw.l, d: raw.d } : aiStdMealCells(raw.mealRaw);
+      out.push({ n: n, raw: raw, meals: meals });
+    }
+    return out;
+  }
+  function aiStdDepCodes(raw) {
+    var out = [], seen = {}, s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return out;
+    s.split(/[,，\/+·|]/).forEach(function (tok) {
+      tok = tok.trim(); if (!tok) return;
+      var code = '', m = tok.toUpperCase().match(/\b([A-Z]{3})\b/);
+      if (m && abPort(m[1])) code = m[1];
+      if (!code) { for (var k in AI_DOCX_DEP) { if (AI_DOCX_DEP.hasOwnProperty(k) && tok.indexOf(k) >= 0) { code = AI_DOCX_DEP[k][0]; break; } } }
+      if (!code) { for (var j = 0; j < AB_PORTS.length; j++) { if (tok.indexOf(AB_PORTS[j].ko) >= 0) { code = AB_PORTS[j].c; break; } } }
+      if (code && !seen[code]) { seen[code] = 1; out.push(code); }
+    });
+    return out;
+  }
+  function aiStdArr(raw) {
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return null;
+    var m = s.toUpperCase().match(/\b([A-Z]{3})\b/);
+    if (m) {
+      var code = m[1];
+      var rest = s.replace(new RegExp(m[0], 'i'), '').replace(/^[\s·\-–—\/:]+/, '').replace(/[\s·\-–—\/:]+$/, '').trim();
+      return { code: code, label: rest || abPortLabel(code) };
+    }
+    for (var k in AI_DOCX_ARR) { if (AI_DOCX_ARR.hasOwnProperty(k) && s.indexOf(k) >= 0) return { code: AI_DOCX_ARR[k][0], label: AI_DOCX_ARR[k][1] }; }
+    return { code: '', label: s };
+  }
+  function aiStdPrice(raw) {
+    var s = String(raw || '').replace(/\s+/g, '');
+    if (!s) return 0;
+    if (/상담|확정가|별도|문의|미정/.test(s)) return 0;
+    var m = s.match(/(\d[\d,]{3,})/);
+    if (!m) return 0;
+    var n = parseInt(m[1].replace(/,/g, ''), 10);
+    return (n >= 10000 && n <= 50000000) ? n : 0;
+  }
+  function aiStdList(raw) {
+    var out = [], seen = {};
+    String(raw || '').split(/[\n,，、;；]+/).forEach(function (x) {
+      var v = aiDocxSpacingB(aiScrubDocxPublic(String(x).replace(/\u00a0/g, ' '))).trim();
+      v = v.replace(/^[·•\-–—\s]+|[·•\-–—\s]+$/g, '');
+      if (v && v.length >= 2 && !seen[v]) { seen[v] = 1; out.push(v); }
+    });
+    return out;
+  }
+  function aiStdDayLine(d) {
+    var s = d.n + '일차' + (d.places && d.places.length ? ' ' + d.places.join(' → ') : '');
+    if (d.flight) s += ' — ' + d.flight;
+    if (d.desc) s += ' · ' + d.desc;
+    if (d.mealTxt) s += ' · 식사: ' + d.mealTxt;
+    if (d.hotel) s += ' · 숙소: ' + d.hotel;
+    return s.replace(/\s+/g, ' ').replace(/·\s*·/g, '·').trim();
+  }
+  function aiStdParseTables(tables, markerText) {
+    if (!tables || !tables.length) return null;
+    if (!/표준\s*상품\s*등록\s*양식|내부\s*전용\s*정보|고객\s*공개\s*기본\s*정보/.test(String(markerText || ''))) return null;
+    var kv = {};
+    aiStdCollectKV(tables, kv);
+    if (!kv.title) return null;
+    if (!kv.includes && !kv.excludes) return null;
+    var sched = null, rows = null, ti;
+    for (ti = 0; ti < tables.length; ti++) {
+      var sm = aiStdScheduleMap(tables[ti]);
+      if (sm) { sched = sm; rows = tables[ti]; break; }
+    }
+    if (!sched) return null;
+    var dayRows = aiStdDayRows(rows, sched);
+    if (!dayRows.length) return null;
+
+    /* 1) 일차별 일정 조립 — 도시(장소)·항공편·상세일정·식사·호텔 */
+    var days = [], hotels = [], agg = { b: [], l: [], d: [] };
+    dayRows.forEach(function (dr) {
+      var raw = dr.raw, places = [], descTxt = raw.desc || '';
+      if (raw.place) {
+        raw.place.split(/\s*(?:→|->|▶|>)\s*/).forEach(function (x) { x = x.trim(); if (x) places.push(x); });
+        if (places.length === 1 && /[\/,·]/.test(places[0])) places = places[0].split(/\s*[\/,·]\s*/).filter(Boolean);
+      } else if (descTxt) {
+        var pm = descTxt.match(/^([가-힣A-Za-z()\s·→▶>-]{2,24})\s*[:：]\s*(.+)$/);
+        if (pm) {
+          var p1 = pm[1].trim(), isRoute = /(?:→|->|▶)/.test(p1);
+          var isCity = !isRoute && /^[가-힣A-Za-z()·\s]{2,12}$/.test(p1) && p1.split(/\s+/).length <= 2;
+          if (isRoute || isCity) {
+            places = p1.split(/\s*(?:→|->|▶|>)\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+            descTxt = pm[2];
+          }
+        }
+      }
+      var flight = '';
+      if (raw.flightRaw) {
+        var fls = aiStdParseFlights(raw.flightRaw);
+        flight = fls.length ? fls.map(function (f) { return f.text; }).join(' · ') : raw.flightRaw.replace(/\s+/g, ' ').trim();
+      }
+      var desc = descTxt ? aiDocxSpacingB(aiScrubDocxPublic(descTxt)) : '';
+      var hotel = raw.hotelRaw ? aiScrubDocxPublic(aiCleanHotelName(raw.hotelRaw)) : '';
+      if (/^(?:동급|없음|-|미정|추후)$/.test(hotel)) hotel = '';
+      var meals = dr.meals || { b: '', l: '', d: '' };
+      var mealBits = [];
+      ['b', 'l', 'd'].forEach(function (k) {
+        var v = meals[k];
+        if (!v) return;
+        mealBits.push((k === 'b' ? '조식' : k === 'l' ? '중식' : '석식') + ' ' + v);
+        var vv = aiScrubDocxPublic(v);
+        if (vv && agg[k].indexOf(vv) < 0) agg[k].push(vv);
+      });
+      if (hotel && hotels.indexOf(hotel) < 0) hotels.push(hotel);
+      days.push({ n: dr.n, places: places, flight: flight, desc: desc, mealTxt: mealBits.join(' · '), hotel: hotel });
+    });
+
+    /* 2) 항공사/편명 — 일차별 항공편 칸이 비어 있는 첫날·마지막 날에만 보충 */
+    var airFls = aiStdParseFlights(kv.airline || '');
+    if (airFls.length) {
+      var d1 = days[0], dLast = days[days.length - 1];
+      if (d1 && !d1.flight) d1.flight = airFls[0].text;
+      if (dLast && dLast !== d1 && !dLast.flight && airFls.length > 1) dLast.flight = airFls[airFls.length - 1].text;
+    }
+    days.forEach(function (d) { d.line = aiScrubDocxPublic(aiStdDayLine(d)).slice(0, 400); });
+
+    /* 3) 상품명 · 기간 */
+    var title = aiCleanDocxTitle(kv.title || '');
+    var dur = '';
+    var dm = String(kv.dur || '').match(/(\d{1,2})\s*박\s*(\d{1,2})\s*일/);
+    if (dm) dur = dm[1] + '박 ' + dm[2] + '일';
+    else if (/당일/.test(kv.dur || '')) dur = '당일';
+    if (!dur) { dm = title.match(/(\d{1,2})\s*박\s*(\d{1,2})\s*일/); if (dm) dur = dm[1] + '박 ' + dm[2] + '일'; }
+    if (!dur) { var maxN = days[days.length - 1].n || days.length; dur = maxN <= 1 ? '당일' : (maxN - 1) + '박 ' + maxN + '일'; }
+
+    /* 4) 출발지(복수) · 도착지 */
+    var depCodes = aiStdDepCodes(kv.dep || '');
+    var depLabel = depCodes.map(function (c) { return abPortLabel(c); }).join('·');
+    var arr = aiStdArr(kv.arr || '');
+
+    /* 5) 포함 · 불포함 */
+    var includes = aiStdList(kv.includes || ''), excludes = aiStdList(kv.excludes || '');
+
+    /* 6) 식사 요약 */
+    var mealsOut = { b: agg.b.slice(0, 3).join(', '), l: agg.l.slice(0, 3).join(', '), d: agg.d.slice(0, 3).join(', ') };
+
+    /* 7) 여행구분 · 지역 · 요약 · 안내 주석(특전·유의사항 + 최소출발인원) */
+    var scope = '';
+    if (/방한|인바운드/.test(kv.scope || '')) scope = '인바운드';
+    else if (/국내/.test(kv.scope || '')) scope = '국내';
+    else if (/해외/.test(kv.scope || '')) scope = '해외';
+    var regionTxt = kv.region ? aiScrubDocxPublic(kv.region) : '';
+    var minM = String(kv.minPax || '').match(/(\d{1,3})/);
+    var minPax = minM ? minM[1] : '';
+    var summary = kv.summary ? aiScrubDocxPublic(kv.summary) : '';
+    if (!summary) {
+      var arrL = arr ? (arr.label || '') : '';
+      var sumHead = (depLabel || arrL) ? ((depLabel ? depLabel + ' 출발' : '') + (arrL ? (depLabel ? ' → ' : '') + arrL : '') + ' · ') : '';
+      summary = aiScrubDocxPublic(sumHead + dur + (regionTxt ? ' — ' + regionTxt : '') + (hotels.length ? ' · 호텔 ' + hotels.length + '곳 숙박' : ''));
+    }
+    var special = kv.special ? aiDocxSpacingB(aiScrubDocxPublic(kv.special)) : '';
+    var noteBits = [];
+    if (special) noteBits.push('특전·유의사항: ' + special);
+    if (minPax) noteBits.push('최소출발인원: ' + minPax + '명');
+    var note = noteBits.length ? '※ ' + noteBits.join(' · ') : '';
+
+    /* 8) 🔒 B2B 내부 전용 — 원가 배지 + 접힘 내부 메모로만 격리 (공개 필드 0건) */
+    var cost = { ground: '', shopN: '', shop: '', noshop: '', meal: '' };
+    if (kv.ground) cost.ground = kv.ground;
+    var cbBits = [];
+    if (kv.ground) cbBits.push('지상비 원가 ' + kv.ground);
+    if (kv.shopExtra) cbBits.push(kv.shopExtra);
+    var costBadge = cbBits.length ? ('💰 B2B 내부 전용 감지: ' + cbBits.join(' · ') + ' · (B2C 공개 화면 미노출)') : '';
+    var memoBits = [];
+    if (kv.land) memoBits.push('랜드사명: ' + kv.land);
+    if (kv.manager) memoBits.push('담당자: ' + kv.manager);
+    if (kv.contact) memoBits.push('연락처: ' + kv.contact);
+    if (kv.ground) memoBits.push('지상비 원가: ' + kv.ground);
+    if (kv.shopExtra) memoBits.push('쇼핑/노쇼핑 추가금: ' + kv.shopExtra);
+    if (kv.settle) memoBits.push('정산 조건: ' + kv.settle);
+    var b2bMemo = memoBits.length ? ('[B2B 랜드사 내부 전용 — 고객 화면 비노출]\n' + memoBits.join('\n')) : '';
+
+    /* 9) 권장 판매가 → 참고 금액 배지 + 「적용 → B2C 판매가」 버튼 (자동 확정 안 함) */
+    var recPrice = aiStdPrice(kv.price || '');
+    var docFees = [], docFeeBadge = '';
+    if (recPrice) {
+      docFees = [{ k: 'rec', label: '권장 판매가', amt: recPrice, unit: '/인' }];
+      docFeeBadge = '💡 문서 권장 판매가 참고 금액: ' + recPrice.toLocaleString('en-US') + '원/인 — 버튼을 누르면 B2C 판매가에 반영';
+    }
+
+    return {
+      std: true, title: title, dur: dur, summary: summary, note: note,
+      depCode: depCodes.length ? depCodes[0] : '', depCodes: depCodes, depLabel: depLabel,
+      arrCode: arr ? arr.code : '', arrLabel: arr ? (arr.label || '') : '',
+      days: days.map(function (d) { return { n: d.n, hotel: d.hotel }; }),
+      dayTexts: days.map(function (d) { return d.line; }), hotels: hotels,
+      includes: includes, excludes: excludes, meals: mealsOut,
+      cost: cost, costBadge: costBadge, b2bMemo: b2bMemo, b2bKRW: null,
+      docFees: docFees, docFeeBadge: docFeeBadge,
+      regionTxt: regionTxt, scope: scope, minPax: minPax
+    };
+  }
+
   function aiExtractDocx(buf) {
     return aiLoadLib('mammoth').then(function () {
       if (!window.mammoth || !window.mammoth.convertToHtml) throw new Error('Word 라이브러리를 불러오지 못했습니다');
@@ -9720,6 +10058,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         var html = res.value || '';
         var tables = aiDocxTablesFromHtml(html);
         var text = tables.length ? aiDocxTablesToText(tables) : aiHtmlToText(html);
+        /* 유형 S — 표준 상품 등록 양식(.docx)을 그대로 다시 올렸을 때 100% 자동 인식 */
+        try {
+          var sdoc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+          var sMarker = String(sdoc.body ? sdoc.body.textContent : '');
+          var sTables = tables.map(function (t) { return t.rows.map(function (r) { return r.cells.map(function (c) { return c.text; }); }); });
+          var sProd = aiStdParseTables(sTables, sMarker);
+          if (sProd) return { kind: 'Word', text: text, docx: { tables: tables.length, products: [sProd] } };
+        } catch (eStd) {}
         var products = tables.length ? aiDocxChunkProducts(tables) : [];
         /* 유형 A(견적서 표 여러 개)가 아니면 유형 B(전체일정표: 요약표·N일차·포함내역) 통합 파싱 */
         if (!products.length) {
@@ -10450,7 +10796,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         '<span class="aim-tx"><b>' + esc(p.title) + '</b><small>' + esc(meta) + '</small></span>' +
         '<span class="aim-go">' + (on ? '적용됨' : '적용') + '</span></button>';
     }).join('');
-    box.innerHTML = '<div class="aim-hd"><b>📦 ' + AI_DOCX.products.length + '개 상품 자동 감지</b><span>🔒 B2B 내부정보 격리됨</span></div><div class="aim-list">' + rows + '</div>';
+    var stdOn = !!(AI_DOCX.products[0] && AI_DOCX.products[0].std);
+    var hdTx = stdOn ? ('📋 표준 상품 등록 양식 자동 인식 — ' + AI_DOCX.products.length + '개 상품') : ('📦 ' + AI_DOCX.products.length + '개 상품 자동 감지');
+    box.innerHTML = '<div class="aim-hd"><b>' + hdTx + '</b><span>🔒 B2B 내부정보 격리됨</span></div><div class="aim-list">' + rows + '</div>';
     box.hidden = false;
   }
   function aiDocxSetProducts(list) {
@@ -10503,8 +10851,11 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     syncPreview();
   }
   function applyDocxProduct(P) {
-    var tx = [P.title, P.summary].concat(P.dayTexts || []).join(' ');
+    var tx = [P.title, P.summary].concat(P.dayTexts || []).join(' ') + ' ' + (P.regionTxt || '');
     var pick = aiGuessTax(P.title, tx);
+    /* 유형 S 여행구분(해외/국내/방한) → 분류 강제 일치 (방한 = 인바운드 = 국내 그룹) */
+    if (P.scope === '인바운드') pick = { g: 'korea', s: (pick.g === 'korea' ? pick.s : 'all'), scope: '인바운드', kw: '' };
+    else if (P.scope === '국내' && pick.g !== 'korea') pick = { g: 'korea', s: 'all', scope: '국내', kw: '' };
     if (pick.g === 'china') {
       if (/황산/.test(tx)) pick.s = 'huangshan';
       else if (/상해|상하이/.test(tx)) pick.s = 'shanghai';
@@ -10521,8 +10872,9 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     fillSubOptions($('fSub'), $('fGroup').value, pick.s);
     if (!$('fSub').value && $('fSub').options.length) $('fSub').selectedIndex = 0;
     $('fScope').value = $('fGroup').value === 'korea' ? (pick.scope === '인바운드' ? '인바운드' : '국내') : '해외';
+    if (P.scope && /^(해외|국내|인바운드)$/.test(P.scope)) $('fScope').value = P.scope;
     updateCode();
-    if ($('fRegionTags')) { var aiG = groupByKey($('fGroup').value); var aiS = subLabelOf($('fGroup').value, $('fSub').value); $('fRegionTags').value = aiG.label + (aiS ? ' › ' + aiS : ''); }
+    if ($('fRegionTags')) { var aiG = groupByKey($('fGroup').value); var aiS = subLabelOf($('fGroup').value, $('fSub').value); $('fRegionTags').value = P.regionTxt || (aiG.label + (aiS ? ' › ' + aiS : '')); }
     if (window.MTA_REGMAP) { try { window.MTA_REGMAP.resetApplied(); window.MTA_REGMAP.syncFormChips(); } catch (e) {} }
 
     $('fTitle').value = P.title || ''; $('fTitle').classList.remove('err');
@@ -10552,7 +10904,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     renderHotelDays(P.days || []);
 
     if ($('fArr')) {
-      $('fArr').value = (P.arrCode && P.arrLabel) ? (P.arrCode + ' · ' + P.arrLabel) : (P.arrLabel || '');
+      $('fArr').value = P.arrCode ? (P.arrCode + (P.arrLabel && P.arrLabel !== P.arrCode ? ' · ' + P.arrLabel : '')) : (P.arrLabel || '');
       $('fArr').classList.remove('err');
     }
     AB.mode = false; applyAbMode();
@@ -10563,7 +10915,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if ($('fB2bMemo')) $('fB2bMemo').value = P.b2bMemo || '';
     if ($('b2bMemoBox')) { $('b2bMemoBox').hidden = !P.b2bMemo; $('b2bMemoBox').open = false; }
     if ($('b2bCost')) {
-      var cb = aiCostBadgeText(P.cost || {});
+      var cb = P.costBadge || aiCostBadgeText(P.cost || {});
       if (cb) { $('b2bCost').textContent = cb; $('b2bCost').hidden = false; }
       else { $('b2bCost').textContent = ''; $('b2bCost').hidden = true; }
     }
@@ -10572,7 +10924,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var fbd = $('docFeeBadge'), fList = P.docFees || [];
       if (fList.length) {
         var prim = fList[0];
-        fbd.innerHTML = '<span class="fee-tx">' + esc(aiDocxFeeBadgeText(fList)) + '</span>' +
+        fbd.innerHTML = '<span class="fee-tx">' + esc(P.docFeeBadge || aiDocxFeeBadgeText(fList)) + '</span>' +
           '<button type="button" class="fee-apply" data-fee-amt="' + prim.amt + '" title="' + esc(prim.label + ' ' + prim.amt.toLocaleString('en-US') + '원을 B2C 판매가에 넣습니다') + '">적용 → B2C 판매가</button>';
         fbd.hidden = false;
       } else { fbd.innerHTML = ''; fbd.hidden = true; }
@@ -10604,14 +10956,16 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
         if (r.kind === 'PDF' && r.pages) throw aiGuide('PDF ' + r.pages + '쪽에서 글자를 찾지 못했어요 — 사진으로 스캔된 PDF일 수 있습니다. 원본 문서에서 내용을 복사해 붙여넣거나, 글자가 들어 있는 PDF·Excel로 올려 주세요.');
         throw aiGuide('파일에서 글자를 찾지 못했어요 — 내용이 비어 있거나 이미지로만 된 파일입니다.');
       }
-      /* Word 표에서 상품을 찾으면 — 클릭 한 번 없이 바로 감지·슬림 카드·첫 상품 자동 적용 */
-      if (r.docx && r.docx.products && r.docx.products.length) {
+      /* Word 표·표준 양식(엑셀/워드)에서 상품을 찾으면 — 클릭 한 번 없이 바로 감지·슬림 카드·첫 상품 자동 적용 */
+      var parsedList = (r.docx && r.docx.products && r.docx.products.length) ? r.docx.products : ((r.stdProducts && r.stdProducts.length) ? r.stdProducts : null);
+      if (parsedList) {
         $('aiRaw').value = '';
-        aiDocxSetProducts(r.docx.products);
-        var n = r.docx.products.length;
-        if (nameEl) nameEl.textContent = '📄 ' + fname + ' — ' + fsize + 'KB · 상품 ' + n + '개 감지';
-        if (stEl) stEl.textContent = '✅ Word에서 상품 ' + n + '개 자동 감지 — 첫 상품을 적용했어요';
-        toast('📦 상품 ' + n + '개 자동 감지 — 첫 상품을 적용했어요');
+        aiDocxSetProducts(parsedList);
+        var n = parsedList.length;
+        var isStd = !!(parsedList[0] && parsedList[0].std);
+        if (nameEl) nameEl.textContent = (isStd ? '📋 ' : '📄 ') + fname + ' — ' + fsize + 'KB · 상품 ' + n + '개 감지';
+        if (stEl) stEl.textContent = isStd ? '✅ 표준 상품 등록 양식 자동 인식 — 1개 상품 · B2B 내부정보 격리 적용' : ('✅ Word에서 상품 ' + n + '개 자동 감지 — 첫 상품을 적용했어요');
+        toast(isStd ? '📋 표준 상품 등록 양식 인식 — 자동으로 채웠어요' : ('📦 상품 ' + n + '개 자동 감지 — 첫 상품을 적용했어요'));
         return;
       }
       var cut = text.length > 20000;
