@@ -8,7 +8,7 @@
 /* MEMBERS Tour — service worker.
    HTML is network-first (a fresh deploy shows immediately); images, icons and
    the manifest are cache-first so the installed app opens fast and offline. */
-var CACHE = 'mta-pwa-v116';  /* 2026-12-27 v116 — 🧹 전수 점검 🟠·🟡 8건 일괄 정리: 사이드바 「SL 휴먼타임즈」 · 쿠칭 팸투어 4박6일·골프 3회 54홀 통일(에어아시아 코타키나발루 경유·운항편 확정 후 안내) · 사업자 관광사업 등록일 2023.7.26 표기 통일 · 이메일 공식 수신 memberstour@kakao.com 통일(booking@ 발신 전용) · loadTalk() 게이트 통과 전 talk_rooms 호출 스킵 · mta-vouchers.js?v=20261227a(샘플 트윈 1실) · share-pack.js?v=20261227b */
+var CACHE = 'mta-pwa-v117';  /* 2026-12-28 v117 — 🏛️ 관공서·의전(/gov/) 문의 연결: KIND_LABEL gov_inquiry '🏛️ 관공서·의전' · [GOV_META] 파서(region_scope·region_key·region_label·routing_policy='hq_plus_verified_partner') · 오더 카드 ⭐ 본사 최우선 + 📍 대상 지역/국가 배지 · 견적 필터「🏛️ 관공서·의전」 · 일반 판매사 자동 배정 제외(ROUTE_SKIP_KINDS) */  /* 2026-12-27 v116 — 🧹 전수 점검 🟠·🟡 8건 일괄 정리: 사이드바 「SL 휴먼타임즈」 · 쿠칭 팸투어 4박6일·골프 3회 54홀 통일(에어아시아 코타키나발루 경유·운항편 확정 후 안내) · 사업자 관광사업 등록일 2023.7.26 표기 통일 · 이메일 공식 수신 memberstour@kakao.com 통일(booking@ 발신 전용) · loadTalk() 게이트 통과 전 talk_rooms 호출 스킵 · mta-vouchers.js?v=20261227a(샘플 트윈 1실) · share-pack.js?v=20261227b */
 var CORE = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './haikou-products.js', './ferry-products.js', './robot-products.js', './airblock-series.js', './pus-products.js', './pilgrimage-products.js', './school-products.js', './honeymoon-products.js', './mta-taxonomy.js', './region-routing-v2.js', './copy-guard.css',
   './mta-regionmap.js', './mta-regionmap.css', './mta-regionmap-data.js', './mta-regionmap-kr.js', './share-pack.js?v=20261227b',
