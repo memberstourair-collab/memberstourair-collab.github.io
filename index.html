@@ -336,6 +336,10 @@ select.inp{appearance:none;-webkit-appearance:none;padding-right:26px;background
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .two + .fld,.two + .three,.fld + .two,.fld + .three,.two + .two,.fld + .fld,.three + .three,.three + .two{margin-top:10px}
+/* 2026-12-28 v122 — 2·3열 그리드 안의 .fld 는 위 여백 0 + 아래 기준 정렬 → 나란한 input 상자 상단·하단 정확히 일치 */
+.two,.three{align-items:end}
+.two > .fld,.three > .fld,.sheet .two > .fld,.sheet .three > .fld{margin-top:0}
+.two > .fld > .fl,.three > .fld > .fl{min-height:16.5px;line-height:16.5px}
 .hint{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 .live-up-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .live-up{font-size:11.5px;font-weight:800;color:#0A6A5F;line-height:1.4;min-width:0;word-break:keep-all}
@@ -732,6 +736,9 @@ a.mini-btn.itin{background:#FFF6E0;border:1px solid #E0C27A;color:#5a4310}
 /* ---------- AI floating assistant ---------- */
 .ai-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:linear-gradient(135deg,#2A8C82,#164E63);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 10px 26px rgba(22,78,99,.38)}
 .ai-fab .dot{width:7px;height:7px;border-radius:50%;background:#7CF0C8;box-shadow:0 0 0 3px rgba(124,240,200,.28)}
+/* 2026-12-28 v122 — 모바일 #product: 양식·업로드 버튼과 겹치면 플로팅 버튼이 잠시 비켜남 */
+.ai-fab{transition:transform .18s ease,opacity .18s ease}
+@media(max-width:900px){body[data-tab="product"] .ai-fab.fab-dodge{transform:translateY(96px);opacity:0;pointer-events:none}}
 .ai-bg{position:fixed;inset:0;background:rgba(10,26,40,.42);z-index:84;opacity:0;pointer-events:none;transition:opacity .2s}
 .ai-bg.on{opacity:1;pointer-events:auto}
 .aidrawer{position:fixed;z-index:85;right:0;top:0;height:100%;width:min(400px,100%);background:#fff;box-shadow:-16px 0 44px rgba(11,34,57,.25);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease}
@@ -1601,7 +1608,7 @@ body[data-view="admin"] .route-lock{color:#0A6A5F;background:#EAF5F3;border-colo
 .dep-h{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;font-size:12.5px}
 .dep-h b{color:var(--navy-d)}
 .dep-h small{color:var(--muted);font-weight:700;font-size:10.5px}
-.dep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin-bottom:6px}
+.dep-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;margin-bottom:6px;align-items:end}
 @media(max-width:700px){.dep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dep-grid .fld{margin:0}
 .dep-grid .fl{font-size:10px}
@@ -2209,10 +2216,11 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <textarea id="aiRaw" aria-label="AI 자동 세팅용 원문" placeholder="상품 소개·일정표·포함사항을 아무렇게나 붙여넣으세요."></textarea>
           <div class="ai-row">
             <button type="button" class="btn btn-ai" id="aiGo">✨ AI로 자동 세팅</button>
-            <label class="btn btn-out btn-sm" for="aiFile">📎 PDF·Excel·Word 올리기</label>
-            <input id="aiFile" type="file" accept=".pdf,.xls,.xlsx,.docx,.doc,.txt,.md,.csv,.tsv,.hwp,.hwpx,image/*" hidden>
+            <label class="btn btn-out btn-sm" for="aiFile">📎 PDF·Excel·Word·한글 올리기</label>
+            <input id="aiFile" type="file" accept=".pdf,.xls,.xlsx,.docx,.doc,.txt,.md,.csv,.tsv,.hwpx,.hwp,image/*" hidden>
             <a class="btn btn-out btn-sm tpl-dl" id="dlTplXlsx" href="./templates/members-tour-product-template.xlsx" download="members-tour-product-template.xlsx" aria-label="표준 상품 등록 양식 엑셀 다운로드" title="표준 상품 등록 양식 — 엑셀(.xlsx) 다운로드">📥 엑셀 양식</a>
             <a class="btn btn-out btn-sm tpl-dl" id="dlTplDocx" href="./templates/members-tour-product-template.docx" download="members-tour-product-template.docx" aria-label="표준 상품 등록 양식 워드 다운로드" title="표준 상품 등록 양식 — 워드(.docx) 다운로드">📥 워드 양식</a>
+            <a class="btn btn-out btn-sm tpl-dl" id="dlTplHwpx" href="./templates/members-tour-product-template.hwpx" download="members-tour-product-template.hwpx" aria-label="표준 상품 등록 양식 한글 다운로드" title="표준 상품 등록 양식 — 한글(.hwpx) 다운로드">📥 한글 양식</a>
             <button type="button" class="btn btn-ghost btn-sm" id="aiExample">예시 넣기</button>
             <span class="ai-drop">또는 이 상자에 끌어다 놓기</span>
           </div>
@@ -2306,7 +2314,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
               <input id="fB2b" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="" aria-label="B2B 입금가">
             </label>
             <label class="fld"><span class="fl">B2C 판매가 <em>원</em></span>
-              <input id="fB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="" placeholder="판매가 직접 입력 — 미입력 시 상담 후 확정가" aria-label="B2C 판매가">
+              <input id="fB2c" class="inp" type="number" inputmode="numeric" min="0" step="1000" value="" placeholder="미입력 시 상담 후 확정가" aria-label="B2C 판매가">
             </label>
             <label class="fld"><span class="fl">파트너 커미션 <em>%</em></span>
               <input id="fComm" class="inp" type="number" inputmode="decimal" min="0" max="30" step="0.5" value="5" aria-label="파트너 커미션">
@@ -10080,6 +10088,114 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
   }
 
+  /* ================================================================ 2026-12-28 v122 — 한글(.hwpx) 표준 양식 브라우저 내장 파서
+     · .hwpx(ZIP) → Contents/section0.xml 추출(DecompressionStream 'deflate-raw') → hp:tbl 표를 HTML 표처럼 뽑아
+       기존 유형 S(aiStdParseTables) 파서에 그대로 투입 → 엑셀·워드 표준 양식과 100% 동일하게 자동 인식
+     · B2B 내부 6칸은 원가 배지 + 접힘 내부 메모로만 격리 (B2C 공개 필드 0건) */
+  function aiHwpxReadEntry(buf, want) {
+    var u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+    var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    var eocd = -1;
+    for (var i = u8.length - 22; i >= 0 && i >= u8.length - 65558; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) return Promise.reject(new Error('한글(.hwpx) 파일 구조(ZIP)를 읽지 못했습니다'));
+    var cnt = dv.getUint16(eocd + 10, true);
+    var off = dv.getUint32(eocd + 16, true);
+    var dec = new TextDecoder('utf-8');
+    for (var n = 0; n < cnt; n++) {
+      if (off + 46 > u8.length || dv.getUint32(off, true) !== 0x02014b50) break;
+      var method = dv.getUint16(off + 10, true);
+      var csize = dv.getUint32(off + 20, true);
+      var nameLen = dv.getUint16(off + 28, true), extraLen = dv.getUint16(off + 30, true), commLen = dv.getUint16(off + 32, true);
+      var lho = dv.getUint32(off + 42, true);
+      var name = dec.decode(u8.subarray(off + 46, off + 46 + nameLen));
+      off += 46 + nameLen + extraLen + commLen;
+      if (name !== want) continue;
+      var ln = dv.getUint16(lho + 26, true), le = dv.getUint16(lho + 28, true);
+      var start = lho + 30 + ln + le;
+      var comp = u8.subarray(start, start + csize);
+      if (method === 0) return Promise.resolve(dec.decode(comp));
+      if (method === 8) {
+        if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('이 브라우저는 한글(.hwpx) 압축 해제를 지원하지 않습니다 — 최신 브라우저에서 다시 시도해 주세요'));
+        try {
+          var ds = new DecompressionStream('deflate-raw');
+          return new Response(new Blob([comp]).stream().pipeThrough(ds)).arrayBuffer().then(function (ab) { return dec.decode(new Uint8Array(ab)); });
+        } catch (e) { return Promise.reject(new Error('한글(.hwpx) 압축을 풀지 못했습니다')); }
+      }
+      return Promise.reject(new Error('한글(.hwpx) 압축 방식(' + method + ')은 지원하지 않습니다'));
+    }
+    return Promise.reject(new Error('한글(.hwpx) 문서 본문(Contents/section0.xml)을 찾지 못했습니다'));
+  }
+  function aiHwpxTablesFromXml(xml) {
+    var doc = new DOMParser().parseFromString(String(xml || ''), 'application/xml');
+    var perrs = doc.getElementsByTagName('parsererror');
+    if (perrs && perrs.length) throw new Error('한글(.hwpx) 문서 구조를 해석하지 못했습니다');
+    function kids(el, tag) { var o = []; for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 1 && c.localName === tag) o.push(c); return o; }
+    function pText(p) {
+      var tt = p.getElementsByTagName('*'), s = '';
+      for (var k = 0; k < tt.length; k++) if (tt[k].localName === 't') s += (tt[k].textContent || '');
+      return s.replace(/\s+/g, ' ').trim();
+    }
+    function cellText(tc) {
+      var subs = kids(tc, 'subList'), out = [];
+      for (var s = 0; s < subs.length; s++) {
+        var ps = kids(subs[s], 'p');
+        for (var pi = 0; pi < ps.length; pi++) { var t = pText(ps[pi]); if (t) out.push(t); }
+      }
+      return out.join(' ');
+    }
+    var tblEls = [];
+    (function walkTbl(el) {
+      var ch = el.children || [];
+      for (var i = 0; i < ch.length; i++) {
+        if (ch[i].localName === 'tbl') tblEls.push(ch[i]); else walkTbl(ch[i]);
+      }
+    })(doc.documentElement);
+    var tables = [];
+    for (var ti = 0; ti < tblEls.length; ti++) {
+      var trs = kids(tblEls[ti], 'tr'), rows = [];
+      for (var r = 0; r < trs.length; r++) {
+        var tcs = kids(trs[r], 'tc'), row = [];
+        for (var c = 0; c < tcs.length; c++) row.push(cellText(tcs[c]));
+        if (row.length) rows.push(row);
+      }
+      if (rows.length) tables.push(rows);
+    }
+    var texts = [];
+    (function walkP(el) {
+      var ch = el.children || [];
+      for (var i = 0; i < ch.length; i++) {
+        if (ch[i].localName === 'p') {
+          var hasTbl = false, kk = ch[i].getElementsByTagName('*');
+          for (var j = 0; j < kk.length; j++) if (kk[j].localName === 'tbl') { hasTbl = true; break; }
+          if (hasTbl) {
+            var trEls = [], parts = [];
+            for (var q1 = 0; q1 < kk.length; q1++) if (kk[q1].localName === 'tr') trEls.push(kk[q1]);
+            for (var q3 = 0; q3 < trEls.length; q3++) {
+              var cs = kids(trEls[q3], 'tc'), cells = [];
+              for (var q2 = 0; q2 < cs.length; q2++) { var ct = cellText(cs[q2]); if (ct) cells.push(ct); }
+              if (cells.length) parts.push(cells.join(' | '));
+            }
+            if (parts.length) texts.push(parts.join('\n'));
+          } else { var pt = pText(ch[i]); if (pt) texts.push(pt); }
+        } else walkP(ch[i]);
+      }
+    })(doc.documentElement);
+    return { tables: tables, text: texts.join('\n') };
+  }
+  function aiExtractHwpx(buf) {
+    return aiHwpxReadEntry(buf, 'Contents/section0.xml').then(function (xml) {
+      var parsed = aiHwpxTablesFromXml(xml);
+      var res = { kind: '한글', text: parsed.text };
+      try {
+        var sProd = aiStdParseTables(parsed.tables, parsed.text);
+        if (sProd) res.stdProducts = [sProd];
+      } catch (eStd) {}
+      return res;
+    });
+  }
+
   /* ----- 파일 형식에 따라 읽기 (읽기 어려운 형식은 분명한 안내 오류) ----- */
   function aiExtractFile(file) {
     var name = String(file && file.name || '');
@@ -10096,9 +10212,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (ext === 'xlsx' || ext === 'xls' || ext === 'xlsm' || ext === 'xlsb' || ext === 'ods') return aiFileBuf(file).then(aiExtractSheet);
     if (ext === 'docx') return aiFileBuf(file).then(aiExtractDocx);
     if (ext === 'doc') return Promise.reject(aiGuide('구형 Word(.doc) 파일은 브라우저에서 바로 읽을 수 없어요. Word에서 「다른 이름으로 저장 → .docx」로 저장해 다시 올리거나, 본문을 복사해 붙여넣어 주세요.'));
-    if (ext === 'hwp' || ext === 'hwpx' || ext === 'owpml') return Promise.reject(aiGuide('한글(HWP) 파일은 브라우저에서 바로 읽을 수 없어요. 한글에서 「PDF로 저장」하거나 「.docx로 저장」한 파일을 올리시거나, 내용을 복사해 붙여넣어 주세요.'));
+    if (ext === 'hwpx' || ext === 'owpml' || mime === 'application/hwp+zip' || mime === 'application/haansofthwpx') return aiFileBuf(file).then(aiExtractHwpx);
+    if (ext === 'hwp') return Promise.reject(aiGuide('구형 한글(.hwp) 파일은 브라우저에서 바로 읽을 수 없어요. 한글에서 「다른 이름으로 저장 → .hwpx」 또는 「PDF로 저장」한 파일을 올려 주세요.'));
     if (mime.indexOf('image/') === 0 || /^(jpg|jpeg|png|gif|webp|bmp|heic|heif|tif|tiff|svg)$/.test(ext)) return Promise.reject(aiGuide('사진·이미지 파일에서는 글자를 읽을 수 없어요. 일정표 PDF·Excel(.xlsx) 파일로 올리거나, 내용을 복사해 붙여넣어 주세요.'));
-    return Promise.reject(aiGuide('이 파일 형식(' + (ext ? '.' + ext : mime || '알 수 없음') + ')은 자동으로 읽을 수 없어요. PDF · Excel(.xlsx/.xls) · Word(.docx) · 텍스트(.txt/.csv) 파일을 올려 주세요.'));
+    return Promise.reject(aiGuide('이 파일 형식(' + (ext ? '.' + ext : mime || '알 수 없음') + ')은 자동으로 읽을 수 없어요. PDF · Excel(.xlsx/.xls) · Word(.docx) · 한글(.hwpx) · 텍스트(.txt/.csv) 파일을 올려 주세요.'));
   }
 
   /* ================================================================ AI auto-setup — 원문 파서 */
@@ -14452,8 +14569,44 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     window.addEventListener('pagehide', function () { mtTtsStop(); mtMicStop(); });
   }
+  /* 2026-12-28 v122 — 모바일 #product: 양식·업로드 버튼이 우하단 AI 실무 플로팅 버튼과 겹치면 잠시 비켜남 */
+  function aiFabDodge() {
+    var fab = $('aiFab'); if (!fab) return;
+    var onProd = (document.body.getAttribute('data-tab') === 'product');
+    var hide = false;
+    if (onProd && window.innerWidth <= 900) {
+      var els = document.querySelectorAll('#aiBox .ai-row label, #aiBox .ai-row button, #aiBox .ai-row a, #aiBox .aim-go');
+      if (els && els.length) {
+        var cs = window.getComputedStyle ? window.getComputedStyle(fab) : null;
+        var bB = cs ? parseFloat(cs.bottom) : 78; if (isNaN(bB)) bB = 78;
+        var rR = cs ? parseFloat(cs.right) : 14; if (isNaN(rR)) rR = 14;
+        var w = fab.offsetWidth || 100, h = fab.offsetHeight || 44;
+        var fr = { left: window.innerWidth - rR - w, right: window.innerWidth - rR, top: window.innerHeight - bB - h, bottom: window.innerHeight - bB };
+        for (var i = 0; i < els.length; i++) {
+          var b = els[i].getBoundingClientRect();
+          if (!b.width || !b.height) continue;
+          if (b.right > fr.left - 6 && b.left < fr.right + 6 && b.bottom > fr.top - 6 && b.top < fr.bottom + 6) { hide = true; break; }
+        }
+      }
+    }
+    if (hide !== fab.classList.contains('fab-dodge')) fab.classList.toggle('fab-dodge', hide);
+  }
+  function initAiFabDodge() {
+    if (window.__aiFabDodgeOn) return; window.__aiFabDodgeOn = true;
+    var t = null;
+    function run() { if (t) clearTimeout(t); t = setTimeout(aiFabDodge, 40); }
+    window.addEventListener('scroll', run, { passive: true });
+    window.addEventListener('resize', run);
+    try {
+      var mo = new MutationObserver(run);
+      mo.observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
+      var bx = $('aiBox'); if (bx) mo.observe(bx, { childList: true, subtree: true });
+    } catch (e) {}
+    aiFabDodge();
+  }
   function initAIUI() {
     $('aiFab').addEventListener('click', function () { if ($('aiDrawer').classList.contains('on')) closeAI(); else openAI(); });
+    initAiFabDodge();
     $('aiBg').addEventListener('click', closeAI);
     $('aiClose').addEventListener('click', closeAI);
     $('aiQs').addEventListener('click', function (e) { var b = e.target.closest('[data-ai]'); if (!b) return; aiAsk(b.getAttribute('data-ai')); });
