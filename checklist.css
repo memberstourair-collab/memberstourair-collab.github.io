@@ -1,0 +1,420 @@
+/*
+  MAN TO MAN Korea / MEMBERS Tour — proprietary file: checklist.css
+  © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
+  https://mantomankorea.com/rights.html
+
+  ✅ 여행 서류 체크리스트 자동 생성기 (#checklist) — 2026-12-30 (v20261230a)
+  · 두 사이트 공통(mantomankorea.com · memberstourkorea.com) — checklist.js 와 함께 바이트 동일 배포
+  · 클래스는 모두 ck- 접두사 · 딥 틸(#0F6B66) + 화이트 + 골드(#C9A84C) — 기존 브랜드 톤 유지
+  · 모바일 390px 우선 · 큰 터치 버튼 · @media print A4 1장 레이아웃
+  ========================================================================== */
+
+html.ck-lock, html.ck-lock body{overflow:hidden !important}
+
+.ck-overlay{
+  --ck-bg:#F3FAF8;
+  --ck-card:#FFFFFF;
+  --ck-line:#DCEFEA;
+  --ck-line-2:#E9F5F2;
+  --ck-ink:#0D2E2C;
+  --ck-ink2:#355552;
+  --ck-mut:#62807D;
+  --ck-teal:#0F6B66;
+  --ck-teal-2:#12A79E;
+  --ck-teal-3:#12B7B0;
+  --ck-teal-soft:#E8F7F4;
+  --ck-teal-line:#C6ECE6;
+  --ck-gold:#C9A84C;
+  --ck-gold-d:#8A6A1F;
+  --ck-gold-soft:#FBF3DD;
+  --ck-gold-line:#EAD9A8;
+  --ck-r:16px;
+  position:fixed; inset:0; z-index:1600; display:none; flex-direction:column;
+  background:var(--ck-bg); color:var(--ck-ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  direction:ltr; text-align:left; word-break:keep-all;
+  overflow:hidden;
+}
+.ck-overlay.on{display:flex}
+.ck-overlay *,.ck-overlay *::before,.ck-overlay *::after{box-sizing:border-box}
+.ck-overlay :where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;margin:0;text-align:inherit}
+.ck-overlay [hidden]{display:none !important}
+.ck-overlay[data-ck-lang="ja"],.ck-overlay[data-ck-lang="zh"]{word-break:normal;overflow-wrap:anywhere}
+
+/* ---------- 상단 미니멀 헤더 ---------- */
+.ck-top{
+  flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  min-height:54px; padding:8px 14px calc(8px); padding-top:calc(8px + env(safe-area-inset-top,0px));
+  background:rgba(255,255,255,.92); border-bottom:1px solid var(--ck-line);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.ck-top-l{display:flex; align-items:center; gap:7px; min-width:0}
+.ck-top-star{color:var(--ck-gold); font-size:15px; line-height:1}
+.ck-top-l b{font-size:13.5px; font-weight:800; letter-spacing:-.02em; color:var(--ck-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ck-top-l small{font-size:9px; font-weight:800; letter-spacing:.14em; color:var(--ck-gold-d); background:var(--ck-gold-soft); border:1px solid var(--ck-gold-line); border-radius:999px; padding:2px 7px; white-space:nowrap}
+.ck-close{
+  flex:0 0 auto; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  background:#fff; border:1px solid var(--ck-line) !important; color:var(--ck-ink2); font-size:15px; font-weight:700;
+  box-shadow:0 2px 6px rgba(10,90,88,.06); transition:border-color .15s, background .15s;
+}
+.ck-close:hover{border-color:var(--ck-teal-3) !important; background:var(--ck-teal-soft)}
+.ck-overlay button:focus{outline:none}
+.ck-overlay button:focus-visible{outline:2px solid var(--ck-teal); outline-offset:2px}
+.ck-overlay .ck-input:focus-visible{outline:none}
+.ck-close--sm{width:34px; height:34px; font-size:13px}
+
+/* ---------- 스크롤 본문 ---------- */
+.ck-scroll{
+  flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  background:
+    radial-gradient(820px 340px at 88% -140px, rgba(201,168,76,.15), transparent 62%),
+    radial-gradient(720px 360px at 4% -180px, rgba(18,183,176,.13), transparent 62%),
+    var(--ck-bg);
+}
+.ck-wrap{max-width:880px; margin:0 auto; padding:22px 14px calc(40px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- 히어로 ---------- */
+.ck-hero{padding:4px 4px 2px}
+.ck-kicker{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:900; letter-spacing:.16em; color:var(--ck-gold-d)}
+.ck-kicker i{font-style:normal; color:var(--ck-gold)}
+.ck-hero h1{
+  margin:8px 0 0; font-size:clamp(25px, 6.4vw, 38px); line-height:1.2; font-weight:800;
+  letter-spacing:-.04em; color:#123331; word-break:keep-all;
+}
+.ck-hero p{margin:9px 0 0; font-size:13px; line-height:1.6; color:var(--ck-mut); max-width:46ch; font-weight:500; word-break:keep-all}
+
+/* ---------- 세그먼트 탭 (손님용 | 가이드·인솔자용) ---------- */
+.ck-seg{
+  display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:18px 0 12px; padding:4px;
+  background:#E6F3F0; border:1px solid var(--ck-teal-line); border-radius:15px;
+}
+.ck-seg-b{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; padding:6px 8px; border-radius:11px;
+  font-size:13px; font-weight:800; letter-spacing:-.02em; color:#4E7370; line-height:1.2;
+  transition:background .16s, color .16s, box-shadow .16s;
+}
+.ck-seg-b span{font-size:15px; line-height:1}
+.ck-seg-b:hover{color:var(--ck-teal)}
+.ck-seg-b.on{
+  background:#fff; color:var(--ck-teal);
+  box-shadow:0 1px 2px rgba(10,90,88,.10), 0 8px 16px -12px rgba(10,90,88,.55), inset 0 0 0 1px rgba(15,107,102,.22);
+}
+.ck-seg-b.on::after{content:""; width:6px; height:6px; border-radius:50%; background:var(--ck-gold); flex:0 0 6px}
+
+/* ---------- 카드 공통 ---------- */
+.ck-card{
+  background:var(--ck-card); border:1px solid var(--ck-line); border-radius:var(--ck-r);
+  box-shadow:0 1px 2px rgba(10,90,88,.04), 0 16px 32px -26px rgba(10,90,88,.5);
+}
+.ck-form{padding:16px 14px 14px}
+.ck-grp{margin:0 0 15px}
+.ck-grp:last-child{margin-bottom:0}
+.ck-glb{display:flex; align-items:center; gap:6px; margin:0 0 8px; font-size:12px; font-weight:800; letter-spacing:-.01em; color:var(--ck-teal)}
+.ck-glb i{
+  font-style:normal; flex:0 0 18px; width:18px; height:18px; border-radius:50%; display:grid; place-items:center;
+  font-size:10px; font-weight:900; color:var(--ck-gold-d); background:var(--ck-gold-soft); border:1px solid var(--ck-gold-line);
+}
+.ck-chips{display:grid; gap:7px; grid-template-columns:repeat(2,minmax(0,1fr))}
+.ck-chips--trip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ck-chip{
+  display:flex; align-items:center; gap:6px; min-height:44px; width:100%; min-width:0;
+  padding:7px 10px; border-radius:12px; border:1.5px solid var(--ck-line) !important; background:#FCFEFD;
+  font-size:12.3px; font-weight:700; line-height:1.25; color:#3A5653; letter-spacing:-.02em;
+  word-break:keep-all; overflow-wrap:anywhere; transition:border-color .14s, background .14s, box-shadow .14s, transform .1s;
+}
+.ck-chip .ck-em{flex:0 0 auto; font-size:15px; line-height:1}
+.ck-chip:hover{border-color:#8FD8CF !important; background:#F6FCFB}
+.ck-chip:active{transform:scale(.985)}
+.ck-chip[aria-pressed="true"]{
+  border-color:var(--ck-teal) !important; background:var(--ck-teal-soft); color:#0A4F4B;
+  box-shadow:inset 0 0 0 1px var(--ck-teal), 0 8px 16px -14px rgba(15,107,102,.75);
+}
+.ck-chip[aria-disabled="true"]{opacity:.42; cursor:default}
+.ck-chip[aria-disabled="true"]:hover{border-color:var(--ck-line) !important; background:#FCFEFD}
+.ck-note{
+  margin:8px 0 0; padding:8px 10px; border-radius:10px; background:var(--ck-gold-soft);
+  border:1px solid var(--ck-gold-line); color:var(--ck-gold-d); font-size:11.5px; font-weight:700; line-height:1.5;
+}
+/* 출발일 · 인원 */
+.ck-row2{display:grid; grid-template-columns:1.25fr .75fr; gap:8px}
+.ck-fld{display:block; min-width:0}
+.ck-fld > span{display:block; margin:0 0 5px; font-size:11px; font-weight:800; color:#5C7B77; letter-spacing:-.01em}
+.ck-input{
+  width:100%; height:46px; padding:0 11px; border-radius:12px; border:1.5px solid var(--ck-line) !important;
+  background:#FCFEFD; color:var(--ck-ink); font-family:inherit; font-size:14px; font-weight:700; letter-spacing:-.01em;
+  -webkit-appearance:none; appearance:none; outline:none; transition:border-color .14s, box-shadow .14s;
+}
+.ck-input:focus{border-color:var(--ck-teal) !important; box-shadow:0 0 0 3px rgba(15,107,102,.14)}
+.ck-input::placeholder{color:#9FB6B2; font-weight:600}
+
+/* ---------- D-Day 미니 숫자 카드 3칸 ---------- */
+.ck-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0}
+.ck-stat{
+  min-width:0; padding:12px 10px 11px; background:var(--ck-card); border:1px solid var(--ck-line); border-radius:14px;
+  box-shadow:0 1px 2px rgba(10,90,88,.04), 0 12px 24px -22px rgba(10,90,88,.55);
+}
+.ck-stat b{
+  display:block; font-size:clamp(15px, 4.3vw, 21px); font-weight:800; letter-spacing:-.04em; line-height:1.12;
+  color:var(--ck-teal); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.ck-stat small{display:block; margin-top:5px; font-size:10.2px; font-weight:800; letter-spacing:-.01em; color:#5E7B78; line-height:1.3; word-break:keep-all}
+.ck-stat em{display:block; margin-top:2px; font-style:normal; font-size:9.8px; font-weight:700; color:#8EA6A2; letter-spacing:0; white-space:nowrap}
+.ck-stat--exp b{color:var(--ck-gold-d); font-size:clamp(13px, 3.6vw, 18px); letter-spacing:-.03em}
+.ck-stat--pct b{color:#123331}
+.ck-stat--pct b::after{content:""; display:inline-block; width:6px; height:6px; margin-left:4px; border-radius:50%; background:var(--ck-gold); vertical-align:middle}
+
+/* ---------- 진행률 + 원클릭 버튼 ---------- */
+.ck-prog-card{padding:15px 14px 13px}
+.ck-prog-hd{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+.ck-prog-hd b{font-size:13px; font-weight:800; letter-spacing:-.02em; color:#163A37}
+.ck-prog-hd span{font-size:11.5px; font-weight:800; color:var(--ck-teal); white-space:nowrap}
+.ck-bar{
+  position:relative; height:10px; margin:9px 0 0; border-radius:999px; background:#E6F2EF; overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(10,90,88,.08);
+}
+.ck-bar i{
+  display:block; height:100%; width:0%; border-radius:999px;
+  background:linear-gradient(90deg, #0F6B66 0%, #16A39A 52%, #C9A84C 100%);
+  transition:width .38s cubic-bezier(.22,.8,.24,1);
+  box-shadow:0 0 0 1px rgba(15,107,102,.08) inset;
+}
+.ck-acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:13px 0 0}
+.ck-acts .ck-btn-primary{grid-column:1 / -1}
+.ck-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:46px; padding:6px 10px;
+  border-radius:12px; border:1.5px solid var(--ck-teal-line) !important; background:#fff; color:#1E4643;
+  font-size:12.8px; font-weight:800; letter-spacing:-.02em; line-height:1.25; text-align:center; word-break:keep-all;
+  transition:transform .1s, border-color .14s, background .14s, box-shadow .14s;
+}
+.ck-btn:hover{border-color:#7FD3C9 !important; background:#F6FCFB}
+.ck-btn:active{transform:scale(.985)}
+.ck-btn-primary{
+  border-color:transparent !important; color:#fff !important;
+  background:linear-gradient(135deg, #14857E 0%, #0F6B66 62%, #0C5C58 100%);
+  box-shadow:0 12px 22px -15px rgba(15,107,102,.95), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.ck-btn-primary:hover{filter:brightness(1.04); background:linear-gradient(135deg, #14857E 0%, #0F6B66 62%, #0C5C58 100%)}
+.ck-btn-ghost{color:#8A6A1F; border-color:var(--ck-gold-line) !important; background:#FFFDF7}
+.ck-btn-ghost:hover{border-color:var(--ck-gold) !important; background:var(--ck-gold-soft)}
+
+/* ---------- 체크리스트 섹션 ---------- */
+#ckList{margin:2px 0 0}
+.ck-sec{padding:15px 14px 8px; margin:0 0 11px}
+.ck-sec-hd{display:flex; align-items:center; gap:8px; padding:0 0 10px}
+.ck-sec-ic{
+  flex:0 0 30px; width:30px; height:30px; border-radius:10px; display:grid; place-items:center;
+  font-size:15px; line-height:1; background:var(--ck-teal-soft); border:1px solid var(--ck-line-2);
+}
+.ck-sec-hd h2{margin:0; min-width:0; font-size:14.5px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:#143331; word-break:keep-all; overflow-wrap:anywhere}
+.ck-sec-n{
+  margin-left:auto; flex:0 0 auto; padding:3px 9px; border-radius:999px; background:var(--ck-teal-soft);
+  border:1px solid var(--ck-teal-line); color:var(--ck-teal); font-size:11px; font-weight:800; white-space:nowrap;
+}
+.ck-items{display:block}
+.ck-item{
+  position:relative; display:flex; align-items:flex-start; gap:9px; padding:10px 0 11px;
+  border-top:1px solid var(--ck-line-2); cursor:pointer; transition:background .14s;
+}
+.ck-items .ck-item:first-child{border-top:0; padding-top:4px}
+.ck-tick{
+  flex:0 0 30px; width:30px; height:30px; margin:0; display:grid; place-items:center; border-radius:10px;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.ck-tick:focus-visible{outline:2px solid var(--ck-teal); outline-offset:1px}
+.ck-box{
+  width:24px; height:24px; border-radius:8px; display:grid; place-items:center;
+  border:1.5px solid #BFD9D4; background:#FBFEFD; color:transparent;
+  font-size:13.5px; font-weight:900; line-height:1; transition:background .16s, border-color .16s, color .16s, transform .16s, box-shadow .16s;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.ck-tick:hover .ck-box{border-color:var(--ck-teal-3)}
+.ck-item.done .ck-box{
+  background:linear-gradient(140deg, #15918A 0%, #0F6B66 100%); border-color:var(--ck-teal); color:#fff;
+  box-shadow:0 6px 12px -8px rgba(15,107,102,.9);
+  animation:ck-pop .22s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes ck-pop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.ck-tx{flex:1 1 auto; min-width:0; padding-top:2px}
+.ck-lb{display:block; font-size:13.3px; font-weight:700; line-height:1.45; color:#1D3B38; letter-spacing:-.015em; word-break:keep-all; overflow-wrap:anywhere}
+.ck-sub{display:block; margin-top:2px; font-size:11.6px; font-weight:500; line-height:1.55; color:#6C8581; word-break:keep-all; overflow-wrap:anywhere}
+.ck-item.done .ck-lb{color:#8FA5A1; text-decoration:line-through; text-decoration-color:rgba(15,107,102,.45); text-decoration-thickness:1.5px}
+.ck-item.done .ck-sub{color:#A1B4B0}
+.ck-done{
+  display:none; flex:0 0 auto; align-self:center; padding:3px 8px; border-radius:999px; line-height:1.1;
+  background:var(--ck-teal-soft); border:1px solid var(--ck-teal-line); color:var(--ck-teal);
+  font-size:10px; font-weight:800; white-space:nowrap;
+}
+.ck-item.done .ck-done{display:inline-flex}
+/* 타임라인 배지 */
+.ck-pill{
+  display:inline-flex; align-items:center; justify-content:center; min-width:38px; height:21px; padding:0 7px; margin-right:6px;
+  border-radius:999px; background:var(--ck-gold-soft); border:1px solid var(--ck-gold-line); color:var(--ck-gold-d);
+  font-size:10.5px; font-weight:900; letter-spacing:.02em; vertical-align:1px; white-space:nowrap;
+}
+.ck-date{display:inline-block; margin-right:6px; font-size:11px; font-weight:800; color:#7A9490; letter-spacing:0; white-space:nowrap}
+.ck-item.now .ck-pill{background:linear-gradient(135deg, #15918A, #0F6B66); border-color:var(--ck-teal); color:#fff}
+.ck-item.now .ck-lb{color:#0A4F4B}
+.ck-item.past .ck-pill{background:#EEF4F2; border-color:#DCEAE7; color:#8EA6A2}
+.ck-item.past .ck-date{color:#A6B8B4}
+.ck-item.past:not(.done) .ck-lb{color:#7E9692}
+/* 내부 연동 버튼 (여행자보험 · SOS) */
+.ck-mini{
+  display:inline-flex; align-items:center; gap:4px; min-height:34px; margin:7px 0 0; padding:0 11px; border-radius:10px;
+  border:1.5px solid var(--ck-teal-line) !important; background:#F3FBFA; color:#0C5F5A;
+  font-size:11.6px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; transition:border-color .14s, background .14s;
+}
+.ck-mini:hover{border-color:var(--ck-teal) !important; background:#E8F7F4}
+.ck-mini--gold{border-color:var(--ck-gold-line) !important; background:#FFFBF0; color:var(--ck-gold-d)}
+.ck-mini--gold:hover{border-color:var(--ck-gold) !important; background:var(--ck-gold-soft)}
+/* 면책 각주 */
+.ck-disc{margin:9px 1px 3px; font-size:11px; font-weight:600; line-height:1.55; color:#7E9692; word-break:keep-all; overflow-wrap:anywhere}
+.ck-foot{margin:16px 4px 0; font-size:11px; line-height:1.6; color:#8AA29E; text-align:center; font-weight:600}
+/* 화면에는 숨김 — 인쇄 전용 헤더 */
+.ck-print-hd{display:none}
+
+/* ---------- 토스트 ---------- */
+.ck-toast{
+  position:absolute; left:50%; bottom:calc(22px + env(safe-area-inset-bottom,0px)); z-index:30;
+  max-width:calc(100% - 28px); padding:11px 16px; border-radius:999px;
+  background:#0F2E2C; color:#fff; font-size:12.5px; font-weight:700; line-height:1.4; text-align:center;
+  box-shadow:0 14px 32px rgba(8,40,38,.32);
+  transform:translate(-50%, 16px); opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.ck-toast.on{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- 내부 SOS 시트 (멤버스 올인원) ---------- */
+.ck-sos{
+  position:absolute; inset:0; z-index:40; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(8,32,30,.5); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+}
+.ck-sos-sheet{
+  width:100%; max-width:480px; background:#fff; border-radius:22px 22px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -20px 50px rgba(4,24,22,.35); animation:ck-up .22s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes ck-up{from{transform:translateY(18px); opacity:.6}to{transform:none; opacity:1}}
+.ck-sos-hd{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.ck-sos-hd b{font-size:16px; font-weight:800; letter-spacing:-.02em; color:#123331}
+.ck-sos-note{margin:8px 0 10px; font-size:12px; line-height:1.55; color:var(--ck-mut); font-weight:600}
+.ck-sos-list{display:grid; gap:7px}
+.ck-sos-row{
+  display:flex; align-items:center; gap:10px; width:100%; min-height:50px; padding:8px 12px; border-radius:12px;
+  border:1.5px solid var(--ck-teal-line) !important; background:#F6FCFB; text-align:left;
+}
+.ck-sos-row:hover{border-color:var(--ck-teal) !important}
+.ck-sos-num{flex:0 0 auto; font-size:15px; font-weight:900; color:var(--ck-teal); letter-spacing:-.01em; white-space:nowrap}
+.ck-sos-tx{flex:1 1 auto; min-width:0; font-size:12px; font-weight:700; color:#2B4B48; line-height:1.35}
+.ck-sos-cp{flex:0 0 auto; color:#8FB3AE; font-size:14px}
+.ck-sos-x{width:100%; margin-top:12px}
+
+/* ---------- 모바일 보정 (390px) ---------- */
+@media (max-width:400px){
+  .ck-wrap{padding:18px 12px 34px}
+  .ck-form{padding:14px 12px 12px}
+  .ck-sec{padding:14px 12px 7px}
+  .ck-seg-b{font-size:12.4px; gap:5px}
+  .ck-stat{padding:11px 8px 10px}
+  .ck-acts{gap:7px}
+  .ck-btn{font-size:12px; padding:6px 6px}
+}
+/* ---------- 데스크톱 ---------- */
+@media (min-width:760px){
+  .ck-top{padding:10px 24px}
+  .ck-wrap{padding:34px 24px 56px}
+  .ck-hero h1{font-size:38px}
+  .ck-hero p{font-size:14px}
+  .ck-form{padding:20px 20px 18px}
+  .ck-chips{grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px}
+  .ck-chips--trip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ck-row2{max-width:460px}
+  .ck-stats{gap:12px; margin:14px 0}
+  .ck-stat{padding:16px 16px 14px; border-radius:16px}
+  .ck-stat b{font-size:24px}
+  .ck-stat--exp b{font-size:20px}
+  .ck-stat small{font-size:11.5px}
+  .ck-prog-card{padding:18px 20px 16px}
+  .ck-acts{grid-template-columns:1.35fr 1fr 1fr}
+  .ck-acts .ck-btn-primary{grid-column:auto}
+  .ck-sec{padding:18px 20px 10px; margin-bottom:12px}
+  .ck-sec-hd h2{font-size:15.5px}
+  .ck-item{padding:12px 0 13px; gap:11px}
+  .ck-lb{font-size:13.8px}
+  .ck-sub{font-size:12px}
+  .ck-tick{flex-basis:32px; width:32px; height:32px}
+  .ck-box{width:26px; height:26px; font-size:14.5px}
+  .ck-sos{align-items:center}
+  .ck-sos-sheet{border-radius:22px; margin:16px}
+}
+
+/* ---------- 좌측 도구 도크 버튼 (맨투맨 pp-tools #ptDock) ---------- */
+.pt-fab.ck-fab{
+  background:linear-gradient(180deg,#FFF9E8,#FBF1D6); border-color:var(--ck-gold-line);
+  color:#7A5C18;
+}
+.pt-fab.ck-fab:hover{border-color:var(--ck-gold)}
+.pt-fab.ck-fab i{filter:saturate(.9)}
+
+/* ---------- RTL 사이트에서도 이 화면은 LTR 고정 ---------- */
+html[dir="rtl"] .ck-overlay{direction:ltr; text-align:left}
+
+/* ==========================================================================
+   🖨 인쇄 / PDF 저장 — A4 1장 (html.ck-on 일 때만 적용 · 사이트 일반 인쇄 무영향)
+   ========================================================================== */
+@media print{
+  @page{size:A4 portrait; margin:9mm 10mm}
+  html.ck-on, html.ck-on body{overflow:visible !important; height:auto !important; background:#fff !important}
+  html.ck-on body > *:not(#ckOverlay){display:none !important}
+  html.ck-on #ckOverlay{
+    position:static !important; inset:auto !important; z-index:auto !important; display:block !important;
+    background:#fff !important; color:#111 !important; overflow:visible !important; height:auto !important;
+    font-size:8.4pt !important; line-height:1.32 !important;
+  }
+  html.ck-on #ckOverlay .ck-top,
+  html.ck-on #ckOverlay .ck-scroll{position:static !important; overflow:visible !important; background:#fff !important; display:block !important; height:auto !important}
+  html.ck-on #ckOverlay .ck-top,
+  html.ck-on #ckOverlay .ck-hero,
+  html.ck-on #ckOverlay .ck-seg,
+  html.ck-on #ckOverlay .ck-form,
+  html.ck-on #ckOverlay .ck-stats,
+  html.ck-on #ckOverlay .ck-prog-card,
+  html.ck-on #ckOverlay .ck-toast,
+  html.ck-on #ckOverlay .ck-sos,
+  html.ck-on #ckOverlay .ck-foot,
+  html.ck-on #ckOverlay .ck-mini,
+  html.ck-on #ckOverlay .ck-tick{display:none !important}
+  html.ck-on #ckOverlay .ck-wrap,
+  html.ck-on #ckOverlay .ck-scroll{max-width:none !important; margin:0 !important; padding:0 !important}
+  html.ck-on #ckOverlay .ck-print-hd{display:block !important; margin:0 0 4mm; padding:0 0 2.6mm; border-bottom:1.4pt solid #0F6B66}
+  html.ck-on #ckOverlay .ck-print-hd .ph-k{font-size:7pt; font-weight:800; letter-spacing:.14em; color:#8A6A1F; margin:0 0 1mm}
+  html.ck-on #ckOverlay .ck-print-hd h1{margin:0; font-size:15.5pt; font-weight:800; letter-spacing:-.02em; color:#123331; line-height:1.2}
+  html.ck-on #ckOverlay .ck-print-hd .ph-sum{margin:1.6mm 0 0; font-size:8.2pt; font-weight:700; color:#2B4B48; line-height:1.45}
+  html.ck-on #ckOverlay .ck-print-hd .ph-prog{margin:.8mm 0 0; font-size:7.8pt; font-weight:700; color:#0F6B66}
+  html.ck-on #ckOverlay #ckList{column-count:2; column-gap:4.5mm; display:block}
+  html.ck-on #ckOverlay .ck-card{box-shadow:none !important; border:.6pt solid #C9E2DD !important; border-radius:2.4mm !important; break-inside:avoid; page-break-inside:avoid}
+  html.ck-on #ckOverlay .ck-sec{padding:2.2mm 2.6mm 1.4mm !important; margin:0 0 2.6mm !important; background:#fff !important}
+  html.ck-on #ckOverlay .ck-sec-hd{gap:1.6mm; padding:0 0 1.2mm; border-bottom:.5pt solid #DCEFEA; margin:0 0 .6mm}
+  html.ck-on #ckOverlay .ck-sec-ic{display:none !important}
+  html.ck-on #ckOverlay .ck-sec-hd h2{font-size:9.4pt; font-weight:800; line-height:1.2; color:#0F4F4B; letter-spacing:-.01em}
+  html.ck-on #ckOverlay .ck-sec-n{font-size:7pt; padding:.2mm 1.4mm; background:#EAF7F4 !important; border:.5pt solid #C6ECE6 !important; color:#0F6B66 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  html.ck-on #ckOverlay .ck-item{display:block; padding:.9mm 0 1mm !important; border-top:.4pt solid #EDF5F3 !important; break-inside:avoid; page-break-inside:avoid}
+  html.ck-on #ckOverlay .ck-items .ck-item:first-child{border-top:0 !important; padding-top:.9mm !important}
+  html.ck-on #ckOverlay .ck-tx{padding:0 !important; display:inline}
+  html.ck-on #ckOverlay .ck-lb{display:inline; font-size:8.3pt !important; font-weight:700; line-height:1.3; color:#1A1A1A !important; text-decoration:none !important}
+  html.ck-on #ckOverlay .ck-sub{display:inline; font-size:7.3pt !important; font-weight:500; line-height:1.3; margin-top:0; color:#5C6B68 !important}
+  html.ck-on #ckOverlay .ck-sub::before{content:" — "; font-weight:400; color:#8FA5A1}
+  html.ck-on #ckOverlay .ck-item.done .ck-lb{color:#6B7A77 !important; text-decoration:line-through !important}
+  /* 체크 표시 — 화면 박스 대신 인쇄용 글리프 (배경 인쇄가 꺼져 있어도 보이게) */
+  html.ck-on #ckOverlay .ck-item::before{
+    content:"☐"; display:inline-block; width:4.2mm; margin-right:.8mm; font-size:9.4pt; font-weight:700; color:#0F6B66;
+    vertical-align:-.3mm; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  html.ck-on #ckOverlay .ck-item.done::before{content:"☑"; color:#0F6B66; font-weight:900}
+  html.ck-on #ckOverlay .ck-done{display:none !important}
+  html.ck-on #ckOverlay .ck-pill{display:inline-block; min-width:0; height:auto; padding:0 .9mm; margin-right:.9mm; font-size:6.9pt; font-weight:900; color:#7A5C18 !important; background:#FBF3DD !important; border:.5pt solid #EAD9A8 !important; border-radius:1mm; vertical-align:0; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  html.ck-on #ckOverlay .ck-item.now .ck-pill{background:#0F6B66 !important; border-color:#0F6B66 !important; color:#fff !important}
+  html.ck-on #ckOverlay .ck-date{font-size:6.9pt; margin-right:.9mm; color:#4E6663 !important}
+  html.ck-on #ckOverlay .ck-disc{margin:1mm 0 0; font-size:6.8pt; font-weight:600; line-height:1.35; color:#4A5A57 !important}
+  html.ck-on #ckOverlay .ck-sub,.ck-overlay .ck-lb,.ck-overlay .ck-disc{word-break:keep-all; overflow-wrap:anywhere}
+}

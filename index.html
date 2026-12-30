@@ -44,6 +44,8 @@
 <link rel="stylesheet" href="mta-vouchers.css?v=20261225a">
 <!-- 🛍️ 엠샵 (M-Shop · 멤버스샵) 파트너 센터 — self-contained shop module, see mkmart.css / mkmart.js -->
 <link rel="stylesheet" href="mkmart.css?v=20261230mshop">
+<!-- ✅ 여행 서류 체크리스트 자동 생성기 (#checklist · 2026-12-30) — checklist.css / checklist.js (두 사이트 바이트 동일) -->
+<link rel="stylesheet" href="checklist.css?v=20261230a">
 <style id="mt-gate-css">
 html.mt-gate-held,html.mt-gate-held body{overflow:hidden!important;height:100%!important;overscroll-behavior:none}
 html.mt-gate-held body>*:not(#mtGate){visibility:hidden!important}
@@ -2077,6 +2079,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       </div>
 
       <a class="en-link" href="https://mantomankorea.com" target="_blank" rel="noopener">↗ 맨투맨(B2C) 상품창 열기</a>
+      <button type="button" class="en-link" data-ck-open style="width:100%">✅ <span data-ck-label="nav">여행 서류 체크리스트</span></button>
       <p class="en-note">🔒 관계자 전용 · memberstourkorea.com<br>Supabase 실데이터 연동 · 멤버스투어 B2B 시스템 포털</p>
     </section>
 
@@ -2327,6 +2330,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
     <!-- 📰 SL 휴먼타임즈 — 맨투맨 글로벌 여행 신문(/news/) 바로가기 (2026-12-24 · 12-27 제호 개편) -->
     <a class="snav-link" href="https://mantomankorea.com/news/" target="_blank" rel="noopener"><span data-i18n="link.news">📰 SL 휴먼타임즈</span> <span aria-hidden="true">↗</span></a>
     <button type="button" class="snav-link" id="acctSwitchSide">⇄ 계정 전환</button>
+    <button type="button" class="snav-link" data-ck-open>✅ <span data-ck-label="nav">여행 서류 체크리스트</span></button>
   </div>
 </aside>
 <div class="app-main">
@@ -4970,6 +4974,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     <a href="/terms.html">이용약관</a>
     <a href="https://mantomankorea.com" target="_blank" rel="noopener">맨투맨(B2C) ↗</a>
     <a href="https://mantomankorea.com/news/" target="_blank" rel="noopener"><span data-i18n="link.news">📰 SL 휴먼타임즈</span> ↗</a>
+    <a href="#checklist" data-ck-open>✅ <span data-ck-label="nav">여행 서류 체크리스트</span></a>
   </div>
   <div class="ft-biz">멤버스투어 (이승우 · 사업자등록번호 209-06-64087 · 관광사업자 등록번호 제2019-000075호 · 2023.7.26 등록) · 주식회사 에이맨컴퍼니 (사업자등록번호 890-86-03758 · 관광사업자 등록번호 제2024-000075호 · 2024.7.24 등록) · Tel 070-7547-5947</div>
   <div class="ft-biz">콘텐츠 채널 — 엠튜브 (M-Tube) 유튜브 · 엠라이브 (M-Live) 라이브쇼핑</div>
@@ -20551,5 +20556,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   else lock(true);
 })();
 </script>
+<!-- ✅ 여행 서류 체크리스트 자동 생성기 (#checklist · 2026-12-30) — checklist.css / checklist.js (두 사이트 바이트 동일) -->
+<script src="checklist.js?v=20261230a" defer></script>
 </body>
 </html>
