@@ -42,6 +42,8 @@
 <link rel="stylesheet" href="mta-regionmap.css">
 <link rel="stylesheet" href="bsp-console.css?v=20261225a">
 <link rel="stylesheet" href="mta-vouchers.css?v=20261225a">
+<!-- 🛍️ 엠샵 (M-Shop · 멤버스샵) 파트너 센터 — self-contained shop module, see mkmart.css / mkmart.js -->
+<link rel="stylesheet" href="mkmart.css?v=20261230mshop">
 <style id="mt-gate-css">
 html.mt-gate-held,html.mt-gate-held body{overflow:hidden!important;height:100%!important;overscroll-behavior:none}
 html.mt-gate-held body>*:not(#mtGate){visibility:hidden!important}
@@ -2373,6 +2375,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <button type="button" class="qbtn qbtn-up" id="qUpload"><span class="qic" aria-hidden="true">＋</span><span data-i18n="quick.upload">상품 올리기</span></button>
       <button type="button" class="qbtn qbtn-manage" id="qManage"><span class="qic" aria-hidden="true">🗑️</span><span data-i18n="quick.manage">등록 상품 관리 · 삭제</span><span class="qcnt">(<b id="qProdN">0</b>)</span></button>
       <button type="button" class="qbtn qbtn-ab" id="qAirBlock"><span class="qic" aria-hidden="true">✈️</span><span>항공 좌석 블록 올리기</span></button>
+      <button type="button" class="qbtn qbtn-mshop" id="qMshop" style="background:#FFF7E8;border:2px solid #C58A1A;color:#7A5310;box-shadow:0 6px 16px rgba(180,130,20,.14)"><span class="qic" aria-hidden="true">🛍️</span><span>엠샵 상품 등록 · 입점</span></button>
     </div>
 
     <div class="builder">
@@ -2489,7 +2492,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <label class="fld"><span class="fl">사업부</span>
             <select id="fBiz" class="inp" aria-label="사업부">
               <option value="travel">여행 (인바운드 · 국내 · 해외)</option>
-              <option value="dist">유통·마트 (MK MART · K-FOOD)</option>
+              <option value="dist">유통·마트 · 엠샵 (M-Shop) · K-FOOD</option>
               <option value="live">엠라이브 (M-Live) — 라이브쇼핑 · 라이브커머스</option>
               <option value="living">글로벌 라이프관 (부가서비스)</option>
             </select>
@@ -5940,6 +5943,13 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function entryOnGateOpen() {
     if (entryDecided) return;
     entryDecided = true;
+    /* 🛍️ 엠샵 (#mshop · #mkmart legacy · #mkkfood) — 입장 선택 화면 대신 엠샵 화면을 먼저 엽니다 */
+    var lhM = String(location.hash || '').replace(/^#/, '').toLowerCase();
+    if (lhM === 'mshop' || lhM === 'mkmart' || lhM === 'mkkfood') {
+      legacyPending = '';
+      try { if (window.MSHOP && window.MSHOP.open) window.MSHOP.open(lhM === 'mkkfood' ? 'kfood' : undefined); } catch (e) {}
+      return;
+    }
     var v = entryRead();
     if (v) entryApply(v);
     else {
@@ -7595,7 +7605,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     return {
       src: 'mart', kind: 'mart', id: o.id || o.order_no || o.code,
       no: o.order_no || o.code || ('MK-' + String(o.id || '').slice(0, 8)),
-      biz: 'dist', scope: '', title: o.product_name || o.title || o.name || 'MK MART 주문',
+      biz: 'dist', scope: '', title: o.product_name || o.title || o.name || '엠샵 주문',
       date: dateStr(o.created_at || o.date), pax: (o.qty ? o.qty + '개' : '-'), party: o.customer_name || o.buyer || o.name || '-', pcode: o.seller_ref || '',
       status: stMap[o.status] || o.status || '접수', rawStatus: o.status || '', cur: o.currency || 'KRW',
       amount: Number(o.amount || o.total || o.price || 0), fx: 1, cost: 0, comm: 0, settle: '',
@@ -14606,7 +14616,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     studio:   { tab: 'product', studio: true, note: '🗂 일정표·문서 스튜디오를 열었습니다' },
     docs:     { tab: 'product', studio: true, note: '🗂 일정표·문서 스튜디오를 열었습니다' },
     live:     { tab: 'product', biz: 'live', note: '📺 엠라이브 상품으로 열었습니다' },
-    mkmart:   { tab: 'product', biz: 'dist', note: '🛒 유통·마트 상품으로 열었습니다' },
+    mshop:    { mshop: true },
+    mkmart:   { mshop: true, note: '🛍️ 엠샵 (M-Shop)으로 열었습니다' },
     relay:    { tab: 'mtalk', note: '💬 릴레이 채팅에서 Mtalk(전세기·Mtalk)로 이동했습니다' },
     erp:      { tab: 'settle' },
     quote:    { tab: 'orders', note: '📋 맞춤 견적 — 예약·오더로 이동했습니다' },
@@ -14633,6 +14644,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (!h || TABS.indexOf(h) >= 0 || !LEGACY_HASH[h]) h = legacyPending;
     if (!h || !LEGACY_HASH[h]) return false;
     var m = LEGACY_HASH[h];
+    if (m.mshop) {
+      /* 🛍️ 엠샵 (M-Shop · 멤버스샵) — #mshop · #mkmart(legacy) 모두 엠샵 화면 */
+      legacyPending = '';
+      var mkOv = document.getElementById('mkOverlay');
+      if (!mkOv || !mkOv.classList.contains('on')) {
+        try { if (window.MSHOP && window.MSHOP.open) window.MSHOP.open(); } catch (e) {}
+      }
+      return true;
+    }
     if (m.partner) {
       if (isAdmin()) { legacyPending = ''; setTab('partners'); if (h === 'sellers') { try { var pc = document.querySelector('[data-pcode="agt"]'); if (pc) pc.click(); } catch (e) {} } return true; }
       if (entryShowing()) {
@@ -15693,6 +15713,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       setAbMode('airblock');
       try { $('pbForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
       toast('✈️ 항공 좌석 블록 모드 — 블록 유형 · 출발지 → 도착지 · 편명 · TL · 잔여석을 넣어 주세요');
+    });
+    if ($('qMshop')) $('qMshop').addEventListener('click', function () {
+      try { if (window.MSHOP && window.MSHOP.open) { window.MSHOP.open('seller'); return; } } catch (e) {}
+      location.hash = '#mshop';
     });
     Array.prototype.forEach.call(document.querySelectorAll('#prodSrcFilter [data-psrc]'), function (b) {
       b.addEventListener('click', function () {
@@ -19593,7 +19617,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     { id: 'housing', ic: '🏠', name: '주거 · 숙소 · 이사', desc: '원룸부터 레지던스·장기숙소까지, 체류 기간과 예산에 맞는 집을 찾아 드립니다. 소형 이사와 해외 화물까지 한 번에 연결합니다.', list: '원룸·오피스텔 · 레지던스·셰어하우스 · 보증금·계약 상담 · 단기/장기 임대 · 소형 이사 · 해외 화물' },
     { id: 'mobile', ic: '📱', name: '모바일 · 통신 · 금융', desc: '도착하자마자 쓸 수 있는 유심부터 외국인등록증 후불 개통까지.', list: '선불 USIM·eSIM · 외국인등록증 후불 개통 · 요금제·데이터 상담 · 통신사 제휴' },
     { id: 'education', ic: '🎓', name: '단기 어학 · 교육', desc: '생활 한국어부터 대학 어학당, 다문화 가정 자녀 학습까지 함께 설계합니다.', list: '대학 부설 한국어 어학당 · 생활 한국어·회화 · 다문화 자녀 학습 지원 · 학원·튜터 연결' },
-    { id: 'shopping', ic: '🛍️', name: '쇼핑 · 생활', desc: '생필품과 K-푸드, 한국 생활에 필요한 물건을 편하게 주문하세요.', list: '생필품·생활용품 · K-푸드·식료품 배달 · MK 쇼핑 연동 · 숙소까지 배달' },
+    { id: 'shopping', ic: '🛍️', name: '쇼핑 · 생활', desc: '생필품과 K-푸드, 한국 생활에 필요한 물건을 편하게 주문하세요.', list: '생필품·생활용품 · K-푸드·식료품 배달 · 엠샵 연동 · 숙소까지 배달' },
     { id: 'medical', ic: '🏥', name: '의료 · 병원 동행 · 뷰티', desc: '외국인 진료가 가능한 병원과 의료 통역, 체류 기간 보험을 한 번에 안내합니다.', list: '외국인 진료 가능 병원 · 진료 예약·의료 통역 · 체류·여행자 보험 · 건강검진 안내' },
     { id: 'culture', ic: '🎭', name: '문화 · K-컬처 체험', desc: '한지를 만지고, 한식을 배우고, 동네 시장을 걷는 로컬 체험을 연결합니다.', list: '원데이 클래스 · 전통문화 체험 · 로컬 투어·시장 · 단체·기업 프로그램' },
     { id: 'jobs', ic: '💼', name: '일자리 · 다문화 취업', desc: '구인처와 구직자를 잇고, 이력서·면접·비자 조건까지 상담합니다.', list: '외국인 구인·구직 상담 · 다문화 가정 취업 지원 · 이력서·면접 코칭 · 기업 채용 제휴' },
@@ -19756,6 +19780,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
 <script src="bsp-console.js?v=20261225a"></script>
 <!-- 📄 Phase ③ (2026-12-25) — 확정서 · 호텔 바우처 센터 (예약 › 📄 확정서·바우처) -->
 <script src="mta-vouchers.js?v=20261227a"></script>
+<!-- 🛍️ 엠샵 (M-Shop) 파트너 센터 — #mshop · #mkmart(legacy) · #mkkfood 오버레이 -->
+<script src="mkmart.js?v=20261230mshop"></script>
 <script id="gold-js">
 (function () {
   /* =====================================================================

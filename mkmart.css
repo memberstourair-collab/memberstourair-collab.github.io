@@ -1,15 +1,15 @@
 /*
-  MEMBERS Tour / MAN TO MAN Korea — proprietary file: mkmart.css
-  Origin: MTA-ORIGIN-20261209-62B21139
+  MAN TO MAN Korea / MEMBERS Tour — proprietary file: mkmart.css
+  Origin: MTM-ORIGIN-20261209-CAB98972
   © 2026 MAN TO MAN Korea · MEMBERS Tour. All rights reserved.
   Unauthorized reproduction, distribution or automated collection is prohibited.
-  https://memberstourkorea.com/rights.html
+  https://mantomankorea.com/rights.html
 */
 /* ==========================================================================
-   MK MART — 멤버스코리아 마트 (해외직구 · 국내유통 · 수출입 도소매)
+   엠샵 (M-Shop · 멤버스샵) — 여행 기어 · K-뷰티·특산물 · 남대문·동대문 · 전통시장 · 바우처 · B2E
    Self-contained stylesheet. Every class is prefixed mk- so it never touches
    the travel site's own CSS. Light teal + white, clean shopping-mall tone.
-   v20261206
+   v20261230mshop
    ========================================================================== */
 .mk,.mk *{box-sizing:border-box}
 .mk{
@@ -296,7 +296,7 @@
 .mk-obody{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 html.mk-lock,html.mk-lock body{overflow:hidden!important}
 
-/* the members site renders MK MART inside a .view section: no extra padding */
+/* legacy host view section (not used by the current portal): no extra padding */
 #view-mkmart{padding:0}
 
 /* ---------------- host: mantomankorea channel card ---------------- */
@@ -350,5 +350,221 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important}
   .mk-assist .mk-btn{width:100%;min-height:40px;font-size:13px}
 }
 
-/* members site: the MK MART channel tile photograph (same 320×200 tiles as the other channels) */
+/* members site: the M-Shop channel tile photograph (same 320×200 tiles as the other channels) */
 .channel-item[data-channel='mkmart']{--tile:url("images/chan-mkmart.webp")}
+
+/* ============================================================================
+   🍜 K-FOOD MALL — 전용관 (2026-12-15)
+   국내 배달 + 해외 직구(EMS) 두 트랙 · 카드에 가격/중량/배송 배지 · 주문·견적 폼
+   ========================================================================== */
+.mk-kf [hidden]{display:none!important}
+.mk-kf>.mk-wrap{padding-top:14px}
+
+/* --- 상품 쇼핑 맨 위의 전용관 배너 ---------------------------------------- */
+.kf-promo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;
+  text-align:left;cursor:pointer;font:inherit;margin:0 0 12px;padding:13px 15px;border-radius:16px;
+  border:1px solid #F6D9BB;background:linear-gradient(115deg,#FFF3E6 0%,#FFF8F0 46%,#EAF8F6 100%);
+  box-shadow:0 10px 24px -18px rgba(180,83,10,.55)}
+.kf-promo:hover{border-color:#EFC39C}
+.kf-promo-ic{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font-size:22px;
+  background:#fff;border:1px solid #F6D9BB}
+.kf-promo-tx{min-width:0}
+.kf-promo-tx b{display:block;font-size:14px;font-weight:900;letter-spacing:-.02em;color:#8F3E06;line-height:1.35}
+.kf-promo-tx small{display:block;font-size:11.5px;font-weight:700;color:#7A6A5D;margin-top:2px;line-height:1.45;word-break:keep-all}
+.kf-promo-go{flex:0 0 auto;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#F08A24,#D9700F);
+  border-radius:999px;padding:8px 13px;white-space:nowrap}
+@media(max-width:520px){
+  .kf-promo{grid-template-columns:auto minmax(0,1fr);row-gap:8px;padding:12px}
+  .kf-promo-go{grid-column:1/3;justify-self:start;padding:7px 12px;font-size:11.5px}
+}
+
+/* --- 전용관 히어로 -------------------------------------------------------- */
+.kf-hero{border:1px solid #FBE3CB;border-radius:20px;padding:18px 16px 16px;margin:0 0 14px;
+  background:radial-gradient(120% 100% at 0% 0%,#FFF3E4 0%,rgba(255,243,228,0) 62%),
+             linear-gradient(135deg,#FFF9F3 0%,#F4FBF9 58%,#E9F8F6 100%)}
+.kf-kick{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;letter-spacing:.01em;
+  color:#A9500B;background:#fff;border:1px solid #F6D9BB;border-radius:999px;padding:5px 11px}
+.kf-hero h2{margin:10px 0 6px;font-size:21.5px;line-height:1.26;letter-spacing:-.035em;font-weight:900;
+  color:#08303F;word-break:keep-all}
+.kf-lead{margin:0;font-size:13px;line-height:1.62;color:#3B5C6B;font-weight:600;word-break:keep-all}
+.kf-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kf-stats>div{background:#fff;border:1px solid #EFE4D9;border-radius:12px;padding:7px 11px;min-width:0}
+.kf-stats b{display:block;font-size:15px;letter-spacing:-.02em;color:#08303F}
+.kf-stats span{display:block;font-size:10.5px;font-weight:700;color:#7B96A1;margin-top:1px;white-space:nowrap}
+@media(max-width:380px){.kf-hero h2{font-size:19px}.kf-lead{font-size:12.4px}}
+
+/* --- 배송 트랙 2가지 ------------------------------------------------------ */
+.kf-tracks{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 14px}
+@media(min-width:680px){.kf-tracks{grid-template-columns:1fr 1fr;gap:14px}}
+.kf-track{background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:15px 15px 14px;
+  display:flex;flex-direction:column;gap:5px;min-width:0}
+.kf-track.kuk{border-color:#D5EDE3;background:linear-gradient(180deg,#F7FCF9,#fff)}
+.kf-track.ems{border-color:#D6E3F4;background:linear-gradient(180deg,#F5F9FF,#fff)}
+.kf-t-ic{font-size:24px;line-height:1}
+.kf-track h3{margin:1px 0 0;font-size:16px;font-weight:900;letter-spacing:-.03em;color:#0B2F3E}
+.kf-track small{font-size:11.5px;font-weight:800;color:#7B96A1}
+.kf-track ul{margin:4px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:3px}
+.kf-track li{font-size:12.3px;line-height:1.5;color:#3B5C6B;font-weight:600;word-break:keep-all}
+.kf-t-cta{margin-top:10px;height:40px;border-radius:11px;border:0;cursor:pointer;font:inherit;font-size:13px;
+  font-weight:900;color:#fff;background:linear-gradient(135deg,#12B7B0,#08938D);
+  box-shadow:0 8px 18px -10px rgba(8,147,141,.75)}
+.kf-track.ems .kf-t-cta{background:linear-gradient(135deg,#2E7BB0,#1D5C8A);box-shadow:0 8px 18px -10px rgba(46,123,176,.75)}
+.kf-t-cta:active{transform:translateY(1px)}
+
+/* --- 섹션 공통 ------------------------------------------------------------ */
+.kf-sec{background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:15px;margin-bottom:14px}
+.kf-sec-h{margin:0 0 11px}
+.kf-sec-h h3{margin:0;font-size:17px;letter-spacing:-.03em;font-weight:900;color:#0B2F3E}
+.kf-sec-h p{margin:3px 0 0;font-size:11.8px;line-height:1.55;color:var(--mk-mut);font-weight:700;word-break:keep-all}
+
+/* --- 상품 카드 ------------------------------------------------------------ */
+.kf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.kf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}}
+@media(min-width:1024px){.kf-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}}
+.kf-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--mk-line);
+  border-radius:16px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.kf-card:hover{transform:translateY(-2px);border-color:#F3D6B8;box-shadow:0 16px 30px -20px rgba(10,60,70,.5)}
+.kf-ph{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:var(--kf-tint,#FFF3E6);
+  background-image:radial-gradient(80% 80% at 50% 40%,#fff 0%,rgba(255,255,255,0) 72%)}
+.kf-emo{font-size:44px;line-height:1;filter:drop-shadow(0 6px 10px rgba(120,80,20,.16))}
+.kf-b{position:absolute;display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;
+  font-size:9.5px;font-weight:900;font-style:normal;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.kf-b.kuk{left:6px;top:6px;background:#0F8A63}
+.kf-b.ems{left:6px;top:27px;background:#1D5C8A}
+.kf-b.no{left:6px;top:27px;background:#9AA7AE}
+.kf-bd{display:flex;flex-direction:column;gap:4px;padding:9px 10px 11px;min-width:0;flex:1}
+.kf-bd h3{margin:0;font-size:12.4px;line-height:1.38;letter-spacing:-.02em;font-weight:800;color:#123846;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kf-meta{font-size:10px;color:var(--mk-mut);font-weight:700;line-height:1.4}
+.kf-meta b{font-weight:900;color:#8A6A46;background:#FDF3E7;border-radius:5px;padding:1px 4px;margin-right:2px}
+.kf-price{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:2px}
+.kf-price b{font-size:15px;letter-spacing:-.045em;color:#0B2F3E}
+.kf-price s{font-size:10.5px;color:#A9BCC4}
+.kf-add{margin-top:7px;height:33px;border-radius:9px;border:1px solid #F2D6B8;background:#FFF6EC;
+  color:#A9500B;font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.kf-add:hover{background:#FDECD9;border-color:#EBBF95}
+@media(max-width:380px){.kf-emo{font-size:36px}.kf-bd h3{font-size:11.8px}.kf-price b{font-size:14px}}
+
+/* --- EMS 요금 가이드 ------------------------------------------------------ */
+.kf-calc{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
+@media(min-width:620px){.kf-calc{grid-template-columns:1fr 1fr;align-items:end}}
+.kf-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kf-f>span{font-size:11.5px;font-weight:800;color:#2A5563}
+.kf-f select{height:42px;width:100%;border:1.5px solid #D6EDE9;border-radius:11px;background:#fff;
+  padding:0 11px;font:inherit;font-size:13px;font-weight:700;color:#0E3346;appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B7A86' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:15px}
+.kf-f select:focus{outline:0;border-color:#5EC8BD;box-shadow:0 0 0 3px rgba(15,163,160,.14)}
+.kf-out{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;
+  background:linear-gradient(120deg,#F6FBFF,#EAF8F6);border:1px solid #D6E3F4;border-radius:14px;padding:12px 13px}
+.kf-out-k{font-size:11.5px;font-weight:800;color:#2A5563}
+.kf-out-v{font-size:19px;font-weight:900;letter-spacing:-.04em;color:#134E7A}
+.kf-out-n{flex:1 1 100%;font-size:10.8px;line-height:1.5;color:#6A8390;font-weight:700;word-break:keep-all}
+.kf-cust{border-top:1px dashed #E4F0EE;padding-top:11px}
+.kf-cust h4{margin:0 0 6px;font-size:13px;font-weight:900;color:#0B2F3E;letter-spacing:-.02em}
+.kf-cust ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:4px}
+.kf-cust li{font-size:11.8px;line-height:1.5;color:#4B6B77;font-weight:600;word-break:keep-all}
+
+/* --- 주문 · 견적 요청 ----------------------------------------------------- */
+.kf-ord .mk-done{margin-bottom:12px}
+#kfOrder,.kf-track{scroll-margin-top:56px}
+.kf-chill{margin:8px 0 0;font-size:11.2px;line-height:1.5;font-weight:700;color:#1D5C8A;
+  background:#EFF6FF;border:1px solid #D6E3F4;border-radius:9px;padding:6px 9px;word-break:keep-all}
+.kf-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:1/-1;margin-bottom:2px}
+.kf-sw{height:44px;border-radius:12px;border:1.5px solid #D6EDE9;background:#F7FCFB;color:#2A5563;
+  font:inherit;font-size:13px;font-weight:900;cursor:pointer;letter-spacing:-.01em}
+.kf-sw.on{background:linear-gradient(135deg,#12B7B0,#08938D);border-color:transparent;color:#fff;
+  box-shadow:0 8px 18px -12px rgba(8,147,141,.8)}
+.kf-form .kf-dom,.kf-form .kf-ems{display:contents}
+.kf-form .kf-dom[hidden],.kf-form .kf-ems[hidden]{display:none!important}
+.kf-bag-wrap{grid-column:1/-1;border:1px solid var(--mk-line);border-radius:14px;background:#FAFEFD;padding:11px 12px}
+.kf-bag-h{display:block;font-size:12px;font-weight:900;color:#2A5563;margin-bottom:8px}
+.kf-bag-empty{font-size:11.8px;line-height:1.5;color:var(--mk-mut);font-weight:700;word-break:keep-all}
+.kf-bag-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;
+  padding:7px 0;border-bottom:1px dashed #E4F0EE}
+.kf-bi{font-size:19px;line-height:1}
+.kf-bt{min-width:0}
+.kf-bt b{display:block;font-size:11.8px;font-weight:800;color:#123846;line-height:1.35;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kf-bt small{display:block;font-size:10.2px;font-weight:700;color:var(--mk-mut);margin-top:1px}
+.kf-qty{display:inline-flex;align-items:center;gap:0;border:1px solid #D6EDE9;border-radius:9px;overflow:hidden;background:#fff}
+.kf-qty button{width:26px;height:26px;border:0;background:#fff;color:#2A5563;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
+.kf-qty button:hover{background:#EAF8F6}
+.kf-qty span{min-width:22px;text-align:center;font-size:11.8px;font-weight:900;color:#0B2F3E}
+.kf-del{width:24px;height:24px;border-radius:50%;border:1px solid #EBD8D4;background:#fff;color:#B4554A;
+  font:inherit;font-size:11px;font-weight:900;cursor:pointer;line-height:1}
+.kf-del:hover{background:#FDECEC}
+.kf-sum{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 0 0;
+  font-size:11.8px;font-weight:800;color:#2A5563}
+.kf-sum b{font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#0B2F3E}
+@media(max-width:560px){
+  .kf-switch{grid-template-columns:1fr}
+  .kf-bag-row{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px}
+  .kf-del{grid-column:3;grid-row:2;justify-self:end}
+}
+
+/* ============================================================================
+   🛍️ 엠샵 (M-Shop · 멤버스샵) — 2026-12-30 특화관 · 배송 방식 배지 · 입점 안내
+   ========================================================================== */
+/* 사진 없는 데모 상품 — 이모지 타일 */
+.mk-noimg{display:grid;place-items:center;font-size:34px;line-height:1;
+  background:linear-gradient(140deg,#EAF9F6,#DDF3F0)}
+.mk-ph .mk-noimg{position:absolute;inset:0}
+.mk-ph .mk-noimg.mk-emoji{background:radial-gradient(80% 80% at 50% 40%,#fff 0%,rgba(255,255,255,0) 72%),var(--mk-tint,#EAF6FF);
+  font-size:46px;filter:drop-shadow(0 6px 10px rgba(120,80,20,.14))}
+.mk-det-img .mk-noimg{position:absolute;inset:0}
+.mk-det-img .mk-noimg.mk-emoji{background:radial-gradient(80% 80% at 50% 40%,#fff 0%,rgba(255,255,255,0) 72%),var(--mk-tint,#EAF6FF);
+  font-size:64px}
+
+/* 배송 방식 배지 색 (카드 · 범례 · 상세 공용) */
+.mk-badge.sukbak,.ms-ship.sukbak{background:#B45309;color:#fff}
+.mk-badge.gonghang,.ms-ship.gonghang{background:#0E7490;color:#fff}
+.mk-badge.jikgu,.ms-ship.jikgu{background:#0E5FA8;color:#fff}
+.mk-badge.kuknae,.ms-ship.kuknae{background:#0F8A63;color:#fff}
+.mk-badge.mobile,.ms-ship.mobile{background:#6D28D9;color:#fff}
+
+/* 특화관 미니 태그 (사진 왼쪽 아래) */
+.mk-halltag{position:absolute;left:7px;bottom:7px;display:inline-flex;align-items:center;gap:3px;padding:3px 7px;
+  border-radius:999px;background:rgba(255,255,255,.94);color:#0B5A55;font-size:9.5px;font-weight:900;
+  letter-spacing:-.01em;white-space:nowrap;border:1px solid #CFEAE5;box-shadow:0 2px 6px rgba(6,40,50,.12)}
+
+/* 엠샵 특화관 6개 타일 */
+.mk-halls-wrap{margin:0 0 12px}
+.mk-halls-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.mk-halls-h b{font-size:15px;font-weight:900;letter-spacing:-.03em;color:#0B2F3E}
+.mk-halls-h small{font-size:11px;font-weight:700;color:var(--mk-mut)}
+.mk-halls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:640px){.mk-halls{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media(min-width:1024px){.mk-halls{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
+.mk-hall{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:106px;
+  padding:11px 11px 10px;border-radius:15px;border:1.5px solid var(--mk-line);background:#fff;text-align:left;
+  cursor:pointer;font:inherit;color:var(--mk-ink);box-shadow:0 8px 18px -16px rgba(10,60,70,.5);
+  transition:transform .15s,border-color .15s,box-shadow .15s}
+.mk-hall:hover{transform:translateY(-2px);border-color:#A9DED7;box-shadow:0 14px 24px -16px rgba(10,60,70,.55)}
+.mk-hall.on{border-color:#0FA3A0;background:linear-gradient(160deg,#ECFAF7,#FFFFFF);box-shadow:0 0 0 2px rgba(15,163,160,.18)}
+.mk-hall-ic{font-size:21px;line-height:1}
+.mk-hall b{display:block;font-size:12.4px;line-height:1.3;font-weight:900;letter-spacing:-.025em;color:#0B2F3E;word-break:keep-all}
+.mk-hall small{display:block;font-size:10.2px;line-height:1.4;font-weight:700;color:var(--mk-mut);word-break:keep-all}
+.mk-hall-n{margin-top:auto;font-size:10px;font-weight:900;color:var(--mk-teal-d);background:var(--mk-teal-l);
+  border-radius:999px;padding:2px 7px}
+@media(max-width:380px){.mk-hall{padding:9px 9px 8px;min-height:98px}.mk-hall b{font-size:11.8px}}
+
+/* 배송 방식 범례 */
+.ms-shiprow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:9px 11px;border-radius:12px;
+  background:#F4FBF9;border:1px solid var(--mk-line)}
+.ms-shiprow-h{font-size:11.5px;font-weight:900;color:#0B5A55;margin-right:2px;white-space:nowrap}
+.ms-ship{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:10px;
+  font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+
+/* 입점사 확인 · 통신판매중개 고지 */
+.mk-verify{margin:0 0 12px;padding:12px 13px;border-radius:13px;background:#F4FBF9;border:1px solid var(--mk-line)}
+.mk-verify>b{display:block;font-size:12.5px;font-weight:900;color:#0B3B46;letter-spacing:-.02em;margin-bottom:5px}
+.mk-verify ul{margin:0 0 9px;padding-left:17px;display:flex;flex-direction:column;gap:3px}
+.mk-verify li{font-size:11.8px;line-height:1.5;color:#335764;font-weight:600;word-break:keep-all}
+.mk-verify li b{color:#0B2F3E;font-weight:900}
+.mk-verify-go{width:auto}
+.mk-comm{margin:0 0 12px;padding:9px 11px;border-radius:11px;background:#F5F8FF;border:1px solid #D8E1F7;
+  color:#2F3F6B;font-size:11.6px;font-weight:700;line-height:1.55;word-break:keep-all}
+.mk-comm b{color:#1F2E5A}
+.mk-field>label .mk-fl-note{font-weight:700;color:#7B96A1;font-size:11px}
+@media(max-width:380px){.mk-halls{gap:7px}.ms-ship{font-size:9.5px;padding:3px 7px}}
