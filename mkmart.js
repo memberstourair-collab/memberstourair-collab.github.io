@@ -16,6 +16,7 @@
    and, when the Supabase tables exist, in the shared database as well
    (mart_products · mart_sellers · mart_orders). The local copy is the fallback,
    so the shop keeps working before the SQL has been run.
+   v20261230mshop2 — B2B→B2C 실연동 수정: 파트너 센터(memberstour) 등록 상품 site:'both' 저장 + 맨투맨 sbPull 이 both·mantoman·members(≠none) 허용 → 맨투맨 엠샵 실시간 노출 · DB 재조회 시 shipMode 를 delivery 문구에서 역추론(숙소 배송→sukbak · 공항 수령→gonghang · 해외 직배송/EMS→jikgu · 모바일→mobile · 그 외→kuknae) + tracks 를 cat 에서 매핑 → 새 브라우저에서도 배지·특화관 유지 · 상품 등록 폼 「정가(선택)」 입력칸(list_price 저장) · 셀러 매뉴얼 하자·오배송 환불 문구 전자상거래법 제17조 기준(수령 후 3개월 이내 또는 사실을 안 날부터 30일 이내)
    v20261230mshop — 엠샵 전환: 6개 특화관(여행 기어 · K-뷰티·특산물 · 남대문·동대문 · 전통시장·도매시장 ·
      모바일 바우처·체험권 · 회원·기업(B2E) 특가관) · 배송 방식 배지(국내택배/숙소 배송/공항 수령/해외 직배송) ·
      엠샵 입점 · 상품 등록(사업자등록번호·통신판매업 신고번호 확인 · 배송 방식 선택 · 4개 국어 노출 안내) ·
@@ -23,7 +24,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.MKMART && window.MKMART.v === '20261230mshop') return;
+  if (window.MKMART && window.MKMART.v === '20261230mshop2') return;
 
   var IMG = 'images/mkmart/';
   var K = { cart: 'mk_cart_v1', mine: 'mk_seller_v1', join: 'mk_join_v1', order: 'mk_order_v1' };
@@ -54,6 +55,23 @@
       return r.text().then(function (x) { try { return x ? JSON.parse(x) : null; } catch (e) { return null; } });
     });
   }
+  /* mart_products 에는 ship_mode·tracks 컬럼이 없다 — 배송 안내 문구(delivery)와 카테고리(cat)에서 역추론해
+     DB 에서 다시 읽어도(새 브라우저) 배송 방식 배지·특화관 배지가 그대로 유지되게 한다 */
+  function shipModeFromRow(r) {
+    if (r && r.ship_mode && SHIPMODES[r.ship_mode]) return r.ship_mode;   /* 컬럼이 생기면 그 값을 우선 */
+    var d = String((r && r.delivery) || '');
+    if (d.indexOf('숙소') >= 0) return 'sukbak';
+    if (d.indexOf('공항') >= 0) return 'gonghang';
+    if (d.indexOf('직배송') >= 0 || d.toUpperCase().indexOf('EMS') >= 0) return 'jikgu';
+    if (d.indexOf('모바일') >= 0) return 'mobile';
+    return 'kuknae';
+  }
+  var HALL_IDS = { gear: 1, kbeauty: 1, namdaemun: 1, market: 1, voucher: 1, b2e: 1 };
+  function tracksFromRow(r) {
+    if (r && Object.prototype.toString.call(r.tracks) === '[object Array]' && r.tracks.length) return r.tracks;
+    var c = String((r && r.cat) || '');
+    return HALL_IDS[c] ? [c] : null;
+  }
   function rowToProduct(r) {
     if (!r || !r.id) return null;
     return {
@@ -61,7 +79,8 @@
       cat: r.cat || 'etc', ship: r.ship || '국내배송', origin: r.origin || '대한민국',
       price: Number(r.price) || 0, list: Number(r.list_price) || 0, whole: Number(r.whole_price) || 0,
       moq: Number(r.moq) || 1, delivery: r.delivery || '', desc: r.description || '',
-      img: r.img || '', remote: true, mine: false
+      img: r.img || '', remote: true, mine: false,
+      shipMode: shipModeFromRow(r), tracks: tracksFromRow(r)
     };
   }
   function productToRow(p) {
@@ -70,7 +89,7 @@
       cat: p.cat || 'etc', ship: p.ship || '국내배송', origin: p.origin || '대한민국',
       price: Number(p.price) || 0, list_price: Number(p.list) || 0, whole_price: Number(p.whole) || 0,
       moq: Number(p.moq) || 1, delivery: p.delivery || '', description: p.desc || '',
-      img: p.img || '', status: 'live', site: SITE
+      img: p.img || '', status: 'live', site: 'both'   /* 파트너 센터(memberstour) 등록 상품도 맨투맨(mantomankorea) 엠샵에 노출 */
     };
   }
 
@@ -917,6 +936,9 @@
             '<div class="mk-field"><label for="mkPPrice">판매가 (원)<em>*</em></label>' +
               '<input id="mkPPrice" name="price" type="number" inputmode="numeric" min="100" step="100" placeholder="29900">' +
               '<span class="mk-hint">손님이 사는 가격 · 부가세 포함</span><span class="mk-err">판매가를 100원 이상 입력해 주세요.</span></div>' +
+            '<div class="mk-field"><label for="mkPList">정가 (선택)</label>' +
+              '<input id="mkPList" name="list" type="number" inputmode="numeric" min="0" step="100" placeholder="19900">' +
+              '<span class="mk-hint">할인 전 정가 · 판매가보다 크면 카드에 할인율(%) 표시</span><span class="mk-err">정가는 판매가보다 크거나 같게 입력해 주세요.</span></div>' +
             '<div class="mk-field"><label for="mkPWhole">도매/공급가 (원)</label>' +
               '<input id="mkPWhole" name="whole" type="number" inputmode="numeric" min="0" step="100" placeholder="18000">' +
               '<span class="mk-hint">정산 기준가 · 비워 두어도 됩니다</span><span class="mk-err"></span></div>' +
@@ -1054,7 +1076,7 @@
             '<thead><tr><th>구분</th><th>기간·조건</th><th>비용 부담</th></tr></thead><tbody>' +
             '<tr><td><b>단순 변심</b></td><td>수령 후 <b>7일 이내</b> (상품 미개봉·사용 전)</td><td>왕복 배송비 <b>고객 부담</b></td></tr>' +
             '<tr><td><b>해외직구 반품</b></td><td>수령 후 7일 이내 · 국제 반송 필요</td><td>국제 반송비를 주문 전에 <b>고지</b>, 고객 부담</td></tr>' +
-            '<tr><td><b>상품 하자 · 오배송</b></td><td>확인 즉시 (수령 후 30일 이내 접수)</td><td><b>셀러 100% 부담</b> (반품·재배송비 포함)</td></tr>' +
+            '<tr><td><b>상품 하자 · 오배송</b></td><td>확인 즉시 · <b>수령 후 3개월 이내</b> 또는 사실을 안 날부터 30일 이내 (전자상거래법 제17조)</td><td><b>셀러 100% 부담</b> (반품·재배송비 포함)</td></tr>' +
             '<tr><td><b>입점 해지</b></td><td>해지 신청 후 진행 중 주문·CS 종료 시점</td><td>미정산 대금은 <b>정산 주기에 맞춰 지급 후</b> 종료</td></tr>' +
             '</tbody></table></div>' +
             '<p style="margin-top:10px">환불은 결제 수단으로 원복되며, 카드사·PG 처리 기간에 따라 3~7 영업일이 더 걸릴 수 있습니다.</p>' +
@@ -1341,6 +1363,8 @@
     check(moqF, !(Number(formValue(form, 'moq')) >= 1), '1 이상의 숫자를 입력해 주세요.');
     var bizV = formValue(form, 'biz').replace(/[^0-9]/g, '');
     check(form.elements.biz, !!(bizV && bizV.length !== 10), '사업자등록번호 10자리를 확인해 주세요.');
+    var listV = Math.max(0, Number(formValue(form, 'list')) || 0);
+    check(form.elements.list, !!(listV && listV < Number(formValue(form, 'price'))), '정가는 판매가보다 크거나 같게 입력해 주세요.');
     if (!ok) { if (firstBad) firstBad.focus(); return; }
 
     var shipMode = formValue(form, 'shipMode') || 'kuknae';
@@ -1357,7 +1381,7 @@
       origin: formValue(form, 'origin') || '대한민국',
       price: Number(formValue(form, 'price')),
       whole: Number(formValue(form, 'whole')) || 0,
-      list: 0,
+      list: listV,
       moq: Number(formValue(form, 'moq')) || 1,
       delivery: SHIP_DELIVERY[shipMode] || '국내 택배 · 1~2일',
       bizNo: formValue(form, 'biz'),
@@ -1661,7 +1685,13 @@
       .then(function (rows) {
         if (!Array.isArray(rows)) return false;
         S.remote = rows.filter(function (r) {
-          return r && r.status !== 'hidden' && (!r.site || r.site === 'both' || r.site === SITE);
+          if (!r || r.status === 'hidden') return false;
+          var st = String(r.site || 'both').toLowerCase();
+          if (!st || st === 'both') return true;
+          if (st === 'none') return false;
+          /* 맨투맨(B2C)은 파트너 센터(members)에서 등록한 상품도 그대로 노출 (site !== 'none' 허용) */
+          if (SITE === 'members') return st === 'members';
+          return st === 'mantoman' || st === 'members';
         }).map(rowToProduct).filter(Boolean);
         S.roots.forEach(function (el) { renderGrid(el); });
         return true;
@@ -1758,7 +1788,7 @@
 
   /* ------------------------------------------------------------------ api */
   window.MKMART = {
-    v: '20261230mshop',
+    v: '20261230mshop2',
     mount: mount,
     pull: sbPull,
     open: open,
