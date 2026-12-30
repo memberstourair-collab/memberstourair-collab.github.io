@@ -1933,6 +1933,41 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
 @media(max-width:1080px) and (min-width:761px){
   .sl-tiles{grid-template-columns:minmax(0,1fr)}
 }
+/* ===== 2026-12-30 — 승인센터 「🛡️ 현장 리포트 검수함」 (2차 사람 승인 필수) ===== */
+#panel-approvals .ap-secs .segs{flex-wrap:wrap;max-width:100%}
+#panel-approvals .ap-secs .segs button{white-space:normal}
+.frq-safety{padding:11px 14px;border-left:4px solid #C9A227;background:#FBF5DF;border-radius:4px;margin-bottom:10px}
+.frq-safety b{display:block;font-size:13.5px;font-weight:900;color:#5D4A06}
+.frq-safety p{margin:5px 0 0;font-size:12px;line-height:1.62;color:#514619}
+.frq-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.frq-bar .segs{flex-wrap:wrap}
+.frq-bar .btn{margin-left:auto}
+.frq-status{margin:0 0 10px;font-size:12px;line-height:1.6;color:#53656E;background:#F4F8F9;border:1px solid #DDE8EB;border-radius:8px;padding:8px 11px}
+.frq-status.is-prep{background:#FFF8E8;border-color:#EFD9A2;color:#6A5006}
+.frq-status.is-live{background:#EEF8F4;border-color:#BFE3DA;color:#0B5F58}
+.frq-status.is-err{background:#FDECEC;border-color:#F2C3BF;color:#9B241D}
+.frq-list{display:flex;flex-direction:column;gap:12px}
+.frq-card .sc-name{flex-wrap:wrap;gap:5px 7px}
+.frq-badges{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+.frq-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;border:1px solid;white-space:nowrap}
+.frq-badge--ok{color:#0B6B4F;background:#E7F6EF;border-color:#B7E0CC}
+.frq-badge--high{color:#fff;background:#B3261E;border-color:#B3261E}
+.frq-badge--warn{color:#7A5206;background:#FFF4E5;border-color:#E8C88E}
+.frq-badge--danger{color:#8F1D16;background:#FDECEA;border-color:#E9B8B3}
+.frq-badge--muted{color:#4B5563;background:#F3F4F6;border-color:#D1D5DB}
+.frq-body{margin:9px 0 0;padding:10px 12px;background:#FAFCFC;border:1px solid #E3EAEF;border-radius:8px;font-size:13px;line-height:1.68;color:#1E2F3A;white-space:pre-wrap;overflow-wrap:anywhere}
+.frq-terms{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:#6B3A05;overflow-wrap:anywhere}
+.frq-contact{margin:8px 0 0;padding:8px 11px;border:1px dashed #C8A2A2;background:#FDF6F6;border-radius:8px;font-size:12px;line-height:1.55;color:#5C2A2A;overflow-wrap:anywhere}
+.frq-contact b{display:block;font-size:11px;font-weight:900;color:#8F1D16;margin-bottom:2px}
+.frq-review{margin:10px 0 0;padding-top:10px;border-top:1px solid #E3EAEF}
+.frq-check{display:flex;align-items:flex-start;gap:8px;padding:9px 11px;border:1px solid #E9B8B3;background:#FDECEA;border-radius:8px;font-size:12px;font-weight:800;line-height:1.5;color:#7C1C15;margin-bottom:8px;cursor:pointer}
+.frq-check input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#B3261E}
+.frq-result{margin:8px 0 0;font-size:12px;color:#53656E;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+.frq-empty{padding:18px 14px;text-align:center;font-size:12.5px;line-height:1.65;color:#53656E;background:#fff;border:1px dashed #C9D8DD;border-radius:10px}
+@media(max-width:720px){
+  .frq-bar .btn{margin-left:0}
+  .frq-bar .segs{width:100%}
+}
 </style>
 <!-- 2026-12-30 — GEO·SEO 구조화 데이터: Organization · WebSite (멤버스투어 B2B 포털) -->
 <script type="application/ld+json">
@@ -3940,6 +3975,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
         <div class="segs" role="tablist" aria-label="승인 종류">
           <button type="button" class="on" data-ap="apps" role="tab" aria-selected="true">🔐 가입·입점 심사 <span class="mtdot" id="appBadge">0</span></button>
           <button type="button" data-ap="prods" role="tab" aria-selected="false">📦 상품 게시 승인 <span class="mtdot" id="prodBadge">0</span></button>
+          <button type="button" data-ap="reports" role="tab" aria-selected="false">🛡️ 현장 리포트 검수 <span class="mtdot" id="reportBadge">0</span></button>
         </div>
       </div>
 
@@ -3951,6 +3987,26 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <div id="apPanel-prods" hidden>
         <div class="ftools"><span class="cnt" id="prodsCount"></span></div>
         <div id="prodsList"></div>
+      </div>
+
+      <!-- 2026-12-30 — 🛡️ 현장 리포트 검수함 (2차 사람 최종 승인 필수 · SL 휴먼타임즈 /news/ 와 연결)
+           1차 자동 예비 검수 결과 배지 + 고위험 건 외교부 경보 확인 체크박스 없이는 승인 버튼 잠금 -->
+      <div id="apPanel-reports" hidden>
+        <div class="frq-safety" role="note">
+          <b>🛡️ 현장 리포트 검수함 — 2차 사람 승인 필수 (자동 게시 없음)</b>
+          <p>SL 휴먼타임즈 <code>/news/</code> 「현장 리포트」 1분 제보 폼으로 접수된 제보가 여기에 올라옵니다. 모든 제보는 1차 자동 예비 검수(금지어·스팸·외부 URL·고위험 키워드·중복 의심)를 거친 뒤 <b>최고관리자(사람)가 승인(게시) 버튼을 눌러야만</b> 공개 화면에 게시됩니다. <b>고위험(risk_level=high)</b> 건은 「외교부 해외안전여행 경보 및 공식 발표 확인」 체크박스를 체크해야 승인 버튼이 열립니다.</p>
+        </div>
+        <div class="frq-bar">
+          <div class="segs frq-filter" role="tablist" aria-label="현장 리포트 검수 상태 필터">
+            <button type="button" class="on" data-frq-filter="pending" role="tab" aria-selected="true">🕒 승인 대기 <span class="mtdot" id="frqBadgePending">0</span></button>
+            <button type="button" data-frq-filter="approved" role="tab" aria-selected="false">✓ 승인(게시)</button>
+            <button type="button" data-frq-filter="rejected" role="tab" aria-selected="false">반려</button>
+            <button type="button" data-frq-filter="all" role="tab" aria-selected="false">전체</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="frqReload">↻ 새로고침</button>
+        </div>
+        <p class="frq-status" id="frqStatus" role="status"></p>
+        <div id="frqList" class="frq-list"></div>
       </div>
     </div>
   </section>
@@ -5840,7 +5896,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   /* ================================================================ state & data */
   var state = { view: 'partner', tab: 'product', lang: 'ko', loaded: false, slQ: '', slFilter: 'all', slPQ: '', slRows: [], slPRows: [] };
   var DATA = {
-    products: [], productRaw: {}, orders: [], ledgers: [], partners: [], apps: [], threads: [],
+    products: [], productRaw: {}, orders: [], ledgers: [], partners: [], apps: [], threads: [], fieldReports: [],
     inquiries: [], bookings: [], talks: [], talkMsgs: [], live: [], martOrders: [],
     erp: { vendors: [], channels: [], customers: [], settlements: [] },
     corpClients: [], corpSource: '',
@@ -14031,11 +14087,13 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   var apTab = 'apps';
   function updateApprovalBadge() {
     var pendProds = DATA.products.filter(function (p) { return p.status === '승인대기'; }).length;
-    var total = DATA.apps.length + pendProds;
+    var pendFrq = (typeof frqPendingCount === 'function') ? frqPendingCount() : 0;
+    var total = DATA.apps.length + pendProds + pendFrq;
     var tb = $('tabBadge'); if (tb) { tb.textContent = String(total); tb.hidden = (total === 0); }
     var sb = $('snavBadgeAp'); if (sb) { sb.textContent = String(total); sb.hidden = (total === 0); }
     if ($('appBadge')) $('appBadge').textContent = String(DATA.apps.length);
     if ($('prodBadge')) $('prodBadge').textContent = String(pendProds);
+    if ($('reportBadge')) $('reportBadge').textContent = String(pendFrq);
   }
   function appDocsSummary(a) {
     var kp = a.kyb;
@@ -14182,22 +14240,31 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (sv) {
       var okC = DATA.apps.filter(function (a) { return a.ai && a.ai.ok === true; }).length;
       var warnC = DATA.apps.length - okC;
-      sv.innerHTML = '🔐 심사 대기 <b>' + DATA.apps.length + '건</b> · 🤖 AI 통과 <b>' + okC + '</b> · 보완·대기 <b>' + warnC + '</b> · 📦 게시 대기 <b>' + pendProds.length + '건</b>';
+      var pendFrq = (typeof frqPendingCount === 'function') ? frqPendingCount() : 0;
+      sv.innerHTML = '🔐 심사 대기 <b>' + DATA.apps.length + '건</b> · 🤖 AI 통과 <b>' + okC + '</b> · 보완·대기 <b>' + warnC + '</b> · 📦 게시 대기 <b>' + pendProds.length + '건</b> · 🛡️ 현장 리포트 대기 <b>' + pendFrq + '건</b>';
     }
     if ($('appsCount')) $('appsCount').textContent = '가입·입점 심사 대기 ' + DATA.apps.length + '건';
     if ($('appsList')) $('appsList').innerHTML = (DATA.apps.length ? DATA.apps.map(appCard).join('') : '<div class="card"><div class="empty">심사 대기 중인 가입·입점 신청이 없습니다. 판매사 등록(seller_agents · inquiries)이 들어오면 여기에 자동으로 표시됩니다.</div></div>') + appHistoryHtml();
     if ($('prodsCount')) $('prodsCount').textContent = '상품 게시 승인 대기 ' + pendProds.length + '건';
     if ($('prodsList')) $('prodsList').innerHTML = pendProds.length ? pendProds.map(appProductCard).join('') : '<div class="card"><div class="empty">게시 승인 대기 중인 상품이 없습니다. 상품·AI 제작에서 상품을 등록하면 여기에 올라옵니다.</div></div>';
+    /* 🛡️ 현장 리포트 검수함 — 관리자 화면이 열리면 목록을 자동으로 불러오고, 보고 있으면 다시 그립니다 */
+    try {
+      if (!FRQ.loaded && !FRQ.loading) frqLoad();
+      if (apTab === 'reports') frqRender();
+    } catch (eFrq) { /* 현장 리포트 검수함 실패가 승인센터를 막지 않게 */ }
     renderDash();
   }
   function setApTab(k) {
-    apTab = (k === 'prods') ? 'prods' : 'apps';
+    apTab = (k === 'prods' || k === 'reports') ? k : 'apps';
     Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'), function (b) {
+      if (!b || b.tagName !== 'BUTTON') return;
       var on = (b.getAttribute('data-ap') === apTab);
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     if ($('apPanel-apps')) $('apPanel-apps').hidden = (apTab !== 'apps');
     if ($('apPanel-prods')) $('apPanel-prods').hidden = (apTab !== 'prods');
+    if ($('apPanel-reports')) $('apPanel-reports').hidden = (apTab !== 'reports');
+    if (apTab === 'reports') { try { frqOnShow(); } catch (e) {} }
   }
   function appendReviewMemo(orig, stLabel, note) {
     var base = String(orig || '').replace(/\n{2}---\n\[심사 결과[^\n]*\][\s\S]*$/, '');
@@ -14256,6 +14323,265 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (act === 'ok') { approveProduct(pid); return; }
     if (act === 'fix') { holdProduct(pid); return; }
     rejectProduct(pid);
+  }
+
+  /* ================================================================ module 5b · 🛡️ 현장 리포트 검수함 (2차 사람 승인 필수) — 2026-12-30
+     SL 휴먼타임즈 /news/ 「현장 리포트」 1분 제보 → Supabase field_reports(status='pending')
+     · 관리자 조회: RPC field_reports_admin_list (x-erp-pin = 최고관리자 코드 → public.erp_ok())
+     · 승인/반려 : RPC field_reports_admin_review(p_id, p_action, p_approved_by, p_high_ok)
+     · 고위험(risk_level='high') 건은 「외교부 해외안전여행 경보·공식 발표 확인」 체크박스(p_high_ok=true)
+       없이는 승인 불가 — UI(버튼 잠금) + DB(함수 예외) 이중 안전장치
+     · 테이블 미연결/오류 시: 로컬 미리보기(화면 확인용 예시 · 실제 제보 아님 · 게시되지 않음)로
+       UI만 보여 주고, 승인·반려가 저장되지 않음을 분명히 안내 */
+  var FRQ = { loaded: false, loading: false, mode: 'live', filter: 'pending', error: '', demo: [], sel: {} };
+  var FRQ_CAT = { flight: '항공·공항', weather: '날씨·결빙', safety: '치안·분쟁·통제', crowd: '혼잡·축제', tip: '현지 꿀팁' };
+  var FRQ_REP = { traveler: '여행자 제보', guide: '가이드 인증', desk: '편집국 확인' };
+  function frqDemoRows() {
+    var now = Date.now();
+    var iso = function (minAgo) { return new Date(now - minAgo * 60000).toISOString(); };
+    return [
+      {
+        id: 'demo-1', created_at: iso(42), approved_at: null, approved_by: '',
+        region: '일본 후쿠오카', category: 'flight', risk_level: 'normal', status: 'pending',
+        reporter_name: '예시 · 여행자', reporter_type: 'traveler', contact_private: '(예시 — 실제 연락처 아님)',
+        title: '[화면 예시 · 실제 제보 아님] 하카타 공항 입국심사 대기 약 40분',
+        body: '관리자 검수함 화면 확인용 예시입니다. 실제 제보가 아니며 게시되지 않습니다.\n오전 10시경 도착 기준, 입국심사 대기 약 40분이었습니다.',
+        precheck_flags: { profanity: false, spam: false, external_url: false, high_risk: false, high_risk_terms: [], duplicate: false, duplicate_of: null, checked_at: iso(42), demo: true },
+        demo: true
+      },
+      {
+        id: 'demo-2', created_at: iso(18), approved_at: null, approved_by: '',
+        region: '일본 오사카', category: 'weather', risk_level: 'high', status: 'pending',
+        reporter_name: '예시 · 여행자', reporter_type: 'traveler', contact_private: '(예시 — 실제 연락처 아님)',
+        title: '[화면 예시 · 실제 제보 아님] 고위험 키워드 감지 — 외교부 경보 확인 필요 예시',
+        body: '화면 확인용 예시입니다. “지진” 키워드가 감지되면 이처럼 🔴 고위험으로 표시되고, 외교부 해외안전여행 경보·공식 발표를 확인 체크해야 승인 버튼이 열립니다. 실제 제보 아님.',
+        precheck_flags: { profanity: false, spam: false, external_url: false, high_risk: true, high_risk_terms: ['지진'], duplicate: false, duplicate_of: null, checked_at: iso(18), server_high_risk: true, demo: true },
+        demo: true
+      },
+      {
+        id: 'demo-3', created_at: iso(5), approved_at: null, approved_by: '',
+        region: '강원 평창', category: 'tip', risk_level: 'normal', status: 'pending',
+        reporter_name: '예시 · 가이드', reporter_type: 'guide', contact_private: '(예시 — 실제 연락처 아님)',
+        title: '[화면 예시 · 실제 제보 아님] 중복 의심 · 외부 URL 감지 배지 예시',
+        body: '화면 확인용 예시입니다. 같은 제목의 최근 제보가 있거나 외부 링크가 포함된 경우 이처럼 배지가 표시됩니다. 실제 제보 아님.',
+        precheck_flags: { profanity: false, spam: false, external_url: true, high_risk: false, high_risk_terms: [], duplicate: true, duplicate_of: 'recent', checked_at: iso(5), demo: true },
+        demo: true
+      }
+    ];
+  }
+  function frqAllRows() { return FRQ.mode === 'live' ? (DATA.fieldReports || []) : FRQ.demo; }
+  function frqPendingCount() {
+    if (FRQ.mode !== 'live') return 0;   /* 로컬 미리보기 예시는 배지에 포함하지 않음 */
+    return (DATA.fieldReports || []).filter(function (r) { return r.status === 'pending'; }).length;
+  }
+  /* Supabase RPC 호출 — Web Worker 로 보내 미생성 함수(준비 상태)의 404 가 페이지 콘솔에
+     오류로 찍히지 않게 합니다. Worker/Blob 불가 환경은 일반 fetch 로 폴백. */
+  var FRQ_WORKER_SRC = "onmessage=function(e){var d=e.data||{};var init={method:d.method||'GET',headers:d.headers||{}};if(d.body!=null)init.body=d.body;fetch(d.url,init).then(function(r){return r.text().then(function(t){postMessage({ok:r.ok,status:r.status,text:t});});}).catch(function(err){postMessage({ok:false,status:0,text:'',error:String(err&&err.message||err)});});};";
+  function frqFetch(path, opt) {
+    opt = opt || {};
+    var url = SB.url + '/rest/v1/' + path;
+    var headers = { 'apikey': SB.key, 'Authorization': 'Bearer ' + SB.key };
+    if (opt.body != null) headers['Content-Type'] = 'application/json';
+    var pin = sessionCode(); if (pin) headers['x-partner-pin'] = pin;
+    var ap = adminPin(); if (ap) headers['x-erp-pin'] = ap;
+    var method = opt.method || 'GET';
+    var body = opt.body != null ? JSON.stringify(opt.body) : null;
+    function viaFetch() {
+      var init = { method: method, headers: headers, cache: 'no-store' };
+      if (body != null) init.body = body;
+      return fetch(url, init).then(function (r) { return r.text().then(function (tx) { return { ok: r.ok, status: r.status, text: tx }; }); });
+    }
+    function parse(res) {
+      if (!res || !res.ok) {
+        var e = new Error('supabase ' + (res ? res.status : 0) + ' ' + String(res && res.text || '').slice(0, 160));
+        e.status = res ? res.status : 0; e.body = res ? res.text : '';
+        throw e;
+      }
+      if (!res.text) return null;
+      try { return JSON.parse(res.text); } catch (eP) { return null; }
+    }
+    var p;
+    if (typeof Worker === 'function' && typeof Blob === 'function' && window.URL && URL.createObjectURL) {
+      p = new Promise(function (resolve) {
+        var w = null, done = false;
+        function finish(res) { if (done) return; done = true; try { if (w) w.terminate(); } catch (e) {} resolve(res); }
+        try {
+          w = new Worker(URL.createObjectURL(new Blob([FRQ_WORKER_SRC], { type: 'text/javascript' })));
+          w.onmessage = function (ev) { var d = ev.data || {}; if (d.error) { finish({ ok: false, status: 0, text: '', error: d.error }); return; } finish(d); };
+          w.onerror = function () { viaFetch().then(finish, function (er) { finish({ ok: false, status: 0, text: '', error: String(er && er.message || er) }); }); };
+          w.postMessage({ url: url, method: method, headers: headers, body: body });
+          setTimeout(function () { if (!done) finish({ ok: false, status: 0, text: '', error: 'timeout' }); }, 12000);
+        } catch (e) {
+          viaFetch().then(finish, function (er) { finish({ ok: false, status: 0, text: '', error: String(er && er.message || er) }); });
+        }
+      });
+    } else p = viaFetch();
+    return p.then(parse);
+  }
+  function frqLoad() {
+    if (!isAdmin() || FRQ.loading) return;
+    FRQ.loading = true;
+    var st = $('frqStatus');
+    if (st) { st.className = 'frq-status'; st.textContent = '현장 리포트 검수함을 불러오는 중…'; }
+    frqFetch('rpc/field_reports_admin_list', { method: 'POST', body: { p_status: null } })
+      .then(function (rows) {
+        FRQ.loading = false; FRQ.loaded = true; FRQ.mode = 'live'; FRQ.error = '';
+        DATA.fieldReports = Array.isArray(rows) ? rows : [];
+        frqRender(); updateApprovalBadge();
+      })
+      .catch(function (e) {
+        FRQ.loading = false; FRQ.loaded = true; FRQ.mode = 'prep';
+        FRQ.error = String(e && e.message || e);
+        FRQ.demo = frqDemoRows();
+        frqRender(); updateApprovalBadge();
+      });
+  }
+  function frqOnShow() {
+    if (!isAdmin()) return;
+    if (!FRQ.loaded) frqLoad(); else frqRender();
+  }
+  function frqCard(r) {
+    var fl = r.precheck_flags;
+    if (typeof fl === 'string') { try { fl = JSON.parse(fl); } catch (eP) { fl = {}; } }
+    if (!fl || typeof fl !== 'object') fl = {};
+    var high = (r.risk_level === 'high') || !!fl.high_risk || !!fl.server_high_risk;
+    var flags = [];
+    if (high) flags.push('<span class="frq-badge frq-badge--high">🔴 고위험 확인 필요</span>');
+    else flags.push('<span class="frq-badge frq-badge--ok">정상</span>');
+    if (fl.duplicate) flags.push('<span class="frq-badge frq-badge--warn">중복 의심</span>');
+    if (fl.external_url) flags.push('<span class="frq-badge frq-badge--danger">외부 URL 감지</span>');
+    if (fl.profanity) flags.push('<span class="frq-badge frq-badge--danger">금지어 감지</span>');
+    if (fl.spam) flags.push('<span class="frq-badge frq-badge--warn">광고·스팸 의심</span>');
+    var terms = [];
+    if (Array.isArray(fl.high_risk_terms)) terms = fl.high_risk_terms.slice();
+    var fmeta = [];
+    if (terms.length) fmeta.push('감지 키워드: ' + terms.join(', '));
+    if (fl.server_high_risk && !terms.length) fmeta.push('서버 재검사: 고위험 키워드 감지');
+    if (fl.duplicate_of) fmeta.push('중복 참조: ' + fl.duplicate_of);
+    if (fl.checked_at) fmeta.push('1차 예비검수 ' + localStamp(fl.checked_at));
+    var stMap = { pending: ['b-info', '승인 대기'], approved: ['b-ok', '승인(게시)'], rejected: ['b-danger', '반려'] };
+    var st = stMap[r.status] || ['b-muted', r.status || '대기'];
+    var cat = FRQ_CAT[r.category] || r.category || '-';
+    var rep = FRQ_REP[r.reporter_type] || r.reporter_type || '-';
+    var bodyTx = String(r.body || '').replace(/\n/g, '<br>');
+    var rid = esc(String(r.id));
+    var isHigh = !!high;
+    var checked = !!FRQ.sel[String(r.id)];
+    var review = '';
+    if (r.status === 'pending') {
+      review = '<div class="frq-review">' +
+        (isHigh ? '<label class="frq-check"><input type="checkbox" data-frq-high-ok="' + rid + '"' + (checked ? ' checked' : '') + '>' +
+          '<span>외교부 해외안전여행 경보 및 공식 발표를 직접 확인했습니다 (고위험 건 승인 필수)</span></label>' : '') +
+        '<div class="ap-acts">' +
+          '<button type="button" class="btn btn-ok" data-frq-act="approve"' + (isHigh && !checked ? ' disabled aria-disabled="true"' : '') + '>✓ 승인(게시)</button>' +
+          '<button type="button" class="btn btn-danger" data-frq-act="reject">반려</button>' +
+        '</div></div>';
+    } else {
+      review = '<div class="frq-result"><span class="badge ' + st[0] + '">' + esc(st[1]) + '</span>' +
+        (r.approved_at ? '<span>처리 시각 ' + esc(localStamp(r.approved_at)) + '</span>' : '') +
+        (r.approved_by ? '<span>처리자 ' + esc(r.approved_by) + '</span>' : '') + '</div>';
+    }
+    return '<article class="apcard frq-card" data-frq-id="' + rid + '">' +
+      '<div class="ap-top">' +
+        '<div class="sc-id"><div class="sc-name"><b>' + esc(r.title || '-') + '</b>' +
+          '<span class="chip chip-dom">' + esc(cat) + '</span>' +
+          '<span class="chip">' + esc(rep) + '</span></div>' +
+          '<div class="sc-sub"><span>' + esc(r.region || '-') + '</span><span>접수 ' + esc(localStamp(r.created_at)) + '</span><span>' + esc(r.reporter_name || '이름 없음') + '</span></div></div>' +
+        '<span class="badge ' + st[0] + '">' + esc(st[1]) + '</span>' +
+      '</div>' +
+      '<div class="frq-badges">' + flags.join('') + '</div>' +
+      '<div class="frq-body">' + bodyTx + '</div>' +
+      (fmeta.length ? '<p class="frq-terms">' + esc(fmeta.join(' · ')) + '</p>' : '') +
+      '<div class="frq-contact"><b>🔒 내부 확인용 연락처 (비공개 — 게시 화면에 노출되지 않음)</b><span>' + esc(r.contact_private || '(없음)') + '</span></div>' +
+      '<p class="frq-terms">신뢰 구분(접수 시): ' + esc(rep) + ' — 최종 배지는 편집국이 확인 후 결정합니다. 공개 화면에는 신뢰 배지·상황 태그·지역·제목·내용·표시 이름만 게시됩니다.</p>' +
+      review +
+    '</article>';
+  }
+  function frqRender() {
+    if (!isAdmin()) return;
+    var listBox = $('frqList'); if (!listBox) return;
+    var rows = frqAllRows();
+    var f = FRQ.filter;
+    var shown = rows.filter(function (r) { return f === 'all' || r.status === f; });
+    var cnt = function (st) { return rows.filter(function (r) { return r.status === st; }).length; };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-frq-filter]'), function (b) {
+      var on = b.getAttribute('data-frq-filter') === f;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if ($('frqBadgePending')) $('frqBadgePending').textContent = String(cnt('pending'));
+    if ($('reportBadge')) $('reportBadge').textContent = String(FRQ.mode === 'live' ? cnt('pending') : 0);
+    var st = $('frqStatus');
+    if (st) {
+      if (FRQ.mode !== 'live') {
+        st.className = 'frq-status is-prep';
+        st.innerHTML = '🔧 <b>로컬 미리보기 모드</b> — field_reports 서버 테이블이 아직 연결되지 않았습니다(준비 상태). 아래 카드는 <b>화면 확인용 예시(실제 제보 아님 · 게시되지 않음)</b>이며 승인·반려는 저장되지 않습니다. 운영 전 Supabase SQL Editor에서 <code>downloads/field-reports-20261230/field_reports_schema.sql</code>을 실행해 주세요.';
+      } else {
+        st.className = 'frq-status is-live';
+        st.textContent = '● Supabase 실연동 — 전체 ' + rows.length + '건 (승인 대기 ' + cnt('pending') + ' · 승인 ' + cnt('approved') + ' · 반려 ' + cnt('rejected') + ') · 공개 화면 게시는 이 검수함의 승인 버튼으로만 됩니다.';
+      }
+    }
+    if (!shown.length) {
+      var msg = FRQ.mode !== 'live' ? '로컬 미리보기 — 이 상태에 해당하는 예시 카드가 없습니다.' :
+        (f === 'pending' ? '승인 대기 중인 현장 리포트가 없습니다. SL 휴먼타임즈 /news/ 「현장 리포트」 1분 제보 폼으로 접수된 제보가 편집국 2차 승인을 기다리면 여기에 표시됩니다.' : '해당 상태의 현장 리포트가 없습니다.');
+      listBox.innerHTML = '<div class="frq-empty">' + esc(msg) + '</div>';
+      return;
+    }
+    listBox.innerHTML = shown.map(frqCard).join('');
+  }
+  function frqAction(id, act) {
+    if (!isAdmin()) { requestAdmin(); return; }
+    var all = frqAllRows(), r = null;
+    for (var i = 0; i < all.length; i++) if (String(all[i].id) === String(id)) r = all[i];
+    if (!r) return;
+    if (r.demo || String(id).indexOf('demo-') === 0) {
+      toast('로컬 미리보기 모드 — 화면 확인용 예시(실제 제보 아님)라 승인·반려가 저장되지 않습니다. field_reports SQL 실행 후 실제 처리가 가능합니다.');
+      return;
+    }
+    var high = (r.risk_level === 'high') || !!(r.precheck_flags && r.precheck_flags.high_risk);
+    if (act === 'approve' && high && !FRQ.sel[String(id)]) {
+      toast('고위험 건 — 외교부 해외안전여행 경보·공식 발표 확인 체크박스를 먼저 체크해 주세요.');
+      return;
+    }
+    var payload = {
+      p_id: r.id,
+      p_action: (act === 'approve') ? 'approve' : 'reject',
+      p_approved_by: '편집국',
+      p_high_ok: (act === 'approve' && high) ? true : false
+    };
+    frqFetch('rpc/field_reports_admin_review', { method: 'POST', body: payload })
+      .then(function (row) {
+        toast(act === 'approve' ? '✅ 승인(게시) 완료 — 편집국 사람 승인으로 SL 휴먼타임즈 /news/ 에 게시됩니다.' : '반려 처리 완료 — 공개 화면에 게시되지 않습니다.');
+        FRQ.sel[String(id)] = false;
+        frqLoad();
+      })
+      .catch(function (e) {
+        toast('처리 실패: ' + (e && e.message || e));
+      });
+  }
+  function frqInitUI() {
+    var box = $('apPanel-reports'); if (!box) return;
+    box.addEventListener('click', function (e) {
+      var t = e.target;
+      var fb = t && t.closest ? t.closest('[data-frq-filter]') : null;
+      if (fb) { FRQ.filter = fb.getAttribute('data-frq-filter'); frqRender(); return; }
+      var rb = t && t.closest ? t.closest('#frqReload') : null;
+      if (rb) { FRQ.loaded = false; frqLoad(); return; }
+      var ab = t && t.closest ? t.closest('button[data-frq-act]') : null;
+      if (ab && !ab.disabled) {
+        var card = ab.closest('.frq-card');
+        var id = card && card.getAttribute('data-frq-id');
+        if (id != null) frqAction(id, ab.getAttribute('data-frq-act'));
+      }
+    });
+    box.addEventListener('change', function (e) {
+      var ck = e.target && e.target.closest ? e.target.closest('[data-frq-high-ok]') : null;
+      if (!ck) return;
+      var id = ck.getAttribute('data-frq-high-ok');
+      FRQ.sel[id] = !!ck.checked;
+      var card = ck.closest('.frq-card');
+      var okBtn = card && card.querySelector('button[data-frq-act="approve"]');
+      if (okBtn) { okBtn.disabled = !ck.checked; okBtn.setAttribute('aria-disabled', ck.checked ? 'false' : 'true'); }
+    });
   }
 
   /* ================================================================ module 6 · charter/block + Mtalk */
@@ -14664,7 +14990,10 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     erp:      { tab: 'settle' },
     quote:    { tab: 'orders', note: '📋 맞춤 견적 — 예약·오더로 이동했습니다' },
     partner:  { partner: true },
-    sellers:  { partner: true }
+    sellers:  { partner: true },
+    /* 2026-12-30 — 🛡️ 현장 리포트 검수함 딥링크 (#field-reports / #reports) → 승인센터 › 현장 리포트 검수 */
+    'field-reports': { tab: 'approvals', ap: 'reports', note: '🛡️ 현장 리포트 검수 — 승인센터 › 현장 리포트 검수로 열었습니다' },
+    reports:  { tab: 'approvals', ap: 'reports' }
   };
   var legacyPending = '';
   function applyLegacyRoute(h0) {
@@ -14718,6 +15047,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     } else {
       setTab(m.tab);
     }
+    if (m.ap) { try { setApTab(m.ap); } catch (eAp) {} }
     if (m.note) { try { toast(m.note); } catch (e) {} }
     return true;
   }
@@ -14775,6 +15105,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     Array.prototype.forEach.call(document.querySelectorAll('.viewtog [data-view]'), function (b) { var on = (b.getAttribute('data-view') === 'partner'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if ($('roleNote')) $('roleNote').textContent = entryRoleNote();
     DATA.erp = { vendors: [], channels: [], customers: [], settlements: [] }; DATA.sources.erp = '';
+    DATA.fieldReports = []; try { FRQ.loaded = false; FRQ.loading = false; FRQ.mode = 'live'; FRQ.sel = {}; } catch (eFr) {}
     buildPartners(); buildLedger();
     if (ADMIN_TABS.indexOf(state.tab) >= 0) setTab('dash', false);
     renderAll();
@@ -15965,7 +16296,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('nsForm').addEventListener('submit', function (e) { e.preventDefault(); submitPartner(); });
   }
   function initApprovalsUI() {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'), function (b) { b.addEventListener('click', function () { setApTab(b.getAttribute('data-ap')); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'), function (b) { if (b && b.tagName === 'BUTTON') b.addEventListener('click', function () { setApTab(b.getAttribute('data-ap')); }); });
     $('appsList').addEventListener('click', function (e) {
       var card = e.target.closest('.apcard'); if (!card) return;
       var id = card.getAttribute('data-id'); if (!id) return;
@@ -15992,6 +16323,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     $('prodsList').addEventListener('click', function (e) { var b = e.target.closest('button[data-prod-act]'); if (!b) return; var card = b.closest('.apcard'); if (!card) return; prodAction(card.getAttribute('data-id'), b.getAttribute('data-prod-act')); });
     $('goAdmin').addEventListener('click', requestAdmin);
+    frqInitUI();
     setApTab('apps');
   }
   function initMtalkUI() {
