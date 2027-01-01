@@ -2013,6 +2013,141 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
   ]
 }
 </script>
+<style id="p130-css">/* ================================================================ 2026-12-30 v130 — #product A안(초간단 10초 등록) + B안(상세 3단계 정리) */
+/* 상단 세그먼트 탭 2개 */
+.p130-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:#E9F1F3;border:1px solid #D5E3E7;border-radius:14px;padding:4px;margin:0 0 12px}
+.p130-segbtn{height:44px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-width:0}
+.p130-segbtn.on{background:#fff;color:var(--navy);border-color:#CFE2E7;box-shadow:0 1px 5px rgba(11,34,57,.12)}
+.p130-segbtn .p130-n{font-size:11px;font-weight:900;background:#D5E3E7;color:#0B5E57;border-radius:999px;padding:1px 7px;line-height:1.5}
+.p130-segbtn.on .p130-n{background:var(--teal);color:#fff}
+/* 표시 전환 — A안(선택 카드) / 파일 모드 / 3칸 모드 / B안(상세 3단계) / 목록 탭 */
+#panel-product.p130-tab-list #p130New{display:none}
+#panel-product:not(.p130-tab-list) #prodListCard{display:none}
+#panel-product.p130-mode-a .builder,
+#panel-product.p130-mode-quick .builder{display:none}
+#panel-product.p130-mode-quick .p130-dtoggle-row{display:none}
+#panel-product.p130-mode-file .p130-dtoggle-row{display:none}
+/* 📎 파일 모드 — 기존 3단계 마법사 크롬은 숨기고 「그냥 던지기」 상자만 */
+#panel-product.p130-mode-file .builder{display:block}
+#panel-product.p130-mode-file .pv-card{display:none}
+#panel-product.p130-mode-file #pbForm{background:transparent;border:0;box-shadow:none;padding:0}
+#panel-product.p130-mode-file #pbForm > *:not(#wzStep1):not(#wzReviewPanel):not(#wzClonePanel){display:none!important}
+#panel-product.p130-mode-file #pbForm > #wzStep1:not([hidden]),
+#panel-product.p130-mode-file #pbForm > #wzReviewPanel:not([hidden]){display:block!important}
+#panel-product.p130-mode-file #wzStep1 > *{display:none!important}
+#panel-product.p130-mode-file #wzStep1 > #aiBox,
+#panel-product.p130-mode-file #wzStep1 > #aiFallbackBox:not([hidden]),
+#panel-product.p130-mode-file #wzStep1 > #wzDraftBox:not([hidden]){display:block!important}
+#panel-product.p130-mode-file #wzStep1 > #p130FileCta{display:flex!important}
+/* B안 — 중복 제출 버튼 정리 (단계별 주 1 + 보조 1) */
+#panel-product.p130-mode-b #wzTopAct{display:none}
+#panel-product.p130-mode-b #wzStep3 .factions .btn-teal{background:#fff;border:1.5px solid #0A8F8B;color:#0B6F6B;box-shadow:none}
+.p130-moreact{display:flex;flex-direction:column;gap:6px}
+.p130-moreact>summary{list-style:none;cursor:pointer;height:46px;display:inline-flex;align-items:center;padding:0 12px;border-radius:12px;border:1px solid var(--line-2);font-size:12px;font-weight:800;color:var(--muted);background:#fff;white-space:nowrap}
+.p130-moreact>summary::-webkit-details-marker{display:none}
+.p130-moreact[open]{flex-direction:row;flex-wrap:wrap;align-items:center}
+.p130-moreact .btn{height:38px;border-radius:10px;font-size:12px;padding:0 12px}
+/* 모바일 하단 고정 제출 바 — B안 3단계(요금·공개·등록)에서만 표시 */
+@media(max-width:900px){
+  #panel-product .pb-sticky{display:none}
+  #panel-product.p130-mode-b.p130-step3 .pb-sticky{display:block}
+  #panel-product.p130-mode-b.p130-step3 #wzStep3 .factions #pbSubmit{display:none}
+}
+/* A안 — 큰 선택 카드 2개 */
+.p130-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.p130-choice[hidden]{display:none}
+.p130-card{display:flex;align-items:center;gap:12px;width:100%;min-height:112px;padding:16px;border-radius:16px;border:2px solid #CFE2E7;background:#fff;box-shadow:var(--sh-sm);text-align:left;font:inherit;cursor:pointer;transition:transform .1s,border-color .15s,box-shadow .15s}
+.p130-card:hover{border-color:var(--teal);box-shadow:0 10px 24px rgba(22,78,99,.14)}
+.p130-card:active{transform:scale(.99)}
+.p130-card-ic{flex:0 0 auto;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:#EAF5F3;border:1px solid #BFE0DB}
+.p130-card-quick .p130-card-ic{background:#EAF1FB;border-color:#C9DAF3}
+.p130-card-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.p130-card-tx b{font-size:17px;font-weight:900;color:var(--navy-d);letter-spacing:-.03em;line-height:1.25}
+.p130-card-tx small{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.p130-card-tx small em{font-style:normal;color:#0A6A5F;font-weight:800}
+.p130-card-arrow{flex:0 0 auto;font-size:18px;font-weight:800;color:var(--teal)}
+.p130-backrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.p130-backrow[hidden]{display:none}
+.p130-back{height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer}
+.p130-backtx{font-size:11.5px;font-weight:800;color:#0B6F6B}
+/* ✍️ 3칸만 직접 적기 */
+.p130-quick{max-width:760px;border:1px solid #CFE2E7;border-radius:16px;background:#fff;box-shadow:var(--sh-sm);padding:14px;margin-bottom:10px}
+.p130-quick[hidden]{display:none}
+.p130-q-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.p130-q-head b{font-size:15px;font-weight:900;color:var(--navy-d);letter-spacing:-.02em}
+.p130-q-head span{font-size:11px;font-weight:700;color:var(--muted);line-height:1.4}
+.p130-qf{margin-bottom:10px}
+.p130-qnote{display:block;font-size:10.5px;font-weight:800;color:#8A5A00;line-height:1.35;margin-top:3px}
+.p130-qnote[hidden]{display:none}
+.p130-qconsult{margin:6px 0 0}
+.p130-quick #qPrice:disabled{opacity:.55;background:#F1F5F8}
+.p130-qphoto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.p130-photobtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:10px;border:1.5px dashed #9BBFC5;background:#F4FAFA;color:#0B6F6B;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.p130-photobtn small{font-weight:700;color:var(--muted);font-size:10.5px}
+.p130-photoname{font-size:11px;font-weight:700;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.p130-thumbwrap{position:relative;display:inline-flex;align-items:center}
+.p130-thumbwrap[hidden]{display:none}
+.p130-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line-2)}
+.p130-thumbr{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);background:#fff;font-size:12px;font-weight:800;line-height:1;cursor:pointer;color:#B4231F;padding:0}
+.p130-qact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.p130-submit{height:48px;padding:0 22px;border-radius:13px;font-size:15px;font-weight:900;flex:1 1 220px;box-shadow:0 8px 20px rgba(22,78,99,.26)}
+.p130-qact .btn-out{height:48px;border-radius:13px;font-size:12.5px;padding:0 14px}
+.p130-qhint{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5;margin-top:9px}
+.p130-qhint b{color:#0B6F6B}
+/* 🗂 다른 등록 방법 · 표준 양식 ▾ (얇은 접이식 보조 바) */
+.p130-more{margin:10px 0 0;border:1px solid #D5E3E7;border-radius:12px;background:#F8FBFC;overflow:hidden}
+.p130-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+.p130-more>summary::-webkit-details-marker{display:none}
+.p130-more>summary::before{content:'＋';font-weight:900;color:#0B6F6B}
+.p130-more[open]>summary::before{content:'－'}
+.p130-more-caret{margin-left:auto;font-size:10px;transition:transform .15s}
+.p130-more[open] .p130-more-caret{transform:rotate(180deg)}
+.p130-more-body{padding:2px 12px 12px;border-top:1px dashed #D5E3E7}
+.p130-more-body .wz-tplrow{margin-top:10px;padding-top:0;border-top:0}
+.p130-more-body .qact{margin:10px 0 0}
+.p130-more-body .qbtn{height:40px;font-size:12.5px;flex:1 1 auto;min-width:150px}
+.p130-more-body .qbtn .qic{font-size:14px}
+.p130-more-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.p130-more-row .btn{height:34px;border-radius:10px;font-size:11.5px;font-weight:800;padding:0 12px}
+/* ＋ 상세 입력 열기 (B안) */
+.p130-dtoggle-row{margin:10px 0 0}
+.p130-dtoggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;border-radius:13px;border:1.5px dashed #9BBFC5;background:#F7FBFC;color:#0B6F6B;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.p130-dtoggle small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.p130-dtoggle:hover{border-color:var(--teal);background:#F0F8F7}
+#panel-product.p130-mode-b .p130-dtoggle{height:38px;font-size:11.5px;border-style:solid;border-color:#D5E3E7;background:#fff;color:var(--muted)}
+/* 📎 파일 모드 CTA */
+.p130-filecta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:10px;border:1px solid #CDE6E1;border-radius:13px;background:#F4FBF9}
+.p130-filecta .btn{height:44px;border-radius:12px;font-size:13px;padding:0 16px;font-weight:800}
+.p130-filecta small{flex:1 1 100%;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.45}
+/* 등록된 상품 탭 — 검색 + 상태 + 필터 더보기 */
+.p130-ftools{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin-bottom:8px}
+.p130-ftools .inp-search{flex:1 1 140px;min-width:0}
+.p130-ftools #prodStatus{flex:0 0 auto;width:auto;max-width:46%}
+.p130-morebtn{flex:0 0 auto;height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.p130-morebtn.on{border-color:var(--teal);background:#F0F8F7;color:#0B6F6B}
+.p130-fmore{display:flex;flex-direction:column;gap:6px;margin:0 0 10px;padding:10px;border:1px dashed #CFE2E7;border-radius:12px;background:#F8FBFC}
+.p130-fmore[hidden]{display:none}
+.p130-fmore .bizchips{margin-bottom:0}
+.p130-fmore .ftools{margin:0}
+.p130-fmore .bulkbar{margin:0}
+.p130-fmore select{max-width:380px}
+@media(max-width:520px){.p130-fmore select{max-width:none}}
+@media(max-width:760px){
+  .p130-choice{grid-template-columns:minmax(0,1fr)}
+  .p130-card{min-height:0;padding:13px;gap:10px}
+  .p130-card-ic{width:42px;height:42px;border-radius:12px;font-size:21px}
+  .p130-card-tx b{font-size:15px}
+  .p130-card-tx small{font-size:11px}
+}
+@media(max-width:520px){
+  .p130-ftools{flex-wrap:wrap}
+  .p130-ftools .inp-search{flex:1 1 100%}
+  .p130-ftools #prodStatus{flex:1 1 auto;max-width:none}
+  .p130-submit{flex:1 1 100%}
+  .p130-qact .btn-out{flex:1 1 100%}
+  .p130-segbtn{height:42px;font-size:13px}
+}
+</style>
 </head>
 <body data-view="partner">
 <body data-view="partner">
@@ -2440,7 +2575,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
   <!-- =====================================================================
        1 · 📦 상품·AI 제작
        ===================================================================== -->
-  <section class="panel" id="panel-product" role="tabpanel" aria-labelledby="tab-product" data-panel="product">
+  <section class="panel p130-tab-new p130-mode-a" id="panel-product" role="tabpanel" aria-labelledby="tab-product" data-panel="product">
 
     <div class="phead">
       <div>
@@ -2451,12 +2586,96 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <button type="button" class="btn btn-out" id="studioOpen" data-i18n="product.studio">🗂 일정표·문서 스튜디오</button>
     </div>
 
-    <!-- ⚡ 상품 빠른 실행 — 상품 올리기 · 등록 상품 관리/삭제 -->
-    <div class="qact" id="quickActions" role="group" aria-label="상품 빠른 실행">
-      <button type="button" class="qbtn qbtn-up" id="qUpload"><span class="qic" aria-hidden="true">＋</span><span data-i18n="quick.upload">상품 올리기</span></button>
-      <button type="button" class="qbtn qbtn-manage" id="qManage"><span class="qic" aria-hidden="true">🗑️</span><span data-i18n="quick.manage">등록 상품 관리 · 삭제</span><span class="qcnt">(<b id="qProdN">0</b>)</span></button>
-      <button type="button" class="qbtn qbtn-ab" id="qAirBlock"><span class="qic" aria-hidden="true">✈️</span><span>항공 좌석 블록 올리기</span></button>
-      <button type="button" class="qbtn qbtn-mshop" id="qMshop" style="background:#FFF7E8;border:2px solid #C58A1A;color:#7A5310;box-shadow:0 6px 16px rgba(180,130,20,.14)"><span class="qic" aria-hidden="true">🛍️</span><span>엠샵 상품 등록 · 입점</span></button>
+    <!-- ✂️ 2026-12-30 v130 — A안(초간단 10초 등록) + B안(상세 3단계) : 상단 세그먼트 탭 2개 -->
+    <div class="p130-seg" id="p130Seg" role="tablist" aria-label="새 상품 등록 · 등록된 상품">
+      <button type="button" role="tab" class="p130-segbtn on" id="p130TabNew" aria-selected="true" aria-controls="p130New">새 상품 등록</button>
+      <button type="button" role="tab" class="p130-segbtn" id="p130TabList" aria-selected="false" aria-controls="prodListCard"><span data-i18n="product.list">등록된 상품</span> <b class="p130-n" id="p130ListN">0</b></button>
+    </div>
+
+    <!-- ✂️ v130 — A안(기본): 선택 카드 딱 2개 → 📎 파일·카톡 / ✍️ 3칸만 직접 적기 -->
+    <div class="p130-new" id="p130New">
+      <div class="p130-backrow" id="p130BackRow" hidden>
+        <button type="button" class="p130-back" id="p130Back">← 다른 방법 선택</button>
+        <span class="p130-backtx" id="p130BackTx"></span>
+      </div>
+
+      <div class="p130-choice" id="p130Choice" role="group" aria-label="상품 등록 방법 선택">
+        <button type="button" class="p130-card p130-card-file" id="p130PickFile">
+          <span class="p130-card-ic" aria-hidden="true">📎</span>
+          <span class="p130-card-tx">
+            <b>파일·카톡 던지고 끝</b>
+            <small>한글(.hwpx·.hwp) · 워드(.docx) · 엑셀(.xlsx) · PDF를 올리거나 카톡 일정 글을 붙여넣으면 <em>자동 정리</em> → <em>본사 검수 요청</em>까지 원클릭</small>
+          </span>
+          <span class="p130-card-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="p130-card p130-card-quick" id="p130PickQuick">
+          <span class="p130-card-ic" aria-hidden="true">✍️</span>
+          <span class="p130-card-tx">
+            <b>3칸만 직접 적기</b>
+            <small>상품명 · 지역(국가) · 판매가(또는 <em>상담 후 확정</em>)만 적고, 사진 1장(선택) → <em>등록 요청</em> 한 번</small>
+          </span>
+          <span class="p130-card-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- ✍️ 3칸만 직접 적기 — 기존 폼 필드(#fTitle · #fGroup/#fSub · #fB2c · #fPhotos)와 양방향 동기화 -->
+      <div class="p130-quick" id="p130Quick" hidden>
+        <div class="p130-q-head"><b>✍️ 3칸만 적으면 끝</b><span>일정 · 호텔 · 입금가(B2B)는 비워 두면 본사에서 보완해 드려요</span></div>
+        <label class="fld p130-qf" for="qTitle"><span class="fl">1 · 상품명 <em>필수</em></span>
+          <input id="qTitle" class="inp" type="text" maxlength="60" placeholder="예: 교토·오사카 3박 4일" autocomplete="off">
+        </label>
+        <label class="fld p130-qf" for="qRegion"><span class="fl">2 · 지역 (또는 국가) <em>예: 일본 오사카 · 중국 무이산 · 베트남 다낭 · 제주</em></span>
+          <input id="qRegion" class="inp" type="text" maxlength="40" placeholder="예: 일본 오사카 / 중국 무이산 / 베트남 다낭 / 제주" autocomplete="off" list="qRegionList">
+          <datalist id="qRegionList"></datalist>
+          <span class="p130-qnote" id="qRegionNote" hidden></span>
+        </label>
+        <div class="p130-qf">
+          <label class="fld" for="qPrice"><span class="fl">3 · 판매가 (B2C, 원) <em>비우거나 아래 「상담 후 확정」 체크</em></span>
+            <input id="qPrice" class="inp" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 1090000">
+          </label>
+          <label class="wz-ck p130-qconsult" for="qConsult"><input type="checkbox" id="qConsult"><span>상담 후 확정 — 판매가를 나중에 정해요 <em>체크하면 맨투맨(B2C)에 「상담 후 확정가」로 표시됩니다</em></span></label>
+        </div>
+        <div class="p130-qphoto">
+          <label class="p130-photobtn" for="qPhoto">📷 사진 1장 추가 <small>선택 · 대표 사진</small></label>
+          <input id="qPhoto" type="file" accept="image/*" hidden>
+          <span class="p130-photoname" id="qPhotoName">사진 없음</span>
+          <span class="p130-thumbwrap" id="qThumbWrap" hidden><img id="qThumb" class="p130-thumb" alt="대표 사진 미리보기"><button type="button" class="p130-thumbr" id="qThumbRm" aria-label="사진 빼기">×</button></span>
+        </div>
+        <div class="p130-qact">
+          <button type="button" class="btn btn-primary p130-submit" id="qSubmit">📦 등록 요청</button>
+          <button type="button" class="btn btn-out" id="qOpenDetail">＋ 상세 입력(3단계)</button>
+        </div>
+        <div class="p130-qhint" id="qHint">등록하면 <b>승인 대기</b>로 접수되고, 최고관리자 승인 후 맨투맨(B2C)에 게시됩니다. 출발일을 안 적으면 <b>상시 출발</b>, 입금가(B2B)를 안 적으면 <b>별도 문의</b>로 접수돼요.</div>
+      </div>
+
+      <!-- 🗂 다른 등록 방법 · 표준 양식 ▾ — 얇은 접이식 보조 바 (기존 빠른 버튼 + 표준 양식 3종 수납) -->
+      <details class="p130-more" id="p130More">
+        <summary>다른 등록 방법 · 표준 양식 <span class="p130-more-caret" aria-hidden="true">▾</span></summary>
+        <div class="p130-more-body" id="p130MoreBody">
+          <div class="wz-tplrow">
+            <small>표준 양식 내려받기</small>
+            <a class="btn btn-out btn-sm tpl-dl" id="dlTplXlsx" href="./templates/members-tour-product-template.xlsx" download="members-tour-product-template.xlsx" aria-label="표준 상품 등록 양식 엑셀 다운로드" title="표준 상품 등록 양식 — 엑셀(.xlsx) 다운로드">📥 엑셀 양식</a>
+            <a class="btn btn-out btn-sm tpl-dl" id="dlTplDocx" href="./templates/members-tour-product-template.docx" download="members-tour-product-template.docx" aria-label="표준 상품 등록 양식 워드 다운로드" title="표준 상품 등록 양식 — 워드(.docx) 다운로드">📥 워드 양식</a>
+            <a class="btn btn-out btn-sm tpl-dl" id="dlTplHwpx" href="./templates/members-tour-product-template.hwpx" download="members-tour-product-template.hwpx" aria-label="표준 상품 등록 양식 한글 다운로드" title="표준 상품 등록 양식 — 한글(.hwpx) 다운로드">📥 한글 양식</a>
+          </div>
+          <div class="p130-more-extra" id="p130MoreExtra">
+            <!-- ⚡ 상품 빠른 실행 — 상품 올리기 · 등록 상품 관리/삭제 -->
+            <div class="qact" id="quickActions" role="group" aria-label="상품 빠른 실행">
+              <button type="button" class="qbtn qbtn-up" id="qUpload"><span class="qic" aria-hidden="true">＋</span><span data-i18n="quick.upload">상품 올리기</span></button>
+              <button type="button" class="qbtn qbtn-manage" id="qManage"><span class="qic" aria-hidden="true">🗑️</span><span data-i18n="quick.manage">등록 상품 관리 · 삭제</span><span class="qcnt">(<b id="qProdN">0</b>)</span></button>
+              <button type="button" class="qbtn qbtn-ab" id="qAirBlock"><span class="qic" aria-hidden="true">✈️</span><span>항공 좌석 블록 올리기</span></button>
+              <button type="button" class="qbtn qbtn-mshop" id="qMshop" style="background:#FFF7E8;border:2px solid #C58A1A;color:#7A5310;box-shadow:0 6px 16px rgba(180,130,20,.14)"><span class="qic" aria-hidden="true">🛍️</span><span>엠샵 상품 등록 · 입점</span></button>
+            </div>
+            <div class="p130-more-row">
+              <button type="button" class="btn btn-out btn-sm" id="p130Clone">📋 지난 상품 복제 — 날짜·가격만 바꿔 재등록</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="p130-dtoggle-row">
+        <button type="button" class="p130-dtoggle" id="p130DetailToggle" aria-expanded="false"><span id="p130DTx">＋ 상세 입력 열기</span><small>일정 · 영상 · 4단 요금 · 항공 블록</small></button>
+      </div>
     </div>
 
     <div class="builder">
@@ -2535,12 +2754,6 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <button type="button" class="btn btn-ghost btn-sm" id="aiExample">예시로 해보기</button>
             <span class="ai-drop">또는 이 상자에 끌어다 놓기</span>
           </div>
-          <div class="wz-tplrow">
-            <small>표준 양식 내려받기</small>
-            <a class="btn btn-out btn-sm tpl-dl" id="dlTplXlsx" href="./templates/members-tour-product-template.xlsx" download="members-tour-product-template.xlsx" aria-label="표준 상품 등록 양식 엑셀 다운로드" title="표준 상품 등록 양식 — 엑셀(.xlsx) 다운로드">📥 엑셀 양식</a>
-            <a class="btn btn-out btn-sm tpl-dl" id="dlTplDocx" href="./templates/members-tour-product-template.docx" download="members-tour-product-template.docx" aria-label="표준 상품 등록 양식 워드 다운로드" title="표준 상품 등록 양식 — 워드(.docx) 다운로드">📥 워드 양식</a>
-            <a class="btn btn-out btn-sm tpl-dl" id="dlTplHwpx" href="./templates/members-tour-product-template.hwpx" download="members-tour-product-template.hwpx" aria-label="표준 상품 등록 양식 한글 다운로드" title="표준 상품 등록 양식 — 한글(.hwpx) 다운로드">📥 한글 양식</a>
-          </div>
           <div class="ai-stat" id="aiStat"></div>
           <div class="ai-file" id="aiFileN"></div>
           <div class="ai-multi" id="aiMulti" hidden></div>
@@ -2563,7 +2776,12 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <button type="button" class="btn btn-out btn-sm" id="wzAiSoon" disabled aria-disabled="true">✨ AI 만능 읽기 (오픈 예정)</button>
             <span>사진·비정형 문서까지 통째로 읽어 주는 AI 문서 해석은 준비 중이에요 — 지금은 표준 양식·견적서·일정표를 자동 정리합니다.</span>
           </div>
-          <div class="wz-nav"><button type="button" class="btn btn-primary" data-wz-go="2">② 상품 정보 · 일정 확인 →</button></div>
+          <div class="p130-filecta" id="p130FileCta" hidden>
+            <button type="button" class="btn btn-primary" id="p130FileReview">📝 본사 검수 요청</button>
+            <button type="button" class="btn btn-out" id="p130FileDetail">＋ 상세 입력 열기</button>
+            <small>「✨ 30초 자동 정리」를 누른 뒤 <b>본사 검수 요청</b> 한 번이면 끝 — 복사·메일로 본사에 바로 전달됩니다.</small>
+          </div>
+          <div class="wz-nav"><button type="button" class="btn btn-out" data-wz-act="review">📝 초안으로 본사 검수 요청</button><button type="button" class="btn btn-primary" data-wz-go="2">② 상품 정보 · 일정 확인 →</button></div>
         </div>
 
         <!-- ② 2026-12-28 v123 — 상품 정보 · 일정 확인 -->
@@ -2815,7 +3033,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
             <label class="fld"><span class="fl">불포함</span><textarea id="fExc" class="inp" rows="2" aria-label="불포함 사항" placeholder="개인 경비, 싱글차지, 선택 관광"></textarea></label>
           </div>
         </div>
-          <div class="wz-nav"><button type="button" class="btn btn-ghost" data-wz-go="1">← ① 파일 올리기</button><button type="button" class="btn btn-out" data-wz-act="clone">📋 지난 상품 복제</button><button type="button" class="btn btn-teal" data-wz-act="review">📝 초안으로 본사 검수 요청</button><button type="button" class="btn btn-primary" data-wz-go="3">③ 요금 · 공개 · 등록 →</button></div>
+          <div class="wz-nav"><button type="button" class="btn btn-ghost" data-wz-go="1">← ① 파일 올리기</button><button type="button" class="btn btn-primary" data-wz-go="3">③ 요금 · 공개 · 등록 →</button></div>
         </div>
 
         <!-- ③ 2026-12-28 v123 — 요금 · 공개 · 등록 -->
@@ -2948,9 +3166,12 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           </label>
           <div class="factions">
             <button type="submit" class="btn btn-primary" id="pbSubmit">📦 상품 등록 → 승인 요청</button>
-            <button type="button" class="btn btn-teal" data-wz-act="review">📝 초안으로 본사 검수 요청</button>
-            <button type="button" class="btn btn-ghost" id="pbDraftSave">💾 임시저장 (브라우저 보관)</button>
-            <button type="button" class="btn btn-ghost" id="pbReset">초기화</button>
+            <button type="button" class="btn btn-out" data-wz-act="review">📝 초안으로 본사 검수 요청</button>
+            <details class="p130-moreact" id="p130MoreAct">
+              <summary>더보기 ▾</summary>
+              <button type="button" class="btn btn-ghost" id="pbDraftSave" title="브라우저에만 보관하는 초안">💾 임시저장</button>
+              <button type="button" class="btn btn-ghost" id="pbReset">초기화</button>
+            </details>
           </div>
           <div class="hint wz-draft-note">🎯 필수 3칸(상품명 · 출발 기간 · B2B 입금가)만 채우면 바로 등록할 수 있고, 나머지는 비워 두면 본사에서 보완해 드려요. 💾 임시저장은 이 브라우저에만 보관하는 초안이에요 — 정식 등록(승인 요청)이 아닙니다.</div>
         </div>
@@ -3042,6 +3263,21 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <button type="button" class="btn btn-sm btn-out admin-only" id="pbGoApprovals">👑 상품 승인센터에서 심사 →</button>
         </div>
       </div>
+
+      <!-- 🔎 v130 — 검색 + 상태 필터만 먼저, 나머지 필터 4줄은 「필터 더보기 ▾」로 접기 -->
+      <div class="ftools p130-ftools">
+        <input id="prodSearch" class="inp inp-sm inp-search" type="search" placeholder="상품명·코드·등록처 검색" aria-label="상품 검색">
+        <select id="prodStatus" class="inp inp-sm" aria-label="상품 상태 필터">
+          <option value="all">모든 상태</option>
+          <option value="정상">판매중 (게시중)</option>
+          <option value="마감">마감</option>
+          <option value="내림">내림 (비노출)</option>
+          <option value="승인대기">승인대기</option>
+          <option value="보류">보류</option>
+        </select>
+        <button type="button" class="p130-morebtn" id="p130FilterBtn" aria-expanded="false" aria-controls="p130FMore">필터 더보기 ▾</button>
+      </div>
+      <div class="p130-fmore" id="p130FMore" hidden>
       <div class="bizchips" id="pbizChips" role="group" aria-label="등록 상품 구분 필터 — 국내·해외·유통·마트·엠라이브·글로벌 라이프">
         <button type="button" class="on" data-pbiz="in" aria-pressed="true">국내 <span class="cchip" id="pc-in">0</span></button>
         <button type="button" data-pbiz="out" aria-pressed="false">해외 <span class="cchip" id="pc-out">0</span></button>
@@ -3075,38 +3311,6 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
         <button type="button" data-hm="domestic" aria-pressed="false"><span data-i18n="hm.domestic">🇰🇷 국내 허니문</span> <span class="cchip" id="hmc-domestic">0</span></button>
         <button type="button" data-hm="inbound" aria-pressed="false"><span data-i18n="hm.inbound">✈️ 방한 인바운드 허니문</span> <span class="cchip" id="hmc-inbound">0</span></button>
       </div>
-      <div class="ftools">
-        <div class="srcfilter" id="prodSrcFilter" role="group" aria-label="샘플·파트너 구분 필터">
-          <button type="button" class="on" data-psrc="all" aria-pressed="true">전체 <i id="psrc-all">0</i></button>
-          <button type="button" data-psrc="sample" aria-pressed="false">샘플 <i id="psrc-sample">0</i></button>
-          <button type="button" data-psrc="partner" aria-pressed="false">파트너 <i id="psrc-partner">0</i></button>
-        </div>
-        <input id="prodSearch" class="inp inp-sm inp-search" type="search" placeholder="상품명·코드·등록처 검색" aria-label="상품 검색">
-        <select id="prodStatus" class="inp inp-sm" aria-label="상품 상태 필터">
-          <option value="all">모든 상태</option>
-          <option value="정상">판매중 (게시중)</option>
-          <option value="마감">마감</option>
-          <option value="내림">내림 (비노출)</option>
-          <option value="승인대기">승인대기</option>
-          <option value="보류">보류</option>
-        </select>
-        <select id="prodDep" class="inp inp-sm" aria-label="출발지 필터">
-          <option value="all">출발지 — 전체</option>
-          <option value="icn">인천·김포 출발</option>
-          <option value="pus">부산·김해 출발</option>
-          <option value="tae">대구 출발</option>
-          <option value="cjj">청주 출발</option>
-          <option value="mwx">무안 출발</option>
-          <option value="cju">제주 출발</option>
-          <option value="other">기타·항구 출발</option>
-        </select>
-        <select id="prodBlock" class="inp inp-sm" aria-label="블록 유형 필터">
-          <option value="all">블록 유형 — 전체</option>
-          <option value="charter">✈️ 전세기</option>
-          <option value="hard">🔒 하드블록</option>
-          <option value="soft">🕊️ 소프트블럭</option>
-        </select>
-      </div>
       <div class="bulkbar admin-only" id="bulkBar" role="group" aria-label="카테고리·지역별 일괄 숨김·노출">
         <span class="bulk-ttl">🗂 카테고리·지역별 일괄 숨김 / 노출<em>삭제 아님 · is_active 비노출 전환</em></span>
         <select id="bulkTarget" class="inp inp-sm" aria-label="일괄 대상 카테고리·지역"></select>
@@ -3117,6 +3321,30 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
         </select>
         <button type="button" class="btn btn-sm btn-ghost" id="bulkHideBtn">🙈 일괄 숨김</button>
         <button type="button" class="btn btn-sm btn-ghost" id="bulkShowBtn">👁 일괄 노출</button>
+      </div>
+
+        <!-- 이동된 보조 필터 (구분 · 출발지 · 블록 유형) -->
+          <div class="srcfilter" id="prodSrcFilter" role="group" aria-label="샘플·파트너 구분 필터">
+            <button type="button" class="on" data-psrc="all" aria-pressed="true">전체 <i id="psrc-all">0</i></button>
+            <button type="button" data-psrc="sample" aria-pressed="false">샘플 <i id="psrc-sample">0</i></button>
+            <button type="button" data-psrc="partner" aria-pressed="false">파트너 <i id="psrc-partner">0</i></button>
+          </div>
+          <select id="prodDep" class="inp inp-sm" aria-label="출발지 필터">
+            <option value="all">출발지 — 전체</option>
+            <option value="icn">인천·김포 출발</option>
+            <option value="pus">부산·김해 출발</option>
+            <option value="tae">대구 출발</option>
+            <option value="cjj">청주 출발</option>
+            <option value="mwx">무안 출발</option>
+            <option value="cju">제주 출발</option>
+            <option value="other">기타·항구 출발</option>
+          </select>
+          <select id="prodBlock" class="inp inp-sm" aria-label="블록 유형 필터">
+            <option value="all">블록 유형 — 전체</option>
+            <option value="charter">✈️ 전세기</option>
+            <option value="hard">🔒 하드블록</option>
+            <option value="soft">🕊️ 소프트블럭</option>
+          </select>
       </div>
       <div class="plist" id="prodList"></div>
     </section>
@@ -9003,6 +9231,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     })();
     $('prodCount').textContent = String(list.length);
     if ($('qProdN')) $('qProdN').textContent = String(DATA.products.length);
+    if ($('p130ListN')) $('p130ListN').textContent = String(DATA.products.length);
     listEl.innerHTML = list.length ? list.map(productRow).join('') : '<div class="empty">' + (DATA.products.length ? '조건에 맞는 상품이 없습니다.' : '등록된 상품이 없습니다. 위에서 첫 상품을 등록해 보세요.') + '</div>';
     var pend = DATA.products.filter(function (p) { return p.status === '승인대기'; }).length;
     if ($('pbPend')) $('pbPend').textContent = String(pend);
@@ -9065,6 +9294,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     renderDepChips(); renderAbPatternChips(); applyAbMode();
     renderDepEditor();
     try { validateProductRequired(); } catch (e) {}
+    try { if (typeof p130FormToQuick === 'function') p130FormToQuick(); } catch (e) {}
   }
   function onLangsChange() {
     var on = $('fLangs').checked;
@@ -9174,6 +9404,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('pbForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     toast('‘' + p.name + '’ 불러왔어요 — 수정 후 저장해 주세요');
     setTab('product');
+    try { if (typeof p130OpenB === 'function') p130OpenB(2); } catch (e) {}
   }
 
   /* ================================================================ AI auto-setup (client-side parser + file reader)
@@ -11981,6 +12212,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       .catch(function (e) { done(false, '수정 실패: ' + (e.message || e)); });
   }
   function reloadAfterSave() {
+    try { if (typeof p130AfterSave === 'function') p130AfterSave(); } catch (e) {}
     editingId = null; editingMeta = null;
     $('pbSubmit').textContent = AB.mode ? '✈️ 항공 블록 등록 → 승인 요청' : '📦 상품 등록 → 승인 요청';
     loadProducts().then(function () { renderProducts(); renderApprovals(); renderOrders(); renderSettle(); renderCharters(); if (state.view === 'product') { try { $('prodListCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }).catch(function () {});
@@ -14968,6 +15200,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     if (updateHash !== false) { try { history.replaceState(null, '', '#' + tab); } catch (e) {} }
     document.body.setAttribute('data-tab', tab);
+    try { if (typeof p130OnTab === 'function') p130OnTab(tab); } catch (e) {}
     try { syncSlimNav(); renderSlimChips(); } catch (e) {}
     if (tab === 'living') { try { livingOnShow(); } catch (e) {} }
     if (tab === 'sangjo') { try { sangjoOnShow(); } catch (e) {} }
@@ -15042,6 +15275,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (m.tab === 'product') {
       setTab('product');
       if (m.biz) { try { setProdBiz(m.biz); renderProducts(); } catch (e) {} }
+      if (m.biz && !m.studio) { try { if (typeof p130SetTab === 'function') p130SetTab('list', true); } catch (e) {} }
       if (m.studio) {
         if (DATA.loaded) { setTimeout(function () { try { openStudio(); } catch (e) {} }, 60); }
         else window.__mtOpenStudioAfterLoad = true;
@@ -15543,6 +15777,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function wzSetStep(n, noScroll) {
     n = Number(n) || 1; if (n < 1) n = 1; if (n > 3) n = 3;
     WZ.step = n;
+    try { if (typeof p130OnStep === 'function') p130OnStep(n); } catch (e) {}
     Array.prototype.forEach.call(document.querySelectorAll('#wzTabs [data-wz-tab]'), function (b) {
       var on = Number(b.getAttribute('data-wz-tab')) === n;
       b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -15895,6 +16130,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       syncPreview(); wzUpdateDayLabels(); validateProductRequired();
       if ($('wzClonePanel')) $('wzClonePanel').hidden = true;
       wzSetStep(2);
+      try { if (typeof p130OpenB === 'function') p130OpenB(2); } catch (e) {}
       /* 날짜·가격만 바꾸면 되도록 강조 */
       ['fB2b', 'fB2c'].forEach(function (id) { var el = $(id); if (!el) return; el.classList.add('wz-clone-hl'); setTimeout(function () { el.classList.remove('wz-clone-hl'); }, 2800); });
       toast('📋 「' + (srcTitle || '지난 상품') + '」 복제 완료 — 출발일과 가격만 바꿔 등록하세요');
@@ -16198,6 +16434,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     window.addEventListener('resize', function () { try { wzSyncHeadTop(); } catch (e) {} });
     renderShots(); syncPreview(); renderDepChips(); applyAbMode();
     try { wzRenderDraftBox(); validateProductRequired(); } catch (e) {}
+    try { if (typeof p130Init === 'function') p130Init(); } catch (e) {}
   }
   var AI_SAMPLE_TEXT = '무이산 전세기 3박 4일 / 중국 무이산 / 1월 15일 출발\n1일차 인천 출발 → 우이산 공항 → 호텔 체크인\n2일차 천유봉 · 구곡계 유람 → 다홍포\n3일차 일출 관람 → 무이산 차밭 · 자유 일정\n4일차 쇼핑 후 인천 귀국\n포함: 왕복 항공, 3박 숙박, 일정 차량, 가이드\n불포함: 개인 경비, 선택 관광\nB2B 입금가 889,000원 / B2C 판매가 1,090,000원 / 커미션 5%';
 
@@ -19021,6 +19258,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }
     if (j.type === 'product') {
       setTab('product');
+      try { if (typeof p130SetTab === 'function') p130SetTab('list', true); } catch (e) {}
       try { setProdBiz('in'); } catch (e) {}
       var p = null; for (var k = 0; k < (DATA.products || []).length; k++) if (DATA.products[k].code === j.code) { p = DATA.products[k]; break; }
       if (p) { try { setProdBiz(scopeOf(p.biz, p.g)); } catch (e) {} }
@@ -20148,6 +20386,353 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     setMart: function (v) { TRY_MART = !!v; if (TRY_MART) loadOrders().then(function () { renderOrders(); renderSettle(); }); },
     reload: function () { return Promise.allSettled([loadProducts(), loadOrders(), loadSellers(), loadTalk()]).then(function () { if (isAdmin()) return loadErp(); }).then(function () { renderAll(); updateSyncBadge(); }); }
   };
+
+  /* ======================================================================== 2026-12-30 v130 — #product A안(초간단 10초 등록) + B안(상세 3단계 정리)
+     · 상단 세그먼트 탭 2개(새 상품 등록 / 등록된 상품) · A안 선택 카드 2개(📎 파일·카톡 / ✍️ 3칸만 직접 적기)
+     · 3칸 입력은 기존 실제 폼 필드(#fTitle · #fGroup/#fSub · #fB2c · #fB2cConsult · #fPhotos)와 양방향 동기화
+     · B안 = 기존 3단계 위저드(#wzHead~#wzStep3) 그대로 + 중복 제출 버튼·필터 정리 (기존 DOM id 무변경) */
+  var P130 = { tab: 'new', mode: 'a', lastA: 'a', step: 1, ready: false, panelTab: '', arrFromRegion: '' };
+  var P130_BIZK = { in: '국내', out: '해외', dist: '유통·마트', live: '엠라이브', living: '글로벌 라이프' };
+
+  function p130Panel() { return $('panel-product'); }
+  function p130Digits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
+
+  function p130Render() {
+    var pan = p130Panel(); if (!pan) return;
+    var t = P130.tab, m = P130.mode;
+    pan.classList.toggle('p130-tab-new', t === 'new');
+    pan.classList.toggle('p130-tab-list', t === 'list');
+    ['a', 'file', 'quick', 'b'].forEach(function (k) { pan.classList.toggle('p130-mode-' + k, k === m); });
+    pan.classList.toggle('p130-step3', Number(WZ.step) === 3);
+    var ch = $('p130Choice'), qk = $('p130Quick'), br = $('p130BackRow');
+    if (ch) ch.hidden = !(t === 'new' && m === 'a');
+    if (qk) qk.hidden = !(t === 'new' && m === 'quick');
+    if (br) br.hidden = !(t === 'new' && (m === 'file' || m === 'quick'));
+    if ($('p130BackTx')) $('p130BackTx').textContent = m === 'file' ? '📎 파일·카톡으로 등록 중' : (m === 'quick' ? '✍️ 3칸만 직접 적기' : '');
+    if ($('p130DTx')) $('p130DTx').textContent = m === 'b' ? '▲ 간단 화면으로 접기' : '＋ 상세 입력 열기';
+    if ($('p130DetailToggle')) $('p130DetailToggle').setAttribute('aria-expanded', m === 'b' ? 'true' : 'false');
+    if ($('p130TabNew')) { $('p130TabNew').classList.toggle('on', t === 'new'); $('p130TabNew').setAttribute('aria-selected', t === 'new' ? 'true' : 'false'); }
+    if ($('p130TabList')) { $('p130TabList').classList.toggle('on', t === 'list'); $('p130TabList').setAttribute('aria-selected', t === 'list' ? 'true' : 'false'); }
+    if (t === 'list') { try { p130FilterLabel(); } catch (e) {} }
+    try { aiFabDodge(); } catch (e) {}
+  }
+
+  function p130SetTab(t, silent) {
+    P130.tab = (t === 'list') ? 'list' : 'new';
+    if (P130.tab === 'list') P130.mode = 'a';
+    p130Render();
+    if (P130.tab === 'list') {
+      if (!silent) {
+        var card = $('prodListCard');
+        if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); setTimeout(function () { card.classList.remove('flash'); }, 1800); }
+      }
+    } else if (!silent) {
+      try { var seg = $('p130Seg'); if (seg) seg.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  function p130SetMode(m) {
+    if (m === 'file' || m === 'quick' || m === 'a') {
+      P130.mode = m; P130.lastA = m;
+      if (P130.tab === 'list') P130.tab = 'new';
+      if (m === 'file') { try { wzSetStep(1, true); } catch (e) {} }
+      if (m === 'quick') p130FormToQuick();
+    }
+    p130Render();
+  }
+
+  function p130OpenB(step) {
+    if (P130.tab === 'list') P130.tab = 'new';
+    P130.mode = 'b';
+    var st = Number(step) || 0;
+    if (!st) st = 2;
+    try { wzSetStep(st, true); } catch (e) {}
+    p130Render();
+    try { ($('wzHead') || $('pbForm')).scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  function p130OnTab(tab) {
+    if (!P130.ready) return;
+    var prev = P130.panelTab; P130.panelTab = tab;
+    if (tab === 'product' && prev !== 'product') { P130.tab = 'new'; P130.mode = 'a'; P130.lastA = 'a'; p130Render(); }
+  }
+  function p130OnStep(n) {
+    P130.step = Number(n) || 1;
+    var pan = p130Panel(); if (pan) pan.classList.toggle('p130-step3', P130.step === 3);
+    try { aiFabDodge(); } catch (e) {}
+  }
+  function p130AfterSave() {
+    try { resetForm(); } catch (e) {}
+    try { p130FormToQuick(); } catch (e) {}
+    P130.tab = 'list'; P130.mode = 'a'; P130.lastA = 'a';
+    p130Render();
+    try { var card = $('prodListCard'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  /* ----- 3칸 ⇄ 기존 폼 필드 양방향 동기화 ----- */
+  function p130FormToQuick() {
+    try {
+      var fT = $('fTitle'), fB = $('fB2c'), fC = $('fB2cConsult');
+      if ($('qTitle')) $('qTitle').value = fT ? fT.value : '';
+      if ($('qPrice')) $('qPrice').value = (fB && fB.value) ? p130Digits(fB.value) : '';
+      if ($('qConsult')) $('qConsult').checked = !!(fC && fC.checked);
+      if ($('qPrice')) $('qPrice').disabled = !!(fC && fC.checked);
+      if ($('qRegion') && document.activeElement !== $('qRegion')) {
+        var reg = ($('fRegionTags') && $('fRegionTags').value.trim()) || '';
+        var hasForm = !!((fT && fT.value.trim()) || reg || ($('fArr') && $('fArr').value.trim()));
+        if (!reg && hasForm && $('fGroup')) {
+          var g = groupByKey($('fGroup').value); var sl = subLabelOf($('fGroup').value, $('fSub') ? $('fSub').value : '');
+          reg = (g.label || '') + (sl ? ' ' + sl : '');
+        }
+        $('qRegion').value = hasForm ? reg : '';
+      }
+    } catch (e) {}
+  }
+
+  function p130Norm(s) { return String(s || '').toLowerCase().replace(/[\s·・\/,()\-_~]+/g, ''); }
+  function p130MatchRegion(txt) {
+    var t = p130Norm(txt); if (!t) return null;
+    var i, j;
+    /* 1) 그룹 라벨 정확히 (일본 · 중국 · 동남아 · 유럽 …) */
+    for (i = 0; i < GROUPS.length; i++) {
+      var g = GROUPS[i]; if (g.key === 'other') continue;
+      var labs = [g.label];
+      try { if (window.MTA_TAX && MTA_TAX.groupLabel) { labs.push(MTA_TAX.groupLabel(g.key, 'ko')); labs.push(MTA_TAX.groupLabel(g.key, 'en')); } } catch (e) {}
+      for (j = 0; j < labs.length; j++) { var L = p130Norm(labs[j]); if (L && t === L) return { g: g.key, s: null }; }
+    }
+    /* 2) MTA_TAX 키워드 사전 (오사카→kansai · 무이산→wuyishan · 다낭→danang …) */
+    var ks = []; try { ks = (window.MTA_TAX && MTA_TAX.kwSubs) ? MTA_TAX.kwSubs({ ko: txt }) : []; } catch (e) {}
+    for (j = 0; j < ks.length; j++) {
+      for (i = 0; i < GROUPS.length; i++) {
+        var gg = GROUPS[i]; if (gg.key === 'other' || gg.key === 'korea') continue;
+        for (var s = 0; s < (gg.subs || []).length; s++) if (gg.subs[s].key === ks[j]) return { g: gg.key, s: ks[j] };
+      }
+    }
+    /* 2b) 기존 TAX_GUESS 키워드 표 (항주·천문산·후쿠오카 등 도시·명소 키워드) */
+    try {
+      if (typeof TAX_GUESS !== 'undefined' && TAX_GUESS && TAX_GUESS.length) {
+        var hit2 = null, tl = String(txt).toLowerCase();
+        for (j = 0; j < TAX_GUESS.length; j++) {
+          var kw = String(TAX_GUESS[j][0] || ''); if (!kw) continue;
+          if (tl.indexOf(kw.toLowerCase()) >= 0 && (!hit2 || kw.length > hit2.len)) hit2 = { g: TAX_GUESS[j][1], s: TAX_GUESS[j][2], len: kw.length };
+        }
+        if (hit2) return { g: hit2.g, s: hit2.s };
+      }
+    } catch (e) {}
+    /* 3) 세부지역 라벨 부분 일치 (가장 긴 라벨 우선) */
+    var best = null;
+    for (i = 0; i < GROUPS.length; i++) {
+      var g3 = GROUPS[i]; if (g3.key === 'other') continue;
+      for (j = 0; j < (g3.subs || []).length; j++) {
+        var sub = g3.subs[j]; if (sub.key === 'all') continue;
+        var sl = p130Norm(sub.label); if (!sl) continue;
+        var hit = (t.indexOf(sl) >= 0) || (sl.indexOf(t) >= 0 && t.length >= 2 && sl.length <= t.length + 5);
+        if (hit && (!best || sl.length > best.len)) best = { g: g3.key, s: sub.key, len: sl.length };
+      }
+    }
+    if (best) return { g: best.g, s: best.s };
+    /* 4) 그룹 라벨이 문장 안에 (예: 「중국 무이산」) */
+    for (i = 0; i < GROUPS.length; i++) {
+      var g4 = GROUPS[i]; if (g4.key === 'other') continue;
+      var gl = p130Norm(g4.label); if (gl && t.indexOf(gl) >= 0) return { g: g4.key, s: null };
+    }
+    /* 5) 국내 도시·키워드 */
+    if (/제주|서울|부산|경주|국내|인바운드|방한|대구|강원|여수|전주|속초|수학여행/.test(txt)) return { g: 'korea', s: 'all' };
+    return null;
+  }
+
+  function p130ApplyRegion(raw) {
+    var txt = String(raw || '').trim(); if (!txt) return;
+    var biz = $('fBiz') ? $('fBiz').value : 'travel';
+    if (biz !== 'travel') {
+      if ($('fRegionTags')) $('fRegionTags').value = txt;
+      if ($('fCat') && !$('fCat').value.trim()) $('fCat').value = txt.slice(0, 40);
+      try { syncPreview(); } catch (e) {}
+      return;
+    }
+    var m = p130MatchRegion(txt);
+    var arr = $('fArr'), reg = $('fRegionTags');
+    if (m) {
+      ensureGroupOption(m.g);
+      $('fGroup').value = m.g;
+      fillSubOptions($('fSub'), m.g, null);
+      if (m.s && Array.prototype.some.call($('fSub').options, function (o) { return o.value === m.s; })) $('fSub').value = m.s;
+      $('fScope').value = (m.g === 'korea') ? (/인바운드|방한/.test(txt) ? '인바운드' : '국내') : '해외';
+      try { updateCode(); } catch (e) {}
+      var gl = groupByKey(m.g).label || ''; var sl = subLabelOf(m.g, $('fSub').value);
+      if (reg) reg.value = gl + (sl ? ' › ' + sl : '');
+      if (arr && P130.arrFromRegion && arr.value.trim() === P130.arrFromRegion) { arr.value = ''; P130.arrFromRegion = ''; }
+    } else {
+      if (reg) reg.value = txt;
+      if (arr && (!arr.value.trim() || arr.value.trim() === P130.arrFromRegion)) { arr.value = txt; P130.arrFromRegion = txt; }
+    }
+    if ($('qRegionNote')) {
+      if (m) { $('qRegionNote').hidden = true; $('qRegionNote').textContent = ''; }
+      else { $('qRegionNote').textContent = '정확한 지역을 찾지 못했어요 — 여행지역 태그·도착지에 적어 두었으니 상세 입력에서 분류를 골라 주세요.'; $('qRegionNote').hidden = false; }
+    }
+    try { syncPreview(); } catch (e) {}
+  }
+
+  function p130FillRegionList() {
+    var dl = $('qRegionList'); if (!dl) return;
+    var out = [], seen = {};
+    function add(v) { v = String(v || '').trim(); if (!v || seen[v]) return; seen[v] = 1; out.push('<option value="' + esc(v) + '"></option>'); }
+    GROUPS.forEach(function (g) { if (g.key !== 'other') add(g.label); });
+    GROUPS.forEach(function (g) { if (g.key === 'other') return; (g.subs || []).forEach(function (s) { if (s.key !== 'all') add(s.label); }); });
+    dl.innerHTML = out.join('');
+  }
+
+  function p130QuickSubmit() {
+    var tEl = $('qTitle');
+    var t = (tEl && tEl.value || '').trim();
+    if (!t) { if (tEl) { tEl.classList.add('err'); try { tEl.focus(); } catch (e) {} } toast('상품명을 입력해 주세요 — 3칸 중 첫 번째 칸이에요'); return; }
+    if ($('fTitle')) { $('fTitle').value = t; $('fTitle').classList.remove('err'); }
+    /* 2 · 지역(국가) → 기존 분류·지역 태그로 */
+    if ($('qRegion') && $('qRegion').value.trim()) p130ApplyRegion($('qRegion').value);
+    /* 3 · 판매가(B2C) 또는 상담 후 확정 */
+    var consult = !!($('qConsult') && $('qConsult').checked);
+    if ($('fB2c')) $('fB2c').value = consult ? '' : p130Digits($('qPrice') && $('qPrice').value);
+    if ($('fB2cConsult')) $('fB2cConsult').checked = consult;
+    /* B2B 입금가 비어 있으면 기존 「별도 문의」 체크로 접수 */
+    var b2bAuto = false;
+    if ($('fB2b') && $('fB2bInquiry') && !(Number($('fB2b').value) > 0) && !$('fB2bInquiry').checked) { $('fB2bInquiry').checked = true; b2bAuto = true; }
+    /* 출발 기간 비어 있으면 기존 「♾️ 상시 출발」 모드로 접수 */
+    var schedAuto = false;
+    try {
+      var sdef = wzReqDefs().filter(function (d) { return d.key === 'schedule'; })[0];
+      if (sdef && sdef.bad()) { TRIP.mode = 'always'; wzTripRender(); schedAuto = true; }
+    } catch (e) {}
+    try { syncPreview(); } catch (e) {}
+    var miss = [];
+    try { miss = validateProductRequired() || []; } catch (e) {}
+    if (miss.length) {
+      p130OpenB(miss[0].step || 2);
+      try { wzBlockSubmit(miss); } catch (e) { toast('⚠️ ' + miss.map(function (d) { return d.label; }).join(' · ') + ' 을(를) 확인해 주세요'); }
+      return;
+    }
+    var msg = [];
+    if (schedAuto) msg.push('출발일 미입력 → 상시 출발');
+    if (b2bAuto) msg.push('입금가(B2B) 미입력 → 별도 문의');
+    if (msg.length) toast('📦 ' + msg.join(' · ') + '로 접수해요');
+    try { submitProduct(); } catch (e) { toast('등록 실패: ' + ((e && e.message) || e)); }
+  }
+
+  /* ----- 등록된 상품 탭 — 필터 더보기 ▾ + 활성 필터 요약 ----- */
+  function p130FilterLabel() {
+    var btn = $('p130FilterBtn'); if (!btn) return;
+    var acts = [];
+    var b = document.querySelector('#pbizChips [data-pbiz].on'); if (b) { var k = b.getAttribute('data-pbiz'); if (P130_BIZK[k]) acts.push(P130_BIZK[k]); }
+    var st = $('prodStatus'); if (st && st.value !== 'all') acts.push(String((st.options[st.selectedIndex] || {}).textContent || st.value).trim());
+    var src = document.querySelector('#prodSrcFilter [data-psrc].on'); if (src && src.getAttribute('data-psrc') !== 'all') acts.push(String(src.textContent || '').replace(/[\d\s]+/g, '').trim());
+    var dep = $('prodDep'); if (dep && dep.value !== 'all') acts.push(String((dep.options[dep.selectedIndex] || {}).textContent || dep.value).replace(/출발지\s*—\s*/, '').trim());
+    var bk = $('prodBlock'); if (bk && bk.value !== 'all') acts.push(String((bk.options[bk.selectedIndex] || {}).textContent || bk.value).replace(/블록 유형\s*—\s*/, '').trim());
+    Array.prototype.forEach.call(document.querySelectorAll('#p130FMore .bizchips button.on'), function (x) {
+      var v = x.getAttribute('data-pg') || x.getAttribute('data-ed') || x.getAttribute('data-hm') || '';
+      if (v && v !== 'all') acts.push(String(x.textContent || '').replace(/[\d\s]+/g, '').trim());
+    });
+    acts = acts.filter(Boolean);
+    var tx = '필터 더보기';
+    if (acts.length) tx += ' · ' + acts.slice(0, 2).join('·') + (acts.length > 2 ? ' +' + (acts.length - 2) : '');
+    btn.textContent = tx + ' ▾';
+  }
+
+  function p130SyncInit() {
+    if ($('qTitle')) $('qTitle').addEventListener('input', function () {
+      var f = $('fTitle'); if (!f) return;
+      f.value = this.value; f.classList.remove('err');
+      try { f.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { try { syncPreview(); } catch (x) {} }
+    });
+    if ($('qTitle')) $('qTitle').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); try { $('qRegion').focus(); } catch (x) {} } });
+    if ($('fTitle')) $('fTitle').addEventListener('input', function () {
+      if ($('qTitle') && document.activeElement !== $('qTitle') && $('qTitle').value !== this.value) $('qTitle').value = this.value;
+    });
+    if ($('qRegion')) {
+      $('qRegion').addEventListener('change', function () { p130ApplyRegion(this.value); });
+      $('qRegion').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); p130ApplyRegion(this.value); try { $('qPrice').focus(); } catch (x) {} } });
+    }
+    if ($('qPrice')) $('qPrice').addEventListener('input', function () {
+      var b2c = $('fB2c'); if (!b2c) return;
+      b2c.value = p130Digits(this.value);
+      if ($('fB2cConsult')) $('fB2cConsult').checked = false;
+      try { b2c.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { try { syncPreview(); } catch (x) {} }
+    });
+    if ($('qConsult')) $('qConsult').addEventListener('change', function () {
+      var c = !!this.checked;
+      if ($('fB2cConsult')) { if ($('fB2cConsult').checked !== c) { $('fB2cConsult').checked = c; try { $('fB2cConsult').dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {} } }
+      if ($('qPrice')) $('qPrice').disabled = c;
+      if (c && $('fB2c')) $('fB2c').value = '';
+      if (!c && $('qPrice') && $('fB2c')) $('fB2c').value = p130Digits($('qPrice').value);
+      try { syncPreview(); validateProductRequired(); } catch (e) {}
+    });
+    if ($('fB2c')) $('fB2c').addEventListener('input', function () {
+      if ($('qPrice') && document.activeElement !== $('qPrice')) $('qPrice').value = p130Digits(this.value);
+    });
+    if ($('fB2cConsult')) $('fB2cConsult').addEventListener('change', function () {
+      var c = !!this.checked;
+      if ($('qConsult')) $('qConsult').checked = c;
+      if ($('qPrice')) { $('qPrice').disabled = c; if (!c && $('fB2c')) $('qPrice').value = p130Digits($('fB2c').value); }
+    });
+    if ($('qPhoto')) $('qPhoto').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      if ($('qPhotoName')) $('qPhotoName').textContent = '📷 ' + f.name + ' 첨부됨';
+      try {
+        var wrap = $('qThumbWrap'), th = $('qThumb');
+        if (wrap && th && window.URL && URL.createObjectURL) { th.src = URL.createObjectURL(f); wrap.hidden = false; }
+      } catch (e) {}
+      try {
+        var fp = $('fPhotos'), dt = new DataTransfer(); dt.items.add(f); fp.files = dt.files;
+        fp.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (e) { toast('사진을 추가하지 못했어요 — 상세 입력에서 사진을 올려 주세요'); }
+    });
+    if ($('qThumbRm')) $('qThumbRm').addEventListener('click', function () {
+      if ($('qThumbWrap')) $('qThumbWrap').hidden = true;
+      if ($('qThumb')) $('qThumb').removeAttribute('src');
+      if ($('qPhotoName')) $('qPhotoName').textContent = '사진 없음';
+      var st = document.querySelector('#shots button[data-act="rm-photo"][data-i="0"]');
+      if (st) { try { st.click(); } catch (e) {} }
+    });
+    /* 버튼 */
+    if ($('p130TabNew')) $('p130TabNew').addEventListener('click', function () { p130SetTab('new'); });
+    if ($('p130TabList')) $('p130TabList').addEventListener('click', function () { p130SetTab('list'); });
+    if ($('p130PickFile')) $('p130PickFile').addEventListener('click', function () { p130SetMode('file'); try { ($('aiRaw') || $('aiBox')).scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} });
+    if ($('p130PickQuick')) $('p130PickQuick').addEventListener('click', function () { p130SetMode('quick'); try { $('qTitle').focus(); } catch (e) {} });
+    if ($('p130Back')) $('p130Back').addEventListener('click', function () { p130SetMode('a'); try { $('p130Choice').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} });
+    if ($('p130DetailToggle')) $('p130DetailToggle').addEventListener('click', function () { if (P130.mode === 'b') p130SetMode(P130.lastA || 'a'); else p130OpenB(0); });
+    if ($('qOpenDetail')) $('qOpenDetail').addEventListener('click', function () { p130OpenB(2); });
+    if ($('p130FileDetail')) $('p130FileDetail').addEventListener('click', function () { p130OpenB(2); });
+    if ($('p130FileReview')) $('p130FileReview').addEventListener('click', function () { try { wzReviewOpen(); } catch (e) {} });
+    if ($('qSubmit')) $('qSubmit').addEventListener('click', p130QuickSubmit);
+    if ($('qManage')) $('qManage').addEventListener('click', function () { p130SetTab('list'); });
+    if ($('qUpload')) $('qUpload').addEventListener('click', function () { p130OpenB(1); });
+    if ($('qAirBlock')) $('qAirBlock').addEventListener('click', function () { setTimeout(function () { p130OpenB(2); }, 0); });
+    if ($('p130Clone')) $('p130Clone').addEventListener('click', function () {
+      try { if (P130.mode !== 'b') p130OpenB(2); } catch (e) {}
+      try { wzCloneOpen(); } catch (e) {}
+    });
+    /* 🔎 필터 더보기 */
+    if ($('p130FilterBtn')) $('p130FilterBtn').addEventListener('click', function () {
+      var box = $('p130FMore'); if (!box) return;
+      var open = box.hidden; box.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      this.classList.toggle('on', open);
+      p130FilterLabel();
+    });
+    if ($('p130FMore')) {
+      $('p130FMore').addEventListener('click', function () { setTimeout(p130FilterLabel, 40); });
+      $('p130FMore').addEventListener('change', function () { setTimeout(p130FilterLabel, 40); });
+    }
+    if ($('prodStatus')) $('prodStatus').addEventListener('change', function () { setTimeout(p130FilterLabel, 0); });
+  }
+
+  function p130Init() {
+    if (P130.ready) return; P130.ready = true;
+    try { p130FillRegionList(); } catch (e) {}
+    try { p130SyncInit(); } catch (e) {}
+    try { p130FormToQuick(); } catch (e) {}
+    try { p130FilterLabel(); } catch (e) {}
+    try { p130Render(); } catch (e) {}
+  }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
