@@ -2148,8 +2148,58 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
   .p130-segbtn{height:42px;font-size:13px}
 }
 </style>
+<style id="p131-css">/* ================================================================ 2027-01-02 v131 — #product 버그 5건 · 슬림 멀티 사진 · 사진 저작권 확인 · 뒤로가기 보강 */
+/* ① 승인 대기 상품 행 — 모바일 390px 제목 0px 붕괴·버튼 겹침 수정 (제목 폭 확보 → 액션 행 → 메타 행) */
+@media(max-width:820px){
+  .prow{grid-template-columns:minmax(0,1fr) auto}
+  .pacts{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:640px){
+  .prow{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0}
+  .pmain{grid-column:1/-1;grid-row:1;align-items:flex-start}
+  .pacts{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:wrap}
+  .pstats{grid-column:1/-1;grid-row:3}
+  .prow .pname{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+  .pst-wait{display:inline-flex;align-items:center;min-height:30px}
+}
+/* ② 슬림 멀티 사진 — 58px 정사각 썸네일 스트립 + 한 줄 사진 추가 바 (큰 4:3 네모 제거) */
+#shots{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+#shots .shot{width:58px;height:58px;flex:0 0 58px;aspect-ratio:auto;border-radius:10px;overflow:hidden}
+#shots .shot .main{left:3px;bottom:3px;font-size:8.5px;padding:1px 4px}
+#shots .shot .rm{right:2px;top:2px;width:18px;height:18px;font-size:11px}
+#shots .shot.shot-empty{width:100%;flex:1 1 100%;height:auto;aspect-ratio:auto;border:1px dashed var(--line-2);border-radius:10px;background:#F8FBFC;display:flex;align-items:center;justify-content:center;padding:9px;font-size:11px;font-weight:700;color:#63728A}
+.p131-photo{margin:2px 0 10px}
+.p131-photo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.p131-photobtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1.5px dashed #9BBFC5;background:#F4FAFA;color:#0B6F6B;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.p131-photobtn:active{background:#E9F5F4}
+.p131-photobtn small{font-weight:700;color:var(--muted);font-size:10px}
+.p131-photon{font-size:11px;font-weight:700;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.p131-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.p131-strip[hidden]{display:none}
+.p131-thumb{position:relative;width:58px;height:58px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#E7EEF2;flex:0 0 58px}
+.p131-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.p131-thumb .p131-main{position:absolute;left:3px;bottom:3px;background:rgba(15,46,68,.82);color:#fff;font-size:8.5px;font-weight:800;border-radius:5px;padding:1px 4px;line-height:1.4}
+.p131-thumb .p131-rm{position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;border:0;background:rgba(15,46,68,.78);color:#fff;font-size:11px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.p131-rights{display:flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:11px;font-weight:800;color:var(--navy-d);line-height:1.4;cursor:pointer}
+.p131-rights input{width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:var(--teal)}
+.p131-rights em{font-style:normal;font-weight:700;color:var(--muted);margin-left:3px}
+.p131-rights.err{outline:2px solid rgba(180,65,58,.55);outline-offset:2px;border-radius:8px;background:#FFF4F2}
+/* ③ 뒤로가기 · 이전 화면 복귀 보강 */
+@media(max-width:899px){
+  .p130-backrow{position:sticky;top:0;z-index:39;background:var(--bg);padding:6px 0;margin:0 0 6px;box-shadow:0 4px 10px rgba(11,34,57,.05)}
+  #panel-product.p130-tab-list .p130-seg{position:sticky;top:0;z-index:39;box-shadow:0 4px 12px rgba(11,34,57,.10)}
+}
+.p131-bhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 5px}
+.p131-bback,.p131-bcancel{display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.p131-bcancel{color:#A9332C;border-color:#DB8B84;background:#FFF3F1}
+.p131-bhead [hidden]{display:none!important}
+.p131-btx{font-size:10.5px;font-weight:800;color:#0B6F6B;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p130-qact .p131-qback,.p130-filecta .p131-fback{height:40px;border-radius:11px;font-size:11.5px;padding:0 12px;border-color:var(--line-2);background:#fff;color:var(--muted)}
+@media(max-width:520px){
+  .p130-qact .p131-qback,.p130-filecta .p131-fback{flex:1 1 100%}
+}
+</style>
 </head>
-<body data-view="partner">
 <body data-view="partner">
 
 <div id="mtGate" role="dialog" aria-modal="true" aria-labelledby="mtgTitle">
@@ -2592,13 +2642,14 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       <button type="button" role="tab" class="p130-segbtn" id="p130TabList" aria-selected="false" aria-controls="prodListCard"><span data-i18n="product.list">등록된 상품</span> <b class="p130-n" id="p130ListN">0</b></button>
     </div>
 
+    <!-- 🔧 v131 — 「← 다른 방법 선택」을 #p130New 밖(패널 직속)으로 옮겨 파일·3칸 모드에서 스크롤해도 상단에 고정 -->
+    <div class="p130-backrow" id="p130BackRow" hidden>
+      <button type="button" class="p130-back" id="p130Back">← 다른 방법 선택</button>
+      <span class="p130-backtx" id="p130BackTx"></span>
+    </div>
+
     <!-- ✂️ v130 — A안(기본): 선택 카드 딱 2개 → 📎 파일·카톡 / ✍️ 3칸만 직접 적기 -->
     <div class="p130-new" id="p130New">
-      <div class="p130-backrow" id="p130BackRow" hidden>
-        <button type="button" class="p130-back" id="p130Back">← 다른 방법 선택</button>
-        <span class="p130-backtx" id="p130BackTx"></span>
-      </div>
-
       <div class="p130-choice" id="p130Choice" role="group" aria-label="상품 등록 방법 선택">
         <button type="button" class="p130-card p130-card-file" id="p130PickFile">
           <span class="p130-card-ic" aria-hidden="true">📎</span>
@@ -2612,7 +2663,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <span class="p130-card-ic" aria-hidden="true">✍️</span>
           <span class="p130-card-tx">
             <b>3칸만 직접 적기</b>
-            <small>상품명 · 지역(국가) · 판매가(또는 <em>상담 후 확정</em>)만 적고, 사진 1장(선택) → <em>등록 요청</em> 한 번</small>
+            <small>상품명 · 지역(국가) · 판매가(또는 <em>상담 후 확정</em>)만 적고, 사진(선택 · 여러 장) → <em>등록 요청</em> 한 번</small>
           </span>
           <span class="p130-card-arrow" aria-hidden="true">→</span>
         </button>
@@ -2635,15 +2686,19 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           </label>
           <label class="wz-ck p130-qconsult" for="qConsult"><input type="checkbox" id="qConsult"><span>상담 후 확정 — 판매가를 나중에 정해요 <em>체크하면 맨투맨(B2C)에 「상담 후 확정가」로 표시됩니다</em></span></label>
         </div>
-        <div class="p130-qphoto">
-          <label class="p130-photobtn" for="qPhoto">📷 사진 1장 추가 <small>선택 · 대표 사진</small></label>
-          <input id="qPhoto" type="file" accept="image/*" hidden>
-          <span class="p130-photoname" id="qPhotoName">사진 없음</span>
-          <span class="p130-thumbwrap" id="qThumbWrap" hidden><img id="qThumb" class="p130-thumb" alt="대표 사진 미리보기"><button type="button" class="p130-thumbr" id="qThumbRm" aria-label="사진 빼기">×</button></span>
+        <div class="p131-photo" id="qPhotoBox">
+          <div class="p131-photo-row">
+            <label class="p131-photobtn" for="qPhoto">📷 사진 추가 <small>최대 8장 · 여러 장 선택</small></label>
+            <input id="qPhoto" type="file" accept="image/*" multiple hidden>
+            <span class="p131-photon" id="qPhotoName">0장 첨부</span>
+          </div>
+          <div class="p131-strip" id="qPhotoStrip" hidden></div>
+          <label class="p131-rights" for="qRights"><input type="checkbox" id="qRights"><span>본인이 직접 촬영했거나 사용 권한을 보유한 사진입니다 <em>저작권 확인 · 사진 첨부 시 필수</em></span></label>
         </div>
         <div class="p130-qact">
           <button type="button" class="btn btn-primary p130-submit" id="qSubmit">📦 등록 요청</button>
           <button type="button" class="btn btn-out" id="qOpenDetail">＋ 상세 입력(3단계)</button>
+          <button type="button" class="btn btn-ghost p131-qback" id="p130QuickBack">← 다른 방법</button>
         </div>
         <div class="p130-qhint" id="qHint">등록하면 <b>승인 대기</b>로 접수되고, 최고관리자 승인 후 맨투맨(B2C)에 게시됩니다. 출발일을 안 적으면 <b>상시 출발</b>, 입금가(B2B)를 안 적으면 <b>별도 문의</b>로 접수돼요.</div>
       </div>
@@ -2691,6 +2746,11 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
 
         <!-- 🧭 2026-12-28 v123 — #product 3단계 슬림 마법사: 단계 탭 + 빨간불 필수 요약 바 -->
         <div class="wz-head" id="wzHead">
+          <div class="p131-bhead" id="p131BHead">
+            <button type="button" class="p131-bback" id="p131BBack">← 간단 화면으로</button>
+            <button type="button" class="p131-bcancel" id="p131BCancel" hidden>✕ 수정 취소 · 목록으로</button>
+            <span class="p131-btx" id="p131BTx">상세 입력 1/3단계</span>
+          </div>
           <div class="wz-tabs" id="wzTabs" role="tablist" aria-label="상품 등록 3단계">
             <button type="button" class="wz-tab on" role="tab" id="wzTab1" data-wz-tab="1" aria-selected="true" aria-controls="wzStep1">
               <span class="wz-no">1</span><span class="wz-tx"><b><span class="wz-lg">파일 올리기 · 자동 정리</span><span class="wz-sm">파일 올리기</span></b><small>양식·문서 → 자동 입력</small></span><span class="wz-badge ok" id="wzBadge1">✓</span>
@@ -2779,6 +2839,7 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
           <div class="p130-filecta" id="p130FileCta" hidden>
             <button type="button" class="btn btn-primary" id="p130FileReview">📝 본사 검수 요청</button>
             <button type="button" class="btn btn-out" id="p130FileDetail">＋ 상세 입력 열기</button>
+            <button type="button" class="btn btn-ghost p131-fback" id="p130FileBack">← 다른 방법 선택</button>
             <small>「✨ 30초 자동 정리」를 누른 뒤 <b>본사 검수 요청</b> 한 번이면 끝 — 복사·메일로 본사에 바로 전달됩니다.</small>
           </div>
           <div class="wz-nav"><button type="button" class="btn btn-out" data-wz-act="review">📝 초안으로 본사 검수 요청</button><button type="button" class="btn btn-primary" data-wz-go="2">② 상품 정보 · 일정 확인 →</button></div>
@@ -2980,12 +3041,15 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
         </div>
         <div class="fsec">
           <div class="fsec-h"><span class="step">2</span><h2>사진</h2><em id="photoN">0장</em></div>
-          <div class="shots" id="shots"></div>
-          <label class="drop" for="fPhotos">
-            <span class="drop-ico" aria-hidden="true">＋</span>
-            <span><b>사진 추가</b><small>여러 장 선택 가능 · 첫 번째 사진이 대표 사진</small></span>
-          </label>
-          <input id="fPhotos" type="file" accept="image/*" multiple hidden>
+          <div class="p131-photo">
+            <div class="p131-photo-row">
+              <label class="p131-photobtn" for="fPhotos">📷 사진 추가 <small>최대 8장 · 여러 장 선택</small></label>
+              <span class="p131-photon" id="fPhotoHint">첫 번째 사진이 대표 사진</span>
+            </div>
+            <input id="fPhotos" type="file" accept="image/*" multiple hidden>
+            <div class="shots" id="shots"></div>
+            <label class="p131-rights" for="fPhotoRights"><input type="checkbox" id="fPhotoRights"><span>본인이 직접 촬영했거나 사용 권한을 보유한 사진입니다 <em>저작권 확인 · 사진 첨부 시 필수</em></span></label>
+          </div>
         </div>
         <div class="fsec" id="itinSec">
           <div class="fsec-h"><span class="step">2</span><h2>일정 4탭</h2><em>선택 · 비워 두면 본사에서 보완해 드려요</em></div>
@@ -3279,7 +3343,8 @@ button.en-way:focus-visible{outline:2px solid #7BD6C9;outline-offset:2px}
       </div>
       <div class="p130-fmore" id="p130FMore" hidden>
       <div class="bizchips" id="pbizChips" role="group" aria-label="등록 상품 구분 필터 — 국내·해외·유통·마트·엠라이브·글로벌 라이프">
-        <button type="button" class="on" data-pbiz="in" aria-pressed="true">국내 <span class="cchip" id="pc-in">0</span></button>
+        <button type="button" class="on" data-pbiz="all" aria-pressed="true">전체 <span class="cchip" id="pc-all">0</span></button>
+        <button type="button" data-pbiz="in" aria-pressed="false">국내 <span class="cchip" id="pc-in">0</span></button>
         <button type="button" data-pbiz="out" aria-pressed="false">해외 <span class="cchip" id="pc-out">0</span></button>
         <button type="button" data-pbiz="dist" aria-pressed="false">유통·마트 <span class="cchip" id="pc-dist">0</span></button>
         <button type="button" data-pbiz="live" aria-pressed="false" title="엠라이브 (M-Live) — 라이브쇼핑">엠라이브 <span class="cchip" id="pc-live">0</span></button>
@@ -8293,7 +8358,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
 
   /* ================================================================ render: products */
-  var photos = [], editingId = null, delArm = null, prodBiz = 'in';
+  var photos = [], editingId = null, delArm = null, prodBiz = 'all';  /* 🔧 v131 — 기본 필터 전체(새로고침 후에도 등록 상품이 모두 보이게) */
   function setProdBiz(k) {
     prodBiz = k;
     Array.prototype.forEach.call(document.querySelectorAll('[data-pbiz]'), function (x) { var on = (x.getAttribute('data-pbiz') === k); x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -8302,7 +8367,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function renderShots() {
     var box = $('shots'); if (!box) return;
     if (!photos.length) {
-      box.innerHTML = '<div class="shot" style="grid-column:1/-1;display:grid;place-items:center;font-size:11px;color:#63728A">사진 없음 — 사진을 추가해 주세요</div>';
+      box.innerHTML = '<div class="shot shot-empty">사진 없음 — 사진을 추가해 주세요</div>';
     } else {
       box.innerHTML = photos.map(function (src, i) {
         return '<div class="shot"><img src="' + esc(src) + '" alt="상품 사진 ' + (i + 1) + '">' +
@@ -8311,6 +8376,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       }).join('');
     }
     $('photoN').textContent = photos.length + '장';
+    try { if (typeof p131PhotoStrip === 'function') p131PhotoStrip(); } catch (e) {}
   }
   function codeForBiz(biz) {
     var pre = biz === 'dist' ? 'MKV-P-' : biz === 'live' ? 'LIV-P-' : 'LVG-P-';
@@ -8834,7 +8900,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (cpv) meta.cancel_policy = cpv.slice(0, 500); else delete meta.cancel_policy;
       if ($('fCancelDefault') && $('fCancelDefault').checked) meta.cancel_default = true; else delete meta.cancel_default;
     } catch (e) {}
-    if (!depAny(meta.dep) && !meta.owner && !meta.state && !meta.kind && !(meta.dep_ports && meta.dep_ports.length) && !meta.arr_port && !meta.trip && !meta.cancel_policy && !meta.cancel_default && src === 'sample') return null;
+    /* ©️ 2027-01-02 v131 — 추가 사진(__mta.photos) + 사진 저작권 확인 기록(__mta.photo_rights) */
+    try {
+      if (photos && photos.length > 1) meta.photos = photos.slice(1, P131_MAX_PHOTOS); else delete meta.photos;
+      if (p131RightsOn() && photos && photos.length) meta.photo_rights = p131RightsMeta(); else delete meta.photo_rights;
+    } catch (e) {}
+    if (!depAny(meta.dep) && !meta.owner && !meta.state && !meta.kind && !(meta.dep_ports && meta.dep_ports.length) && !meta.arr_port && !meta.trip && !meta.cancel_policy && !meta.cancel_default && !meta.photos && !meta.photo_rights && src === 'sample') return null;
     return meta;
   }
   function metaForDep() {
@@ -9197,7 +9268,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var blkF = $('prodBlock') ? ($('prodBlock').value || 'all') : 'all';
     var q = $('prodSearch').value.trim().toLowerCase();
     var list = DATA.products.filter(function (p) {
-      if (!hmFilter && !matchScope(prodBiz, p.biz, p.g)) return false;   /* 💍 허니문 필터가 켜지면 3갈래(해외·국내·방한) 전체를 본다 */
+      if (!hmFilter && prodBiz !== 'all' && !matchScope(prodBiz, p.biz, p.g)) return false;   /* 💍 허니문 필터가 켜지면 3갈래(해외·국내·방한) 전체를 본다 · v131 기본 전체 */
       if (prodSrcFilter !== 'all' && p.src !== prodSrcFilter) return false;
       if (pgFilter) {
         var pgr = PG_RELIGION[p.code] || '';
@@ -9232,6 +9303,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('prodCount').textContent = String(list.length);
     if ($('qProdN')) $('qProdN').textContent = String(DATA.products.length);
     if ($('p130ListN')) $('p130ListN').textContent = String(DATA.products.length);
+    if ($('pc-all')) $('pc-all').textContent = String(DATA.products.length);
     listEl.innerHTML = list.length ? list.map(productRow).join('') : '<div class="empty">' + (DATA.products.length ? '조건에 맞는 상품이 없습니다.' : '등록된 상품이 없습니다. 위에서 첫 상품을 등록해 보세요.') + '</div>';
     var pend = DATA.products.filter(function (p) { return p.status === '승인대기'; }).length;
     if ($('pbPend')) $('pbPend').textContent = String(pend);
@@ -9295,6 +9367,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     renderDepEditor();
     try { validateProductRequired(); } catch (e) {}
     try { if (typeof p130FormToQuick === 'function') p130FormToQuick(); } catch (e) {}
+    try { if (typeof p131ResetPhotos === 'function') p131ResetPhotos(); } catch (e) {}
   }
   function onLangsChange() {
     var on = $('fLangs').checked;
@@ -9342,7 +9415,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     $('fB2c').value = p.b2c ? p.b2c : '';
     $('fComm').value = p.comm || 0;
     $('fLangs').checked = (p.langs !== false); onLangsChange();
-    $('fSync').checked = !!p.sync;
+    /* 🔧 v131 — 승인 대기(is_active:false) 중에도 DB 원본 site 를 유지 (both → members 덮어쓰기 버그 수정) */
+    $('fSync').checked = (p.site ? (String(p.site) !== 'members') : !!p.sync);
 
     /* itinerary → day inputs ; 숙소·식사 줄은 호텔/식사 탭으로 분리 */
     var days = [], hotel = '', roomVal = '', meals = { b: '', l: '', d: '' };
@@ -9375,7 +9449,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }).join('');
     $('fInc').value = (p.includes || []).join(', ');
     $('fExc').value = (p.excludes || []).join(', ');
-    photos = p.img ? [p.img] : []; renderShots(); syncPreview();
+    /* 🔧 v131 — 대표 사진 + __mta.photos(추가 사진) 복원 + 저장된 사진 저작권 확인 상태 복원 */
+    photos = [];
+    if (p.img) photos.push(p.img);
+    try { if (editingMeta && Array.isArray(editingMeta.photos)) editingMeta.photos.forEach(function (x) { if (x && photos.indexOf(x) < 0 && photos.length < 8) photos.push(x); }); } catch (e) {}
+    renderShots(); syncPreview();
+    try { if (typeof p131SetRights === 'function') p131SetRights(!!(editingMeta && editingMeta.photo_rights && editingMeta.photo_rights.confirmed)); } catch (e) {}
     $('pbSubmit').textContent = '✏️ 수정 저장';
     var bm = (editingMeta && editingMeta.b2b_memo) ? String(editingMeta.b2b_memo) : '';
     if ($('fB2bMemo')) $('fB2bMemo').value = bm;
@@ -9393,6 +9472,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     } catch (e) {}
     renderDepEditor();
     try { wzUpdateDayLabels(); validateProductRequired(); } catch (e) {}
+    try { if (typeof p130FormToQuick === 'function') p130FormToQuick(); } catch (e) {}
+    try { p131RenderHead(); } catch (e) {}
   }
   function editProduct(code) {
     var p = null;
@@ -12156,6 +12237,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (wzMiss && wzMiss.length) { wzBlockSubmit(wzMiss); return; }
     }
     if (!name) { titleEl.classList.add('err'); titleEl.focus(); toast('상품명을 입력해 주세요'); return; }
+    /* ©️ 2027-01-02 v131 — 사진이 1장 이상이면 저작권 확인 체크 필수 (미체크 시 안내 토스트 + 포커스) */
+    try { if (typeof p131RightsGuard === 'function' && !p131RightsGuard()) return; } catch (e) {}
     if (AB.mode) {
       if (!AB.depPorts.length) { toast('항공 블록 출발지를 하나 이상 골라 주세요 (예: 부산·김해)'); return; }
       if (!parseArrInput($('fArr') ? $('fArr').value : '').code) { if ($('fArr')) { $('fArr').classList.add('err'); $('fArr').focus(); } toast('도착지를 입력해 주세요 — 예: DAD · 다낭'); return; }
@@ -16268,14 +16351,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       photos.splice(i, 1); renderShots(); syncPreview(); toast('사진을 뺐어요 (' + photos.length + '장 남음)');
     });
     $('fPhotos').addEventListener('change', function (e) {
-      var files = Array.prototype.slice.call(e.target.files || [], 0, 8);
-      files.forEach(function (f) {
-        if (!f.type || f.type.indexOf('image/') !== 0) return;
-        compressImage(f, function (data) {
-          if (!data || photos.length >= 8) return;
-          photos.push(data); renderShots(); syncPreview(); toast('사진이 추가됐어요 (' + photos.length + '장)');
-        });
-      });
+      /* 🔧 v131 — 슬림 멀티 사진: 최대 8장 · 58px 썸네일 · 순서 보장 압축(기존 compressImage 재사용) */
+      try { p131AddPhotos(e.target.files); } catch (x) {}
       e.target.value = '';
     });
     var itabs = document.querySelectorAll('.itab'), itps = document.querySelectorAll('.itp');
@@ -16608,7 +16685,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var onProd = (document.body.getAttribute('data-tab') === 'product');
     var hide = false;
     if (onProd && window.innerWidth <= 900) {
-      var els = document.querySelectorAll('#aiBox .ai-row label, #aiBox .ai-row button, #aiBox .ai-row a, .wz-tplrow a, #aiBox .aim-go, #wzTabs .wz-tab, #wzDurChips button, #wzDmode button, .wz-nav .btn, .wz-quickact .btn, #pvTabs .pv-chip, .wz-m3, #depChips .ab-port, #depMoreBtn, .drop, #pvImgEmpty .pv-empty-add');
+      var els = document.querySelectorAll('#aiBox .ai-row label, #aiBox .ai-row button, #aiBox .ai-row a, .wz-tplrow a, #aiBox .aim-go, #wzTabs .wz-tab, #wzDurChips button, #wzDmode button, .wz-nav .btn, .wz-quickact .btn, #pvTabs .pv-chip, .wz-m3, #depChips .ab-port, #depMoreBtn, .drop, #pvImgEmpty .pv-empty-add, .p130-card, #p130FileCta .btn, #p130Quick .btn, #p130Quick .p131-photobtn, #p130Quick .p131-rights, #qPhotoStrip .p131-rm, .p130-dtoggle, #p130Back, #p130QuickBack, #p130FileBack, .p130-more>summary, .p130-more-body .btn, .p130-more-body .qbtn, #wzReviewPanel .btn, .wz-panel-x, .factions .btn, .p130-moreact>summary, #shots .rm, .p131-rights, #p131BHead button, #p130FilterBtn, #prodList .mini-btn');
       if (els && els.length) {
         var cs = window.getComputedStyle ? window.getComputedStyle(fab) : null;
         var bB = cs ? parseFloat(cs.bottom) : 78; if (isNaN(bB)) bB = 78;
@@ -20391,8 +20468,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
      · 상단 세그먼트 탭 2개(새 상품 등록 / 등록된 상품) · A안 선택 카드 2개(📎 파일·카톡 / ✍️ 3칸만 직접 적기)
      · 3칸 입력은 기존 실제 폼 필드(#fTitle · #fGroup/#fSub · #fB2c · #fB2cConsult · #fPhotos)와 양방향 동기화
      · B안 = 기존 3단계 위저드(#wzHead~#wzStep3) 그대로 + 중복 제출 버튼·필터 정리 (기존 DOM id 무변경) */
-  var P130 = { tab: 'new', mode: 'a', lastA: 'a', step: 1, ready: false, panelTab: '', arrFromRegion: '' };
-  var P130_BIZK = { in: '국내', out: '해외', dist: '유통·마트', live: '엠라이브', living: '글로벌 라이프' };
+  var P130 = { tab: 'new', mode: 'a', lastA: 'a', step: 1, ready: false, panelTab: '', arrFromRegion: '', savedPrice: '' };
+  var P130_BIZK = { all: '', in: '국내', out: '해외', dist: '유통·마트', live: '엠라이브', living: '글로벌 라이프' };
 
   function p130Panel() { return $('panel-product'); }
   function p130Digits(s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
@@ -20409,11 +20486,12 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (qk) qk.hidden = !(t === 'new' && m === 'quick');
     if (br) br.hidden = !(t === 'new' && (m === 'file' || m === 'quick'));
     if ($('p130BackTx')) $('p130BackTx').textContent = m === 'file' ? '📎 파일·카톡으로 등록 중' : (m === 'quick' ? '✍️ 3칸만 직접 적기' : '');
-    if ($('p130DTx')) $('p130DTx').textContent = m === 'b' ? '▲ 간단 화면으로 접기' : '＋ 상세 입력 열기';
+    if ($('p130DTx')) $('p130DTx').textContent = m === 'b' ? (editingId ? '✕ 수정 취소 · 목록으로' : '▲ 간단 화면으로 접기') : '＋ 상세 입력 열기';
     if ($('p130DetailToggle')) $('p130DetailToggle').setAttribute('aria-expanded', m === 'b' ? 'true' : 'false');
     if ($('p130TabNew')) { $('p130TabNew').classList.toggle('on', t === 'new'); $('p130TabNew').setAttribute('aria-selected', t === 'new' ? 'true' : 'false'); }
     if ($('p130TabList')) { $('p130TabList').classList.toggle('on', t === 'list'); $('p130TabList').setAttribute('aria-selected', t === 'list' ? 'true' : 'false'); }
     if (t === 'list') { try { p130FilterLabel(); } catch (e) {} }
+    try { if (typeof p131RenderHead === 'function') p131RenderHead(); } catch (e) {}
     try { aiFabDodge(); } catch (e) {}
   }
 
@@ -20459,6 +20537,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   function p130OnStep(n) {
     P130.step = Number(n) || 1;
     var pan = p130Panel(); if (pan) pan.classList.toggle('p130-step3', P130.step === 3);
+    try { if (typeof p131RenderHead === 'function') p131RenderHead(); } catch (e) {}
     try { aiFabDodge(); } catch (e) {}
   }
   function p130AfterSave() {
@@ -20587,6 +20666,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var t = (tEl && tEl.value || '').trim();
     if (!t) { if (tEl) { tEl.classList.add('err'); try { tEl.focus(); } catch (e) {} } toast('상품명을 입력해 주세요 — 3칸 중 첫 번째 칸이에요'); return; }
     if ($('fTitle')) { $('fTitle').value = t; $('fTitle').classList.remove('err'); }
+    /* ⑤ v131 — 상품명에 「2박3일 · 3박 5일 · 당일」 이 있으면 기간 자동 반영 */
+    try { p131TitlePeriod(); } catch (e) {}
     /* 2 · 지역(국가) → 기존 분류·지역 태그로 */
     if ($('qRegion') && $('qRegion').value.trim()) p130ApplyRegion($('qRegion').value);
     /* 3 · 판매가(B2C) 또는 상담 후 확정 */
@@ -20654,14 +20735,23 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       var b2c = $('fB2c'); if (!b2c) return;
       b2c.value = p130Digits(this.value);
       if ($('fB2cConsult')) $('fB2cConsult').checked = false;
+      if ($('qConsult')) $('qConsult').checked = false;
       try { b2c.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { try { syncPreview(); } catch (x) {} }
     });
     if ($('qConsult')) $('qConsult').addEventListener('change', function () {
       var c = !!this.checked;
+      if (c) {
+        /* 🔧 v131 버그① — 체크 순간의 판매가를 저장해 두었다가 해제 시 그대로 복원 */
+        P130.savedPrice = p130Digits($('qPrice') ? $('qPrice').value : '') || p130Digits($('fB2c') ? $('fB2c').value : '') || '';
+      }
       if ($('fB2cConsult')) { if ($('fB2cConsult').checked !== c) { $('fB2cConsult').checked = c; try { $('fB2cConsult').dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {} } }
       if ($('qPrice')) $('qPrice').disabled = c;
       if (c && $('fB2c')) $('fB2c').value = '';
-      if (!c && $('qPrice') && $('fB2c')) $('fB2c').value = p130Digits($('qPrice').value);
+      if (!c) {
+        var restoreP = P130.savedPrice || p130Digits($('qPrice') ? $('qPrice').value : '') || p130Digits($('fB2c') ? $('fB2c').value : '');
+        if ($('qPrice') && restoreP) $('qPrice').value = restoreP;
+        if ($('fB2c') && restoreP) $('fB2c').value = restoreP;
+      }
       try { syncPreview(); validateProductRequired(); } catch (e) {}
     });
     if ($('fB2c')) $('fB2c').addEventListener('input', function () {
@@ -20669,28 +20759,28 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     });
     if ($('fB2cConsult')) $('fB2cConsult').addEventListener('change', function () {
       var c = !!this.checked;
+      if (c) {
+        var curP2 = p130Digits($('qPrice') ? $('qPrice').value : '') || p130Digits($('fB2c') ? $('fB2c').value : '');
+        if (curP2) P130.savedPrice = curP2;
+      }
       if ($('qConsult')) $('qConsult').checked = c;
-      if ($('qPrice')) { $('qPrice').disabled = c; if (!c && $('fB2c')) $('qPrice').value = p130Digits($('fB2c').value); }
+      if ($('qPrice')) $('qPrice').disabled = c;
+      if (!c) {
+        var restoreP2 = P130.savedPrice || p130Digits($('fB2c') ? $('fB2c').value : '') || p130Digits($('qPrice') ? $('qPrice').value : '');
+        if ($('qPrice') && restoreP2) $('qPrice').value = restoreP2;
+        if ($('fB2c') && restoreP2) $('fB2c').value = restoreP2;
+      }
+      try { syncPreview(); validateProductRequired(); } catch (e) {}
     });
     if ($('qPhoto')) $('qPhoto').addEventListener('change', function () {
-      var f = this.files && this.files[0]; this.value = '';
-      if (!f) return;
-      if ($('qPhotoName')) $('qPhotoName').textContent = '📷 ' + f.name + ' 첨부됨';
-      try {
-        var wrap = $('qThumbWrap'), th = $('qThumb');
-        if (wrap && th && window.URL && URL.createObjectURL) { th.src = URL.createObjectURL(f); wrap.hidden = false; }
-      } catch (e) {}
-      try {
-        var fp = $('fPhotos'), dt = new DataTransfer(); dt.items.add(f); fp.files = dt.files;
-        fp.dispatchEvent(new Event('change', { bubbles: true }));
-      } catch (e) { toast('사진을 추가하지 못했어요 — 상세 입력에서 사진을 올려 주세요'); }
+      /* 🔧 v131 — 슬림 멀티 사진(여러 장 동시 선택 · 최대 8장) */
+      var fs = this.files; try { p131AddPhotos(fs); } catch (e) {}
+      this.value = '';
     });
-    if ($('qThumbRm')) $('qThumbRm').addEventListener('click', function () {
-      if ($('qThumbWrap')) $('qThumbWrap').hidden = true;
-      if ($('qThumb')) $('qThumb').removeAttribute('src');
-      if ($('qPhotoName')) $('qPhotoName').textContent = '사진 없음';
-      var st = document.querySelector('#shots button[data-act="rm-photo"][data-i="0"]');
-      if (st) { try { st.click(); } catch (e) {} }
+    if ($('qPhotoStrip')) $('qPhotoStrip').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-qrm]') : null; if (!b) return;
+      var i = Number(b.getAttribute('data-qrm')); if (isNaN(i) || i < 0 || i >= photos.length) return;
+      photos.splice(i, 1); renderShots(); syncPreview(); toast('사진을 뺐어요 (' + photos.length + '장 남음)');
     });
     /* 버튼 */
     if ($('p130TabNew')) $('p130TabNew').addEventListener('click', function () { p130SetTab('new'); });
@@ -20729,11 +20819,189 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     if (P130.ready) return; P130.ready = true;
     try { p130FillRegionList(); } catch (e) {}
     try { p130SyncInit(); } catch (e) {}
+    try { if (typeof p131Bind === 'function') p131Bind(); } catch (e) {}
     try { p130FormToQuick(); } catch (e) {}
     try { p130FilterLabel(); } catch (e) {}
     try { p130Render(); } catch (e) {}
   }
 
+  /* ======================================================================== 2027-01-02 v131 — #product 버그 5건 수정 + 슬림 멀티 사진 + 사진 저작권 확인 + 뒤로가기 보강
+     · ① 「상담 후 확정」 ON/OFF 시 판매가 보존(P130.savedPrice 복원)
+     · ② 승인 대기 상품 행 모바일 390px 레이아웃(p131-css)
+     · ③ 승인 대기 상품 수정 시 site(both) 유지
+     · ④ 「등록된 상품」 기본 필터 = 전체(all)
+     · ⑤ 3칸 등록 상품명에서 「2박3일 · 3박 5일 · 당일」 기간 자동 인식
+     · ⑥ 슬림 멀티 사진(최대 8장 · 58px 정사각 썸네일 · 대표 배지 · × 삭제) — 기존 compressImage 재사용
+     · ⑦ 사진 저작권 확인 체크 → itinerary __mta.photo_rights 기록 + __mta.photos(추가 사진)
+     · ⑧ 뒤로가기/취소/이전 화면 복귀 보강 + AI 실무 FAB 가림 방지 확장 */
+  var P131 = { bound: false };
+  var P131_MAX_PHOTOS = 8;
+
+  /* ----- ⑤ 상품명 기간 자동 인식 ----- */
+  function p131ParsePeriod(title) {
+    var t = String(title || '');
+    if (!t.trim()) return null;
+    if (/당일/.test(t)) return '당일';
+    var m = t.match(/(\d{1,2})\s*박\s*(\d{1,2})\s*일/);
+    if (m) {
+      var n1 = Number(m[1]), d1 = Number(m[2]);
+      if (n1 >= 0 && d1 >= 1 && n1 <= 15 && d1 <= 20 && d1 >= n1 + 1) return n1 + '박 ' + d1 + '일';
+    }
+    var m2 = t.match(/(\d{1,2})\s*박/);
+    if (m2) {
+      var n2 = Number(m2[1]);
+      if (n2 >= 1 && n2 <= 15) return n2 + '박 ' + (n2 + 1) + '일';
+    }
+    return null;
+  }
+  function p131TitlePeriod() {
+    var q = $('qTitle'); if (!q) return null;
+    var per = p131ParsePeriod(q.value);
+    if (!per) return null;
+    var sel = $('fNights');
+    if (sel && sel.value !== per) {
+      setNights(per);
+      if (sel.value !== per) { try { sel.value = per; } catch (e) {} }
+      try { wzTripRecalc('dur'); } catch (e) {}
+      try { syncPreview(); } catch (e) {}
+      try { validateProductRequired(); } catch (e) {}
+    }
+    return per;
+  }
+
+  /* ----- ⑥⑦ 슬림 멀티 사진 · 저작권 확인 ----- */
+  function p131PhotoStrip() {
+    var strip = $('qPhotoStrip'), cnt = $('qPhotoName');
+    if (strip) {
+      if (!photos.length) { strip.hidden = true; strip.innerHTML = ''; }
+      else {
+        strip.hidden = false;
+        strip.innerHTML = photos.map(function (src, i) {
+          return '<div class="p131-thumb"><img src="' + esc(src) + '" alt="첨부 사진 ' + (i + 1) + '">' +
+            (i === 0 ? '<span class="p131-main">대표</span>' : '') +
+            '<button type="button" class="p131-rm" data-qrm="' + i + '" aria-label="사진 ' + (i + 1) + ' 빼기">×</button></div>';
+        }).join('');
+      }
+    }
+    if (cnt) cnt.textContent = photos.length ? (photos.length + '장 첨부' + (photos.length > 1 ? ' · 첫 장이 대표' : '')) : '0장 첨부';
+  }
+  function p131AddPhotos(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var skipped = 0;
+    files = files.filter(function (f) { if (!f || !f.type || f.type.indexOf('image/') !== 0) { skipped++; return false; } return true; });
+    var room = Math.max(0, P131_MAX_PHOTOS - photos.length);
+    if (files.length > room) { skipped += files.length - room; files = files.slice(0, room); }
+    if (!files.length) { toast(photos.length >= P131_MAX_PHOTOS ? ('사진은 최대 ' + P131_MAX_PHOTOS + '장까지 첨부할 수 있어요') : '이미지 파일만 첨부할 수 있어요'); return; }
+    var i = 0, added = 0;
+    function step() {
+      if (i >= files.length) {
+        renderShots(); syncPreview();
+        toast('📷 사진 ' + added + '장이 추가됐어요 (총 ' + photos.length + '장' + (skipped ? ' · ' + skipped + '장 제외' : '') + ')');
+        try { p131MarkRights(); } catch (e) {}
+        try { aiFabDodge(); } catch (e) {}
+        return;
+      }
+      var f = files[i++];
+      compressImage(f, function (data) {
+        if (data && photos.length < P131_MAX_PHOTOS) { photos.push(data); added++; try { renderShots(); } catch (e) {} }
+        step();
+      });
+    }
+    step();
+  }
+  function p131RightsOn() {
+    return !!((($('qRights') && $('qRights').checked) || ($('fPhotoRights') && $('fPhotoRights').checked)));
+  }
+  function p131SetRights(on) {
+    if ($('qRights')) $('qRights').checked = !!on;
+    if ($('fPhotoRights')) $('fPhotoRights').checked = !!on;
+    p131MarkRights();
+  }
+  function p131MarkRights() {
+    ['qRights', 'fPhotoRights'].forEach(function (id) {
+      var el = $(id); if (!el || !el.closest) return;
+      var lab = el.closest('.p131-rights'); if (lab) lab.classList.remove('err');
+    });
+  }
+  function p131ResetPhotos() {
+    if ($('qRights')) $('qRights').checked = false;
+    if ($('fPhotoRights')) $('fPhotoRights').checked = false;
+    p131MarkRights();
+    try { p131PhotoStrip(); } catch (e) {}
+  }
+  /* 등록/수정 저장 가드 — 사진이 1장 이상이면 저작권 확인 체크 필수 (안내 토스트 + 포커스) */
+  function p131RightsGuard() {
+    if (!photos || !photos.length) return true;
+    if (p131RightsOn()) return true;
+    var inQuick = (typeof P130 !== 'undefined' && P130.mode === 'quick' && P130.tab === 'new');
+    var target = inQuick ? ($('qRights') || $('fPhotoRights')) : ($('fPhotoRights') || $('qRights'));
+    if (target) {
+      var lab = target.closest ? target.closest('.p131-rights') : null;
+      if (lab) lab.classList.add('err');
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (x) {} }
+    }
+    toast('📷 사진 저작권 확인 — 「본인이 직접 촬영했거나 사용 권한을 보유한 사진입니다」에 먼저 체크해 주세요');
+    return false;
+  }
+  function p131RightsMeta() {
+    var pcode = myPartnerCode() || String((editingMeta && editingMeta.owner) || '') || '';
+    var pname = pcode ? (agentName(pcode) || ((state.partner && state.partner.name) || pcode)) : ((state.partner && state.partner.name) || (isAdmin() ? '멤버스투어' : '파트너'));
+    return { confirmed: true, partner_code: pcode, partner_name: pname, confirmed_at: new Date().toISOString(), notice: '직접 촬영 또는 사용 권한 보유 확인' };
+  }
+
+  /* ----- ⑧ 뒤로가기 · 수정 취소 · 상세 입력 헤더 ----- */
+  function p131CancelEdit() {
+    try { resetForm(); } catch (e) {}
+    if (typeof P130 !== 'undefined') { P130.tab = 'list'; P130.mode = 'a'; P130.lastA = 'a'; }
+    try { if (typeof p130Render === 'function') p130Render(); } catch (e) {}
+    toast('✏️ 수정을 취소했어요 — 등록된 상품 목록으로 돌아왔습니다');
+    try { var card = $('prodListCard'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  function p131RenderHead() {
+    var editing = !!editingId;
+    if ($('p131BBack')) $('p131BBack').hidden = editing;
+    if ($('p131BCancel')) $('p131BCancel').hidden = !editing;
+    if ($('p131BTx')) $('p131BTx').textContent = editing
+      ? ('✏️ 수정 중 · ' + (($('fTitle') && $('fTitle').value.trim()) || '상품'))
+      : ('상세 입력 ' + (Number(WZ.step) || 1) + '/3단계');
+    if ($('p130DTx') && typeof P130 !== 'undefined' && P130.mode === 'b') $('p130DTx').textContent = editing ? '✕ 수정 취소 · 목록으로' : '▲ 간단 화면으로 접기';
+  }
+  function p131GoBackToSimple() {
+    var to = (typeof P130 !== 'undefined' && P130.lastA && P130.lastA !== 'b') ? P130.lastA : 'a';
+    try { p130SetMode(to); } catch (e) {}
+    try {
+      var tgt = (to === 'quick') ? ($('p130Quick') || $('p130Seg')) : ($('p130Choice') || $('p130Seg'));
+      if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {}
+  }
+  function p131Bind() {
+    if (P131.bound) return; P131.bound = true;
+    if ($('qRights')) $('qRights').addEventListener('change', function () { if ($('fPhotoRights')) $('fPhotoRights').checked = !!this.checked; p131MarkRights(); });
+    if ($('fPhotoRights')) $('fPhotoRights').addEventListener('change', function () { if ($('qRights')) $('qRights').checked = !!this.checked; p131MarkRights(); });
+    if ($('qTitle')) $('qTitle').addEventListener('input', function () { try { p131TitlePeriod(); } catch (e) {} });
+    if ($('p131BBack')) $('p131BBack').addEventListener('click', p131GoBackToSimple);
+    if ($('p131BCancel')) $('p131BCancel').addEventListener('click', p131CancelEdit);
+    if ($('p130QuickBack')) $('p130QuickBack').addEventListener('click', function () {
+      try { p130SetMode('a'); } catch (e) {}
+      try { var c = $('p130Choice'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    });
+    if ($('p130FileBack')) $('p130FileBack').addEventListener('click', function () {
+      try { p130SetMode('a'); } catch (e) {}
+      try { var c = $('p130Choice'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    });
+    /* B안 「▲ 간단 화면으로 접기」 — 수정 중이면 「수정 취소·목록으로」 */
+    if ($('p130DetailToggle')) $('p130DetailToggle').addEventListener('click', function (e) {
+      if (typeof P130 !== 'undefined' && P130.mode === 'b' && editingId) {
+        try { e.stopImmediatePropagation(); } catch (x) {}
+        try { e.preventDefault(); } catch (x) {}
+        p131CancelEdit();
+      }
+    }, true);
+    try { p131RenderHead(); } catch (e) {}
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
