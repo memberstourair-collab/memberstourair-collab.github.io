@@ -2378,6 +2378,89 @@ body[data-view="admin"] .p132-hd-only{display:none!important}
 #p132Search .sl-qmeta b{color:var(--navy-d);font-size:12px}
 #p132Search .sl-qlist{max-height:52vh;overflow:auto}
 </style>
+<style id="p133-css">/* ================================================================ 2027-01-02 v133 — 🎬 #product 「영상으로 상품 초안 (베타)」
+   · A안 3번째 콤팩트 카드 · 60초·30MB 가드(±0.5초 여유) · 대표 컷 3장 자동 추출(긴 변 960px · JPEG 0.78, 원본 미업로드)
+   · 캡션 → 기존 「30초 자동 정리」 재사용 + 유효기간·환불 메모 · 판매가 기본 「상담 후 확정가」 · 저작권 확인 필수
+   · 크리에이터·인플루언서 업로드 안내(접이식 5줄) · 항공 좌석 블록 표(.abd-t) 가로 스크롤 감싸기 */
+#panel-product.p130-mode-video .builder{display:block}
+#panel-product.p130-mode-video .pv-card{display:none}
+#panel-product.p130-mode-video .p130-dtoggle-row{display:none}
+#panel-product.p130-mode-video #pbForm{background:transparent;border:0;box-shadow:none;padding:0}
+#panel-product.p130-mode-video #pbForm > *{display:none!important}
+#panel-product.p130-mode-video #pbForm > #wzReviewPanel:not([hidden]){display:block!important}
+.p130-card-video{grid-column:1/-1;min-height:78px;padding:12px 16px;border-color:#CDBBEA;background:linear-gradient(180deg,#FCFAFF,#F5F0FD)}
+.p130-card-video:hover{border-color:#8C6FD0}
+.p130-card-video .p130-card-ic{width:44px;height:44px;border-radius:13px;font-size:21px;background:#F0E9FC;border-color:#D8CBF2}
+.p130-card-video .p130-card-tx b{font-size:16px}
+.p133-beta{font-style:normal;font-size:10px;font-weight:900;color:#5B3FA8;background:#EFE8FB;border:1px solid #D8CBF2;border-radius:999px;padding:1px 6px;vertical-align:middle;margin-left:4px;letter-spacing:0}
+.p133-video{max-width:860px}
+.p133-video[hidden]{display:none}
+.p133-head{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}
+.p133-head b{font-size:16px;font-weight:900;color:var(--navy-d);letter-spacing:-.02em}
+.p133-head span{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.45}
+.p133-step{border-top:1px dashed #D5E3E7;padding-top:11px;margin-top:11px}
+.p133-step[hidden]{display:none}
+.p133-step-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.p133-step-h .p133-n{width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;flex:0 0 20px}
+.p133-step-h b{font-size:13.5px;font-weight:900;color:var(--navy-d);letter-spacing:-.01em}
+.p133-step-h small{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.4}
+.p133-pickrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.p133-file{font-size:11px;font-weight:700;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.p133-err{margin-top:8px;padding:9px 11px;border-radius:11px;border:1.5px solid #E3A29C;background:#FFF4F2;color:#8E2A23;font-size:12px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.p133-err[hidden]{display:none}
+.p133-prog{margin-top:8px;font-size:11.5px;font-weight:800;color:#0B6F6B}
+.p133-prog[hidden]{display:none}
+.p133-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.p133-meta[hidden]{display:none}
+.p133-meta span{font-size:10.5px;font-weight:800;color:#0B5E57;background:#EAF5F3;border:1px solid #BFE0DB;border-radius:999px;padding:2px 8px}
+.p133-el{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px}
+.p133-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:480px}
+.p133-thumb{position:relative;display:block;width:100%;padding:0;border:2px solid #D5E3E7;border-radius:12px;background:#E7EEF2;overflow:hidden;cursor:pointer;aspect-ratio:3/4;-webkit-tap-highlight-color:transparent}
+.p133-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.p133-thumb.on{border-color:var(--teal);box-shadow:0 0 0 2px rgba(10,143,139,.18),0 8px 18px rgba(11,34,57,.14)}
+.p133-thumb .p133-cut-n{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(8,26,40,.78));text-align:left}
+.p133-thumb .p133-pick{position:absolute;top:5px;left:5px;background:rgba(15,46,68,.78);color:#fff;font-size:9px;font-weight:900;border-radius:6px;padding:1px 5px}
+.p133-thumb.on .p133-pick{background:var(--teal)}
+.p133-thumbnote{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5;margin-top:7px}
+.p133-cap{width:100%;min-height:96px;margin-bottom:8px;line-height:1.5;font-size:12.5px}
+.p133-actrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.p133-actrow .btn{height:42px;border-radius:12px;font-size:13px;font-weight:800;padding:0 16px}
+.p133-rights{margin-top:10px;padding:8px 10px;border:1px solid #CFE2E7;border-radius:11px;background:#F8FBFC}
+.p133-rights.err{outline:2px solid rgba(180,65,58,.55);outline-offset:1px;background:#FFF4F2}
+.p133-res{margin-top:10px;border:1px solid #CDE6E1;border-radius:12px;background:#F4FBF9;padding:10px 12px}
+.p133-res[hidden]{display:none}
+.p133-res-hd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.p133-res-hd b{font-size:12.5px;font-weight:900;color:#0B5E57}
+.p133-res-hd small{font-size:10px;font-weight:700;color:var(--muted)}
+.p133-res ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.p133-res li{display:flex;gap:7px;font-size:11.5px;line-height:1.45;min-width:0}
+.p133-res li span{flex:0 0 78px;font-weight:800;color:var(--muted)}
+.p133-res li b{font-weight:800;color:var(--navy-d);min-width:0;overflow-wrap:anywhere}
+.p133-res-note{margin-top:7px;padding-top:6px;border-top:1px dashed #CDE6E1;font-size:10px;font-weight:700;color:var(--muted);line-height:1.45}
+.p133-final{margin-top:10px}
+.p133-final[hidden]{display:none}
+.p133-guide{margin-top:11px;border:1px solid #D5E3E7;border-radius:12px;background:#F8FBFC;overflow:hidden}
+.p133-guide>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:38px;padding:7px 12px;font-size:11.5px;font-weight:800;color:var(--navy-d);line-height:1.35}
+.p133-guide>summary::-webkit-details-marker{display:none}
+.p133-guide-more{margin-left:auto;font-size:10px;font-weight:700;color:var(--muted)}
+.p133-guide[open]>summary{border-bottom:1px dashed #D5E3E7}
+.p133-guide ul{list-style:none;margin:0;padding:8px 12px 10px;display:grid;gap:5px}
+.p133-guide li{position:relative;padding-left:10px;font-size:11px;line-height:1.5;color:#40566B;font-weight:700;word-break:keep-all}
+.p133-guide li:before{content:'·';position:absolute;left:0;font-weight:900;color:#0B6F6B}
+.p133-guide li b{color:var(--navy-d);font-weight:900;margin-right:4px}
+/* 항공 좌석 블록 출발일별 요금표 — 모바일 390px 가로 넘침 방지 (표만 가로 스크롤) */
+.abd-x{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:520px){
+  .p133-head b{font-size:15px}
+  .p133-thumbs{gap:6px}
+  .p133-thumb{border-radius:10px}
+  .p133-res li span{flex:0 0 68px}
+  .p133-step-h small{flex:1 1 100%}
+  .p133-actrow .btn{flex:1 1 100%}
+  .p133-final .btn{flex:1 1 100%}
+  .p133-guide-more{flex:1 1 100%;margin-left:0}
+}
+</style>
 
 </head>
 <body data-view="partner">
@@ -2847,6 +2930,15 @@ body[data-view="admin"] .p132-hd-only{display:none!important}
           </span>
           <span class="p130-card-arrow" aria-hidden="true">→</span>
         </button>
+        <!-- 🎬 v133 — 콤팩트 3번째 카드(한 줄 전체 폭) -->
+        <button type="button" class="p130-card p130-card-video" id="p130PickVideo">
+          <span class="p130-card-ic" aria-hidden="true">🎬</span>
+          <span class="p130-card-tx">
+            <b>영상으로 상품 초안 <em class="p133-beta">베타</em></b>
+            <small>짧은 영상(60초 · 30MB 이하) 하나면 대표 컷 3장과 상품 초안을 <em>자동 생성</em> — 원본은 업로드하지 않아요</small>
+          </span>
+          <span class="p130-card-arrow" aria-hidden="true">→</span>
+        </button>
       </div>
 
       <!-- ✍️ 3칸만 직접 적기 — 기존 폼 필드(#fTitle · #fGroup/#fSub · #fB2c · #fPhotos)와 양방향 동기화 -->
@@ -2881,6 +2973,62 @@ body[data-view="admin"] .p132-hd-only{display:none!important}
           <button type="button" class="btn btn-ghost p131-qback" id="p130QuickBack">← 다른 방법</button>
         </div>
         <div class="p130-qhint" id="qHint">등록하면 <b>승인 대기</b>로 접수되고, 최고관리자 승인 후 맨투맨(B2C)에 게시됩니다. 출발일을 안 적으면 <b>상시 출발</b>, 입금가(B2B)를 안 적으면 <b>별도 문의</b>로 접수돼요.</div>
+      </div>
+
+      <!-- 🎬 2027-01-02 v133 — 영상으로 상품 초안 (베타): 60초·30MB 가드 → 대표 컷 3장 추출 → 캡션 자동 정리 → 승인 요청 -->
+      <div class="p130-quick p133-video" id="p130Video" hidden>
+        <div class="p133-head">
+          <b>🎬 영상으로 상품 초안 <span class="p133-beta">베타</span></b>
+          <span>짧은 영상 하나면 대표 컷 3장과 상품 초안이 자동으로 만들어져요 — 베타는 원본 영상을 업로드하지 않고 가벼운 썸네일·상품 정보만 저장해요</span>
+        </div>
+
+        <div class="p133-step" id="vdStep1">
+          <div class="p133-step-h"><span class="p133-n">1</span><b>영상 선택</b><small>세로·가로 15~60초 · 30MB 이하 (mp4 · mov · webm) · 1개</small></div>
+          <div class="p133-pickrow">
+            <label class="p131-photobtn" for="vdFile">🎬 영상 선택 <small>짧은 영상 1개</small></label>
+            <input id="vdFile" type="file" accept="video/*" hidden>
+            <span class="p133-file" id="vdFileName">선택된 영상 없음</span>
+          </div>
+          <div class="p133-err" id="vdErr" role="alert" hidden></div>
+          <div class="p133-prog" id="vdProg" role="status" aria-live="polite" hidden></div>
+          <div class="p133-meta" id="vdMeta" hidden></div>
+          <video id="vdEl" class="p133-el" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+        </div>
+
+        <div class="p133-step" id="vdStep2" hidden>
+          <div class="p133-step-h"><span class="p133-n">2</span><b>대표 컷 선택</b><small>작은 컷을 탭하면 대표 사진으로 자동 추가돼요 (기본 1번 컷)</small></div>
+          <div class="p133-thumbs" id="vdThumbs" role="group" aria-label="영상 대표 컷 3장"></div>
+          <div class="p131-strip" id="vdPhotoStrip" hidden></div>
+          <div class="p133-thumbnote" id="vdThumbNote">베타는 가벼운 썸네일·상품 정보만 저장하고 원본 영상은 업로드하지 않아 로딩이 빨라요</div>
+        </div>
+
+        <div class="p133-step" id="vdStep3" hidden>
+          <div class="p133-step-h"><span class="p133-n">3</span><b>영상 캡션 · 메모</b><small>캡션·설명·카톡 메모를 붙여넣고 「✨ 초안 자동 채우기」</small></div>
+          <textarea id="vdCaption" class="inp p133-cap" rows="4" placeholder="예) ♨️ 이천 테르메덴 온천 특가&#10;▪️온천스파 (실내&amp;실외) + 찜질방 · ▪️노천탕 · 사우나 · 푸드코트&#10;📍특가기간 12/28 ~1/3 📍유효기간 ~3/1 📍미사용시 100%환불&#10;포함: 왕복 차량, 입장권 / 불포함: 개인 경비" aria-label="영상 캡션·메모 — 상품 초안 자동 정리 원문"></textarea>
+          <div class="p130-qact p133-actrow">
+            <button type="button" class="btn btn-primary" id="vdFill">✨ 초안 자동 채우기</button>
+            <button type="button" class="btn btn-out" id="vdExample">예시 캡션 넣기</button>
+          </div>
+          <label class="p131-rights p133-rights" for="vdRights"><input type="checkbox" id="vdRights"><span>직접 촬영·허가받은 영상이며(음원·초상권·광고 표시 포함) 등록 규정을 확인했습니다 <em>저작권 확인 · 필수</em></span></label>
+          <div class="p133-res" id="vdRes" role="status" aria-live="polite" hidden></div>
+          <div class="p130-qact p133-final" id="vdFinal" hidden>
+            <button type="button" class="btn btn-primary p130-submit" id="vdSubmit">📦 초안으로 등록 요청 → 승인 요청</button>
+            <button type="button" class="btn btn-out" id="vdDetail">＋ 상세 입력에서 확인 · 수정</button>
+            <button type="button" class="btn btn-out" id="vdReview">📝 초안으로 본사 검수 요청</button>
+          </div>
+        </div>
+
+        <details class="p133-guide" id="vdGuide">
+          <summary>📋 크리에이터·인플루언서 업로드 안내 <span class="p133-guide-more">규격 · 저작권 · 초상권 · 광고 표시 · 가격 책임 5가지 ▾</span></summary>
+          <ul>
+            <li><b>권장 규격</b> 세로·가로 15~60초, 30MB 이하 — 고객 로딩·데이터 절약을 위해 베타는 썸네일·상품 정보만 저장해요.</li>
+            <li><b>저작권·음원</b> 직접 촬영하거나 사용 허가받은 영상만 올려 주세요. 배경음악·폰트·남의 릴스·쇼츠 무단 퍼오기는 금지예요.</li>
+            <li><b>초상권·촬영 허가</b> 일반 고객·직원·미성년자 얼굴이 나오면 사전 동의를 받거나 모자이크 처리해 주세요.</li>
+            <li><b>광고·협찬 표시</b> 유료 광고·협찬·수수료 제휴 상품은 「광고·협찬 포함」 표시를 지켜 주세요 (표시광고법 기준).</li>
+            <li><b>정보·가격 책임</b> 특가기간·유효기간·환불 조건은 실제와 같게 적고, 판매가 최종 확정·노출은 본사 검수 승인 후 진행돼요.</li>
+          </ul>
+        </details>
+        <div class="p130-qhint">등록하면 <b>승인 대기</b>로 접수되고, 최고관리자 승인 후 맨투맨(B2C)에 게시돼요. 판매가는 기본 <b>상담 후 확정가</b>로 두었어요 — 상세 입력에서 바꿀 수 있어요.</div>
       </div>
 
       <!-- 🗂 다른 등록 방법 · 표준 양식 ▾ — 얇은 접이식 보조 바 (기존 빠른 버튼 + 표준 양식 3종 수납) -->
@@ -7608,7 +7756,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       '<div class="abd-h"><b>📅 출발일별 B2B 요금 · 보유석 · 잔여석</b><span class="abd-c">' + rows.length + '개 출발일</span>' +
       (tot != null ? '<span class="abd-tot">보유석 ' + esc(tot) + '석</span>' : '') +
       (note ? '<span class="abd-note">💡 ' + esc(note) + '</span>' : '') + '</div>' +
-      '<table class="abd-t"><thead><tr><th>날짜</th><th>요일</th><th>기간</th><th class="r">보유석</th><th class="r">잔여석</th><th>B2B 입금가</th><th>상태</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+      '<div class="abd-x"><table class="abd-t"><thead><tr><th>날짜</th><th>요일</th><th>기간</th><th class="r">보유석</th><th class="r">잔여석</th><th>B2B 입금가</th><th>상태</th></tr></thead><tbody>' + body + '</tbody></table></div></div>';
   }
   function abDetailHtml(p) {
     if (!p.isAirBlock || !p.ab) return '';
@@ -9085,7 +9233,14 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
       if (photos && photos.length > 1) meta.photos = photos.slice(1, P131_MAX_PHOTOS); else delete meta.photos;
       if (p131RightsOn() && photos && photos.length) meta.photo_rights = p131RightsMeta(); else delete meta.photo_rights;
     } catch (e) {}
-    if (!depAny(meta.dep) && !meta.owner && !meta.state && !meta.kind && !(meta.dep_ports && meta.dep_ports.length) && !meta.arr_port && !meta.trip && !meta.cancel_policy && !meta.cancel_default && !meta.photos && !meta.photo_rights && src === 'sample') return null;
+    /* 🎬 2027-01-02 v133 — 영상 초안 메타(__mta.video_draft · 원본 영상 미업로드 thumbnail_only_beta) */
+    try {
+      var vdm = (typeof vdMeta === 'function') ? vdMeta() : null;
+      if (vdm) meta.video_draft = vdm;
+      else if (base && base.video_draft) meta.video_draft = base.video_draft;
+      else delete meta.video_draft;
+    } catch (e) {}
+    if (!depAny(meta.dep) && !meta.owner && !meta.state && !meta.kind && !(meta.dep_ports && meta.dep_ports.length) && !meta.arr_port && !meta.trip && !meta.cancel_policy && !meta.cancel_default && !meta.photos && !meta.photo_rights && !meta.video_draft && src === 'sample') return null;
     return meta;
   }
   function metaForDep() {
@@ -9548,6 +9703,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     try { validateProductRequired(); } catch (e) {}
     try { if (typeof p130FormToQuick === 'function') p130FormToQuick(); } catch (e) {}
     try { if (typeof p131ResetPhotos === 'function') p131ResetPhotos(); } catch (e) {}
+    try { if (typeof vdHardReset === 'function') vdHardReset(); } catch (e) {}
   }
   function onLangsChange() {
     var on = $('fLangs').checked;
@@ -16865,7 +17021,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var onProd = (document.body.getAttribute('data-tab') === 'product') || (document.body.getAttribute('data-tab') === 'dash' && document.body.getAttribute('data-view') === 'partner');  /* 🔧 v132 — 파트너 홈에서도 하단 내비·더보기·카드와 겹치면 비켜섬 */
     var hide = false;
     if (onProd && window.innerWidth <= 900) {
-      var els = document.querySelectorAll('#aiBox .ai-row label, #aiBox .ai-row button, #aiBox .ai-row a, .wz-tplrow a, #aiBox .aim-go, #wzTabs .wz-tab, #wzDurChips button, #wzDmode button, .wz-nav .btn, .wz-quickact .btn, #pvTabs .pv-chip, .wz-m3, #depChips .ab-port, #depMoreBtn, .drop, #pvImgEmpty .pv-empty-add, .p130-card, #p130FileCta .btn, #p130Quick .btn, #p130Quick .p131-photobtn, #p130Quick .p131-rights, #qPhotoStrip .p131-rm, .p130-dtoggle, #p130Back, #p130QuickBack, #p130FileBack, .p130-more>summary, .p130-more-body .btn, .p130-more-body .qbtn, #wzReviewPanel .btn, .wz-panel-x, .factions .btn, .p130-moreact>summary, #shots .rm, .p131-rights, #p131BHead button, #p130FilterBtn, #prodList .mini-btn, .p132-act, .p132-qs-item, .p132-tool, #p132MoreToggle, #p132Bnav button, .p132-item, .p132-hbtn, .p132-today-item');  /* 🔧 v132 — 파트너 첫 화면 요소 추가 */
+      var els = document.querySelectorAll('#aiBox .ai-row label, #aiBox .ai-row button, #aiBox .ai-row a, .wz-tplrow a, #aiBox .aim-go, #wzTabs .wz-tab, #wzDurChips button, #wzDmode button, .wz-nav .btn, .wz-quickact .btn, #pvTabs .pv-chip, .wz-m3, #depChips .ab-port, #depMoreBtn, .drop, #pvImgEmpty .pv-empty-add, .p130-card, #p130FileCta .btn, #p130Quick .btn, #p130Quick .p131-photobtn, #p130Quick .p131-rights, #qPhotoStrip .p131-rm, .p130-dtoggle, #p130Back, #p130QuickBack, #p130FileBack, .p130-more>summary, .p130-more-body .btn, .p130-more-body .qbtn, #wzReviewPanel .btn, .wz-panel-x, .factions .btn, .p130-moreact>summary, #shots .rm, .p131-rights, #p131BHead button, #p130FilterBtn, #prodList .mini-btn, .p132-act, .p132-qs-item, .p132-tool, #p132MoreToggle, #p132Bnav button, .p132-item, .p132-hbtn, .p132-today-item, #p130PickVideo, .p133-thumb, #vdFill, #vdExample, #vdSubmit, #vdDetail, #vdReview, .p133-guide>summary');  /* 🔧 v132 — 파트너 첫 화면 요소 추가 */
       if (els && els.length) {
         var cs = window.getComputedStyle ? window.getComputedStyle(fab) : null;
         var bB = cs ? parseFloat(cs.bottom) : 78; if (isNaN(bB)) bB = 78;
@@ -20659,13 +20815,15 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     var t = P130.tab, m = P130.mode;
     pan.classList.toggle('p130-tab-new', t === 'new');
     pan.classList.toggle('p130-tab-list', t === 'list');
-    ['a', 'file', 'quick', 'b'].forEach(function (k) { pan.classList.toggle('p130-mode-' + k, k === m); });
+    ['a', 'file', 'quick', 'video', 'b'].forEach(function (k) { pan.classList.toggle('p130-mode-' + k, k === m); });
     pan.classList.toggle('p130-step3', Number(WZ.step) === 3);
-    var ch = $('p130Choice'), qk = $('p130Quick'), br = $('p130BackRow');
+    var ch = $('p130Choice'), qk = $('p130Quick'), vd0 = $('p130Video'), br = $('p130BackRow');
     if (ch) ch.hidden = !(t === 'new' && m === 'a');
     if (qk) qk.hidden = !(t === 'new' && m === 'quick');
-    if (br) br.hidden = !(t === 'new' && (m === 'file' || m === 'quick'));
-    if ($('p130BackTx')) $('p130BackTx').textContent = m === 'file' ? '📎 파일·카톡으로 등록 중' : (m === 'quick' ? '✍️ 3칸만 직접 적기' : '');
+    if (vd0) vd0.hidden = !(t === 'new' && m === 'video');
+    if (m !== 'video') { try { vdSuspend(); } catch (e) {} }
+    if (br) br.hidden = !(t === 'new' && (m === 'file' || m === 'quick' || m === 'video'));
+    if ($('p130BackTx')) $('p130BackTx').textContent = m === 'file' ? '📎 파일·카톡으로 등록 중' : (m === 'quick' ? '✍️ 3칸만 직접 적기' : (m === 'video' ? '🎬 영상으로 상품 초안 (베타)' : ''));
     if ($('p130DTx')) $('p130DTx').textContent = m === 'b' ? (editingId ? '✕ 수정 취소 · 목록으로' : '▲ 간단 화면으로 접기') : '＋ 상세 입력 열기';
     if ($('p130DetailToggle')) $('p130DetailToggle').setAttribute('aria-expanded', m === 'b' ? 'true' : 'false');
     if ($('p130TabNew')) { $('p130TabNew').classList.toggle('on', t === 'new'); $('p130TabNew').setAttribute('aria-selected', t === 'new' ? 'true' : 'false'); }
@@ -20690,17 +20848,21 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
 
   function p130SetMode(m) {
-    if (m === 'file' || m === 'quick' || m === 'a') {
+    var prevMode = P130.mode;
+    if (m === 'file' || m === 'quick' || m === 'video' || m === 'a') {
+      if (prevMode === 'video' && m !== 'video') { try { vdLeave(true); } catch (e) {} }
       P130.mode = m; P130.lastA = m;
       if (P130.tab === 'list') P130.tab = 'new';
       if (m === 'file') { try { wzSetStep(1, true); } catch (e) {} }
       if (m === 'quick') p130FormToQuick();
+      if (m === 'video') { try { vdEnter(); } catch (e) {} }
     }
     p130Render();
   }
 
   function p130OpenB(step) {
     if (P130.tab === 'list') P130.tab = 'new';
+    if (P130.mode === 'video') { try { vdLeave(false); } catch (e) {} }
     P130.mode = 'b';
     var st = Number(step) || 0;
     if (!st) st = 2;
@@ -21000,6 +21162,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     try { p130FillRegionList(); } catch (e) {}
     try { p130SyncInit(); } catch (e) {}
     try { if (typeof p131Bind === 'function') p131Bind(); } catch (e) {}
+    try { if (typeof p133Init === 'function') p133Init(); } catch (e) {}
     try { p130FormToQuick(); } catch (e) {}
     try { p130FilterLabel(); } catch (e) {}
     try { p130Render(); } catch (e) {}
@@ -21091,7 +21254,7 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     step();
   }
   function p131RightsOn() {
-    return !!((($('qRights') && $('qRights').checked) || ($('fPhotoRights') && $('fPhotoRights').checked)));
+    return !!((($('qRights') && $('qRights').checked) || ($('fPhotoRights') && $('fPhotoRights').checked) || ($('vdRights') && $('vdRights').checked)));
   }
   function p131SetRights(on) {
     if ($('qRights')) $('qRights').checked = !!on;
@@ -21159,8 +21322,8 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
   }
   function p131Bind() {
     if (P131.bound) return; P131.bound = true;
-    if ($('qRights')) $('qRights').addEventListener('change', function () { if ($('fPhotoRights')) $('fPhotoRights').checked = !!this.checked; p131MarkRights(); });
-    if ($('fPhotoRights')) $('fPhotoRights').addEventListener('change', function () { if ($('qRights')) $('qRights').checked = !!this.checked; p131MarkRights(); });
+    if ($('qRights')) $('qRights').addEventListener('change', function () { if ($('fPhotoRights')) $('fPhotoRights').checked = !!this.checked; if ($('vdRights')) $('vdRights').checked = !!this.checked; p131MarkRights(); });
+    if ($('fPhotoRights')) $('fPhotoRights').addEventListener('change', function () { if ($('qRights')) $('qRights').checked = !!this.checked; if ($('vdRights')) $('vdRights').checked = !!this.checked; p131MarkRights(); });
     if ($('qTitle')) $('qTitle').addEventListener('input', function () { try { p131TitlePeriod(); } catch (e) {} });
     if ($('p131BBack')) $('p131BBack').addEventListener('click', p131GoBackToSimple);
     if ($('p131BCancel')) $('p131BCancel').addEventListener('click', p131CancelEdit);
@@ -21182,6 +21345,525 @@ body[data-tab="hflight"] .wrap{padding-bottom:96px}
     }, true);
     try { p131RenderHead(); } catch (e) {}
   }
+  /* ======================================================================== 2027-01-02 v133 — 🎬 영상으로 상품 초안 (베타) (mta-pwa-v133)
+     · #product A안 3번째 콤팩트 카드 — 짧은 영상(60초·30MB 이하 · ±0.5초 여유) 선택 → 대표 컷 3장 자동 추출(긴 변 960px · JPEG 0.78)
+     · 원본 영상은 업로드하지 않음(thumbnail_only_beta) — 가벼운 썸네일·상품 정보만 __mta.video_draft 로 기록
+     · 캡션·메모 → 기존 「30초 자동 정리」(applyAI) 재사용 + 유효기간·환불 메모 보완 추출 → 등록 폼 자동 채움
+     · 판매가는 기본 「상담 후 확정가」 · 저작권 확인 필수 · ← 다른 방법 선택 시 Object URL 해제 */
+  var VD_MAX_SEC = 60, VD_SEC_TOL = 0.5, VD_MAX_BYTES = 30 * 1024 * 1024;
+  var VD_THUMB_MAX = 960, VD_JPEG_Q = 0.78, VD_CUT_PCT = [15, 45, 75];
+  var VD = { bound: false, seq: 0, busy: false, name: '', url: '', duration: 0, sizeBytes: 0, vw: 0, vh: 0,
+    thumbs: [], tw: 0, th: 0, sel: -1, added: '', filled: false, confirmedAt: '', caption: '' };
+  var VD_EXAMPLE = '♨️ 이천 테르메덴 온천 특가\n진짜 김이 펄펄~ 올라오는 100% 천연온천수, 대한민국 1등 온천!\n▪️온천스파 (실내&실외) + 찜질방\n▪️실외 인피니티풀 · 노천탕 · 이벤트탕\n▪️온천 대욕장 사우나 · 편백나무 찜질스파\n▪️다양한 메뉴 푸드코트\n📍특가기간 12/28 ~1/3 (조기마감 될 수 있음) 📍유효기간 ~3/1 📍평일·주말 공통 / 미사용시 100%환불\n#이천테르메덴 #온천여행';
+
+  function vdFmtSec(s) { return (Math.round((Number(s) || 0) * 10) / 10).toFixed(1); }
+  function vdFmtMb(b) { return (Math.round((Number(b) || 0) / 1048576 * 10) / 10).toFixed(1); }
+  function vdRightsOn() { return !!($('vdRights') && $('vdRights').checked); }
+
+  /* ----- __mta.video_draft 메타 (currentProductMeta 에서 호출) ----- */
+  function vdMeta() {
+    if (!VD.thumbs.length || !VD.name) return null;
+    if (!VD.confirmedAt) VD.confirmedAt = new Date().toISOString();
+    return {
+      source_type: 'video_beta',
+      file_name: String(VD.name).slice(0, 120),
+      duration_sec: Math.round(VD.duration * 10) / 10,
+      size_mb: Math.round(VD.sizeBytes / 1048576 * 100) / 100,
+      rights_confirmed: vdRightsOn(),
+      confirmed_at: VD.confirmedAt,
+      storage_mode: 'thumbnail_only_beta',
+      selected_cut: (VD.sel >= 0 ? VD.sel + 1 : 1),
+      thumb_count: VD.thumbs.length
+    };
+  }
+
+  function vdShowErr(msg) {
+    var e = $('vdErr'); if (!e) return;
+    e.textContent = msg; e.hidden = false;
+    try { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {}
+  }
+  function vdErrClear() { var e = $('vdErr'); if (e) { e.hidden = true; e.textContent = ''; } }
+  function vdSetProg(msg) {
+    var p = $('vdProg'); if (!p) return;
+    if (msg) { p.textContent = msg; p.hidden = false; } else { p.hidden = true; p.textContent = ''; }
+  }
+  function vdRightsGuard() {
+    if (vdRightsOn()) return true;
+    var el = $('vdRights');
+    if (el) {
+      var lab = el.closest ? el.closest('.p133-rights') : null;
+      if (lab) lab.classList.add('err');
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (x) {} }
+    }
+    toast('🎬 영상 저작권 확인 — 「직접 촬영·허가받은 영상이며 등록 규정을 확인했습니다」에 먼저 체크해 주세요');
+    return false;
+  }
+
+  /* ----- Object URL 정리 ----- */
+  function vdSuspend() {
+    try {
+      var v = $('vdEl');
+      if (v) {
+        try { v.pause(); } catch (e) {}
+        try { v.onloadedmetadata = null; v.onerror = null; } catch (e) {}
+        try { v.removeAttribute('src'); } catch (e) {}
+        try { v.load(); } catch (e) {}
+      }
+    } catch (e) {}
+    if (VD.url) { try { URL.revokeObjectURL(VD.url); } catch (e) {} VD.url = ''; }
+  }
+  function vdRemoveAddedPhoto() {
+    if (!VD.added) return;
+    var i = photos.indexOf(VD.added);
+    if (i >= 0) { photos.splice(i, 1); try { renderShots(); syncPreview(); } catch (e) {} }
+    VD.added = '';
+  }
+  function vdResetDetailUI() {
+    ['vdMeta', 'vdStep2', 'vdStep3', 'vdRes', 'vdFinal'].forEach(function (id) { var el = $(id); if (el) el.hidden = true; });
+    if ($('vdThumbs')) $('vdThumbs').innerHTML = '';
+    if ($('vdPhotoStrip')) { $('vdPhotoStrip').hidden = true; $('vdPhotoStrip').innerHTML = ''; }
+    if ($('vdRes')) $('vdRes').innerHTML = '';
+  }
+  function vdResetInput(keepErr) {
+    VD.seq++;
+    vdSuspend();
+    VD.busy = false; VD.name = ''; VD.duration = 0; VD.sizeBytes = 0; VD.vw = 0; VD.vh = 0;
+    VD.thumbs = []; VD.sel = -1; VD.filled = false;
+    vdRemoveAddedPhoto();
+    vdResetDetailUI();
+    if ($('vdFile')) { try { $('vdFile').value = ''; } catch (e) {} }
+    if ($('vdFileName')) $('vdFileName').textContent = '선택된 영상 없음';
+    vdSetProg('');
+    if (!keepErr) vdErrClear();
+  }
+  function vdHardReset() {
+    vdResetInput(false);
+    VD.confirmedAt = ''; VD.caption = '';
+    if ($('vdCaption')) $('vdCaption').value = '';
+    if ($('vdRights')) $('vdRights').checked = false;
+    var lab = $('vdRights') && $('vdRights').closest ? $('vdRights').closest('.p133-rights') : null;
+    if (lab) lab.classList.remove('err');
+    try { p131MarkRights(); } catch (e) {}
+  }
+  function vdLeave(clean) {
+    VD.seq++;
+    vdSuspend();
+    if (clean) {
+      if (VD.filled) { try { resetForm(); } catch (e) { vdHardReset(); } }
+      else vdHardReset();
+    }
+  }
+  function vdEnter() {
+    var p = $('p130Video'); if (p) p.hidden = false;
+    if (VD.thumbs.length) {
+      vdRenderThumbs(); vdRenderStrip();
+      if (VD.filled && $('vdRes') && $('vdRes').innerHTML) {
+        $('vdRes').hidden = false;
+        if ($('vdFinal')) $('vdFinal').hidden = false;
+      }
+    }
+    try { aiFabDodge(); } catch (e) {}
+  }
+
+  /* ----- 썸네일 렌더 · 선택 ----- */
+  function vdRenderThumbs() {
+    var box = $('vdThumbs'); if (!box) return;
+    box.innerHTML = VD.thumbs.map(function (src, i) {
+      return '<button type="button" class="p133-thumb' + (i === VD.sel ? ' on' : '') + '" data-vd-cut="' + i + '" aria-pressed="' + (i === VD.sel ? 'true' : 'false') + '" aria-label="대표 컷 ' + (i + 1) + ' 선택">' +
+        '<img src="' + esc(src) + '" alt="영상 대표 컷 ' + (i + 1) + '">' +
+        '<span class="p133-pick">' + (i === VD.sel ? '✓ 대표' : '컷 ' + (i + 1)) + '</span>' +
+        '<span class="p133-cut-n">컷 ' + (i + 1) + ' · ' + (VD_CUT_PCT[i] || 0) + '%</span></button>';
+    }).join('');
+  }
+  function vdRenderStrip() {
+    var strip = $('vdPhotoStrip'); if (!strip) return;
+    if (!photos.length) { strip.hidden = true; strip.innerHTML = ''; return; }
+    strip.hidden = false;
+    strip.innerHTML = photos.map(function (src, i) {
+      return '<div class="p131-thumb"><img src="' + esc(src) + '" alt="상품 사진 ' + (i + 1) + '">' + (i === 0 ? '<span class="p131-main">대표</span>' : '') +
+        '<button type="button" class="p131-rm" data-vdrm="' + i + '" aria-label="사진 ' + (i + 1) + ' 빼기">×</button></div>';
+    }).join('');
+  }
+  function vdSelectCut(i, silent) {
+    if (i < 0 || i >= VD.thumbs.length) return;
+    var data = VD.thumbs[i];
+    if (VD.added && VD.added !== data) {
+      var oi = photos.indexOf(VD.added);
+      if (oi >= 0) photos.splice(oi, 1);
+    }
+    if (photos.indexOf(data) < 0) {
+      if (photos.length >= P131_MAX_PHOTOS) { toast('사진은 최대 ' + P131_MAX_PHOTOS + '장까지 첨부할 수 있어요'); vdRenderThumbs(); return; }
+      photos.unshift(data);
+    }
+    VD.added = data; VD.sel = i;
+    try { renderShots(); syncPreview(); } catch (e) {}
+    vdRenderThumbs(); vdRenderStrip();
+    try { aiFabDodge(); } catch (e) {}
+    if (!silent) toast('🎬 대표 컷 ' + (i + 1) + ' 선택 — 대표 사진으로 넣었어요');
+  }
+
+  /* ----- 영상 선택 → 길이·용량 가드 → 대표 컷 3장 추출 ----- */
+  function vdPick(file) {
+    if (!file || VD.busy) return;
+    vdErrClear();
+    if (!file.type || String(file.type).indexOf('video/') !== 0) {
+      vdResetInput(true);
+      vdShowErr('영상 파일(mp4 · mov · webm)만 올릴 수 있어요 — 다른 파일을 선택해 주세요.');
+      return;
+    }
+    VD.seq++;
+    vdSuspend();
+    VD.busy = true;
+    VD.name = String(file.name || 'video.mp4');
+    VD.sizeBytes = Number(file.size) || 0;
+    VD.duration = 0; VD.vw = 0; VD.vh = 0; VD.thumbs = []; VD.sel = -1; VD.filled = false;
+    vdRemoveAddedPhoto();
+    vdResetDetailUI();
+    if ($('vdFileName')) $('vdFileName').textContent = VD.name + ' · ' + vdFmtMb(VD.sizeBytes) + 'MB';
+    vdSetProg('🔍 영상 정보를 확인하고 있어요…');
+    var v = $('vdEl');
+    if (!v) { VD.busy = false; vdShowErr('영상 재생을 준비하지 못했어요 — 다시 시도해 주세요.'); return; }
+    var url = URL.createObjectURL(file);
+    VD.url = url;
+    var finished = false;
+    var to = setTimeout(function () { if (!finished) fail('영상 정보를 읽지 못했어요 — mp4 · mov · webm 형식인지 확인해 주세요.'); }, 10000);
+    function fail(msg) {
+      if (finished) return; finished = true; clearTimeout(to);
+      VD.busy = false;
+      vdResetInput(true);
+      vdShowErr(msg);
+    }
+    v.onloadedmetadata = function () {
+      if (finished) return;
+      var dur = Number(v.duration) || 0;
+      VD.duration = dur; VD.vw = v.videoWidth || 0; VD.vh = v.videoHeight || 0;
+      var secTxt = vdFmtSec(dur), mbTxt = vdFmtMb(VD.sizeBytes);
+      if (dur > (VD_MAX_SEC + VD_SEC_TOL) || VD.sizeBytes > VD_MAX_BYTES) {
+        finished = true; clearTimeout(to); VD.busy = false;
+        vdResetInput(true);
+        vdShowErr('고객 로딩 속도와 데이터 절약을 위해 60초·30MB 이하 영상만 지원해요. (현재 ' + secTxt + '초 / ' + mbTxt + 'MB) — 다른 영상을 선택해 주세요.');
+        return;
+      }
+      if (!(dur > 0)) { fail('영상 길이를 확인하지 못했어요 — 다른 영상을 선택해 주세요.'); return; }
+      vdSetProg('🎞 대표 컷 3장을 추출하고 있어요…');
+      vdExtractFrames(v, dur, function (ok) {
+        if (finished) return;
+        finished = true; clearTimeout(to);
+        VD.busy = false;
+        if (!ok) { vdResetInput(true); vdShowErr('대표 컷을 만들지 못했어요 — 다른 영상을 선택해 주세요.'); return; }
+        vdFramesReady();
+      });
+    };
+    v.onerror = function () { fail('영상을 읽지 못했어요 — mp4 · mov · webm 형식인지 확인해 주세요.'); };
+    v.src = url;
+    try { v.load(); } catch (e) {}
+  }
+  function vdExtractFrames(v, dur, cb) {
+    var pcts = VD_CUT_PCT, out = [], i = 0, my = VD.seq;
+    function capture() {
+      try {
+        var vw = v.videoWidth || 1, vh = v.videoHeight || 1;
+        var sc = Math.min(1, VD_THUMB_MAX / Math.max(vw, vh));
+        var cw = Math.max(1, Math.round(vw * sc)), ch = Math.max(1, Math.round(vh * sc));
+        var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+        cv.getContext('2d').drawImage(v, 0, 0, cw, ch);
+        VD.tw = cw; VD.th = ch;
+        out.push(cv.toDataURL('image/jpeg', VD_JPEG_Q));
+        return true;
+      } catch (e) { return false; }
+    }
+    function step() {
+      if (my !== VD.seq) return;
+      if (i >= pcts.length) {
+        if (!out.length) { cb(false); return; }
+        VD.thumbs = out;
+        cb(true);
+        return;
+      }
+      var t = Math.max(0, Math.min(Math.max(0, dur - 0.05), dur * pcts[i] / 100));
+      var handled = false;
+      function afterSeek() {
+        if (handled) return; handled = true;
+        try { v.removeEventListener('seeked', afterSeek); } catch (e) {}
+        if (my !== VD.seq) return;
+        setTimeout(function () {
+          if (my !== VD.seq) return;
+          capture();
+          i++;
+          vdSetProg('🎞 대표 컷 ' + Math.min(i, pcts.length) + ' / ' + pcts.length + ' 추출 중…');
+          step();
+        }, 70);
+      }
+      try { v.addEventListener('seeked', afterSeek); } catch (e) {}
+      try { v.currentTime = t; } catch (e) { afterSeek(); }
+      setTimeout(afterSeek, 1800);
+    }
+    step();
+  }
+  function vdFramesReady() {
+    while (VD.thumbs.length && VD.thumbs.length < 3) VD.thumbs.push(VD.thumbs[VD.thumbs.length - 1]);
+    VD.sel = 0;
+    if ($('vdMeta')) {
+      var chips = ['⏱ ' + vdFmtSec(VD.duration) + '초', '📦 ' + vdFmtMb(VD.sizeBytes) + 'MB'];
+      if (VD.vw && VD.vh) chips.push('📐 ' + VD.vw + '×' + VD.vh + (VD.vh > VD.vw ? ' 세로' : (VD.vw > VD.vh ? ' 가로' : '')));
+      if (VD.tw && VD.th) chips.push('🖼 썸네일 ' + VD.tw + '×' + VD.th + ' · 3장');
+      chips.push('☁️ 원본 영상 미업로드 (썸네일만)');
+      $('vdMeta').innerHTML = chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
+      $('vdMeta').hidden = false;
+    }
+    if ($('vdStep2')) $('vdStep2').hidden = false;
+    if ($('vdStep3')) $('vdStep3').hidden = false;
+    vdSetProg('');
+    vdSelectCut(0, true);
+    try { var s2 = $('vdStep2'); if (s2) s2.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    toast('🎬 영상 확인 완료 — ' + vdFmtSec(VD.duration) + '초 · ' + vdFmtMb(VD.sizeBytes) + 'MB · 대표 컷 3장을 만들었어요');
+    try { aiFabDodge(); } catch (e) {}
+  }
+
+  /* ----- 캡션 → 초안 자동 채우기 (기존 applyAI 재사용 + 보완 추출) ----- */
+  function vdYmdOf(y, m, d) {
+    y = Number(y); m = Number(m); d = Number(d);
+    if (!(y >= 2025 && y <= 2032 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return '';
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return '';
+    return y + '-' + pad(m, 2) + '-' + pad(d, 2);
+  }
+  function vdNextYmd(m, d) {
+    var today = todayYmd(), cy = Number(today.slice(0, 4));
+    for (var yy = cy; yy <= cy + 2; yy++) { var c = vdYmdOf(yy, m, d); if (c && c >= today) return c; }
+    return '';
+  }
+  function vdParseRange(txt) {
+    var re = /(?:특가|판매|이용|사용|운영|행사|예약)\s*기간\s*[:：]?\s*~?\s*(?:(20\d{2})\s*[.\-\/년]\s*)?(\d{1,2})\s*[\/.월]\s*(\d{1,2})일?\s*[~\-–]\s*~?\s*(?:(20\d{2})\s*[.\-\/년]\s*)?(\d{1,2})\s*[\/.월]\s*(\d{1,2})일?/;
+    var m = txt.match(re); if (!m) return null;
+    var sm = Number(m[2]), sd = Number(m[3]), em = Number(m[5]), ed = Number(m[6]);
+    var today = todayYmd();
+    var ey = m[4] ? Number(m[4]) : null, sy = m[1] ? Number(m[1]) : null;
+    if (!ey) {
+      ey = Number(today.slice(0, 4));
+      var cand = vdYmdOf(ey, em, ed); if (cand && cand < today) ey++;
+    }
+    if (!sy) {
+      sy = ey;
+      var sc = vdYmdOf(sy, sm, sd), ec = vdYmdOf(ey, em, ed);
+      if (sc && ec && sc > ec) sy--;
+    }
+    var opStart = vdYmdOf(sy, sm, sd), opEnd = vdYmdOf(ey, em, ed);
+    if (!opStart || !opEnd || opEnd < opStart) return null;
+    return { opStart: opStart, opEnd: opEnd };
+  }
+  function vdParseValidUntil(txt) {
+    var re = /유효\s*기간\s*[:：]?\s*~?\s*(?:(20\d{2})\s*[.\-\/년]\s*)?(\d{1,2})\s*[\/.월]\s*(\d{1,2})일?(?!\s*[~\-–])/;
+    var m = txt.match(re); if (!m) return '';
+    if (m[1]) return vdYmdOf(m[1], m[2], m[3]);
+    return vdNextYmd(m[2], m[3]);
+  }
+  function vdSupplement(raw) {
+    var ex = { validUntil: '', cancel: '', inc: 0, regionFix: '', titleFix: '' };
+    /* 1) 국내 신호 보정 — 대한민국 · 국내 · 우리나라 … (해외 키워드가 뽑혔을 때만 국내로) */
+    try {
+      var curG = $('fGroup') ? $('fGroup').value : '';
+      if (/(?:대한민국|국내|우리나라|방한|인바운드)/.test(raw) && curG !== 'korea') {
+        ensureGroupOption('korea'); $('fGroup').value = 'korea';
+        fillSubOptions($('fSub'), 'korea', 'all');
+        $('fScope').value = /인바운드/.test(raw) ? '인바운드' : '국내';
+        if ($('fRegionTags')) { var kg = groupByKey('korea'), ks = subLabelOf('korea', $('fSub').value); $('fRegionTags').value = (kg.label || '국내') + (ks ? ' › ' + ks : ''); }
+        try { updateCode(); } catch (e) {}
+        ex.regionFix = ($('fRegionTags') ? $('fRegionTags').value : '국내');
+      }
+    } catch (e) {}
+    /* 1-2) 기간(박·일)을 못 찾으면 입장권·체험형 영상 초안 기본값 = 당일 */
+    try {
+      var hasDur = /\d{1,2}\s*박\s*\d{1,2}\s*일|\d{1,2}\s*박(?!\s*\d)|당일|원\s*데이|\d{1,2}\s*일\s*(?:간|코스|투어|여행)/.test(raw);
+      if (!hasDur) { setNights('당일'); ex.durDefault = '당일'; }
+    } catch (e) {}
+    /* 2) 특가·판매기간 → 운항기간 / 유효기간 → 상품 소개 끝에 기록 */
+    var rg = vdParseRange(raw), vu = vdParseValidUntil(raw);
+    ex.validUntil = vu;
+    try {
+      if (rg && !(TRIP.mode === 'single' && ymdValid(TRIP.dep))) {
+        TRIP = { mode: 'series', dep: '', end: '', dows: [], opStart: rg.opStart, opEnd: rg.opEnd };
+        wzTripToDom(); wzUpdateDayLabels();
+      }
+      var sdef = wzReqDefs().filter(function (d) { return d.key === 'schedule'; })[0];
+      if (sdef && sdef.bad()) { TRIP = { mode: 'always', dep: '', end: '', dows: [], opStart: '', opEnd: '' }; wzTripToDom(); wzUpdateDayLabels(); }
+    } catch (e) {}
+    try {
+      if (vu && $('fSummary')) {
+        var sv = String($('fSummary').value || '').trim();
+        if (sv.indexOf('유효기간') < 0) $('fSummary').value = ((sv ? sv + '\n' : '') + '유효기간: ' + vu + '까지').slice(0, 500);
+      }
+    } catch (e) {}
+    /* 3) 환불·취소 메모 → 상품별 취소·환불 규정 */
+    try {
+      var segs = raw.split(/[\n\/|]/).map(function (s) {
+        return s.replace(/^[\s📍✅✔✓▪️▪•·◆●■□▶▫️\-–—:：]+/, '').replace(/\s+/g, ' ').trim();
+      }).filter(Boolean);
+      var canc = [];
+      segs.forEach(function (s) {
+        if (!/(취소|환불)/.test(s) || s.length > 70) return;
+        if (/(취소\s*[·,]?\s*환불\s*(?:규정|안내|조건|기준)|환불\s*규정|취소\s*규정)/.test(s)) return;
+        if (canc.indexOf(s) < 0) canc.push(s);
+      });
+      if (canc.length) {
+        ex.cancel = canc.slice(0, 4).join(' · ').slice(0, 300);
+        if ($('fCancelPolicy') && !$('fCancelPolicy').value.trim()) $('fCancelPolicy').value = ex.cancel;
+      }
+    } catch (e) {}
+    /* 4) 포함 항목 보완 — 캡션의 ▪️·✅·✔·• 불릿 목록 (기존 파서가 포함을 못 찾았을 때만) */
+    try {
+      if ($('fInc') && !$('fInc').value.trim()) {
+        var incs = [];
+        raw.split(/\n/).forEach(function (line) {
+          var m = line.match(/^\s*[.\s]*(?:[✅✔✓▪️▪•·◆●■□▶▫️]\ufe0f?\s*|[-–—]\s+)(.+)$/);
+          if (!m) return;
+          var v = m[1].replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').trim();
+          if (v.length < 2 || v.length > 70) return;
+          if (/(댓글|링크|DM|문의|팔로우|저장|공유|좋아요)/i.test(v)) return;
+          if (incs.indexOf(v) < 0 && incs.length < 12) incs.push(v);
+        });
+        if (incs.length) { $('fInc').value = incs.join(', '); ex.inc = incs.length; }
+      }
+    } catch (e) {}
+    /* 5) 제목 보완 — 첫 줄이 훅 문장(이모지·감탄·~요)이고 해시태그가 있으면 해시태그를 초안 상품명으로 */
+    try {
+      var tEl = $('fTitle');
+      if (tEl) {
+        var cur = String(tEl.value || '').trim();
+        var hook = /[!?~ㅋㅎ😊♨️❗️🔥❤️💌✨]|(?:요|죠|네요)[.!~]*$/.test(cur) || cur.length > 24;
+        if (hook) {
+          var tags = (raw.match(/#[가-힣A-Za-z0-9_]{2,20}/g) || []).map(function (x) { return x.slice(1); })
+            .filter(function (x) { return !/(여행|가볼만한곳|맛집|데이트|주말|힐링|추천|정보|코스|핫플|일상|브이로그|투어)/i.test(x); });
+          if (tags.length) {
+            tags.sort(function (a, b) { return b.length - a.length; });
+            var nt = tags[0].slice(0, 60);
+            if (nt && nt !== cur) { tEl.value = nt; tEl.classList.remove('err'); ex.titleFix = nt; }
+          }
+        }
+        if (!String(tEl.value || '').trim()) {
+          tEl.value = String(VD.name || '').replace(/\.[a-z0-9]+$/i, '').slice(0, 50) || '영상 상품 초안';
+        }
+      }
+    } catch (e) {}
+    return ex;
+  }
+  function vdShowResult(ex) {
+    var box = $('vdRes'); if (!box) return;
+    var g = $('fGroup') ? groupByKey($('fGroup').value) : null;
+    var reg = ($('fRegionTags') && $('fRegionTags').value) || ((g && g.label) || '');
+    var trip = ''; try { trip = wzTripPreviewText(); } catch (e) {}
+    if (!trip) trip = '출발일 미지정 → 상시 출발';
+    var cnt = function (s) { return String(s || '').split(/[,\n]+/).filter(function (x) { return x.trim(); }).length; };
+    var nInc = cnt($('fInc') && $('fInc').value), nExc = cnt($('fExc') && $('fExc').value);
+    var L = [];
+    L.push('<div class="p133-res-hd"><b>✅ 초안을 등록 폼에 채웠어요</b><small>틀린 내용은 「＋ 상세 입력에서 확인 · 수정」으로 고칠 수 있어요</small></div><ul>');
+    L.push('<li><span>상품명</span><b>' + esc(($('fTitle') && $('fTitle').value) || '-') + '</b></li>');
+    L.push('<li><span>지역</span><b>' + esc(reg || '-') + '</b></li>');
+    L.push('<li><span>기간</span><b>' + esc(($('fNights') && $('fNights').value) || '-') + '</b></li>');
+    L.push('<li><span>출발·유효</span><b>' + esc(trip) + (ex && ex.validUntil ? ' · 유효기간 ' + esc(ex.validUntil) + '까지' : '') + '</b></li>');
+    L.push('<li><span>포함 · 불포함</span><b>포함 ' + nInc + '개 · 불포함 ' + nExc + '개</b></li>');
+    if (ex && ex.cancel) L.push('<li><span>환불 메모</span><b>' + esc(ex.cancel) + '</b></li>');
+    L.push('<li><span>판매가</span><b>상담 후 확정가 (기본 · 상세 입력에서 변경)</b></li>');
+    L.push('</ul>');
+    var note2 = [];
+    if (ex && ex.durDefault) note2.push('기간을 찾지 못해 「당일」로 두었어요 — 상세 입력에서 바꿀 수 있어요.');
+    if (ex && ex.validUntil) note2.push('유효기간은 상품 소개 끝에 「유효기간: ' + esc(ex.validUntil) + '까지」로 적어 두었어요.');
+    note2.push('베타는 가벼운 썸네일·상품 정보만 저장하고 원본 영상은 업로드하지 않아 로딩이 빨라요.');
+    L.push('<div class="p133-res-note">' + note2.join(' ') + '</div>');
+    box.innerHTML = L.join('');
+    box.hidden = false;
+    if ($('vdFinal')) $('vdFinal').hidden = false;
+    try { aiFabDodge(); } catch (e) {}
+  }
+  function vdFill() {
+    if (!VD.thumbs.length) { toast('🎬 먼저 60초·30MB 이하 영상을 선택해 주세요'); return false; }
+    var capEl = $('vdCaption');
+    var raw = capEl ? String(capEl.value || '').trim() : '';
+    if (!raw) { if (capEl) { try { capEl.focus(); } catch (e) {} } toast('영상 캡션·메모를 붙여넣어 주세요 — 예) 이천 테르메덴 온천 특가'); return false; }
+    if (!vdRightsGuard()) return false;
+    VD.caption = raw;
+    try { applyAI(raw); } catch (e) { toast('자동 정리 실패: ' + ((e && e.message) || e)); return false; }
+    var ex = vdSupplement(raw);
+    /* 판매가는 파트너·본사가 정하므로 기본 「상담 후 확정가」 — 임의 가격을 넣지 않음 */
+    if ($('fB2c')) $('fB2c').value = '';
+    if ($('fB2cConsult')) $('fB2cConsult').checked = true;
+    if ($('qPrice')) { $('qPrice').value = ''; $('qPrice').disabled = true; }
+    if ($('qConsult')) $('qConsult').checked = true;
+    if ($('fB2b') && !(Number($('fB2b').value) > 0) && $('fB2bInquiry')) $('fB2bInquiry').checked = true;
+    try { p130FormToQuick(); } catch (e) {}
+    try { syncPreview(); validateProductRequired(); } catch (e) {}
+    VD.filled = true;
+    vdShowResult(ex);
+    toast('🎬 영상 캡션으로 초안을 채웠어요 — 확인 후 「등록 요청」을 눌러 주세요');
+    return true;
+  }
+  function vdSubmit() {
+    if (!VD.thumbs.length) { toast('🎬 먼저 60초·30MB 이하 영상을 선택해 주세요'); return; }
+    if (!vdRightsGuard()) return;
+    if (!VD.filled) {
+      var cap = ($('vdCaption') && $('vdCaption').value || '').trim();
+      if (!cap) { toast('영상 캡션·메모를 붙여넣고 「✨ 초안 자동 채우기」를 먼저 눌러 주세요'); return; }
+      if (!vdFill()) return;
+    }
+    try { submitProduct(); } catch (e) { toast('등록 실패: ' + ((e && e.message) || e)); }
+  }
+  function vdDetail() {
+    if (!VD.thumbs.length) { toast('🎬 먼저 영상을 선택해 주세요'); return; }
+    if (!vdRightsGuard()) return;
+    if (!VD.filled) { if (!vdFill()) return; }
+    try { p130OpenB(2); } catch (e) {}
+  }
+  function vdReview() {
+    if (!VD.thumbs.length) { toast('🎬 먼저 영상을 선택해 주세요'); return; }
+    if (!vdRightsGuard()) return;
+    if (!VD.filled) { if (!vdFill()) return; }
+    try { wzReviewOpen(); } catch (e) {}
+  }
+
+  function p133Init() {
+    if (VD.bound) return; VD.bound = true;
+    if ($('p130PickVideo')) $('p130PickVideo').addEventListener('click', function () {
+      try { p130SetMode('video'); } catch (e) {}
+      try { var p = $('p130Video'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    });
+    if ($('vdFile')) $('vdFile').addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      try { this.value = ''; } catch (e) {}
+      if (f) vdPick(f);
+    });
+    if ($('vdThumbs')) $('vdThumbs').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-vd-cut]') : null; if (!b) return;
+      vdSelectCut(Number(b.getAttribute('data-vd-cut')));
+    });
+    if ($('vdPhotoStrip')) $('vdPhotoStrip').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-vdrm]') : null; if (!b) return;
+      var i = Number(b.getAttribute('data-vdrm')); if (isNaN(i) || i < 0 || i >= photos.length) return;
+      var gone = photos.splice(i, 1)[0];
+      if (gone === VD.added) VD.added = '';
+      try { renderShots(); syncPreview(); } catch (x) {}
+      vdRenderThumbs(); vdRenderStrip(); toast('사진을 뺐어요 (' + photos.length + '장 남음)');
+    });
+    if ($('vdFill')) $('vdFill').addEventListener('click', function () { vdFill(); });
+    if ($('vdExample')) $('vdExample').addEventListener('click', function () {
+      if ($('vdCaption')) { $('vdCaption').value = VD_EXAMPLE; try { $('vdCaption').focus(); } catch (e) {} }
+      toast('예시 캡션을 넣었어요 — 「✨ 초안 자동 채우기」를 눌러 보세요');
+    });
+    if ($('vdRights')) $('vdRights').addEventListener('change', function () {
+      var on = !!this.checked;
+      if (on) VD.confirmedAt = new Date().toISOString();
+      if ($('qRights')) $('qRights').checked = on;
+      if ($('fPhotoRights')) $('fPhotoRights').checked = on;
+      var lab = this.closest ? this.closest('.p133-rights') : null; if (lab) lab.classList.remove('err');
+      try { p131MarkRights(); } catch (e) {}
+    });
+    if ($('vdSubmit')) $('vdSubmit').addEventListener('click', vdSubmit);
+    if ($('vdDetail')) $('vdDetail').addEventListener('click', vdDetail);
+    if ($('vdReview')) $('vdReview').addEventListener('click', vdReview);
+    try { if (typeof p133RenderCheck === 'function') p133RenderCheck(); } catch (e) {}
+  }
+  function p133RenderCheck() { if (typeof P130 !== 'undefined' && P130.mode === 'video') vdEnter(); }
+
   /* ======================================================================== 2027-01-02 v132 — 파트너 첫 화면 단순화 (mta-pwa-v132)
      승인 견본 downloads/mt-home-redesign-preview-20270102/index.html 구조를 실제 기능에 그대로 연결합니다.
      · 파트너 홈(#slimPartnerHero) = 인사 + 실제 DB 상태 1줄 + 핵심 카드 3 + 바로가기 4 + 전달·협업 3 + 전체 기능 더보기(4그룹 40개)
